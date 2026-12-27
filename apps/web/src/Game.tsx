@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { COMBO_HELP } from './labels.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
@@ -37,7 +38,7 @@ interface Props {
 }
 
 export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
-  const { gameId, mode, rounds, imageUrls, timed, scoring } = game
+  const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
   const [timeUp, setTimeUp] = useState(false)
@@ -55,10 +56,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const placeName =
     round === 0 ? game.placeName : results[round - 1]?.nextPlaceName
   /** What this round counts for. */
-  const multiplier =
-    scoring === 'combo'
-      ? comboMultiplier(results.slice(0, round).map((r) => r.distanceMeters))
-      : undefined
+  const multiplier = comboMultiplier(
+    results.slice(0, round).map((r) => r.distanceMeters),
+  )
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const isLast = round === rounds - 1
 
@@ -185,11 +185,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
-        {multiplier !== undefined && (
-          <strong className="combo" title="Points of this round">
-            ×{multiplier}
-          </strong>
-        )}
+        <strong className="combo" title={COMBO_HELP}>
+          ×{multiplier}
+        </strong>
         {placeName && (
           <h2 className="prompt">
             Find <strong>{placeName}</strong>

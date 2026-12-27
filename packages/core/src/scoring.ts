@@ -1,10 +1,13 @@
 /**
- * classic: the closer and the faster, the better.
- * precision: the same, but only close guesses earn much.
- * combo: classic points, worth more after each good guess in a row.
+ * New games are mixed: half the accuracy is for being roughly right, half for
+ * being close, and good guesses in a row raise the points. The others are what
+ * it replaced, for the games saved with them:
+ * classic: only the first half.
+ * precision: only the second half.
+ * combo: classic, with the points that rise.
  * A perfect game gives the same total in all of them.
  */
-export const SCORINGS = ['classic', 'precision', 'combo'] as const
+export const SCORINGS = ['mixed', 'classic', 'precision', 'combo'] as const
 
 export type Scoring = (typeof SCORINGS)[number]
 
@@ -13,12 +16,14 @@ export type Scoring = (typeof SCORINGS)[number]
  * a new version, and keep the old one in SCORING_OF.
  */
 export const SCORING_VERSIONS: Record<Scoring, string> = {
+  mixed: 'mixed-1',
   classic: 'distance-time-1',
   precision: 'precision-1',
   combo: 'combo-1',
 }
 
 const SCORING_OF: Record<string, Scoring | undefined> = {
+  'mixed-1': 'mixed',
   'distance-time-1': 'classic',
   'precision-1': 'precision',
   'combo-1': 'combo',
@@ -36,9 +41,13 @@ const MAX_TIME_BONUS = 1000
 /** Length of a round in a timed game. */
 export const ROUND_SECONDS = 60
 
-/** Distance at which accuracy falls to about 37%. */
-const FALLOFF_METERS = 1_500_000
-const PRECISION_FALLOFF_METERS = 250_000
+/** Accuracy falls to about 37% at each distance. Several are averaged. */
+const FALLOFFS: Record<Scoring, number[]> = {
+  mixed: [1_500_000, 250_000],
+  classic: [1_500_000],
+  precision: [250_000],
+  combo: [1_500_000],
+}
 const FULL_BONUS_SECONDS = 10
 
 /** What a combo needs from every guess. */
@@ -50,7 +59,7 @@ export interface RoundScore {
   accuracyPoints: number
   timeBonus: number
   score: number
-  /** In combo games only. Already included in the points. */
+  /** In games with combos. Already included in the points. */
   multiplier?: number
 }
 
@@ -61,10 +70,13 @@ export interface RoundScore {
 export function scoreGuess(
   distanceMeters: number,
   seconds?: number,
-  falloffMeters = FALLOFF_METERS,
+  scoring: Scoring = 'mixed',
   multiplier = 1,
 ): RoundScore {
-  const accuracy = Math.exp(-distanceMeters / falloffMeters) * multiplier
+  const falloffs = FALLOFFS[scoring]
+  const shares = falloffs.map((meters) => Math.exp(-distanceMeters / meters))
+  const accuracy =
+    (shares.reduce((sum, share) => sum + share, 0) / shares.length) * multiplier
   if (seconds === undefined) {
     const score = Math.round(MAX_ROUND_SCORE * accuracy)
     return { accuracyPoints: score, timeBonus: 0, score }
@@ -88,6 +100,9 @@ export function comboLength(distances: Distance[]): number {
   return distances.length - 1 - last
 }
 
+export const hasCombos = (scoring: Scoring) =>
+  scoring === 'mixed' || scoring === 'combo'
+
 /** What the next round counts for, after rounds with these distances. */
 export const comboMultiplier = (previous: Distance[]): number =>
   COMBO_MULTIPLIERS[
@@ -106,16 +121,11 @@ export function scoreRound(
   scoring: Scoring,
   { distanceMeters, seconds, previous }: RoundToScore,
 ): RoundScore {
-  const multiplier = scoring === 'combo' ? comboMultiplier(previous) : undefined
+  const multiplier = hasCombos(scoring) ? comboMultiplier(previous) : undefined
   const points =
     distanceMeters === null
       ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
-      : scoreGuess(
-          distanceMeters,
-          seconds,
-          scoring === 'precision' ? PRECISION_FALLOFF_METERS : FALLOFF_METERS,
-          multiplier,
-        )
+      : scoreGuess(distanceMeters, seconds, scoring, multiplier)
   return { ...points, ...(multiplier !== undefined && { multiplier }) }
 }
 

@@ -81,7 +81,6 @@ beforeEach(() => {
     gameId: `game-${++games}`,
     mode: options.mode ?? 'guess',
     timed: options.timed ?? true,
-    scoring: options.scoring ?? 'classic',
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
     ...(options.mode === 'find' && { placeName: 'Place 1, Country' }),
@@ -444,7 +443,7 @@ const played: PlayedGame = {
   id: 'game-1',
   mode: 'guess',
   timed: true,
-  scoring: 'classic',
+  scoring: 'mixed',
   mapOnly: false,
   finishedAt: '2026-12-27T20:00:00.000Z',
   score: 12_345,
@@ -485,14 +484,13 @@ test('the results show achievements earned in that game only', async () => {
   expect(screen.queryByText('Both ways round')).toBeNull()
 })
 
-test('a combo game shows what each round counts for', async () => {
+test('a game shows what each round counts for', async () => {
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => ({
     ...result(round),
     distanceMeters: 1000,
     multiplier: round === 0 ? 0.6 : 0.8,
   }))
   render(<App />)
-  await user.click(await screen.findByRole('radio', { name: 'Combo' }))
   screen.getByText(/A miss starts over/)
   await click('Play')
   await screen.findByText('×0.6')
@@ -521,7 +519,7 @@ test('lists the finished games', async () => {
   ])
   render(<App />)
   await click('Your games')
-  await screen.findByText('From names · Lakes · Precision · No timer')
+  await screen.findByText('From names · Lakes · Precision scoring · No timer')
   screen.getByText('1,000 / 5,000')
   screen.getByText('On it')
   await click('Menu')

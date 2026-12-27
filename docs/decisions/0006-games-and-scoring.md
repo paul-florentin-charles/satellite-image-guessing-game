@@ -1,18 +1,15 @@
 # 6. Five-round games, scored on accuracy and time
 
-2026-12-27, accepted
+2026-12-27, accepted; one scoring instead of three since 2026-12-28
 
 **Decision:** a game is `ROUNDS_PER_GAME` (5) different places, optionally limited to a category and a difficulty. By default a round lasts `ROUND_SECONDS` (60) and gives up to 5,000 points:
 
-- accuracy: `4000 × e^(-distance / 1500 km)`
+- accuracy: up to 4,000. Half is `e^(-distance / 1500 km)`, for being roughly right, and half `e^(-distance / 250 km)`, for being close
 - time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor
 
-That is "classic" scoring. The player can choose another, with the same maximum of 25,000 per game:
+The points of a round are multiplied by 0.6, 0.8, 1, 1.2 or 1.4, by the number of guesses within 1,000 km just before, without a break. A perfect game averages 1, so it gives 25,000.
 
-- **Precision:** the same, with 250 km instead of 1500 km.
-- **Combo:** classic points multiplied by 0.6, 0.8, 1, 1.2 or 1.4, by the number of guesses within 1,000 km just before, without a break. A perfect game averages 1.
-
-Best scores are kept per scoring. Averages in the statistics are calculated again in classic points, so that all games compare.
+This mixes three scorings that players could choose between for a day: classic (only the first half of the accuracy), precision (only the second half) and combo (classic with the multiplier). One scoring keeps the menu short and all scores comparable. Games saved with the old ones keep their points, and their best scores are listed apart. Averages in the statistics are calculated again in the current scoring, without the multiplier, so that all games compare.
 
 When time runs out, the pin on the map is sent; with no pin the round scores 0. The server refuses guesses more than 5 seconds late.
 

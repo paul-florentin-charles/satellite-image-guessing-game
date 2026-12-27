@@ -8,6 +8,7 @@ import {
   type GameOptions,
   type GameStart,
   type GuessRequest,
+  hasCombos,
   MAX_NAME_LENGTH,
   type Me,
   nearestInShape,
@@ -18,7 +19,6 @@ import {
   ROUND_SECONDS,
   type RoundResult,
   SCORING_VERSIONS,
-  SCORINGS,
   type Shape,
   scoreRound,
   scoringOf,
@@ -87,7 +87,6 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
-      scoring: { type: 'string', enum: SCORINGS },
       mapOnly: { type: 'boolean' },
     },
   },
@@ -154,7 +153,6 @@ export function createApp({
       const {
         mode = 'guess',
         timed = true,
-        scoring = 'classic',
         mapOnly = false,
         category,
         difficulty,
@@ -175,7 +173,7 @@ export function createApp({
         difficulty,
         timed,
         mapOnly,
-        scoring: SCORING_VERSIONS[scoring],
+        scoring: SCORING_VERSIONS.mixed,
         startedAt: new Date(now()),
         placeIds: locations.map((l) => l.id),
       })
@@ -186,7 +184,6 @@ export function createApp({
         gameId,
         mode,
         timed,
-        scoring,
         rounds: locations.length,
         ...(placeName && { placeName }),
         imageUrls:
@@ -388,7 +385,7 @@ export function createApp({
           accuracyPoints: round.accuracyPoints ?? 0,
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
-          ...(scoringOf(game.scoring) === 'combo' && {
+          ...(hasCombos(scoringOf(game.scoring)) && {
             multiplier: comboMultiplier(
               game.rounds.slice(0, i).map((r) => r.distanceMeters),
             ),

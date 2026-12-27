@@ -5,8 +5,6 @@ interface ChoiceProps<T> {
   choices: (readonly [value: T, label: string, icon?: ReactNode])[]
   selected: T
   onSelect: (value: T) => void
-  /** About the selected choice. */
-  help?: string
 }
 
 /** Radio buttons in a titled box. */
@@ -15,7 +13,6 @@ export function Choice<T>({
   choices,
   selected,
   onSelect,
-  help,
 }: ChoiceProps<T>) {
   return (
     <fieldset>
@@ -32,7 +29,6 @@ export function Choice<T>({
           {label}
         </label>
       ))}
-      {help && <small>{help}</small>}
     </fieldset>
   )
 }

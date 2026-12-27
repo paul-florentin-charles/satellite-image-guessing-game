@@ -7,17 +7,11 @@ import {
   type Me,
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
-  SCORINGS,
 } from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
-import {
-  CATEGORY_LABELS,
-  DIFFICULTY_LABELS,
-  SCORING_HELP,
-  SCORING_LABELS,
-} from './labels.ts'
+import { CATEGORY_LABELS, COMBO_HELP, DIFFICULTY_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
@@ -135,13 +129,10 @@ export function Menu({
           onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
         />
       </div>
-      <Choice
-        title="Scoring"
-        choices={SCORINGS.map((s) => [s, SCORING_LABELS[s]] as const)}
-        selected={options.scoring ?? 'classic'}
-        onSelect={(scoring) => onChange({ ...options, scoring })}
-        help={SCORING_HELP[options.scoring ?? 'classic']}
-      />
+      <small>
+        Close{(options.timed ?? true) && ' and quick'} guesses earn the most.{' '}
+        {COMBO_HELP}
+      </small>
       <div className="actions">
         <button type="button" onClick={onShowHistory}>
           Your games

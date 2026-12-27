@@ -7,6 +7,7 @@ import {
 import {
   COMBO_MULTIPLIERS,
   comboLength,
+  hasCombos,
   SCORINGS,
   type Scoring,
   scoreGuess,
@@ -49,6 +50,8 @@ export interface Achievement {
 }
 
 interface Rule extends Omit<Achievement, 'count' | 'earned'> {
+  /** It can no longer be earned: shown only to players who have it. */
+  retired?: true
   /** Must never go down as games are added. */
   count: (games: PlayedGame[]) => number
 }
@@ -68,18 +71,21 @@ const bestScore = (games: PlayedGame[]) =>
 const withScoring = (games: PlayedGame[], scoring: Scoring) =>
   games.filter((g) => g.scoring === scoring)
 
-const bestClassic = (games: PlayedGame[]) =>
-  bestScore(withScoring(games, 'classic'))
+/** Of games in the current scoring, or in the easier one before it. */
+const bestMain = (games: PlayedGame[]) =>
+  bestScore([...withScoring(games, 'mixed'), ...withScoring(games, 'classic')])
 
 /** The longest combo built up before a round, so one that paid off. */
 const longestCombo = (games: PlayedGame[]) =>
   Math.max(
     0,
-    ...withScoring(games, 'combo').flatMap(({ rounds }) =>
-      rounds.map((_, i) =>
-        comboLength(rounds.slice(0, i).map((r) => r.distanceMeters)),
+    ...games
+      .filter((g) => hasCombos(g.scoring))
+      .flatMap(({ rounds }) =>
+        rounds.map((_, i) =>
+          comboLength(rounds.slice(0, i).map((r) => r.distanceMeters)),
+        ),
       ),
-    ),
   )
 
 /**
@@ -198,43 +204,56 @@ const RULES: Rule[] = [
   {
     id: 'score-15000',
     name: 'Navigator',
-    description: 'Score 15,000 points in a classic game',
+    description: 'Score 15,000 points in a game',
     goal: 15_000,
-    count: bestClassic,
+    count: bestMain,
   },
   {
     id: 'score-22500',
     name: 'Cartographer',
-    description: 'Score 22,500 points in a classic game',
+    description: 'Score 22,500 points in a game',
     goal: 22_500,
-    count: bestClassic,
+    count: bestMain,
   },
   {
     id: 'hard-15000',
     name: 'Off the beaten track',
-    description: 'Score 15,000 points in a hard classic game',
+    description: 'Score 15,000 points in a hard game',
     goal: 15_000,
-    count: (games) => bestClassic(games.filter((g) => g.difficulty === 'hard')),
+    count: (games) => bestMain(games.filter((g) => g.difficulty === 'hard')),
   },
   {
     id: 'map-only-15000',
     name: 'Old school',
-    description: 'Score 15,000 classic points from images with the map only',
+    description: 'Score 15,000 points from images with the map only',
     goal: 15_000,
     count: (games) =>
-      bestClassic(games.filter((g) => g.mapOnly && g.mode === 'guess')),
+      bestMain(games.filter((g) => g.mapOnly && g.mode === 'guess')),
   },
   {
     id: 'precision-15000',
     name: 'Eagle eye',
     description: 'Score 15,000 points in a precision game',
+    retired: true,
     goal: 15_000,
     count: (games) => bestScore(withScoring(games, 'precision')),
   },
   {
+    id: 'all-within-250-km',
+    name: 'Steady hand',
+    description: 'Guess within 250 km of every image of a game',
+    goal: 1,
+    count: (games) =>
+      games.filter(
+        (g) =>
+          g.mode === 'guess' &&
+          countWithin(g.rounds, 250_000) === g.rounds.length,
+      ).length,
+  },
+  {
     id: 'combo-full',
     name: 'On fire',
-    description: `Reach the ×${COMBO_MULTIPLIERS.at(-1)} multiplier in a combo game`,
+    description: `Reach the ×${COMBO_MULTIPLIERS.at(-1)} multiplier`,
     goal: COMBO_MULTIPLIERS.length - 1,
     count: longestCombo,
   },
@@ -242,8 +261,9 @@ const RULES: Rule[] = [
 
 /** Games in the order they were finished. */
 export function achievements(games: PlayedGame[]): Achievement[] {
-  return RULES.map(({ count, ...rule }) => {
+  return RULES.flatMap(({ count, retired, ...rule }) => {
     const reached = count(games)
+    if (retired && reached < rule.goal) return []
     const progress = { ...rule, count: Math.min(reached, rule.goal) }
     if (reached < rule.goal) return progress
     // The first game that was enough. The count never goes down, so halve.
@@ -261,7 +281,7 @@ export function achievements(games: PlayedGame[]): Achievement[] {
 
 interface RoundStatistics {
   rounds: number
-  /** In classic points, whatever the game was scored with. */
+  /** In the current scoring, whatever the game had, without the multiplier. */
   averageScore: number
   /** Of the rounds with a guess. Null without any. */
   averageMeters: number | null
@@ -284,14 +304,14 @@ const average = (values: number[]) =>
     : null
 
 /** Calculated again, to compare rounds of games scored differently. */
-const classicPoints = ({ distanceMeters, seconds, timed }: TimedRound) =>
+const comparablePoints = ({ distanceMeters, seconds, timed }: TimedRound) =>
   distanceMeters === null
     ? 0
     : scoreGuess(distanceMeters, timed ? seconds : undefined).score
 
 const roundStatistics = (rounds: TimedRound[]): RoundStatistics => ({
   rounds: rounds.length,
-  averageScore: average(rounds.map(classicPoints)) ?? 0,
+  averageScore: average(rounds.map(comparablePoints)) ?? 0,
   averageMeters: average(rounds.flatMap((r) => r.distanceMeters ?? [])),
 })
 

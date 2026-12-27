@@ -47,8 +47,6 @@ export interface GameOptions {
   difficulty?: Difficulty
   /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */
   timed?: boolean
-  /** Leave out for classic. */
-  scoring?: Scoring
   /** Set to true to play without the satellite view of the map. */
   mapOnly?: boolean
 }
@@ -58,7 +56,6 @@ export interface GameStart {
   gameId: string
   mode: GameMode
   timed: boolean
-  scoring: Scoring
   rounds: number
   /** One per round, in order. Empty when looking for named places. */
   imageUrls: string[]

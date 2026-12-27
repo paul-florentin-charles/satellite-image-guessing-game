@@ -10,7 +10,7 @@ function describe({ mode, category, difficulty, timed, scoring }: PastGame) {
     mode === 'find' ? 'From names' : 'From images',
     category ? CATEGORY_LABELS[category] : 'Mix of everything',
     ...(difficulty ? [DIFFICULTY_LABELS[difficulty]] : []),
-    ...(scoring === 'classic' ? [] : [SCORING_LABELS[scoring]]),
+    ...(scoring === 'mixed' ? [] : [SCORING_LABELS[scoring]]),
     ...(timed ? [] : ['No timer']),
   ].join(' · ')
 }

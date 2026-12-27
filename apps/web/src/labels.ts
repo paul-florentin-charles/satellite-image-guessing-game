@@ -28,14 +28,12 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   hard: 'Hard',
 }
 
+/** Only the first is still played. */
 export const SCORING_LABELS: Record<Scoring, string> = {
-  classic: 'Classic',
-  precision: 'Precision',
-  combo: 'Combo',
+  mixed: 'Current scoring',
+  classic: 'Classic scoring',
+  precision: 'Precision scoring',
+  combo: 'Combo scoring',
 }
 
-export const SCORING_HELP: Record<Scoring, string> = {
-  classic: 'The closer, the more points.',
-  precision: 'Only close guesses earn much: beyond 1,000 km, next to nothing.',
-  combo: `Every guess within ${(COMBO_METERS / 1000).toLocaleString('en')} km raises the points of the next round, from ×${COMBO_MULTIPLIERS[0]} to ×${COMBO_MULTIPLIERS.at(-1)}. A miss starts over.`,
-}
+export const COMBO_HELP = `Every guess within ${(COMBO_METERS / 1000).toLocaleString('en')} km raises the points of the next round, from ×${COMBO_MULTIPLIERS[0]} to ×${COMBO_MULTIPLIERS.at(-1)}. A miss starts over.`

@@ -19,7 +19,7 @@ const game = (values: Partial<PlayedGame> = {}): PlayedGame => ({
   id: `game-${++made}`,
   mode: 'guess',
   timed: true,
-  scoring: 'classic',
+  scoring: 'mixed',
   mapOnly: false,
   finishedAt: new Date(made * 60_000).toISOString(),
   score: 10_000,
@@ -66,6 +66,7 @@ test('being close only counts in the right mode', () => {
     'first-game',
     'within-10-km',
     'within-1-km',
+    'all-within-250-km',
   ])
   expect(earned([game({ mode: 'find', rounds })])).toEqual([
     'first-game',
@@ -91,6 +92,8 @@ test('running out of time is not a quick guess', () => {
 test('scores count for the kind of game they were made in', () => {
   const score = 15_000
   expect(earned([game({ score })])).toEqual(['first-game', 'score-15000'])
+  // Earned before the scoring changed, so it stays.
+  expect(earned([game({ score, scoring: 'classic' })])).toContain('score-15000')
   expect(earned([game({ score, difficulty: 'hard' })])).toContain('hard-15000')
   expect(earned([game({ score, mapOnly: true })])).toContain('map-only-15000')
   expect(earned([game({ score, mapOnly: true, mode: 'find' })])).not.toContain(
@@ -118,10 +121,25 @@ test('score achievements only count games with their scoring', () => {
   ])
 })
 
+test('what can no longer be earned only shows to those who have it', () => {
+  expect(find([game()], 'precision-15000')).toBeUndefined()
+  const old = game({ scoring: 'precision', score: 15_000 })
+  expect(find([old, game()], 'precision-15000')?.earned?.gameId).toBe(old.id)
+})
+
+test('a steady hand needs every image of a game', () => {
+  const near = () => round({ distanceMeters: 250_000 })
+  const steady = (values: Partial<PlayedGame>) =>
+    find([game(values)], 'all-within-250-km')?.earned
+  expect(steady({ rounds: [near(), near()] })).toBeDefined()
+  expect(steady({ rounds: [near(), round()] })).toBeUndefined()
+  expect(steady({ mode: 'find', rounds: [near()] })).toBeUndefined()
+})
+
 test('the combo achievement needs a round played at the full multiplier', () => {
   const near = () => round({ distanceMeters: 1000 })
   const combo = (rounds: PlayedRound[]) =>
-    find([game({ scoring: 'combo', rounds })], 'combo-full')
+    find([game({ rounds })], 'combo-full')
   expect(combo([near(), near(), near(), near()])?.count).toBe(3)
   expect(combo([near(), near(), near(), near(), round()])?.earned).toBeDefined()
   const far = () => round({ distanceMeters: 5_000_000 })
@@ -149,7 +167,7 @@ test('statistics keep modes, scorings and timers apart', () => {
     averageMeters: 0,
     averageSeconds: 35,
     best: [
-      { scoring: 'classic', timed: 9000, untimed: 12_000 },
+      { scoring: 'mixed', timed: 9000, untimed: 12_000 },
       { scoring: 'combo', timed: 7000, untimed: null },
     ],
     categories: [

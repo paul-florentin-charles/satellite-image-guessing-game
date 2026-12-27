@@ -59,9 +59,9 @@ test('without a timer, accuracy gives all the points', () => {
 })
 
 test('accuracy drops quickly over long distances', () => {
-  expect(scoreGuess(100_000, 60).accuracyPoints).toBe(3742)
-  expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(2054)
-  expect(scoreGuess(5_000_000, 60).accuracyPoints).toBe(143)
+  expect(scoreGuess(100_000, 60).accuracyPoints).toBe(3212)
+  expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(1063)
+  expect(scoreGuess(5_000_000, 60).accuracyPoints).toBe(71)
 })
 
 test('a fast wild guess loses to a slow accurate one', () => {

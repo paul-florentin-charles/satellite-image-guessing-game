@@ -124,9 +124,10 @@ function Statistics({ data }: { data: StatisticsData }) {
           </tr>
         </tfoot>
       </table>
-      {data.best.some((b) => b.scoring !== 'classic') && (
-        <small>Averages are in classic points, whatever the scoring.</small>
-      )}
+      <small>
+        Average scores leave out what guesses in a row add, and count older
+        games in the current scoring.
+      </small>
     </>
   )
 }

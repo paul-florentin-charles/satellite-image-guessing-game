@@ -7,11 +7,11 @@ import {
   type Progress,
   ROUNDS_PER_GAME,
 } from '@game/core'
-import { sql } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { expect, test } from 'vitest'
 import { createApp } from './app.ts'
 import { openDatabase } from './db/database.ts'
-import { round as roundTable } from './db/schema.ts'
+import { game as gameTable, round as roundTable } from './db/schema.ts'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 import type { PickRequest } from './pick-locations.ts'
 import { pickLocations } from './pick-locations.ts'
@@ -77,7 +77,6 @@ test('nothing sent before the guess reveals the answer', async () => {
     'imageUrls',
     'mode',
     'rounds',
-    'scoring',
     'timed',
   ])
   const invalidGuess = await post('0/guess', { guess: { lat: 91, lon: 0 } })
@@ -122,9 +121,10 @@ test('times a round from its start, which cannot be reset', async () => {
   expect(guess.json()).toMatchObject({
     distanceMeters: 0,
     seconds: 35,
-    accuracyPoints: 4000,
-    timeBonus: 500,
-    score: 4500,
+    accuracyPoints: 2400,
+    timeBonus: 300,
+    score: 2700,
+    multiplier: 0.6,
     answer: { name: 'Secret Place', article: 'Secret Article' },
   })
 })
@@ -135,7 +135,7 @@ test('a guess sent as time runs out counts, a later one does not', async () => {
   clock.now += 61_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
     seconds: 60,
-    score: 4000,
+    score: 2400,
   })
   await post('1/start')
   clock.now += 66_000
@@ -160,9 +160,9 @@ test('without a timer, slow guesses can still score everything', async () => {
   await post('0/start')
   clock.now += 600_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
-    accuracyPoints: 5000,
+    accuracyPoints: 3000,
     timeBonus: 0,
-    score: 5000,
+    score: 3000,
   })
 })
 
@@ -211,7 +211,7 @@ test('anywhere on the place to find is perfect', async () => {
   expect((await post('0/guess', { guess: inside })).json()).toMatchObject({
     distanceMeters: 0,
     nearest: inside,
-    score: 5000,
+    score: 3000,
     answer: { shape: { marginKm: 100 } },
   })
   await post('1/start')
@@ -381,19 +381,15 @@ test('progress counts finished games of this player only', async () => {
   const { guess, find } = (await player.progress()).statistics
   expect(guess).toMatchObject({
     games: 1,
-    best: [{ scoring: 'classic', timed: game?.score, untimed: null }],
+    best: [{ scoring: 'mixed', timed: game?.score, untimed: null }],
     categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
   })
   expect(find.games).toBe(0)
   expect((await browser(app).progress()).statistics.guess.games).toBe(0)
 })
 
-test('combo games raise the points round after round', async () => {
-  const { game, post } = await startGame(undefined, {
-    scoring: 'combo',
-    timed: false,
-  })
-  expect(game.scoring).toBe('combo')
+test('good guesses raise the points round after round', async () => {
+  const { post } = await startGame(undefined, { timed: false })
   const scores = []
   for (const round of [0, 1, 2]) {
     await post(`${round}/start`)
@@ -407,15 +403,19 @@ test('combo games raise the points round after round', async () => {
   ])
 })
 
-test('the history tells how a game was scored', async () => {
+test('older games keep the scoring they were played with', async () => {
   const player = browser(createApp({ db }))
-  await player.playGame({ scoring: 'combo' })
-  await player.playGame({ scoring: 'precision' })
   await player.playGame({})
-  const games = await player.history()
-  expect(games.map((g) => g.scoring)).toEqual(['classic', 'precision', 'combo'])
-  expect(games[2]?.rounds[0]?.multiplier).toBe(0.6)
-  expect(games[0]?.rounds[0]).not.toHaveProperty('multiplier')
+  const [recent] = await player.history()
+  expect(recent?.scoring).toBe('mixed')
+  expect(recent?.rounds[0]?.multiplier).toBe(0.6)
+  await db
+    .update(gameTable)
+    .set({ scoring: 'distance-time-1' })
+    .where(eq(gameTable.id, recent?.id ?? ''))
+  const [old] = await player.history()
+  expect(old?.scoring).toBe('classic')
+  expect(old?.rounds[0]).not.toHaveProperty('multiplier')
 })
 
 test('games do not repeat places a guest has seen in the same mode', async () => {
