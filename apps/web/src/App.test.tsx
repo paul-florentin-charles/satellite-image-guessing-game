@@ -220,6 +220,19 @@ test('links to Wikipedia, with a preview on hover', async () => {
   expect(screen.queryByText('A nice place.')).toBeNull()
 })
 
+test('Enter sends the guess and opens the next round', async () => {
+  await openGame()
+  showImage()
+  await click('map')
+  await waitFor(() => expect(button('Guess').disabled).toBe(false))
+  act(() => (document.activeElement as HTMLElement).blur())
+  await user.keyboard('{Enter}')
+  await screen.findByText('Place 1')
+  expect(api.sendGuess).toHaveBeenCalledTimes(1)
+  await user.keyboard('{Enter}')
+  await screen.findByText('Round 2 / 2')
+})
+
 test('a failed guess can be sent again', async () => {
   vi.mocked(api.sendGuess).mockRejectedValueOnce(new Error('offline'))
   await openGame()

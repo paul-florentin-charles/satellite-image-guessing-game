@@ -184,6 +184,9 @@ export function GuessMap({
     map.fitBounds(bounds, {
       padding: { top: 90, right: 90, bottom: 90, left },
       maxZoom: guess ? 12 : 4,
+      // The default flight takes over a second on long distances.
+      linear: true,
+      duration: 350,
     })
   }, [map, guess, answer, thumbnailShown])
 
