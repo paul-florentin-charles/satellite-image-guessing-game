@@ -5,15 +5,20 @@ import {
   DIFFICULTIES,
   distanceMeters,
   GAME_MODES,
+  type GameMode,
   type GameOptions,
   type GameStart,
   type GuessRequest,
   hasCombos,
+  LEADERBOARD_PERIODS,
+  type LeaderboardEntry,
+  type LeaderboardPeriod,
   MAX_NAME_LENGTH,
   type Me,
   nearestInShape,
   type PastGame,
   type PlayedGame,
+  type ProfileChanges,
   type Progress,
   progress,
   ROUND_SECONDS,
@@ -37,7 +42,8 @@ import {
   seenPlaces,
   startRound,
 } from './db/games.ts'
-import { deletePlayer, renamePlayer } from './db/players.ts'
+import { bestGames } from './db/leaderboard.ts'
+import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
 import { imagePath } from './images.ts'
 import { findLocation, type Location, nameToFind } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
@@ -48,6 +54,7 @@ import {
 } from './pick-locations.ts'
 
 const HISTORY_LENGTH = 50
+const LEADERBOARD_LENGTH = 20
 
 /** Lets a guess sent as the countdown ends still arrive in time. */
 const GRACE_SECONDS = 5
@@ -116,14 +123,43 @@ const guessSchema = {
   },
 }
 
-const renameSchema = {
+const profileSchema = {
   body: {
     type: 'object',
-    required: ['name'],
     properties: {
-      name: { type: 'string', maxLength: MAX_NAME_LENGTH, pattern: '\\S' },
+      nickname: { type: 'string', maxLength: MAX_NAME_LENGTH },
+      listed: { type: 'boolean' },
     },
   },
+}
+
+const leaderboardSchema = {
+  querystring: {
+    type: 'object',
+    required: ['mode', 'period'],
+    properties: {
+      mode: { type: 'string', enum: GAME_MODES },
+      period: { type: 'string', enum: LEADERBOARD_PERIODS },
+    },
+  },
+}
+
+/** Without invisible characters, which could imitate another name. */
+const cleanName = (name: string) =>
+  name
+    .normalize('NFKC')
+    .replace(/\s+/g, ' ')
+    .replace(/\p{C}/gu, '')
+    .trim()
+    // Some characters became several.
+    .slice(0, MAX_NAME_LENGTH)
+
+/** The last Monday, at midnight UTC. */
+function startOfWeek(now: number) {
+  const date = new Date(now)
+  date.setUTCHours(0, 0, 0, 0)
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7))
+  return date
 }
 
 export function createApp({
@@ -315,23 +351,38 @@ export function createApp({
     },
   )
 
+  async function describePlayer(playerId: string, name: string): Promise<Me> {
+    const { nickname, listed } = (await findProfile(db, playerId)) ?? {}
+    return {
+      name,
+      ...(nickname && { nickname }),
+      ...(typeof listed === 'boolean' && { listed }),
+      canSignIn: !!google,
+    }
+  }
+
   app.get('/api/me', async (request, reply): Promise<Me> => {
-    const { name, cookies } = await auth.findPlayer(request.headers)
+    const { playerId, name, cookies } = await auth.findPlayer(request.headers)
     if (cookies.length > 0) reply.header('set-cookie', cookies)
-    return { ...(name !== undefined && { name }), canSignIn: !!google }
+    if (!playerId || name === undefined) return { canSignIn: !!google }
+    return describePlayer(playerId, name)
   })
 
-  app.patch<{ Body: { name: string } }>(
+  app.patch<{ Body: ProfileChanges }>(
     '/api/me',
-    { schema: renameSchema },
+    { schema: profileSchema },
     async (request, reply) => {
       const player = await auth.findPlayer(request.headers)
       if (!player.playerId || player.name === undefined) {
         return reply.code(401).send({ error: 'Not signed in' })
       }
-      const name = request.body.name.trim()
-      await renamePlayer(db, player.playerId, name)
-      return { name }
+      const { nickname, listed } = request.body
+      await changeProfile(db, player.playerId, {
+        nickname:
+          nickname === undefined ? undefined : cleanName(nickname) || null,
+        listed,
+      })
+      return describePlayer(player.playerId, player.name)
     },
   )
 
@@ -364,6 +415,31 @@ export function createApp({
     if (cookies.length > 0) reply.header('set-cookie', cookies)
     return reply.redirect(location ?? '/?sign-in=failed')
   })
+
+  app.get<{ Querystring: { mode: GameMode; period: LeaderboardPeriod } }>(
+    '/api/leaderboard',
+    { schema: leaderboardSchema },
+    async (request): Promise<LeaderboardEntry[]> => {
+      const { mode, period } = request.query
+      const { playerId } = await auth.findPlayer(request.headers)
+      const games = await bestGames(db, {
+        mode,
+        since: period === 'week' ? startOfWeek(now()) : undefined,
+        playerId,
+        length: LEADERBOARD_LENGTH,
+      })
+      // Everyone can read this, so no ids.
+      return games.map((game) => ({
+        rank: game.rank,
+        name: game.shownName,
+        score: game.score ?? 0,
+        ...(game.category && { category: game.category }),
+        ...(game.difficulty && { difficulty: game.difficulty }),
+        finishedAt: game.finishedAt?.toISOString() ?? '',
+        isMe: game.playerId === playerId,
+      }))
+    },
+  )
 
   app.get('/api/history', async (request): Promise<PastGame[]> => {
     const { playerId } = await auth.findPlayer(request.headers)

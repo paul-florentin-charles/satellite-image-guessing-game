@@ -110,14 +110,28 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
-.rename {
+.listing {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
 }
 
-.rename input {
+.listing h2,
+.listing p {
+  margin: 0;
+}
+
+.leaderboard .me {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.listing input {
+  margin-left: 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 8px 12px;

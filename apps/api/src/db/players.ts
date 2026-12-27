@@ -2,10 +2,28 @@ import { eq } from 'drizzle-orm'
 import type { Database } from './database.ts'
 import { user } from './schema.ts'
 
-export async function renamePlayer(db: Database, id: string, name: string) {
+const profile = { nickname: user.nickname, listed: user.listed }
+
+export async function findProfile(db: Database, id: string) {
+  const [found] = await db.select(profile).from(user).where(eq(user.id, id))
+  return found
+}
+
+interface Changes {
+  /** Null to have none. */
+  nickname?: string | null | undefined
+  listed?: boolean | undefined
+}
+
+/** Leaves alone what is undefined. */
+export async function changeProfile(
+  db: Database,
+  id: string,
+  changes: Changes,
+) {
   await db
     .update(user)
-    .set({ name, updatedAt: new Date() })
+    .set({ ...changes, updatedAt: new Date() })
     .where(eq(user.id, id))
 }
 

@@ -1,6 +1,6 @@
 # 9. Accounts, history, scoring systems and achievements
 
-2026-12-27, replaces decision 5. **Steps 1 to 3 and more scoring systems are built**, the rest is a proposal.
+2026-12-27, replaces decision 5. **Steps 1 to 4 are built**, the rest is a proposal.
 
 ## Decision
 
@@ -47,7 +47,6 @@ The server decides every score and achievement. The browser only displays them.
 - Our own routes call Better Auth. Of its routes, only `/api/auth/callback/google` is open to the outside, so options we do not use cannot be reached.
 - When a guest signs in, `onLinkAccount` moves their games to the account, also if it already exists from another device. Better Auth then deletes the guest. If moving fails, so does the sign-in, and the guest stays.
 - From Google we keep the name, email and account id. Not the picture, nor the tokens, which would only serve to act in the player's name.
-- Players can change their name. It is private until there are leaderboards, which need rules for names.
 - Deleting the account deletes the player, sessions, games and rounds at once.
 - The keys are in `apps/api/.env`, never in git. Without them, everyone is a guest and the button is hidden.
 
@@ -58,17 +57,24 @@ The server decides every score and achievement. The browser only displays them.
 - Reading all games of a player takes about half a second for 2,000 of them, measured with PGlite. If that becomes a problem, or when an achievement has to be kept whatever the rules become, save them.
 - Statistics are per mode, because distances mean different things in each, and best scores per timer choice.
 
+## How step 4 works
+
+- One leaderboard per mode, for this week (from Monday, UTC) and all time: the best timed game of each player, in the current scoring only. All categories and difficulties count, and are shown with the score.
+- Nobody is listed before agreeing to it: `user.listed` is empty until the player answers, and guests cannot. The question names exactly what everyone will see: the nickname, or without one the name from Google.
+- `/api/leaderboard` is open to everyone, so it sends names and scores, but no ids.
+- It reads all games each time. Add an index or a summary when that becomes slow.
+- A program can still play well: images can be recognised once shown, and the answers are in the public repo. What cannot be done any more is to look before the clock starts (decision 6).
+
 ## Steps, each usable on its own
 
 1. Database, guest accounts and saved history.
 2. Sign-up and sign-in, merging the guest's history. Profile and account deletion.
 3. Achievements and statistics.
-4. More scoring systems, then leaderboards.
+4. Leaderboards.
 5. Payments.
 
 ## Limits to lift first
 
-- **Names on leaderboards:** choosing a nickname is optional. Without one, the name from Google is shown, and the player is told so clearly beforehand.
-- **Leaderboards:** the repo may become private in the future; until then, the answers are in the public repo (decision 4).
+- **Leaderboards online:** nicknames need a way to report and remove offensive ones. The repo may become private in the future; until then, the answers are in the public repo (decision 4).
 - **Payments:** the 2025 imagery is non-commercial (decision 7).
 - **Personal data:** emails and history need a privacy page, data export and account deletion.

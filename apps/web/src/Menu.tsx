@@ -11,6 +11,7 @@ import {
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
+import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { CATEGORY_LABELS, COMBO_HELP, DIFFICULTY_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
@@ -31,8 +32,10 @@ interface Props {
   onPlay: () => void
   onShowHistory: () => void
   onShowProgress: () => void
+  onShowLeaderboards: () => void
   /** Undefined until the server has answered. */
   me: Me | undefined
+  onMeChanged: (me: Me) => void
   onShowProfile: () => void
   onSignIn: () => void
   loading: boolean
@@ -45,7 +48,9 @@ export function Menu({
   onPlay,
   onShowHistory,
   onShowProgress,
+  onShowLeaderboards,
   me,
+  onMeChanged,
   onShowProfile,
   onSignIn,
   loading,
@@ -59,7 +64,7 @@ export function Menu({
         <div className="account">
           {me.name !== undefined ? (
             <button type="button" onClick={onShowProfile} title="Your profile">
-              {me.name}
+              {me.nickname ?? me.name}
             </button>
           ) : (
             <button
@@ -73,6 +78,9 @@ export function Menu({
         </div>
       )}
       <h1>Where on Earth is it?</h1>
+      {me?.name !== undefined && me.listed === undefined && (
+        <LeaderboardSettings me={me} onSaved={onMeChanged} />
+      )}
       <p>{MODES[mode].help}</p>
       <Choice
         title="Game"
@@ -139,6 +147,9 @@ export function Menu({
         </button>
         <button type="button" onClick={onShowProgress}>
           Your progress
+        </button>
+        <button type="button" onClick={onShowLeaderboards}>
+          Leaderboards
         </button>
         <button
           type="button"

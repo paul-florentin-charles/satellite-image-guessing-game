@@ -3,6 +3,7 @@ import {
   COMBO_METERS,
   COMBO_MULTIPLIERS,
   type Difficulty,
+  type GameMode,
   type Scoring,
 } from '@game/core'
 
@@ -20,6 +21,11 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   delta: 'Deltas and estuaries',
   desert: 'Deserts',
   forest: 'Forests',
+}
+
+export const MODE_LABELS: Record<GameMode, string> = {
+  guess: 'From images',
+  find: 'From names',
 }
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {

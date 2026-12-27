@@ -1,18 +1,18 @@
-import { MAX_NAME_LENGTH } from '@game/core'
-import { type FormEvent, useRef, useState } from 'react'
-import { deleteAccount, renamePlayer, signOut } from './api.ts'
+import type { Me } from '@game/core'
+import { useRef, useState } from 'react'
+import { deleteAccount, signOut } from './api.ts'
+import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
-  name: string
-  onRenamed: (name: string) => void
+  me: Me
+  onChanged: (me: Me) => void
   /** Signed out, or the account no longer exists. */
   onLeft: () => void
   onBack: () => void
 }
 
-export function Profile({ name, onRenamed, onLeft, onBack }: Props) {
-  const [draft, setDraft] = useState(name)
+export function Profile({ me, onChanged, onLeft, onBack }: Props) {
   const [message, setMessage] = useState<string>()
   const [busy, setBusy] = useState(false)
   const deleteDialog = useRef<HTMLDialogElement>(null)
@@ -29,39 +29,12 @@ export function Profile({ name, onRenamed, onLeft, onBack }: Props) {
     }
   }
 
-  const rename = (event: FormEvent) => {
-    event.preventDefault()
-    run(async () => {
-      const saved = await renamePlayer(draft)
-      setDraft(saved)
-      onRenamed(saved)
-      setMessage('Name saved.')
-    })
-  }
-
   return (
     <main className="menu">
       <Toggles />
       <h1>Your profile</h1>
-      <form className="rename" onSubmit={rename}>
-        <label>
-          Name
-          <input
-            type="text"
-            value={draft}
-            maxLength={MAX_NAME_LENGTH}
-            required
-            onChange={(event) => setDraft(event.target.value)}
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={busy || !draft.trim() || draft.trim() === name}
-        >
-          Save
-        </button>
-      </form>
-      {message && <p role="status">{message}</p>}
+      <LeaderboardSettings me={me} onSaved={onChanged} />
+      {message && <p role="alert">{message}</p>}
       <div className="actions">
         <button
           type="button"

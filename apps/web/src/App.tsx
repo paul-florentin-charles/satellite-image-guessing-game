@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { createGame, fetchMe, preloadImage, signIn } from './api.ts'
 import { Game } from './Game.tsx'
 import { History } from './History.tsx'
+import { Leaderboards } from './Leaderboards.tsx'
 import { Menu } from './Menu.tsx'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
@@ -17,7 +18,7 @@ const signInFailed = () =>
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
   const [screen, setScreen] = useState<
-    'menu' | 'history' | 'progress' | 'profile'
+    'menu' | 'history' | 'progress' | 'leaderboards' | 'profile'
   >('menu')
   const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
@@ -65,11 +66,14 @@ export function App() {
   }
   if (screen === 'history') return <History onBack={backToMenu} />
   if (screen === 'progress') return <Progress onBack={backToMenu} />
+  if (screen === 'leaderboards') {
+    return <Leaderboards me={me} onMeChanged={setMe} onBack={backToMenu} />
+  }
   if (screen === 'profile' && me?.name !== undefined) {
     return (
       <Profile
-        name={me.name}
-        onRenamed={(name) => setMe({ ...me, name })}
+        me={me}
+        onChanged={setMe}
         onLeft={() => {
           setMe({ canSignIn: me.canSignIn })
           backToMenu()
@@ -85,7 +89,9 @@ export function App() {
       onPlay={play}
       onShowHistory={() => setScreen('history')}
       onShowProgress={() => setScreen('progress')}
+      onShowLeaderboards={() => setScreen('leaderboards')}
       me={me}
+      onMeChanged={setMe}
       onShowProfile={() => setScreen('profile')}
       onSignIn={() => signIn().catch(() => setError(SIGN_IN_FAILED))}
       loading={loading}

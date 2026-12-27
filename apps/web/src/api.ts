@@ -1,9 +1,13 @@
 import type {
   Coordinates,
+  GameMode,
   GameOptions,
   GameStart,
+  LeaderboardEntry,
+  LeaderboardPeriod,
   Me,
   PastGame,
+  ProfileChanges,
   Progress,
   RoundResult,
   RoundStart,
@@ -79,9 +83,19 @@ export async function signOut() {
   await post('/api/sign-out')
 }
 
-/** Returns the name as saved. */
-export async function renamePlayer(name: string): Promise<string> {
-  return (await (await send('PATCH', '/api/me', { name })).json()).name
+/** Returns the player as saved. */
+export async function saveProfile(changes: ProfileChanges): Promise<Me> {
+  return (await send('PATCH', '/api/me', changes)).json()
+}
+
+/** The best first. The player's own entry is always there, if any. */
+export async function fetchLeaderboard(
+  mode: GameMode,
+  period: LeaderboardPeriod,
+): Promise<LeaderboardEntry[]> {
+  const response = await fetch(`/api/leaderboard?mode=${mode}&period=${period}`)
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.json()
 }
 
 export async function deleteAccount() {

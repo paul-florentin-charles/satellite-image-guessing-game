@@ -1,13 +1,18 @@
 import { MAX_ROUND_SCORE, type PastGame } from '@game/core'
 import { useEffect, useState } from 'react'
 import { fetchHistory } from './api.ts'
-import { CATEGORY_LABELS, DIFFICULTY_LABELS, SCORING_LABELS } from './labels.ts'
+import {
+  CATEGORY_LABELS,
+  DIFFICULTY_LABELS,
+  MODE_LABELS,
+  SCORING_LABELS,
+} from './labels.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Toggles } from './Toggles.tsx'
 
 function describe({ mode, category, difficulty, timed, scoring }: PastGame) {
   return [
-    mode === 'find' ? 'From names' : 'From images',
+    MODE_LABELS[mode],
     category ? CATEGORY_LABELS[category] : 'Mix of everything',
     ...(difficulty ? [DIFFICULTY_LABELS[difficulty]] : []),
     ...(scoring === 'mixed' ? [] : [SCORING_LABELS[scoring]]),

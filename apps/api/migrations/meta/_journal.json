@@ -15,6 +15,13 @@
       "when": 1798413923872,
       "tag": "0001_image-keys",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798414140619,
+      "tag": "0002_leaderboards",
+      "breakpoints": true
     }
   ]
 }

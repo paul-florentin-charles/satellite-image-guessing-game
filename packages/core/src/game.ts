@@ -117,10 +117,37 @@ export interface PastGame extends GameOptions {
 
 export const MAX_NAME_LENGTH = 40
 
+/** What players can change about themselves. */
+export interface ProfileChanges {
+  /** Empty to go back to the name from Google. */
+  nickname?: string
+  listed?: boolean
+}
+
+export const LEADERBOARD_PERIODS = ['week', 'all'] as const
+
+export type LeaderboardPeriod = (typeof LEADERBOARD_PERIODS)[number]
+
+/** Everyone can see these. */
+export interface LeaderboardEntry
+  extends Pick<GameOptions, 'category' | 'difficulty'> {
+  /** From 1. */
+  rank: number
+  name: string
+  score: number
+  /** ISO date and time. */
+  finishedAt: string
+  isMe: boolean
+}
+
 /** What the browser knows about who is playing. */
 export interface Me {
-  /** Only for players who signed in. Guests have none. */
+  /** From Google. Only for players who signed in. Guests have none. */
   name?: string
+  /** Shown instead of the name, if the player chose one. */
+  nickname?: string
+  /** Whether to appear on the leaderboards. Undefined until they answered. */
+  listed?: boolean
   /** False when this server has no sign-in set up. */
   canSignIn: boolean
 }

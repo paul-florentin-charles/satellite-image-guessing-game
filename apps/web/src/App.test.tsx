@@ -2,6 +2,8 @@
 import {
   type Coordinates,
   IMAGERY,
+  type LeaderboardEntry,
+  type Me,
   type PlayedGame,
   progress,
   type RoundResult,
@@ -438,18 +440,82 @@ test('offers no sign-in when the server has none', async () => {
   expect(screen.queryByRole('button', { name: /Sign in/ })).toBeNull()
 })
 
-test('the profile can be renamed, and deleted only after confirming', async () => {
-  vi.mocked(api.fetchMe).mockResolvedValue({ name: 'Ada', canSignIn: true })
-  vi.mocked(api.renamePlayer).mockResolvedValue('Grace')
+const ada: Me = { name: 'Ada Lovelace', canSignIn: true }
+const entry: LeaderboardEntry = {
+  rank: 1,
+  name: 'Grace',
+  score: 21_000,
+  difficulty: 'hard',
+  finishedAt: '2026-12-28T10:00:00.000Z',
+  isMe: false,
+}
+
+test('after signing in, asks how to appear on the leaderboards', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue(ada)
+  vi.mocked(api.saveProfile).mockResolvedValue({ ...ada, listed: true })
+  render(<App />)
+  await screen.findByText('Join the leaderboards?')
+  // It must be clear which name everyone will see.
+  screen.getByText(/your Google name is shown/)
+  const input = screen.getByRole('textbox')
+  await user.type(input, 'Countess')
+  button('Show me as “Countess”')
+  await user.clear(input)
+  await click('Show me as “Ada Lovelace”')
+  expect(api.saveProfile).toHaveBeenCalledWith({ nickname: '', listed: true })
+  await waitFor(() =>
+    expect(screen.queryByText('Join the leaderboards?')).toBeNull(),
+  )
+})
+
+test('does not ask again after choosing to stay hidden', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: false })
+  render(<App />)
+  await screen.findByRole('button', { name: 'Ada Lovelace' })
+  expect(screen.queryByText('Join the leaderboards?')).toBeNull()
+})
+
+test('shows a leaderboard per mode and period', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: true })
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([
+    entry,
+    { ...entry, rank: 31, name: 'Ada', score: 900, isMe: true },
+  ])
+  render(<App />)
+  await click('Leaderboards')
+  await screen.findByText('1. Grace')
+  screen.getByText('21,000')
+  screen.getByText('31. Ada (you)')
+  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('guess', 'week')
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
+  await user.click(screen.getByRole('radio', { name: 'From names' }))
+  await user.click(screen.getByRole('radio', { name: 'All time' }))
+  await screen.findByText('No scores yet.')
+  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('find', 'all')
+})
+
+test('guests can read the leaderboards, and learn how to join', async () => {
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([entry])
+  render(<App />)
+  await click('Leaderboards')
+  await screen.findByText('1. Grace')
+  screen.getByText('Sign in from the menu to join.')
+})
+
+test('the profile sets a nickname, and is deleted only after confirming', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: true })
+  vi.mocked(api.saveProfile).mockImplementation(async (changes) => ({
+    ...ada,
+    ...changes,
+  }))
   vi.mocked(api.deleteAccount).mockResolvedValue()
   render(<App />)
-  await click('Ada')
-  const input = screen.getByRole('textbox', { name: 'Name' })
-  await user.clear(input)
-  expect(button('Save').disabled).toBe(true)
-  await user.type(input, 'Grace')
-  await click('Save')
-  await screen.findByText('Name saved.')
+  await click('Ada Lovelace')
+  expect(button('Show me as “Ada Lovelace”').disabled).toBe(true)
+  await user.type(screen.getByRole('textbox'), 'Grace')
+  await click('Show me as “Grace”')
+  await click('Hide me')
+  await screen.findByText('You are hidden: nobody sees your scores.')
   await click('Menu')
   await click('Grace')
   await click('Delete account')

@@ -25,6 +25,11 @@ export const user = pgTable('user', {
   updatedAt: date().notNull().defaultNow(),
   /** A guest: someone who plays without having signed up. */
   isAnonymous: boolean().default(false),
+  // Ours, so Better Auth does not know them.
+  /** Shown instead of the name. */
+  nickname: text(),
+  /** Whether to appear on the leaderboards. Null until the player answers. */
+  listed: boolean(),
 })
 
 const userId = () =>

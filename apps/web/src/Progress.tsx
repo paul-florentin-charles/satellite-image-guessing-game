@@ -11,13 +11,8 @@ import { AchievementList } from './AchievementList.tsx'
 import { fetchProgress } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
-import { CATEGORY_LABELS, SCORING_LABELS } from './labels.ts'
+import { CATEGORY_LABELS, MODE_LABELS, SCORING_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
-
-const MODE_LABELS: Record<GameMode, string> = {
-  guess: 'From images',
-  find: 'From names',
-}
 
 const points = (value: number | null) =>
   value === null ? '–' : Math.round(value).toLocaleString('en')

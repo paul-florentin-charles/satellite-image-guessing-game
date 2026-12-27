@@ -1,12 +1,22 @@
-import type { GameStart, Me, PastGame } from '@game/core'
+import type {
+  GameOptions,
+  GameStart,
+  LeaderboardEntry,
+  Me,
+  PastGame,
+} from '@game/core'
+import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { createApp } from './app.ts'
 import { openDatabase } from './db/database.ts'
-import { account, user } from './db/schema.ts'
+import { account, game as gameTable, user } from './db/schema.ts'
 
 const { db } = await openDatabase()
 const google = { clientId: 'client', clientSecret: 'secret' }
-const app = createApp({ db, google })
+/** A Wednesday. */
+const NOW = Date.UTC(2027, 0, 13, 12)
+let clock = NOW
+const app = createApp({ db, google, now: () => clock })
 
 /** The Google account that signs in next. */
 let profile: { sub: string; name: string; email: string }
@@ -15,6 +25,7 @@ const base64 = (value: object) =>
   Buffer.from(JSON.stringify(value)).toString('base64url')
 
 beforeEach(async () => {
+  clock = NOW
   await db.delete(user)
   profile = { sub: '1', name: 'Ada', email: 'ada@example.com' }
   // Stands in for Google, which trades a code for the player's profile.
@@ -58,8 +69,8 @@ function browser() {
     }
     return response
   }
-  const play = async () => {
-    const game = (await call('POST', '/api/games', {})).json<GameStart>()
+  const play = async (options: GameOptions = {}) => {
+    const game = (await call('POST', '/api/games', options)).json<GameStart>()
     for (let i = 0; i < game.rounds; i++) {
       const url = `/api/games/${game.gameId}/rounds/${i}`
       await call('POST', `${url}/start`)
@@ -75,7 +86,10 @@ function browser() {
   const me = async () => (await call('GET', '/api/me')).json<Me>()
   const games = async () =>
     (await call('GET', '/api/history')).json<PastGame[]>().map((g) => g.id)
-  return { call, play, signIn, me, games }
+  const change = (changes: object) => call('PATCH', '/api/me', changes)
+  const leaderboard = async (query = 'mode=guess&period=week') =>
+    (await call('GET', `/api/leaderboard?${query}`)).json<LeaderboardEntry[]>()
+  return { call, play, signIn, me, games, change, leaderboard }
 }
 
 test('sends the player to Google and back', async () => {
@@ -107,6 +121,7 @@ test('games of a second device join the same account', async () => {
   const laptop = browser()
   const first = await phone.play()
   await phone.signIn()
+  clock += 60_000
   const second = await laptop.play()
   await laptop.signIn()
   expect(await laptop.games()).toEqual([second, first])
@@ -126,27 +141,126 @@ test('someone else signing in does not get these games', async () => {
   expect(await ada.games()).toEqual([])
 })
 
-test('a chosen name survives signing in again', async () => {
+test('a nickname survives signing in again, and can be dropped', async () => {
   const player = browser()
   await player.signIn()
-  const response = await player.call('PATCH', '/api/me', {
-    name: '  Countess ',
-  })
-  expect(response.json()).toEqual({ name: 'Countess' })
+  // With an invisible character, which could imitate another name.
+  await player.change({ nickname: '  The\u200b   Countess ' })
   await player.call('POST', '/api/sign-out')
   await player.signIn()
-  expect((await player.me()).name).toBe('Countess')
+  expect(await player.me()).toEqual({
+    name: 'Ada',
+    nickname: 'The Countess',
+    canSignIn: true,
+  })
+  const dropped = await player.change({ nickname: ' \u200b ' })
+  expect(dropped.json()).toEqual({ name: 'Ada', canSignIn: true })
+  const long = await player.change({ nickname: 'x'.repeat(41) })
+  expect(long.statusCode).toBe(400)
 })
 
-test.each(['', '   ', 'x'.repeat(41)])(
-  'refuses the name "%s"',
-  async (name) => {
-    const player = browser()
-    await player.signIn()
-    const response = await player.call('PATCH', '/api/me', { name })
-    expect(response.statusCode).toBe(400)
-  },
-)
+/** Signs in as someone new, plays a game and gives it this score. */
+async function rival(name: string, score: number, options?: GameOptions) {
+  profile = { sub: name, name, email: `${name}@example.com` }
+  const player = browser()
+  await player.signIn()
+  const id = await player.play(options)
+  await db.update(gameTable).set({ score }).where(eq(gameTable.id, id))
+  return player
+}
+const listing = (entries: LeaderboardEntry[]) =>
+  entries.map((e) => `${e.rank} ${e.name} ${e.score}`)
+
+test('nobody is on a leaderboard before agreeing to it', async () => {
+  const ada = await rival('Ada', 9000)
+  expect(await ada.leaderboard()).toEqual([])
+  await ada.change({ nickname: 'Countess' })
+  expect(await ada.leaderboard()).toEqual([])
+  await ada.change({ listed: true })
+  expect(await ada.leaderboard()).toEqual([
+    {
+      rank: 1,
+      name: 'Countess',
+      score: 9000,
+      finishedAt: new Date(NOW).toISOString(),
+      isMe: true,
+    },
+  ])
+  await ada.change({ nickname: '' })
+  // For guests too, without anything else about the player.
+  const response = await browser().call(
+    'GET',
+    '/api/leaderboard?mode=guess&period=all',
+  )
+  expect(listing(response.json())).toEqual(['1 Ada 9000'])
+  expect(response.body).not.toMatch(/example\.com|Id/)
+  await ada.change({ listed: false })
+  expect(await ada.leaderboard()).toEqual([])
+})
+
+test('ranks the best timed game of each player', async () => {
+  const ada = await rival('Ada', 9000)
+  const second = await ada.play({ category: 'lake', difficulty: 'hard' })
+  await db
+    .update(gameTable)
+    .set({ score: 12_000 })
+    .where(eq(gameTable.id, second))
+  await ada.change({ listed: true })
+  const grace = await rival('Grace', 10_000)
+  await grace.change({ listed: true })
+  await (await rival('Slow', 25_000, { timed: false })).change({ listed: true })
+  await (await rival('Finder', 7000, { mode: 'find' })).change({ listed: true })
+  const entries = await grace.leaderboard()
+  expect(listing(entries)).toEqual(['1 Ada 12000', '2 Grace 10000'])
+  expect(entries.map((e) => e.isMe)).toEqual([false, true])
+  expect(entries[0]).toMatchObject({ category: 'lake', difficulty: 'hard' })
+  expect(listing(await grace.leaderboard('mode=find&period=week'))).toEqual([
+    '1 Finder 7000',
+  ])
+  // Points of older scorings do not compare.
+  await db.update(gameTable).set({ scoring: 'distance-time-1' })
+  expect(await grace.leaderboard()).toEqual([])
+})
+
+test('a new week starts on Monday, but all time stays', async () => {
+  clock = Date.UTC(2027, 0, 10, 23, 59)
+  const ada = await rival('Ada', 9000)
+  await ada.change({ listed: true })
+  expect((await ada.leaderboard()).length).toBe(1)
+  clock = Date.UTC(2027, 0, 11)
+  expect(await ada.leaderboard()).toEqual([])
+  expect((await ada.leaderboard('mode=guess&period=all')).length).toBe(1)
+})
+
+test('players below the top still see their own rank', async () => {
+  const ada = await rival('Ada', 1)
+  await ada.change({ listed: true })
+  await db.insert(user).values(
+    Array.from({ length: 25 }, (_, i) => ({
+      id: `other-${i}`,
+      name: `Other ${i}`,
+      email: `${i}@example.com`,
+      listed: true,
+    })),
+  )
+  await db.insert(gameTable).values(
+    Array.from({ length: 25 }, (_, i) => ({
+      playerId: `other-${i}`,
+      mode: 'guess' as const,
+      timed: true,
+      mapOnly: false,
+      scoring: 'mixed-1',
+      startedAt: new Date(NOW),
+      finishedAt: new Date(NOW),
+      score: 1000 + i,
+    })),
+  )
+  const entries = await ada.leaderboard()
+  expect(entries.length).toBe(21)
+  expect(listing(entries.slice(0, 1))).toEqual(['1 Other 24 1024'])
+  expect(listing(entries.slice(-1))).toEqual(['26 Ada 1'])
+  expect((await browser().leaderboard()).length).toBe(20)
+})
 
 test('deleting the account deletes everything about the player', async () => {
   const player = browser()
@@ -161,11 +275,10 @@ test('deleting the account deletes everything about the player', async () => {
   }
 })
 
-test('guests cannot rename or delete', async () => {
+test('guests cannot join the leaderboards, nor delete', async () => {
   const guest = browser()
   await guest.play()
-  const rename = await guest.call('PATCH', '/api/me', { name: 'Ada' })
-  expect(rename.statusCode).toBe(401)
+  expect((await guest.change({ listed: true })).statusCode).toBe(401)
   expect((await guest.call('DELETE', '/api/me')).statusCode).toBe(401)
 })
 
