@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import {
-  type Coordinates,
   DIFFICULTIES,
   distanceMeters,
   type GameOptions,
   type GameStart,
+  type GuessRequest,
   MENU_CATEGORIES,
+  ROUND_SECONDS,
   type RoundResult,
   scoreGuess,
 } from '@game/core'
@@ -17,7 +18,11 @@ import { pickLocations as pickRandomLocations } from './pick-locations.ts'
 
 const GAME_TTL_MS = 2 * 60 * 60 * 1000
 
+/** Lets a guess sent as the countdown ends still arrive in time. */
+const GRACE_SECONDS = 5
+
 interface Game {
+  timed: boolean
   createdAt: number
   locations: Location[]
   /** Index of the round being played; past the end once the game is over. */
@@ -43,6 +48,7 @@ const startSchema = {
     properties: {
       category: { type: 'string', enum: MENU_CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
+      timed: { type: 'boolean' },
     },
   },
 }
@@ -56,10 +62,15 @@ const guessSchema = {
   params,
   body: {
     type: 'object',
-    required: ['lat', 'lon'],
     properties: {
-      lat: { type: 'number', minimum: -90, maximum: 90 },
-      lon: { type: 'number', minimum: -180, maximum: 180 },
+      guess: {
+        type: 'object',
+        required: ['lat', 'lon'],
+        properties: {
+          lat: { type: 'number', minimum: -90, maximum: 90 },
+          lon: { type: 'number', minimum: -180, maximum: 180 },
+        },
+      },
     },
   },
 }
@@ -85,8 +96,10 @@ export function createApp({
         if (!findGame(id)) games.delete(id)
       }
       const gameId = randomUUID()
-      const locations = pickLocations(request.body)
+      const { timed = true, ...filters } = request.body
+      const locations = pickLocations(filters)
       games.set(gameId, {
+        timed,
         createdAt: now(),
         locations,
         current: 0,
@@ -95,6 +108,7 @@ export function createApp({
       reply.code(201)
       return {
         gameId,
+        timed,
         imageUrls: locations.map(
           (_, round) => `/api/games/${gameId}/rounds/${round}/image`,
         ),
@@ -145,7 +159,7 @@ export function createApp({
     },
   )
 
-  app.post<{ Params: RoundParams; Body: Coordinates }>(
+  app.post<{ Params: RoundParams; Body: GuessRequest }>(
     '/api/games/:gameId/rounds/:round/guess',
     { schema: guessSchema },
     async (request, reply) => {
@@ -159,14 +173,21 @@ export function createApp({
       ) {
         return reply.code(409).send({ error: 'Not the current round' })
       }
-      const seconds = (now() - game.roundStartedAt) / 1000
+      const elapsed = (now() - game.roundStartedAt) / 1000
+      const seconds = game.timed ? Math.min(elapsed, ROUND_SECONDS) : elapsed
+      const tooLate = game.timed && elapsed > ROUND_SECONDS + GRACE_SECONDS
+      const guess = tooLate ? undefined : request.body.guess
       game.current += 1
       game.roundStartedAt = undefined
 
       const { lat, lon, name, category } = location
-      const meters = distanceMeters(request.body, { lat, lon })
+      const meters = guess ? distanceMeters(guess, { lat, lon }) : null
+      const score =
+        meters === null
+          ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
+          : scoreGuess(meters, game.timed ? seconds : undefined)
       const result: RoundResult = {
-        ...scoreGuess(meters, seconds),
+        ...score,
         distanceMeters: meters,
         seconds,
         answer: { lat, lon, name, category },

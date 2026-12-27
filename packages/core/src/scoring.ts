@@ -1,11 +1,12 @@
-export const MAX_ACCURACY_POINTS = 4000
-export const MAX_TIME_BONUS = 1000
-export const MAX_ROUND_SCORE = MAX_ACCURACY_POINTS + MAX_TIME_BONUS
+export const MAX_ROUND_SCORE = 5000
+const MAX_TIME_BONUS = 1000
+
+/** Length of a round in a timed game. */
+export const ROUND_SECONDS = 60
 
 /** Distance at which accuracy falls to about 37%. */
 const FALLOFF_METERS = 1_500_000
 const FULL_BONUS_SECONDS = 10
-const NO_BONUS_SECONDS = 60
 
 export interface RoundScore {
   accuracyPoints: number
@@ -15,16 +16,23 @@ export interface RoundScore {
 
 /**
  * The time bonus is scaled by accuracy, so a fast random guess earns little.
+ * Without a time, as in games with no timer, accuracy gives all the points.
  */
 export function scoreGuess(
   distanceMeters: number,
-  seconds: number,
+  seconds?: number,
 ): RoundScore {
   const accuracy = Math.exp(-distanceMeters / FALLOFF_METERS)
+  if (seconds === undefined) {
+    const score = Math.round(MAX_ROUND_SCORE * accuracy)
+    return { accuracyPoints: score, timeBonus: 0, score }
+  }
   const timeLeft =
-    (NO_BONUS_SECONDS - seconds) / (NO_BONUS_SECONDS - FULL_BONUS_SECONDS)
+    (ROUND_SECONDS - seconds) / (ROUND_SECONDS - FULL_BONUS_SECONDS)
   const speed = Math.min(1, Math.max(0, timeLeft))
-  const accuracyPoints = Math.round(MAX_ACCURACY_POINTS * accuracy)
+  const accuracyPoints = Math.round(
+    (MAX_ROUND_SCORE - MAX_TIME_BONUS) * accuracy,
+  )
   const timeBonus = Math.round(MAX_TIME_BONUS * accuracy * speed)
   return { accuracyPoints, timeBonus, score: accuracyPoints + timeBonus }
 }

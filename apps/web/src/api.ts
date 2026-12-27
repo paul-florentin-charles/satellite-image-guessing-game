@@ -29,10 +29,10 @@ export async function startRound(gameId: string, round: number) {
 export async function sendGuess(
   gameId: string,
   round: number,
-  guess: Coordinates,
+  guess: Coordinates | undefined,
 ): Promise<RoundResult> {
   const url = `/api/games/${gameId}/rounds/${round}/guess`
-  return (await post(url, guess)).json()
+  return (await post(url, { guess })).json()
 }
 
 /** Resolves once the image is downloaded, decoded and ready to paint. */

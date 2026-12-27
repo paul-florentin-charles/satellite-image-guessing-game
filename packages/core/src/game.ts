@@ -29,18 +29,27 @@ export interface GameOptions {
   category?: MenuCategory
   /** Leave out to mix all difficulties. */
   difficulty?: Difficulty
+  /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */
+  timed?: boolean
 }
 
 /** Sent before the guesses: must never contain anything identifying a place. */
 export interface GameStart {
   gameId: string
+  timed: boolean
   /** One per round, in order. */
   imageUrls: string[]
 }
 
+export interface GuessRequest {
+  /** Leave out when time ran out without a pin on the map. */
+  guess?: Coordinates
+}
+
 /** Sent after a guess. */
 export interface RoundResult extends RoundScore {
-  distanceMeters: number
+  /** Null when time ran out before a guess was made. */
+  distanceMeters: number | null
   seconds: number
   answer: Coordinates & { name: string; category: Category }
 }

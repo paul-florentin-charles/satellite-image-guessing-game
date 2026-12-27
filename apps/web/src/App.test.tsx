@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import type { Coordinates, RoundResult } from '@game/core'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
@@ -33,8 +40,9 @@ const result = (round: number): RoundResult => ({
 beforeEach(() => {
   vi.resetAllMocks()
   let games = 0
-  vi.mocked(api.createGame).mockImplementation(async () => ({
+  vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
+    timed: options.timed ?? true,
     imageUrls: ['/image-1', '/image-2'],
   }))
   vi.mocked(api.preloadImage).mockResolvedValue()
@@ -48,7 +56,10 @@ beforeEach(() => {
   }
 })
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 const user = userEvent.setup()
 const click = async (name: string) =>
@@ -155,6 +166,34 @@ test('a failed guess can be sent again', async () => {
   await screen.findByText(/went wrong/)
   await click('Guess')
   await screen.findByText('Place 1')
+})
+
+test('without a timer there is no clock or speed bonus', async () => {
+  render(<App />)
+  await user.click(screen.getByLabelText('No timer'))
+  await click('Play')
+  await screen.findByText('Round 1 / 2')
+  expect(api.createGame).toHaveBeenCalledWith({ timed: false })
+  expect(screen.queryByRole('timer')).toBeNull()
+  await playRound()
+  await screen.findByText('Place 1')
+  expect(screen.queryByText(/speed/)).toBeNull()
+})
+
+test.each([
+  ['the placed pin', true, { lat: 1, lon: 2 }],
+  ['no guess', false, undefined],
+])('sends %s when time runs out', async (_name, placePin, expected) => {
+  await openGame()
+  vi.useFakeTimers()
+  await act(async () => showImage())
+  if (placePin) fireEvent.click(button('map'))
+  await act(async () => vi.advanceTimersByTime(59_000))
+  expect(screen.getByRole('timer').textContent).toBe('0:01')
+  expect(api.sendGuess).not.toHaveBeenCalled()
+  await act(async () => vi.advanceTimersByTime(1_000))
+  expect(api.sendGuess).toHaveBeenCalledExactlyOnceWith('game-1', 0, expected)
+  screen.getByText('Place 1')
 })
 
 test('asks before leaving a game', async () => {

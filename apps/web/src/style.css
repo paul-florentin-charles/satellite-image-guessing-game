@@ -47,6 +47,11 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.timer.urgent {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 .total {
   margin-left: auto;
   font-size: 1.25rem;

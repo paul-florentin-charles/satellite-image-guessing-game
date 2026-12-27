@@ -2,12 +2,13 @@ import { formatDistance, MAX_ROUND_SCORE, type RoundResult } from '@game/core'
 import { useState } from 'react'
 
 interface Props {
+  timed: boolean
   results: RoundResult[]
   onPlayAgain: () => Promise<void>
   onExit: () => void
 }
 
-export function Summary({ results, onPlayAgain, onExit }: Props) {
+export function Summary({ timed, results, onPlayAgain, onExit }: Props) {
   const [loading, setLoading] = useState(false)
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const max = results.length * MAX_ROUND_SCORE
@@ -22,9 +23,13 @@ export function Summary({ results, onPlayAgain, onExit }: Props) {
           <tr>
             <th>Place</th>
             <th>Distance</th>
-            <th>Time</th>
-            <th>Accuracy</th>
-            <th>Speed</th>
+            {timed && (
+              <>
+                <th>Time</th>
+                <th>Accuracy</th>
+                <th>Speed</th>
+              </>
+            )}
             <th>Score</th>
           </tr>
         </thead>
@@ -32,10 +37,18 @@ export function Summary({ results, onPlayAgain, onExit }: Props) {
           {results.map((r) => (
             <tr key={r.answer.name}>
               <td>{r.answer.name}</td>
-              <td>{formatDistance(r.distanceMeters)}</td>
-              <td>{r.seconds.toFixed(1)} s</td>
-              <td>{r.accuracyPoints.toLocaleString('en')}</td>
-              <td>{r.timeBonus.toLocaleString('en')}</td>
+              <td>
+                {r.distanceMeters === null
+                  ? 'No guess'
+                  : formatDistance(r.distanceMeters)}
+              </td>
+              {timed && (
+                <>
+                  <td>{r.seconds.toFixed(1)} s</td>
+                  <td>{r.accuracyPoints.toLocaleString('en')}</td>
+                  <td>{r.timeBonus.toLocaleString('en')}</td>
+                </>
+              )}
               <td>
                 <strong>{r.score.toLocaleString('en')}</strong>
               </td>

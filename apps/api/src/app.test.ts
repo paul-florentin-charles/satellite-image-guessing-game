@@ -22,7 +22,10 @@ const place = (id: string): Location => ({
 
 const leak = /secret|12\.345|67\.891|nature/i
 
-async function startGame(readImage = async () => Buffer.from('jpeg')) {
+async function startGame(
+  readImage = async () => Buffer.from('jpeg'),
+  options: GameOptions = {},
+) {
   const clock = { now: 1_000_000 }
   const app = createApp({
     pickLocations: () => ['secret-1', 'secret-2', 'secret-3'].map(place),
@@ -32,7 +35,7 @@ async function startGame(readImage = async () => Buffer.from('jpeg')) {
   const response = await app.inject({
     method: 'POST',
     url: '/api/games',
-    payload: {},
+    payload: options,
   })
   const game = response.json<GameStart>()
   const post = (path: string, payload?: object) =>
@@ -46,13 +49,13 @@ async function startGame(readImage = async () => Buffer.from('jpeg')) {
   return { app, clock, response, game, post, image }
 }
 
-const perfect = { lat: 12.345, lon: 67.891 }
+const perfect = { guess: { lat: 12.345, lon: 67.891 } }
 
 test('nothing sent before the guess reveals the answer', async () => {
   const { response, game, post, image } = await startGame()
   expect(response.statusCode).toBe(201)
-  expect(Object.keys(game).sort()).toEqual(['gameId', 'imageUrls'])
-  const invalidGuess = await post('0/guess', { lat: 91, lon: 0 })
+  expect(Object.keys(game).sort()).toEqual(['gameId', 'imageUrls', 'timed'])
+  const invalidGuess = await post('0/guess', { guess: { lat: 91, lon: 0 } })
   expect(invalidGuess.statusCode).toBe(400)
   const replies = [
     response,
@@ -98,6 +101,43 @@ test('times a round from its start, which cannot be reset', async () => {
     timeBonus: 500,
     score: 4500,
     answer: { name: 'Secret Place' },
+  })
+})
+
+test('a guess sent as time runs out counts, a later one does not', async () => {
+  const { clock, post } = await startGame()
+  await post('0/start')
+  clock.now += 61_000
+  expect((await post('0/guess', perfect)).json()).toMatchObject({
+    seconds: 60,
+    score: 4000,
+  })
+  await post('1/start')
+  clock.now += 66_000
+  expect((await post('1/guess', perfect)).json()).toMatchObject({
+    distanceMeters: null,
+    score: 0,
+    answer: { name: 'Secret Place' },
+  })
+})
+
+test('running out of time without a pin scores 0', async () => {
+  const { clock, post } = await startGame()
+  await post('0/start')
+  clock.now += 60_000
+  const guess = await post('0/guess', {})
+  expect(guess.json()).toMatchObject({ distanceMeters: null, score: 0 })
+})
+
+test('without a timer, slow guesses can still score everything', async () => {
+  const { clock, game, post } = await startGame(undefined, { timed: false })
+  expect(game.timed).toBe(false)
+  await post('0/start')
+  clock.now += 600_000
+  expect((await post('0/guess', perfect)).json()).toMatchObject({
+    accuracyPoints: 5000,
+    timeBonus: 0,
+    score: 5000,
   })
 })
 

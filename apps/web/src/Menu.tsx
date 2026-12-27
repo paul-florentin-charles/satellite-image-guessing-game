@@ -4,6 +4,7 @@ import {
   type GameOptions,
   MENU_CATEGORIES,
   type MenuCategory,
+  ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
 
@@ -34,23 +35,34 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
       <h1>Where on Earth is it?</h1>
       <p>
         {ROUNDS_PER_GAME} satellite images. Pin each place on the map: the
-        closer and faster, the more points.
+        closer, the more points.
       </p>
       <Choice
         title="Category"
-        all="Mix of everything"
-        values={MENU_CATEGORIES}
-        labels={CATEGORY_LABELS}
+        choices={[
+          [undefined, 'Mix of everything'],
+          ...MENU_CATEGORIES.map((c) => [c, CATEGORY_LABELS[c]] as const),
+        ]}
         selected={options.category}
         onSelect={(category) => onChange({ ...options, category })}
       />
       <Choice
         title="Difficulty"
-        all="Mixed"
-        values={DIFFICULTIES}
-        labels={DIFFICULTY_LABELS}
+        choices={[
+          [undefined, 'Mixed'],
+          ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
+        ]}
         selected={options.difficulty}
         onSelect={(difficulty) => onChange({ ...options, difficulty })}
+      />
+      <Choice
+        title="Timer"
+        choices={[
+          [true, `${ROUND_SECONDS} seconds per round, with a speed bonus`],
+          [false, 'No timer'],
+        ]}
+        selected={options.timed ?? true}
+        onSelect={(timed) => onChange({ ...options, timed })}
       />
       <button
         type="button"
@@ -65,35 +77,26 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
   )
 }
 
-interface ChoiceProps<T extends string> {
+interface ChoiceProps<T> {
   title: string
-  all: string
-  values: readonly T[]
-  labels: Record<T, string>
-  selected: T | undefined
-  onSelect: (value: T | undefined) => void
+  choices: (readonly [value: T, label: string])[]
+  selected: T
+  onSelect: (value: T) => void
 }
 
-function Choice<T extends string>({
-  title,
-  all,
-  values,
-  labels,
-  selected,
-  onSelect,
-}: ChoiceProps<T>) {
+function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
   return (
     <fieldset>
       <legend>{title}</legend>
-      {[undefined, ...values].map((value) => (
-        <label key={value ?? 'all'}>
+      {choices.map(([value, label]) => (
+        <label key={label}>
           <input
             type="radio"
             name={title}
             checked={selected === value}
             onChange={() => onSelect(value)}
           />
-          {value ? labels[value] : all}
+          {label}
         </label>
       ))}
     </fieldset>

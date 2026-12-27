@@ -3,6 +3,7 @@ import {
   formatDistance,
   type GameStart,
   MAX_ROUND_SCORE,
+  ROUND_SECONDS,
   type RoundResult,
 } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
@@ -18,9 +19,10 @@ interface Props {
 }
 
 export function Game({ game, onPlayAgain, onExit }: Props) {
-  const { gameId, imageUrls } = game
+  const { gameId, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
+  const [timeUp, setTimeUp] = useState(false)
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
   const [finished, setFinished] = useState(false)
@@ -59,23 +61,44 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
 
   const submit = () =>
     run(async () => {
-      if (!guess) return
       const next = await sendGuess(gameId, round, guess)
       setResults((previous) => [...previous, next])
     })
+
+  useEffect(() => {
+    if (!timed || startedAt === undefined || result) return
+    const left = startedAt + ROUND_SECONDS * 1000 - Date.now()
+    const timeout = setTimeout(() => {
+      setError(undefined)
+      setTimeUp(true)
+    }, left)
+    return () => clearTimeout(timeout)
+  }, [timed, startedAt, result])
+
+  // Send whatever is on the map when time runs out. After an error the
+  // player can retry with the button.
+  useEffect(() => {
+    if (timeUp && !result && !busy && !error) submit()
+  })
 
   const nextRound = () =>
     run(async () => {
       const url = imageUrls[round + 1]
       if (url) await preloadImage(url)
       setStartedAt(undefined)
+      setTimeUp(false)
       setGuess(undefined)
       setRound(round + 1)
     })
 
   if (finished) {
     return (
-      <Summary results={results} onPlayAgain={onPlayAgain} onExit={onExit} />
+      <Summary
+        timed={timed}
+        results={results}
+        onPlayAgain={onPlayAgain}
+        onExit={onExit}
+      />
     )
   }
 
@@ -88,7 +111,9 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
         <span>
           Round {round + 1} / {imageUrls.length}
         </span>
-        <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
+        {timed && (
+          <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
+        )}
         <strong className="total">{total.toLocaleString('en')} points</strong>
       </header>
       <section className="puzzle">
@@ -112,7 +137,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
           round={round}
           guess={guess}
           answer={result?.answer}
-          onGuess={result ? undefined : setGuess}
+          onGuess={result || timeUp ? undefined : setGuess}
         />
         <footer>
           <div role="status">
@@ -122,9 +147,12 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
               <>
                 <strong>{result.answer.name}</strong>
                 <br />
-                {formatDistance(result.distanceMeters)} away:{' '}
-                {result.accuracyPoints.toLocaleString('en')} accuracy +{' '}
-                {result.timeBonus.toLocaleString('en')} speed ={' '}
+                {result.distanceMeters === null
+                  ? "Time's up! "
+                  : `${formatDistance(result.distanceMeters)} away: `}
+                {timed &&
+                  result.distanceMeters !== null &&
+                  `${result.accuracyPoints.toLocaleString('en')} accuracy + ${result.timeBonus.toLocaleString('en')} speed = `}
                 <strong>
                   {result.score.toLocaleString('en')} /{' '}
                   {MAX_ROUND_SCORE.toLocaleString('en')}
@@ -152,7 +180,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
               type="button"
               className="primary"
               onClick={submit}
-              disabled={busy || !guess || startedAt === undefined}
+              disabled={busy || startedAt === undefined || (!guess && !timeUp)}
             >
               Guess
             </button>
@@ -161,7 +189,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
       </section>
       <dialog ref={quitDialog} aria-labelledby="quit-title">
         <h2 id="quit-title">Leave this game?</h2>
-        <p>Your score will be lost. The clock keeps running.</p>
+        <p>Your score will be lost.{timed && ' The clock keeps running.'}</p>
         <form method="dialog">
           <button type="submit" className="primary">
             Keep playing

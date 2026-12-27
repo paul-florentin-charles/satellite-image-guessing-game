@@ -46,6 +46,14 @@ test('scores accuracy and speed together', () => {
   expect(scoreGuess(0, 60).timeBonus).toBe(0)
 })
 
+test('without a timer, accuracy gives all the points', () => {
+  expect(scoreGuess(0)).toEqual({
+    accuracyPoints: MAX_ROUND_SCORE,
+    timeBonus: 0,
+    score: MAX_ROUND_SCORE,
+  })
+})
+
 test('accuracy drops quickly over long distances', () => {
   expect(scoreGuess(100_000, 60).accuracyPoints).toBe(3742)
   expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(2054)

@@ -133,8 +133,8 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
   }, [map, guess])
 
   useEffect(() => {
-    if (!map || !guess || !answer) return
-    const path = shortestPath(guess, answer)
+    if (!map || !answer) return
+    const path = guess ? shortestPath(guess, answer) : [answer]
     // The path's end, not the answer itself: past the antimeridian it lies
     // on the next copy of the world, where the line leads.
     const end = path.at(-1) ?? answer
@@ -146,7 +146,7 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
       .addTo(map)
     const bounds = new LngLatBounds()
     for (const { lat, lon } of path) bounds.extend([lon, lat])
-    map.fitBounds(bounds, { padding: 90, maxZoom: 12 })
+    map.fitBounds(bounds, { padding: 90, maxZoom: guess ? 12 : 4 })
     return () => {
       marker.remove()
     }

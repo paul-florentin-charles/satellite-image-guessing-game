@@ -1,3 +1,4 @@
+import { ROUND_SECONDS } from '@game/core'
 import { useEffect, useState } from 'react'
 
 interface Props {
@@ -6,6 +7,7 @@ interface Props {
   finalSeconds: number | undefined
 }
 
+/** Counts down the seconds left in the round. */
 export function Timer({ startedAt, finalSeconds }: Props) {
   const [now, setNow] = useState(Date.now)
   const running = startedAt !== undefined && finalSeconds === undefined
@@ -18,10 +20,10 @@ export function Timer({ startedAt, finalSeconds }: Props) {
   }, [running])
 
   const elapsed = startedAt === undefined ? 0 : (now - startedAt) / 1000
-  const seconds = Math.max(0, Math.floor(finalSeconds ?? elapsed))
+  const left = Math.max(0, Math.ceil(ROUND_SECONDS - (finalSeconds ?? elapsed)))
   return (
-    <span className="timer" role="timer">
-      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
+    <span className={left <= 10 ? 'timer urgent' : 'timer'} role="timer">
+      {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
     </span>
   )
 }
