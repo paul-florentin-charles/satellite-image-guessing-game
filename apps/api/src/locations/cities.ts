@@ -20,7 +20,7 @@ export const cities = places('city', [
   ['Cairo, Egypt', 30.0444, 31.2357, 24],
   ['Hong Kong, China', 22.293, 114.1694, 20],
   ['Singapore', 1.29, 103.85, 24],
-  ['Washington, D.C., United States', 38.8895, -77.0353, 12],
+  ['Washington D.C., United States', 38.8895, -77.0353, 12],
   ['Chicago, United States', 41.8819, -87.6278, 20],
   ['Berlin, Germany', 52.5186, 13.3763, 14],
   ['Seattle, United States', 47.61, -122.33, 24],

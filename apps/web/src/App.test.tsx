@@ -44,7 +44,7 @@ const result = (round: number): RoundResult => ({
   answer: {
     lat: 0,
     lon: 0,
-    name: `Place ${round + 1}`,
+    name: `Place ${round + 1}, Country`,
     article: `Article ${round + 1}`,
     category: 'city',
   },
@@ -194,6 +194,7 @@ test('links to Wikipedia, with a preview on hover', async () => {
   const link = await screen.findByRole<HTMLAnchorElement>('link', {
     name: 'Place 1',
   })
+  screen.getByText(/, Country/)
   expect(link.href).toBe('https://en.wikipedia.org/wiki/Article%201')
   expect(api.fetchPreview).not.toHaveBeenCalled()
   await user.hover(link)
