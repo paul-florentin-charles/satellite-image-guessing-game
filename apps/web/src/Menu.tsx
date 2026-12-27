@@ -7,6 +7,8 @@ import {
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
+import type { ReactNode } from 'react'
+import { CategoryIcon } from './CategoryIcon.tsx'
 import { ImageryCredit } from './ImageryCredit.tsx'
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -48,8 +50,19 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
       <Choice
         title="Category"
         choices={[
-          [undefined, 'Mix of everything'],
-          ...CATEGORIES.map((c) => [c, CATEGORY_LABELS[c]] as const),
+          [
+            undefined,
+            'Mix of everything',
+            <CategoryIcon key="mix" name="mix" />,
+          ],
+          ...CATEGORIES.map(
+            (c) =>
+              [
+                c,
+                CATEGORY_LABELS[c],
+                <CategoryIcon key={c} name={c} />,
+              ] as const,
+          ),
         ]}
         selected={options.category}
         onSelect={(category) => onChange({ ...options, category })}
@@ -88,7 +101,7 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
 
 interface ChoiceProps<T> {
   title: string
-  choices: (readonly [value: T, label: string])[]
+  choices: (readonly [value: T, label: string, icon?: ReactNode])[]
   selected: T
   onSelect: (value: T) => void
 }
@@ -97,7 +110,7 @@ function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
   return (
     <fieldset>
       <legend>{title}</legend>
-      {choices.map(([value, label]) => (
+      {choices.map(([value, label, icon]) => (
         <label key={label}>
           <input
             type="radio"
@@ -105,6 +118,7 @@ function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
             checked={selected === value}
             onChange={() => onSelect(value)}
           />
+          {icon}
           {label}
         </label>
       ))}

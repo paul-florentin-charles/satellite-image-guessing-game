@@ -306,6 +306,16 @@ dialog form,
   color: inherit;
 }
 
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--guess);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .menu th,
 .menu td {
   padding: 6px 12px;
