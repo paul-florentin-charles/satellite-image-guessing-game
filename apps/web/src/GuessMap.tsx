@@ -73,10 +73,11 @@ export function GuessMap({
       attributionControl: { compact: true },
     })
     // Start with the credits folded behind their (i) button. That is allowed
-    // because the menu shows them too.
-    container.current
-      .querySelector('.maplibregl-compact-show')
-      ?.classList.remove('maplibregl-compact-show')
+    // because the menu shows them too. MapLibre has no option for it: it only
+    // opens them when it adds the "compact" class itself.
+    const credits = container.current.querySelector('.maplibregl-ctrl-attrib')
+    credits?.classList.add('maplibregl-compact')
+    credits?.classList.remove('maplibregl-compact-show')
     instance.on('style.load', () => {
       instance.addSource('satellite', {
         type: 'raster',
