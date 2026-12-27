@@ -26,7 +26,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - Never send the client anything that identifies the place before the guess: no coordinates, name, category, location id or map tile URL, including in errors and headers. The player may choose a category, but the server never confirms one. `apps/api/src/app.test.ts` checks this.
 - `apps/web` must never import from `apps/api`: the locations would end up in the browser bundle.
-- Puzzle imagery is the EOX 2016 layer only, with its attribution visible. Newer EOX layers are non-commercial.
+- Satellite imagery (puzzles and guess map) is the EOX 2016 layer only, with its attribution visible. Newer EOX layers are non-commercial.
 
 ## Conventions
 

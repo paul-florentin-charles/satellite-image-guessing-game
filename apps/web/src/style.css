@@ -91,8 +91,19 @@ button:disabled {
 }
 
 .map {
+  position: relative;
   flex: 1;
   min-height: 0;
+}
+
+.map-canvas {
+  height: 100%;
+}
+
+.map-switch {
+  position: absolute;
+  top: 12px;
+  right: 12px;
 }
 
 .game footer {

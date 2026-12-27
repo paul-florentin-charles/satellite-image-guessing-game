@@ -15,6 +15,12 @@ setWorkerUrl(workerUrl)
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
+// The same CC BY layer as the puzzle images: newer ones are non-commercial.
+const SATELLITE_TILES =
+  'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
+const SATELLITE_ATTRIBUTION =
+  '<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017)'
+
 const lineData = (path: Coordinates[]) => ({
   type: 'Feature' as const,
   properties: {},
@@ -44,6 +50,7 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
+  const [satellite, setSatellite] = useState(false)
 
   useEffect(() => {
     if (!container.current) return
@@ -53,7 +60,31 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
       ...WORLD,
     })
     instance.on('style.load', () => {
+      instance.addSource('satellite', {
+        type: 'raster',
+        tiles: [SATELLITE_TILES],
+        tileSize: 256,
+        maxzoom: 14,
+        attribution: SATELLITE_ATTRIBUTION,
+      })
+      // Below borders and labels, which stay visible on top of the imagery.
+      instance.addLayer(
+        {
+          id: 'satellite',
+          type: 'raster',
+          source: 'satellite',
+          layout: { visibility: 'none' },
+        },
+        instance.getStyle().layers.find((l) => l.id.startsWith('boundary'))?.id,
+      )
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
+      // The white edge keeps the line readable on dark imagery.
+      instance.addLayer({
+        id: 'path-edge',
+        type: 'line',
+        source: 'path',
+        paint: { 'line-color': '#fff', 'line-width': 6 },
+      })
       instance.addLayer({
         id: 'path',
         type: 'line',
@@ -128,5 +159,25 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
       ?.setData(lineData(guess && answer ? shortestPath(guess, answer) : []))
   }, [map, styleReady, guess, answer])
 
-  return <div className="map" ref={container} />
+  useEffect(() => {
+    if (!map || !styleReady) return
+    map.setLayoutProperty(
+      'satellite',
+      'visibility',
+      satellite ? 'visible' : 'none',
+    )
+  }, [map, styleReady, satellite])
+
+  return (
+    <div className="map">
+      <div className="map-canvas" ref={container} />
+      <button
+        type="button"
+        className="map-switch"
+        onClick={() => setSatellite(!satellite)}
+      >
+        {satellite ? 'Map view' : 'Satellite view'}
+      </button>
+    </div>
+  )
 }
