@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isMuted, playSound, setMuted } from './sounds.ts'
+import { isMuted, setMuted } from './sounds.ts'
 
 /** From Tabler Icons (icons/LICENSE-tabler). */
 const ON = [
@@ -26,7 +26,6 @@ export function SoundButton() {
       onClick={() => {
         setMuted(!off)
         setOff(!off)
-        playSound('click')
       }}
     >
       <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">

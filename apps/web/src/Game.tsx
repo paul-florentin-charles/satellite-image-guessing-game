@@ -6,7 +6,7 @@ import {
   ROUND_SECONDS,
   type RoundResult,
 } from '@game/core'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
@@ -110,11 +110,6 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
     if (timeUp && !result && !busy && !error) submit()
   })
 
-  const placePin = useCallback((pin: Coordinates) => {
-    playSound('pin')
-    setGuess(pin)
-  }, [])
-
   const nextRound = () =>
     run(async () => {
       playSound('click')
@@ -189,7 +184,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           thumbnailShown={small}
           guess={guess}
           answer={result?.answer}
-          onGuess={result || timeUp ? undefined : placePin}
+          onGuess={result || timeUp ? undefined : setGuess}
         />
         <footer>
           <div role="status">
