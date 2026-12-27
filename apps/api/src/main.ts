@@ -1,10 +1,9 @@
-import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createApp } from './app.ts'
 import { openDatabase } from './db/database.ts'
+import { loadEnv } from './env.ts'
 
-const envFile = fileURLToPath(new URL('../.env', import.meta.url))
-if (existsSync(envFile)) process.loadEnvFile(envFile)
+loadEnv()
 
 const port = Number(process.env.PORT || 3001)
 const folder =

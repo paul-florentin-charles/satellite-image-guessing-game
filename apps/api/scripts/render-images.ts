@@ -4,6 +4,7 @@
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { IMAGERY } from '@game/core'
+import { loadEnv } from '../src/env.ts'
 import { imagePath, imagesDir } from '../src/images.ts'
 import { type Location, locations } from '../src/locations/index.ts'
 
@@ -56,7 +57,8 @@ async function render(location: Location) {
 }
 
 const force = process.argv.includes('--force')
-await mkdir(imagesDir, { recursive: true })
+loadEnv()
+await mkdir(imagesDir(), { recursive: true })
 
 const queue = locations
   .filter((l) => force || !existsSync(imagePath(l.id)))
