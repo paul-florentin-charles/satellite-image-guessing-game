@@ -3,6 +3,8 @@ import {
   type Category,
   DIFFICULTIES,
   type Difficulty,
+  GAME_MODES,
+  type GameMode,
   type GameOptions,
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
@@ -33,6 +35,17 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   hard: 'Hard',
 }
 
+const MODES: Record<GameMode, { label: string; help: string }> = {
+  guess: {
+    label: 'Guess the place from an image',
+    help: `${ROUNDS_PER_GAME} satellite images. Pin each place on the map: the closer, the more points.`,
+  },
+  find: {
+    label: 'Find the place from its name',
+    help: `${ROUNDS_PER_GAME} places to find on a map without names. A click anywhere on the place is perfect.`,
+  },
+}
+
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
@@ -52,14 +65,18 @@ export function Menu({
   loading,
   error,
 }: Props) {
+  const mode = options.mode ?? 'guess'
   return (
     <main className="menu">
       <Toggles />
       <h1>Where on Earth is it?</h1>
-      <p>
-        {ROUNDS_PER_GAME} satellite images. Pin each place on the map: the
-        closer, the more points.
-      </p>
+      <p>{MODES[mode].help}</p>
+      <Choice
+        title="Game"
+        choices={GAME_MODES.map((m) => [m, MODES[m].label] as const)}
+        selected={mode}
+        onSelect={(next) => onChange({ ...options, mode: next })}
+      />
       <Choice
         title="Category"
         choices={[

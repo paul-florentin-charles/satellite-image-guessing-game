@@ -259,6 +259,19 @@ button:disabled {
   cursor: zoom-in;
 }
 
+/* Finding a named place needs no image, so the map takes all the room. */
+.game.find {
+  grid-template: auto minmax(0, 1fr) / 1fr;
+}
+
+.prompt {
+  margin: 0;
+  padding: 6px 16px 12px;
+  font-size: 1.4rem;
+  font-weight: 400;
+  text-align: center;
+}
+
 /* The guess is a blue drop, the answer a green disc with a star. */
 .map-pin::before {
   display: block;

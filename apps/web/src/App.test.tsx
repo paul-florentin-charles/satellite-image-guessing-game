@@ -33,13 +33,16 @@ vi.mock('./GuessMap.tsx', () => ({
   GuessMap: ({
     onGuess,
     satelliteAllowed,
+    namesAllowed,
   }: {
     onGuess?: (guess: Coordinates) => void
     satelliteAllowed: boolean
+    namesAllowed: boolean
   }) => (
     <button
       type="button"
       data-satellite={satelliteAllowed}
+      data-names={namesAllowed}
       disabled={!onGuess}
       onClick={() => onGuess?.({ lat: 1, lon: 2 })}
     >
@@ -69,11 +72,13 @@ beforeEach(() => {
   let games = 0
   vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
+    mode: options.mode ?? 'guess',
     timed: options.timed ?? true,
-    imageUrls: ['/image-1', '/image-2'],
+    rounds: 2,
+    imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
   }))
   vi.mocked(api.preloadImage).mockResolvedValue()
-  vi.mocked(api.startRound).mockResolvedValue()
+  vi.mocked(api.startRound).mockResolvedValue({})
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
   )
@@ -341,6 +346,42 @@ test('the image shrinks and enlarges on click, and each round starts large', asy
   await playRound()
   await click('Next round')
   await screen.findByRole('button', { name: 'Shrink image' })
+})
+
+test('finds named places on a map without names', async () => {
+  vi.mocked(api.startRound).mockImplementation(async (_id, round) => ({
+    placeName: `Place ${round + 1}, Country`,
+  }))
+  vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => {
+    const plain = result(round)
+    const shape = { type: 'area' as const, polygons: [] }
+    return {
+      ...plain,
+      distanceMeters: 0,
+      nearest: { lat: 1, lon: 2 },
+      answer: { ...plain.answer, shape },
+    }
+  })
+  render(<App />)
+  await user.click(screen.getByLabelText('Find the place from its name'))
+  await click('Play')
+  await screen.findByText('Round 1 / 2')
+  expect(api.createGame).toHaveBeenCalledWith({ mode: 'find' })
+  await screen.findByText('Place 1, Country')
+  expect(screen.queryByRole('img')).toBeNull()
+  expect(button('map').dataset.names).toBe('false')
+
+  await click('map')
+  await click('Guess')
+  await screen.findByText(/Right on it!/)
+  expect(button('map').dataset.names).toBe('true')
+  await click('Next round')
+  await screen.findByText('Place 2, Country')
+  expect(button('map').dataset.names).toBe('false')
+  await click('map')
+  await click('Guess')
+  await click('See results')
+  expect((await screen.findAllByText('On it')).length).toBe(2)
 })
 
 test('asks before leaving a game', async () => {

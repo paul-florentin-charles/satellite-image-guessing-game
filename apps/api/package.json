@@ -8,9 +8,11 @@
     "start": "node src/main.ts",
     "images": "node scripts/render-images.ts",
     "fame": "node scripts/fetch-fame.ts",
+    "shapes": "node scripts/build-shapes.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {
+    "@turf/turf": "^7.5.1",
     "@types/node": "^24.19.5"
   },
   "dependencies": {

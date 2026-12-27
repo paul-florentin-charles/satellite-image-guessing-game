@@ -13,6 +13,9 @@ dist/
 # Rendered puzzle images (recreate with: npm run images)
 /apps/api/images
 
+# Natural Earth outlines (downloaded by: npm run shapes)
+/apps/api/natural-earth
+
 # IDE
 /.idea
 /.vscode

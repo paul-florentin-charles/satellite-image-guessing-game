@@ -1,7 +1,16 @@
 import type { Coordinates } from './geo.ts'
 import type { RoundScore } from './scoring.ts'
+import type { Shape } from './shape.ts'
 
 export const ROUNDS_PER_GAME = 5
+
+/**
+ * guess: name the spot shown on a satellite image, by pinning it on the map.
+ * find: the other way round, click a named place. Anywhere on it is perfect.
+ */
+export const GAME_MODES = ['guess', 'find'] as const
+
+export type GameMode = (typeof GAME_MODES)[number]
 
 /**
  * In menu order. Each needs at least ROUNDS_PER_GAME places per difficulty,
@@ -29,6 +38,8 @@ export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export interface GameOptions {
+  /** Leave out to guess places from images. */
+  mode?: GameMode
   /** Leave out to mix all categories. */
   category?: Category
   /** Leave out to mix all difficulties. */
@@ -45,9 +56,17 @@ export interface StartRequest extends GameOptions {
 /** Sent before the guesses: must never contain anything identifying a place. */
 export interface GameStart {
   gameId: string
+  mode: GameMode
   timed: boolean
-  /** One per round, in order. */
+  rounds: number
+  /** One per round, in order. Empty when looking for named places. */
   imageUrls: string[]
+}
+
+/** Sent as a round's clock starts. */
+export interface RoundStart {
+  /** The place to find, in that mode only. */
+  placeName?: string
 }
 
 export interface GuessRequest {
@@ -59,6 +78,8 @@ export interface GuessRequest {
 export interface RoundResult extends RoundScore {
   /** Null when time ran out before a guess was made. */
   distanceMeters: number | null
+  /** Where the distance is measured to. The guess itself when it is on it. */
+  nearest?: Coordinates
   seconds: number
   answer: Coordinates & {
     id: string
@@ -66,5 +87,7 @@ export interface RoundResult extends RoundScore {
     category: Category
     /** Title of its English Wikipedia article. */
     article: string
+    /** What had to be found, in that mode only. */
+    shape?: Shape
   }
 }

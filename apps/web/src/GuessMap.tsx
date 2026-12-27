@@ -1,4 +1,12 @@
-import { type Coordinates, IMAGERY, shortestPath } from '@game/core'
+import {
+  type Coordinates,
+  discOutline,
+  IMAGERY,
+  type Position,
+  type Shape,
+  shapePoints,
+  shortestPath,
+} from '@game/core'
 import {
   type GeoJSONSource,
   LngLatBounds,
@@ -24,6 +32,9 @@ const THUMBNAILS = {
     .replace('{y}', '3'),
 }
 
+/** The same green as the answer's pin. */
+const SHAPE_COLOR = '#15803d'
+
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
 const lineData = (path: Coordinates[]) => ({
@@ -34,6 +45,27 @@ const lineData = (path: Coordinates[]) => ({
     coordinates: path.map(({ lat, lon }) => [lon, lat]),
   },
 })
+
+/** Discs are drawn as polygons, so that they keep their size on the ground. */
+function shapeData(shape: Shape | undefined) {
+  const feature = <T,>(geometry: T) => ({
+    type: 'Feature' as const,
+    properties: {},
+    geometry,
+  })
+  const polygons = (coordinates: Position[][][]) =>
+    feature({ type: 'MultiPolygon' as const, coordinates })
+  if (!shape) return polygons([])
+  if (shape.type === 'area') return polygons(shape.polygons)
+  const [first] = shape.lines
+  if (first?.[0] && first.length === 1) {
+    return polygons([[discOutline(first[0], shape.marginKm)]])
+  }
+  return feature({
+    type: 'MultiLineString' as const,
+    coordinates: shape.lines,
+  })
+}
 
 function createPin(kind: 'guess' | 'answer', label: string) {
   const pin = document.createElement('div')
@@ -53,7 +85,10 @@ interface Props {
   /** The puzzle image covers the map's top left corner. */
   thumbnailShown: boolean
   guess: Coordinates | undefined
+  /** The place, or its nearest point if it has a shape. */
   answer: Coordinates | undefined
+  shape: Shape | undefined
+  namesAllowed: boolean
   onGuess: ((guess: Coordinates) => void) | undefined
 }
 
@@ -63,6 +98,8 @@ export function GuessMap({
   thumbnailShown,
   guess,
   answer,
+  shape,
+  namesAllowed,
   onGuess,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
@@ -71,7 +108,8 @@ export function GuessMap({
   const [satellite, setSatellite] = useState(false)
   /** Borders and labels on top of the satellite view. */
   const [labels, setLabels] = useState(true)
-  const labelLayers = useRef<string[]>([])
+  /** Layers of borders and labels, and whether they hold names. */
+  const labelLayers = useRef<{ id: string; names: boolean }[]>([])
 
   useEffect(() => {
     if (!container.current) return
@@ -98,7 +136,9 @@ export function GuessMap({
       // The style ends with its borders, then its labels.
       const layers = instance.getStyle().layers
       const firstLabel = layers.findIndex((l) => l.id.startsWith('boundary'))
-      labelLayers.current = layers.slice(firstLabel).map((l) => l.id)
+      labelLayers.current = layers
+        .filter((l, i) => i >= firstLabel || l.type === 'symbol')
+        .map((l) => ({ id: l.id, names: l.type === 'symbol' }))
       // Below borders and labels, so that they can be shown on the imagery.
       instance.addLayer(
         {
@@ -109,6 +149,28 @@ export function GuessMap({
         },
         layers[firstLabel]?.id,
       )
+      instance.addSource('shape', {
+        type: 'geojson',
+        data: shapeData(undefined),
+      })
+      instance.addLayer({
+        id: 'shape-fill',
+        type: 'fill',
+        source: 'shape',
+        filter: ['==', ['geometry-type'], 'Polygon'],
+        paint: { 'fill-color': SHAPE_COLOR, 'fill-opacity': 0.35 },
+      })
+      instance.addLayer({
+        id: 'shape-line',
+        type: 'line',
+        source: 'shape',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': SHAPE_COLOR,
+          'line-width': ['case', ['==', ['geometry-type'], 'Polygon'], 2.5, 6],
+          'line-opacity': 0.8,
+        },
+      })
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
       instance.addLayer({
         id: 'path',
@@ -157,13 +219,18 @@ export function GuessMap({
   }, [map, guess])
 
   useEffect(() => {
+    // A guess on the place needs no second pin.
     if (!map || !answer) return
+    if (guess?.lat === answer.lat && guess.lon === answer.lon) return
     const path = guess ? shortestPath(guess, answer) : [answer]
     // The path's end, not the answer itself: past the antimeridian it lies
     // on the next copy of the world, where the line leads.
     const end = path.at(-1) ?? answer
     const marker = new Marker({
-      element: createPin('answer', 'Correct place'),
+      element: createPin(
+        'answer',
+        shape && guess ? 'Closest point' : 'Correct place',
+      ),
       anchor: 'center',
     })
       .setLngLat([end.lon, end.lat])
@@ -171,13 +238,24 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer])
+  }, [map, guess, answer, shape])
 
   useEffect(() => {
     if (!map || !answer) return
     const bounds = new LngLatBounds()
     const path = guess ? shortestPath(guess, answer) : [answer]
     for (const { lat, lon } of path) bounds.extend([lon, lat])
+    if (shape) {
+      // The path may lead to another copy of the world.
+      const lon = path.at(-1)?.lon ?? answer.lon
+      const disc = shape.type === 'line' && shapePoints(shape).length === 1
+      const points = disc
+        ? shapePoints(shape).flatMap((p) => discOutline(p, shape.marginKm))
+        : shapePoints(shape)
+      for (const [x, y] of points) {
+        bounds.extend([x + 360 * Math.round((lon - x) / 360), y])
+      }
+    }
     const left = thumbnailShown ? thumbnailWidth() + 60 : 90
     // The map may just have changed width.
     map.resize()
@@ -188,7 +266,12 @@ export function GuessMap({
       linear: true,
       duration: 350,
     })
-  }, [map, guess, answer, thumbnailShown])
+  }, [map, guess, answer, shape, thumbnailShown])
+
+  useEffect(() => {
+    if (!map || !styleReady) return
+    map.getSource<GeoJSONSource>('shape')?.setData(shapeData(shape))
+  }, [map, styleReady, shape])
 
   useEffect(() => {
     if (!map || !styleReady) return
@@ -210,14 +293,14 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !styleReady) return
-    const visibility = labels || !satellite ? 'visible' : 'none'
-    for (const id of labelLayers.current) {
-      map.setLayoutProperty(id, 'visibility', visibility)
+    for (const { id, names } of labelLayers.current) {
+      const shown = (labels || !satellite) && (namesAllowed || !names)
+      map.setLayoutProperty(id, 'visibility', shown ? 'visible' : 'none')
     }
-  }, [map, styleReady, satellite, labels])
+  }, [map, styleReady, satellite, labels, namesAllowed])
 
   const otherView = satellite ? 'map' : 'satellite'
-  const overlayLabel = `${labels ? 'Hide' : 'Show'} place names and borders`
+  const overlayLabel = `${labels ? 'Hide' : 'Show'} ${namesAllowed ? 'place names and ' : ''}borders`
 
   return (
     <div className="map">

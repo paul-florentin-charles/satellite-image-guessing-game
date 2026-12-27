@@ -35,9 +35,11 @@ interface Props {
 }
 
 export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
-  const { gameId, imageUrls, timed } = game
+  const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
+  /** What to look for, when the game gives a name instead of an image. */
+  const [placeName, setPlaceName] = useState<string>()
   const [timeUp, setTimeUp] = useState(false)
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
@@ -50,7 +52,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
 
   const result = results[round]
   const total = results.reduce((sum, r) => sum + r.score, 0)
-  const isLast = round === imageUrls.length - 1
+  const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -73,9 +75,16 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
 
   const begin = () =>
     run(async () => {
-      await startRound(gameId, round)
+      const start = await startRound(gameId, round)
+      setPlaceName(start.placeName)
       setStartedAt((current) => current ?? Date.now())
     })
+
+  // With an image, the round begins once it is loaded.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only a new round begins
+  useEffect(() => {
+    if (mode === 'find') begin()
+  }, [mode, round])
 
   const submit = () =>
     run(async () => {
@@ -116,6 +125,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       const url = imageUrls[round + 1]
       if (url) await preloadImage(url)
       setStartedAt(undefined)
+      setPlaceName(undefined)
       setTimeUp(false)
       setSmall(false)
       setGuess(undefined)
@@ -154,13 +164,13 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   }
 
   return (
-    <main className={small ? 'game small' : 'game'}>
+    <main className={`game ${mode} ${small ? 'small' : ''}`}>
       <header>
         <button type="button" onClick={() => quitDialog.current?.showModal()}>
           Menu
         </button>
         <span>
-          Round {round + 1} / {imageUrls.length}
+          Round {round + 1} / {rounds}
         </span>
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
@@ -168,34 +178,50 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         <strong className="total">{total.toLocaleString('en')} points</strong>
         <Toggles />
       </header>
-      <section className="puzzle">
-        <button
-          type="button"
-          className="puzzle-toggle"
-          aria-label={small ? 'Enlarge image' : 'Shrink image'}
-          onClick={() => setSmall(!small)}
-        >
-          <img
-            key={round}
-            src={imageUrls[round]}
-            alt="Satellite view of a mystery place"
-            onLoad={begin}
-            onError={() => setError('The image could not be loaded.')}
-          />
-          <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
-            <path d={CROSS} className="target-edge" />
-            <path d={CROSS} />
-          </svg>
-        </button>
-        <ShortImageryCredit />
-      </section>
+      {mode === 'guess' && (
+        <section className="puzzle">
+          <button
+            type="button"
+            className="puzzle-toggle"
+            aria-label={small ? 'Enlarge image' : 'Shrink image'}
+            onClick={() => setSmall(!small)}
+          >
+            <img
+              key={round}
+              src={imageUrls[round]}
+              alt="Satellite view of a mystery place"
+              onLoad={begin}
+              onError={() => setError('The image could not be loaded.')}
+            />
+            <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
+              <path d={CROSS} className="target-edge" />
+              <path d={CROSS} />
+            </svg>
+          </button>
+          <ShortImageryCredit />
+        </section>
+      )}
       <section className="guess">
+        {mode === 'find' && (
+          <h2 className="prompt">
+            {placeName ? (
+              <>
+                Find <strong>{placeName}</strong>
+              </>
+            ) : (
+              '…'
+            )}
+          </h2>
+        )}
         <GuessMap
           round={round}
           satelliteAllowed={satelliteAllowed}
           thumbnailShown={small}
           guess={guess}
-          answer={result?.answer}
+          answer={result && (result.nearest ?? result.answer)}
+          shape={result?.answer.shape}
+          // Reading the names would be cheating.
+          namesAllowed={mode === 'guess' || result !== undefined}
           onGuess={result || timeUp ? undefined : setGuess}
         />
         <footer>
@@ -210,7 +236,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
                 <br />
                 {result.distanceMeters === null
                   ? "Time's up! "
-                  : `${formatDistance(result.distanceMeters)} away: `}
+                  : result.distanceMeters === 0 && result.answer.shape
+                    ? 'Right on it! '
+                    : `${formatDistance(result.distanceMeters)} away: `}
                 {timed &&
                   result.distanceMeters !== null &&
                   `${result.accuracyPoints.toLocaleString('en')} accuracy + ${result.timeBonus.toLocaleString('en')} speed = `}

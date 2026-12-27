@@ -4,16 +4,22 @@ import {
   CATEGORIES,
   DIFFICULTIES,
   distanceMeters,
+  GAME_MODES,
+  type GameMode,
   type GameStart,
   type GuessRequest,
+  nearestInShape,
   ROUND_SECONDS,
   type RoundResult,
+  type RoundStart,
+  type Shape,
   type StartRequest,
   scoreGuess,
 } from '@game/core'
 import Fastify from 'fastify'
 import { imagePath } from './images.ts'
 import type { Location } from './locations/index.ts'
+import { shapes } from './locations/shapes.ts'
 import { pickLocations as pickRandomLocations } from './pick-locations.ts'
 
 const GAME_TTL_MS = 2 * 60 * 60 * 1000
@@ -22,6 +28,7 @@ const GAME_TTL_MS = 2 * 60 * 60 * 1000
 const GRACE_SECONDS = 5
 
 interface Game {
+  mode: GameMode
   timed: boolean
   createdAt: number
   locations: Location[]
@@ -34,6 +41,7 @@ interface Game {
 interface AppOptions {
   pickLocations?: (request: StartRequest) => Location[]
   readImage?: (locationId: string) => Promise<Buffer>
+  getShape?: (locationId: string) => Shape | undefined
   now?: () => number
 }
 
@@ -42,10 +50,15 @@ interface RoundParams {
   round: number
 }
 
+/** Any stretch of a river counts, so do not ask for a particular one. */
+const nameToFind = ({ category, name }: Location) =>
+  category === 'river' ? name.replace(/ at .*/, '') : name
+
 const startSchema = {
   body: {
     type: 'object',
     properties: {
+      mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
@@ -83,6 +96,7 @@ const guessSchema = {
 export function createApp({
   pickLocations = pickRandomLocations,
   readImage = (id) => readFile(imagePath(id)),
+  getShape = (id) => shapes[id],
   now = Date.now,
 }: AppOptions = {}) {
   const app = Fastify()
@@ -101,9 +115,10 @@ export function createApp({
         if (!findGame(id)) games.delete(id)
       }
       const gameId = randomUUID()
-      const { timed = true, ...filters } = request.body
+      const { mode = 'guess', timed = true, ...filters } = request.body
       const locations = pickLocations(filters)
       games.set(gameId, {
+        mode,
         timed,
         createdAt: now(),
         locations,
@@ -113,10 +128,15 @@ export function createApp({
       reply.code(201)
       return {
         gameId,
+        mode,
         timed,
-        imageUrls: locations.map(
-          (_, round) => `/api/games/${gameId}/rounds/${round}/image`,
-        ),
+        rounds: locations.length,
+        imageUrls:
+          mode === 'find'
+            ? []
+            : locations.map(
+                (_, round) => `/api/games/${gameId}/rounds/${round}/image`,
+              ),
       }
     },
   )
@@ -129,7 +149,13 @@ export function createApp({
       const game = findGame(gameId)
       const location = game?.locations[round]
       // One round ahead is allowed, so the browser can preload it.
-      if (!game || !location || round > game.current + 1) {
+      if (
+        !game ||
+        !location ||
+        // The image would help to find the place.
+        game.mode === 'find' ||
+        round > game.current + 1
+      ) {
         return reply.code(404).send({ error: 'Image not found' })
       }
       const image = await readImage(location.id).catch(() => undefined)
@@ -145,7 +171,8 @@ export function createApp({
     },
   )
 
-  // Called once the image is on screen, so loading time does not count.
+  // Called once the image is on screen, so loading time does not count. The
+  // name of a place to find is only sent now, so the clock cannot be beaten.
   // Repeating the call does not restart the clock.
   app.post<{ Params: RoundParams }>(
     '/api/games/:gameId/rounds/:round/start',
@@ -160,7 +187,12 @@ export function createApp({
         return reply.code(409).send({ error: 'Not the current round' })
       }
       game.roundStartedAt ??= now()
-      return reply.code(204).send()
+      const location = game.locations[game.current]
+      const start: RoundStart =
+        game.mode === 'find' && location
+          ? { placeName: nameToFind(location) }
+          : {}
+      return start
     },
   )
 
@@ -186,7 +218,17 @@ export function createApp({
       game.roundStartedAt = undefined
 
       const { id, lat, lon, name, category, article } = location
-      const meters = guess ? distanceMeters(guess, { lat, lon }) : null
+      // Without a shape, only the exact point is perfect.
+      const shape = game.mode === 'find' ? getShape(id) : undefined
+      const measured =
+        guess &&
+        (shape
+          ? nearestInShape(guess, shape)
+          : {
+              nearest: { lat, lon },
+              distanceMeters: distanceMeters(guess, { lat, lon }),
+            })
+      const meters = measured?.distanceMeters ?? null
       const score =
         meters === null
           ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
@@ -194,8 +236,17 @@ export function createApp({
       const result: RoundResult = {
         ...score,
         distanceMeters: meters,
+        ...(measured && { nearest: measured.nearest }),
         seconds,
-        answer: { id, lat, lon, name, category, article },
+        answer: {
+          id,
+          lat,
+          lon,
+          name,
+          category,
+          article,
+          ...(shape && { shape }),
+        },
       }
       return result
     },

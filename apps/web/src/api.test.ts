@@ -27,6 +27,17 @@ test('new games are told which places were already revealed', async () => {
   expect(lastBody()).toEqual({ seen: ['city-b', 'city-a'] })
 })
 
+test('each mode remembers its own places', async () => {
+  reply({ answer: { id: 'city-a', shape: {} } })
+  await sendGuess('game', 0, undefined)
+  reply({})
+  await createGame({})
+  expect(lastBody()).toEqual({ seen: [] })
+  reply({})
+  await createGame({ mode: 'find' })
+  expect(lastBody()).toEqual({ mode: 'find', seen: ['city-a'] })
+})
+
 test('a damaged list does not prevent playing', async () => {
   localStorage.setItem('seen', '{oops')
   reply({})

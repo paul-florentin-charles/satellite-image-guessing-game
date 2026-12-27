@@ -45,7 +45,9 @@ export function Summary({ timed, results, onPlayAgain, onExit }: Props) {
               <td>
                 {r.distanceMeters === null
                   ? 'No guess'
-                  : formatDistance(r.distanceMeters)}
+                  : r.distanceMeters === 0 && r.answer.shape
+                    ? 'On it'
+                    : formatDistance(r.distanceMeters)}
               </td>
               {timed && (
                 <>

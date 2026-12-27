@@ -31,6 +31,12 @@ async function startGame(
   const app = createApp({
     pickLocations: () => ['secret-1', 'secret-2', 'secret-3'].map(place),
     readImage,
+    // A disc of 100 km around the pin.
+    getShape: () => ({
+      type: 'line',
+      lines: [[[67.891, 12.345]]],
+      marginKm: 100,
+    }),
     now: () => clock.now,
   })
   const response = await app.inject({
@@ -55,7 +61,13 @@ const perfect = { guess: { lat: 12.345, lon: 67.891 } }
 test('nothing sent before the guess reveals the answer', async () => {
   const { response, game, post, image } = await startGame()
   expect(response.statusCode).toBe(201)
-  expect(Object.keys(game).sort()).toEqual(['gameId', 'imageUrls', 'timed'])
+  expect(Object.keys(game).sort()).toEqual([
+    'gameId',
+    'imageUrls',
+    'mode',
+    'rounds',
+    'timed',
+  ])
   const invalidGuess = await post('0/guess', { guess: { lat: 91, lon: 0 } })
   expect(invalidGuess.statusCode).toBe(400)
   const replies = [
@@ -91,7 +103,9 @@ test('only the current and next images can be loaded', async () => {
 test('times a round from its start, which cannot be reset', async () => {
   const { clock, post } = await startGame()
   clock.now += 60_000
-  expect((await post('0/start')).statusCode).toBe(204)
+  const start = await post('0/start')
+  expect(start.statusCode).toBe(200)
+  expect(start.json()).toEqual({})
   clock.now += 35_000
   await post('0/start')
   const guess = await post('0/guess', perfect)
@@ -147,11 +161,63 @@ test('rounds must be started, played in order and guessed once', async () => {
   expect((await post('0/guess', perfect)).statusCode).toBe(409)
   expect((await post('1/start')).statusCode).toBe(409)
   for (const round of [0, 1, 2]) {
-    expect((await post(`${round}/start`)).statusCode).toBe(204)
+    expect((await post(`${round}/start`)).statusCode).toBe(200)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(200)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(409)
   }
   expect((await post('3/start')).statusCode).toBe(409)
+})
+
+test('finding a place only reveals its name, once its round starts', async () => {
+  const { response, post, image } = await startGame(undefined, { mode: 'find' })
+  expect(response.json()).toMatchObject({ mode: 'find', imageUrls: [] })
+  const early = [response, await image(0), await post('1/start')]
+  for (const r of early) {
+    expect(r.body + JSON.stringify(r.headers)).not.toMatch(leak)
+  }
+  const start = await post('0/start')
+  expect(start.json()).toEqual({ placeName: 'Secret Place' })
+  expect((await image(0)).statusCode).toBe(404)
+})
+
+test('anywhere on the place to find is perfect', async () => {
+  const { post } = await startGame(undefined, { mode: 'find', timed: false })
+  await post('0/start')
+  const inside = { lat: 12.9, lon: 67.891 }
+  expect((await post('0/guess', { guess: inside })).json()).toMatchObject({
+    distanceMeters: 0,
+    nearest: inside,
+    score: 5000,
+    answer: { shape: { marginKm: 100 } },
+  })
+  await post('1/start')
+  const outside = (
+    await post('1/guess', { guess: { lat: 14.345, lon: 67.891 } })
+  ).json()
+  // Two degrees north, less the 100 km of the place itself.
+  expect(outside.distanceMeters).toBeGreaterThan(121_000)
+  expect(outside.distanceMeters).toBeLessThan(121_500)
+  expect(outside.nearest.lat).toBeCloseTo(13.249, 2)
+})
+
+test('any stretch of a river to find counts, so none is named', async () => {
+  const app = createApp({
+    pickLocations: () => [
+      { ...place('r'), category: 'river', name: 'Nile at Qena, Egypt' },
+    ],
+  })
+  const { gameId } = (
+    await app.inject({
+      method: 'POST',
+      url: '/api/games',
+      payload: { mode: 'find' },
+    })
+  ).json<GameStart>()
+  const start = await app.inject({
+    method: 'POST',
+    url: `/api/games/${gameId}/rounds/0/start`,
+  })
+  expect(start.json()).toEqual({ placeName: 'Nile' })
 })
 
 test('rejects unknown games and options', async () => {

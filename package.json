@@ -7,6 +7,7 @@
     "build": "npm run build -w @game/web",
     "images": "npm run images -w @game/api --",
     "fame": "npm run fame -w @game/api --",
+    "shapes": "npm run shapes -w @game/api --",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "biome check",
     "format": "biome check --write",

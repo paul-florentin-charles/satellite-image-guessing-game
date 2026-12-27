@@ -1,7 +1,14 @@
-import { CATEGORIES, DIFFICULTIES, ROUNDS_PER_GAME } from '@game/core'
+import {
+  CATEGORIES,
+  DIFFICULTIES,
+  nearestInShape,
+  ROUNDS_PER_GAME,
+  type Shape,
+} from '@game/core'
 import { expect, test } from 'vitest'
 import { locations } from './index.ts'
 import { fame, places } from './location.ts'
+import { shapes } from './shapes.ts'
 
 test('location ids are unique and safe as file names', () => {
   const ids = locations.map((l) => l.id)
@@ -16,6 +23,9 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
   // Closer than this, the imagery (10 m per pixel) looks blurry.
   expect(l.widthKm).toBeGreaterThanOrEqual(8)
   expect(fame[l.id], 'run: npm run fame').toBeDefined()
+  expect(shapes[l.id], 'run: npm run shapes').toBeDefined()
+  const { distanceMeters } = nearestInShape(l, shapes[l.id] as Shape)
+  expect(distanceMeters, 'its shape is elsewhere').toBeLessThan(5000)
 })
 
 test('famous places and wide images are easier', () => {

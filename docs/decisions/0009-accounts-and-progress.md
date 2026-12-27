@@ -17,7 +17,7 @@
 ## Data
 
 - `user`, `session`, `account`, `verification`: managed by Better Auth.
-- `game`: player, category, difficulty, timed, map-only, scoring system and its version, start, end, total score.
+- `game`: player, mode (decision 10), category, difficulty, timed, map-only, scoring system and its version, start, end, total score.
 - `round`: game, number, place id, shown at, guessed at, guess coordinates (or none), distance, points.
 - `user_achievement`: player, achievement id, date. Unique per pair, so none is given twice.
 

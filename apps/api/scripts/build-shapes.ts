@@ -1,0 +1,310 @@
+// Writes src/locations/shapes.json: the ground each place covers, for the
+// game mode where the player looks for it on the map. See decision 10.
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { nearestInShape, type Position, type Shape } from '@game/core'
+import * as turf from '@turf/turf'
+import { type Location, locations } from '../src/locations/index.ts'
+import {
+  DEFAULT_RADIUS,
+  RIVER_NUMBERS,
+  RULES,
+  type Rule,
+} from './shape-rules.ts'
+
+const SOURCE =
+  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
+const cacheDir = new URL('../natural-earth/', import.meta.url)
+const outputFile = new URL('../src/locations/shapes.json', import.meta.url)
+
+/** The lines of large rivers can be a few km off. */
+const RIVER_MARGIN_KM = 5
+/** Suburbs run on for hundreds of km; a city stops here. */
+const CITY_RADIUS_KM = 25
+
+type Polygon = Position[][]
+
+interface Feature {
+  name: string
+  kind: string
+  number: number | undefined
+  geometry: { type: string; coordinates: unknown }
+}
+
+interface Area {
+  name: string
+  kind: string
+  polygon: Polygon
+  bbox: number[]
+}
+
+async function load(name: string): Promise<Feature[]> {
+  const file = new URL(`${name}.geojson`, cacheDir)
+  let text = await readFile(file, 'utf8').catch(() => undefined)
+  if (!text) {
+    const response = await fetch(`${SOURCE}/${name}.geojson`)
+    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`)
+    text = await response.text()
+    await writeFile(file, text)
+  }
+  return JSON.parse(text)
+    .features.filter((f: { geometry: unknown }) => f.geometry)
+    .map(
+      ({
+        properties: p,
+        geometry,
+      }: {
+        properties: Record<string, never>
+        geometry: never
+      }) => ({
+        name: p.NAME ?? p.name ?? '',
+        kind: p.FEATURECLA ?? p.featurecla ?? '',
+        number: p.rivernum,
+        geometry,
+      }),
+    )
+}
+
+const loadAreas = async (...names: string[]): Promise<Area[]> =>
+  (await Promise.all(names.map(load))).flat().flatMap((feature) => {
+    const { type, coordinates } = feature.geometry
+    const polygons = (
+      type === 'Polygon' ? [coordinates] : coordinates
+    ) as Polygon[]
+    return polygons.map((polygon) => ({
+      name: feature.name,
+      kind: feature.kind,
+      polygon,
+      bbox: turf.bbox(turf.polygon(polygon)),
+    }))
+  })
+
+await mkdir(cacheDir, { recursive: true })
+const [regions, seas, lakes, land, urban, rivers] = await Promise.all([
+  loadAreas('ne_10m_geography_regions_polys'),
+  loadAreas('ne_10m_geography_marine_polys'),
+  loadAreas(
+    'ne_10m_lakes',
+    'ne_10m_lakes_europe',
+    'ne_10m_lakes_north_america',
+  ),
+  loadAreas('ne_10m_land', 'ne_10m_minor_islands'),
+  loadAreas('ne_10m_urban_areas'),
+  load('ne_10m_rivers_lake_centerlines'),
+])
+
+const size = (area: Area) => turf.area(turf.polygon(area.polygon))
+
+const asArea = (polygons: Polygon[]): Shape => ({ type: 'area', polygons })
+
+/** Some features have no points at all. */
+const linesOf = ({ geometry }: Feature) =>
+  (
+    (geometry.type === 'LineString'
+      ? [geometry.coordinates]
+      : geometry.coordinates) as Position[][]
+  ).filter((line) => line.length > 0)
+
+/** The smallest area around the pin, or else the nearest within 60 km. */
+function areaAt(pin: Location, areas: Area[]): Polygon {
+  const margin = 1
+  const near = areas
+    .filter(
+      ({ bbox: [west = 0, south = 0, east = 0, north = 0] }) =>
+        pin.lon > west - margin &&
+        pin.lon < east + margin &&
+        pin.lat > south - margin &&
+        pin.lat < north + margin,
+    )
+    .map((area) => ({
+      area,
+      meters: nearestInShape(pin, asArea([area.polygon])).distanceMeters,
+    }))
+    .sort((a, b) => a.meters - b.meters || size(a.area) - size(b.area))
+  const [best] = near
+  if (!best || best.meters > 60_000) throw new Error('no outline near the pin')
+  return best.area.polygon
+}
+
+function named(areas: Area[], name: string): Polygon[] {
+  const found = areas.filter((a) => a.name === name).map((a) => a.polygon)
+  if (found.length === 0) throw new Error(`nothing is named "${name}"`)
+  return found
+}
+
+/** The parts of the polygons that lie inside the mask. */
+function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
+  return polygons.flatMap((polygon) => {
+    const common = turf.intersect(
+      turf.featureCollection([turf.polygon(polygon), turf.polygon(mask)]),
+    )
+    if (!common) return []
+    const { type, coordinates } = common.geometry
+    return (type === 'Polygon' ? [coordinates] : coordinates) as Polygon[]
+  })
+}
+
+const closed = (outline: Position[]): Polygon => [
+  [...outline, outline[0] as Position],
+]
+
+function applyRule(pin: Location, rule: Rule): Shape {
+  if ('radiusKm' in rule) {
+    return {
+      type: 'line',
+      lines: [[[pin.lon, pin.lat]]],
+      marginKm: rule.radiusKm,
+    }
+  }
+  if ('along' in rule) {
+    return { type: 'line', lines: [rule.along], marginKm: rule.km }
+  }
+  if ('sea' in rule) return asArea(named(seas, rule.sea))
+  if ('island' in rule) return asArea([areaAt(pin, land)])
+  if ('outline' in rule) {
+    const mask = closed(rule.outline)
+    return asArea(rule.coast ? clip([areaAt(pin, land)], mask) : [mask])
+  }
+  const polygons = named(regions, rule.region)
+  if (!rule.box) return asArea(polygons)
+  const box = turf.bboxPolygon(rule.box).geometry.coordinates as Polygon
+  return asArea(clip(polygons, box))
+}
+
+function river(pin: Location): Shape {
+  const numbers =
+    RIVER_NUMBERS[pin.id] ??
+    rivers
+      .filter((feature) => linesOf(feature).length > 0)
+      .map((feature) => ({
+        number: feature.number,
+        meters: nearestInShape(pin, {
+          type: 'line',
+          lines: linesOf(feature),
+          marginKm: 0,
+        }).distanceMeters,
+      }))
+      .sort((a, b) => a.meters - b.meters)
+      .slice(0, 1)
+      .map((r) => r.number)
+  const lines = rivers
+    .filter((r) => numbers.includes(r.number))
+    .flatMap(linesOf)
+  return { type: 'line', lines, marginKm: RIVER_MARGIN_KM }
+}
+
+const REGION_KINDS: Partial<Record<Location['category'], string>> = {
+  mountain: 'Range/mtn',
+  desert: 'Desert',
+  peninsula: 'Pen/cape',
+  delta: 'Delta',
+}
+
+function build(pin: Location): Shape {
+  const rule = RULES[pin.id]
+  if (rule) return applyRule(pin, rule)
+  if (pin.category === 'river') return river(pin)
+  if (pin.category === 'island') return applyRule(pin, { island: true })
+  if (pin.category === 'lake') {
+    const caspian = seas.filter((s) => s.name === 'Caspian Sea')
+    return asArea([areaAt(pin, [...lakes, ...caspian])])
+  }
+  if (pin.category === 'city') {
+    const disc = turf.circle([pin.lon, pin.lat], CITY_RADIUS_KM)
+    const mask = disc.geometry.coordinates as Polygon
+    const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(disc)
+    const near = urban.filter(
+      ({ bbox: [w = 0, s = 0, e = 0, n = 0] }) =>
+        w < east && e > west && s < north && n > south,
+    )
+    return asArea(
+      clip(
+        near.map((a) => a.polygon),
+        mask,
+      ),
+    )
+  }
+  const kind = REGION_KINDS[pin.category]
+  const region = regions
+    .filter((r) => r.kind === kind)
+    .filter((r) =>
+      turf.booleanPointInPolygon([pin.lon, pin.lat], turf.polygon(r.polygon)),
+    )
+    .sort((a, b) => size(a) - size(b))[0]
+  if (region) return asArea([region.polygon])
+  const radius = DEFAULT_RADIUS[pin.category]
+  if (!radius) throw new Error('needs a rule in shape-rules.ts')
+  return applyRule(pin, { radiusKm: radius(pin.widthKm) })
+}
+
+/** Drops detail too small to matter for the size of the shape. */
+function simplify(shape: Shape): Shape {
+  const rings = shape.type === 'area' ? shape.polygons.flat() : shape.lines
+  const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(
+    turf.multiPoint(rings.flat()),
+  )
+  const tolerance = Math.max(
+    0.0005,
+    0.0015 * Math.hypot(east - west, north - south),
+  )
+  const round = (line: Position[]): Position[] =>
+    line.map(([lon, lat]) => [Number(lon.toFixed(4)), Number(lat.toFixed(4))])
+  if (shape.type === 'line') {
+    const lines = shape.lines.map((line) =>
+      line.length < 3
+        ? round(line)
+        : round(
+            turf.simplify(turf.lineString(line), { tolerance }).geometry
+              .coordinates as Position[],
+          ),
+    )
+    return { ...shape, lines }
+  }
+  const biggest = Math.max(
+    ...shape.polygons.map((p) => turf.area(turf.polygon(p))),
+  )
+  const polygons = shape.polygons
+    .filter((p) => turf.area(turf.polygon(p)) > biggest / 2000)
+    .map((polygon) =>
+      (
+        turf.simplify(turf.polygon(polygon), { tolerance }).geometry
+          .coordinates as Polygon
+      )
+        // Islands in a lake and the like: only the large ones.
+        .filter(
+          (ring, i) =>
+            i === 0 || turf.area(turf.polygon([ring])) > biggest / 500,
+        )
+        .map(round),
+    )
+  return asArea(polygons)
+}
+
+const shapes: Record<string, Shape> = {}
+let failures = 0
+for (const place of locations) {
+  try {
+    const shape = simplify(build(place))
+    const { distanceMeters } = nearestInShape(place, shape)
+    if (distanceMeters > 5000) {
+      console.warn(
+        `${place.id}: the pin is ${Math.round(distanceMeters / 1000)} km outside its shape`,
+      )
+    }
+    shapes[place.id] = shape
+  } catch (error) {
+    failures++
+    console.error(`${place.id}: ${error}`)
+  }
+}
+const unused = Object.keys({ ...RULES, ...RIVER_NUMBERS }).filter(
+  (id) => !shapes[id],
+)
+if (unused.length > 0) console.error('Rules without a place:', unused)
+
+// One place per line keeps diffs readable.
+const lines = Object.entries(shapes).map(
+  ([id, shape]) => `${JSON.stringify(id)}:${JSON.stringify(shape)}`,
+)
+await writeFile(outputFile, `{\n${lines.join(',\n')}\n}\n`)
+console.log(`${lines.length} of ${locations.length} shapes written`)
+if (failures > 0) process.exitCode = 1

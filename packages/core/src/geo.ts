@@ -43,3 +43,17 @@ export function formatDistance(meters: number): string {
   })
   return `${km} km`
 }
+
+/** The point some metres away, towards another point or a compass bearing. */
+export function destination(
+  from: Coordinates,
+  towards: Coordinates | number,
+  meters: number,
+): Coordinates {
+  const bearing =
+    typeof towards === 'number'
+      ? towards
+      : (WGS84.Inverse(from.lat, from.lon, towards.lat, towards.lon).azi1 ?? 0)
+  const { lat2, lon2 } = WGS84.Direct(from.lat, from.lon, bearing, meters)
+  return { lat: lat2 ?? from.lat, lon: lon2 ?? from.lon }
+}
