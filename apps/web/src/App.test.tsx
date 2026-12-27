@@ -445,7 +445,6 @@ const entry: LeaderboardEntry = {
   rank: 1,
   name: 'Grace',
   score: 21_000,
-  difficulty: 'hard',
   finishedAt: '2026-12-28T10:00:00.000Z',
   isMe: false,
 }

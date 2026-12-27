@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react'
 import { fetchLeaderboard } from './api.ts'
 import { Choice } from './Choice.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
-import { CATEGORY_LABELS, DIFFICULTY_LABELS, MODE_LABELS } from './labels.ts'
+import { MODE_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -69,8 +69,9 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         entries && <Entries entries={entries} />
       )}
       <small>
-        The best game of each player, with {ROUND_SECONDS} seconds per round.
-        Weeks start on Monday, UTC.
+        The best game of each player. Only games with a mix of everything, mixed
+        difficulty and {ROUND_SECONDS} seconds per round count. Weeks start on
+        Monday, UTC.
       </small>
       {me?.name !== undefined ? (
         me.listed ? null : (
@@ -93,8 +94,6 @@ function Entries({ entries }: { entries: LeaderboardEntry[] }) {
         <tr>
           <th>Player</th>
           <th>Score</th>
-          <th>Category</th>
-          <th>Difficulty</th>
           <th>Date</th>
         </tr>
       </thead>
@@ -106,8 +105,6 @@ function Entries({ entries }: { entries: LeaderboardEntry[] }) {
               {e.isMe && ' (you)'}
             </td>
             <td>{e.score.toLocaleString('en')}</td>
-            <td>{e.category ? CATEGORY_LABELS[e.category] : 'Mix'}</td>
-            <td>{e.difficulty ? DIFFICULTY_LABELS[e.difficulty] : 'Mixed'}</td>
             <td>
               <time dateTime={e.finishedAt}>
                 {new Date(e.finishedAt).toLocaleDateString('en', {

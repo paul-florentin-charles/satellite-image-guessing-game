@@ -1,5 +1,16 @@
 import { type GameMode, SCORING_VERSIONS } from '@game/core'
-import { and, asc, desc, eq, gte, isNotNull, lte, or, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  isNotNull,
+  isNull,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm'
 import type { Database } from './database.ts'
 import { game, user } from './schema.ts'
 
@@ -13,8 +24,9 @@ interface Request {
 }
 
 /**
- * The best timed game of each player who agreed to be listed. Of equal
- * scores, the first one made ranks higher.
+ * The best game of each player who agreed to be listed, among those with a
+ * timer and all categories and difficulties mixed. Of equal scores, the first
+ * one made ranks higher.
  */
 export async function bestGames(
   db: Database,
@@ -28,8 +40,6 @@ export async function bestGames(
         'shown_name',
       ),
       score: game.score,
-      category: game.category,
-      difficulty: game.difficulty,
       finishedAt: game.finishedAt,
     })
     .from(game)
@@ -39,6 +49,9 @@ export async function bestGames(
         eq(user.listed, true),
         eq(game.mode, mode),
         eq(game.timed, true),
+        // The same for everyone: easy places would give the best scores.
+        isNull(game.category),
+        isNull(game.difficulty),
         eq(game.scoring, SCORING_VERSIONS.mixed),
         isNotNull(game.finishedAt),
         since && gte(game.finishedAt, since),
@@ -51,8 +64,6 @@ export async function bestGames(
       playerId: best.playerId,
       shownName: best.shownName,
       score: best.score,
-      category: best.category,
-      difficulty: best.difficulty,
       finishedAt: best.finishedAt,
       rank: sql<number>`row_number() over (order by ${best.score} desc, ${best.finishedAt})::int`.as(
         'rank',

@@ -129,8 +129,7 @@ export const LEADERBOARD_PERIODS = ['week', 'all'] as const
 export type LeaderboardPeriod = (typeof LEADERBOARD_PERIODS)[number]
 
 /** Everyone can see these. */
-export interface LeaderboardEntry
-  extends Pick<GameOptions, 'category' | 'difficulty'> {
+export interface LeaderboardEntry {
   /** From 1. */
   rank: number
   name: string

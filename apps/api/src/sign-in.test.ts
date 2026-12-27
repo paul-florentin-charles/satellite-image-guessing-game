@@ -198,9 +198,9 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   expect(await ada.leaderboard()).toEqual([])
 })
 
-test('ranks the best timed game of each player', async () => {
+test('ranks the best timed and mixed game of each player', async () => {
   const ada = await rival('Ada', 9000)
-  const second = await ada.play({ category: 'lake', difficulty: 'hard' })
+  const second = await ada.play()
   await db
     .update(gameTable)
     .set({ score: 12_000 })
@@ -210,10 +210,13 @@ test('ranks the best timed game of each player', async () => {
   await grace.change({ listed: true })
   await (await rival('Slow', 25_000, { timed: false })).change({ listed: true })
   await (await rival('Finder', 7000, { mode: 'find' })).change({ listed: true })
+  const lakes = await rival('Lakes', 25_000, { category: 'lake' })
+  await lakes.change({ listed: true })
+  const easy = await rival('Easy', 25_000, { difficulty: 'easy' })
+  await easy.change({ listed: true })
   const entries = await grace.leaderboard()
   expect(listing(entries)).toEqual(['1 Ada 12000', '2 Grace 10000'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
-  expect(entries[0]).toMatchObject({ category: 'lake', difficulty: 'hard' })
   expect(listing(await grace.leaderboard('mode=find&period=week'))).toEqual([
     '1 Finder 7000',
   ])

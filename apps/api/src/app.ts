@@ -433,8 +433,6 @@ export function createApp({
         rank: game.rank,
         name: game.shownName,
         score: game.score ?? 0,
-        ...(game.category && { category: game.category }),
-        ...(game.difficulty && { difficulty: game.difficulty }),
         finishedAt: game.finishedAt?.toISOString() ?? '',
         isMe: game.playerId === playerId,
       }))
