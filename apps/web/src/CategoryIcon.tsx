@@ -2,7 +2,7 @@ import type { Category } from '@game/core'
 
 /**
  * Line icons on a 24 x 24 grid. From Tabler Icons (icons/LICENSE-tabler),
- * except mountain, peninsula and delta, which are drawn to match.
+ * except river, mountain, peninsula and delta, which are drawn to match.
  */
 const PATHS: Record<Category | 'mix', string[]> = {
   mix: [
@@ -27,6 +27,7 @@ const PATHS: Record<Category | 'mix', string[]> = {
     'M3 17c3 -2 6 -2 9 0s6 2 9 0',
     'M3 12c3 -2 6 -2 9 0s6 2 9 0',
   ],
+  river: ['M8 3c0 4 6 5 6 9s-8 5 -8 9', 'M14 3c0 4 6 5 6 9s-8 5 -8 9'],
   mountain: [
     'M2 20l6 -11l4 7',
     'M9 20l6.5 -14l6.5 14z',

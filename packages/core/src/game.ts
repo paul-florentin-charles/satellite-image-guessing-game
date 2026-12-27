@@ -11,6 +11,7 @@ export const CATEGORIES = [
   'city',
   'monument',
   'lake',
+  'river',
   'mountain',
   'peak',
   'volcano',

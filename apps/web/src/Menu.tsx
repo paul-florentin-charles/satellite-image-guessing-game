@@ -15,6 +15,7 @@ const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
   monument: 'Famous monuments',
   lake: 'Lakes',
+  river: 'Rivers',
   mountain: 'Mountain ranges',
   peak: 'Mountain peaks',
   volcano: 'Volcanoes',

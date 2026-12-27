@@ -10,7 +10,8 @@ import { type Location, locations } from '../src/locations/index.ts'
 import type { Fame } from '../src/locations/location.ts'
 
 /**
- * For places whose article is not simply their name up to the first comma.
+ * For places whose article is not simply their name up to the first comma
+ * or "at".
  * Deltas and estuaries use their river, unless their own
  * article is well read: few are.
  */
@@ -123,7 +124,7 @@ async function get<T>(
 }
 
 const articleOf = ({ id, name }: Location) =>
-  ARTICLES[id] ?? name.replace(/,.*/, '')
+  ARTICLES[id] ?? name.replace(/(,| at ).*/, '')
 
 function median(values: number[]): number {
   const sorted = values.toSorted((a, b) => a - b)
@@ -212,7 +213,8 @@ for (let i = 0; i < todo.length; i += BATCH) {
     const at = page.coordinates?.[0]
     const km = at && distanceMeters(at, location) / 1000
     // An article chosen by hand is taken as right.
-    const chosen = location.id in ARTICLES
+    // Neither do rivers: their article gives the source or the mouth.
+    const chosen = location.id in ARTICLES || location.category === 'river'
     if (
       !chosen &&
       (km === undefined || km > Math.max(30, location.widthKm / 2))

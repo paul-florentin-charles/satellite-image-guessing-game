@@ -9,6 +9,7 @@ import { monuments } from './monuments.ts'
 import { mountains } from './mountains.ts'
 import { peaks } from './peaks.ts'
 import { peninsulas } from './peninsulas.ts'
+import { rivers } from './rivers.ts'
 import { volcanoes } from './volcanoes.ts'
 
 export type { Location } from './location.ts'
@@ -16,6 +17,7 @@ export type { Location } from './location.ts'
 export const locations: Location[] = [
   ...cities,
   ...lakes,
+  ...rivers,
   ...mountains,
   ...peaks,
   ...volcanoes,

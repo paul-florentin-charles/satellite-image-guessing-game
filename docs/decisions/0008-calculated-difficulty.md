@@ -11,4 +11,4 @@ Twice the readers, or twice the languages, counts as much as an image four times
 
 **Why:** hand-set levels were guesses. Wikipedia is free, open and covers every place, unlike search engine data. Counting languages balances the bias of English readers. Ranking within a category guarantees enough places for every choice in the menu.
 
-**Consequences:** levels are relative, so an easy forest can be harder than a hard city, and adding a place can move others across a limit. The formula does not know how recognisable the image itself is. Deltas use their river's fame, as few have a well-read article of their own.
+**Consequences:** levels are relative, so an easy forest can be harder than a hard city, and adding a place can move others across a limit. The formula does not know how recognisable the image itself is. Deltas use their river's fame, as few have a well-read article of their own. Stretches of a river also use the whole river's.

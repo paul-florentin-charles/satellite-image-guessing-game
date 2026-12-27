@@ -1564,6 +1564,186 @@
     "dailyReaders": 373,
     "languages": 99
   },
+  "river-amazon-river-at-santarem-brazil": {
+    "article": "Amazon River",
+    "dailyReaders": 1004,
+    "languages": 205
+  },
+  "river-amur-at-khabarovsk-russia": {
+    "article": "Amur",
+    "dailyReaders": 227,
+    "languages": 113
+  },
+  "river-brahmaputra-river-at-guwahati-india": {
+    "article": "Brahmaputra River",
+    "dailyReaders": 409,
+    "languages": 112
+  },
+  "river-colorado-river-at-horseshoe-bend-united-states": {
+    "article": "Colorado River",
+    "dailyReaders": 691,
+    "languages": 97
+  },
+  "river-columbia-river-at-bonneville-united-states": {
+    "article": "Columbia River",
+    "dailyReaders": 479,
+    "languages": 90
+  },
+  "river-congo-river-at-kinshasa-dr-congo": {
+    "article": "Congo River",
+    "dailyReaders": 804,
+    "languages": 164
+  },
+  "river-danube-at-the-iron-gates-serbia-and-romania": {
+    "article": "Danube",
+    "dailyReaders": 1818,
+    "languages": 179
+  },
+  "river-dnieper-at-kyiv-ukraine": {
+    "article": "Dnieper",
+    "dailyReaders": 397,
+    "languages": 120
+  },
+  "river-douro-at-pinhao-portugal": {
+    "article": "Douro",
+    "dailyReaders": 182,
+    "languages": 87
+  },
+  "river-elbe-at-bad-schandau-germany": {
+    "article": "Elbe",
+    "dailyReaders": 387,
+    "languages": 119
+  },
+  "river-euphrates-at-deir-ez-zor-syria": {
+    "article": "Euphrates",
+    "dailyReaders": 641,
+    "languages": 140
+  },
+  "river-ganges-at-varanasi-india": {
+    "article": "Ganges",
+    "dailyReaders": 1023,
+    "languages": 171
+  },
+  "river-indus-river-at-sukkur-pakistan": {
+    "article": "Indus River",
+    "dailyReaders": 569,
+    "languages": 155
+  },
+  "river-irrawaddy-river-at-bagan-myanmar": {
+    "article": "Irrawaddy River",
+    "dailyReaders": 138,
+    "languages": 86
+  },
+  "river-lena-river-at-yakutsk-russia": {
+    "article": "Lena River",
+    "dailyReaders": 176,
+    "languages": 111
+  },
+  "river-loire-at-blois-france": {
+    "article": "Loire",
+    "dailyReaders": 193,
+    "languages": 104
+  },
+  "river-mekong-at-phnom-penh-cambodia": {
+    "article": "Mekong",
+    "dailyReaders": 504,
+    "languages": 118
+  },
+  "river-mississippi-river-at-memphis-united-states": {
+    "article": "Mississippi River",
+    "dailyReaders": 1695,
+    "languages": 173
+  },
+  "river-murray-river-at-renmark-australia": {
+    "article": "Murray River",
+    "dailyReaders": 207,
+    "languages": 88
+  },
+  "river-niger-river-at-timbuktu-mali": {
+    "article": "Niger River",
+    "dailyReaders": 353,
+    "languages": 156
+  },
+  "river-nile-at-qena-egypt": {
+    "article": "Nile",
+    "dailyReaders": 1643,
+    "languages": 230
+  },
+  "river-ob-river-at-surgut-russia": {
+    "article": "Ob",
+    "dailyReaders": 109,
+    "languages": 112
+  },
+  "river-orinoco-at-ciudad-bolivar-venezuela": {
+    "article": "Orinoco",
+    "dailyReaders": 272,
+    "languages": 101
+  },
+  "river-parana-river-at-rosario-argentina": {
+    "article": "Paraná River",
+    "dailyReaders": 155,
+    "languages": 88
+  },
+  "river-rhine-at-the-loreley-germany": {
+    "article": "Rhine",
+    "dailyReaders": 1061,
+    "languages": 169
+  },
+  "river-rhone-at-avignon-france": {
+    "article": "Rhône",
+    "dailyReaders": 320,
+    "languages": 103
+  },
+  "river-rio-grande-at-albuquerque-united-states": {
+    "article": "Rio Grande",
+    "dailyReaders": 778,
+    "languages": 91
+  },
+  "river-seine-at-les-andelys-france": {
+    "article": "Seine",
+    "dailyReaders": 421,
+    "languages": 120
+  },
+  "river-st-lawrence-river-at-quebec-city-canada": {
+    "article": "St. Lawrence River",
+    "dailyReaders": 331,
+    "languages": 102
+  },
+  "river-tagus-at-toledo-spain": {
+    "article": "Tagus",
+    "dailyReaders": 218,
+    "languages": 100
+  },
+  "river-tigris-at-baghdad-iraq": {
+    "article": "Tigris",
+    "dailyReaders": 410,
+    "languages": 129
+  },
+  "river-volga-at-volgograd-russia": {
+    "article": "Volga",
+    "dailyReaders": 766,
+    "languages": 180
+  },
+  "river-yangtze-at-chongqing-china": {
+    "article": "Yangtze",
+    "dailyReaders": 819,
+    "languages": 161
+  },
+  "river-yellow-river-at-baotou-china": {
+    "article": "Yellow River",
+    "dailyReaders": 736,
+    "languages": 149
+  },
+  "river-yenisei-at-krasnoyarsk-russia": {
+    "article": "Yenisei",
+    "dailyReaders": 157,
+    "languages": 103
+  },
+  "river-zambezi-at-victoria-falls-zambia-and-zimbabwe": {
+    "article": "Zambezi",
+    "dailyReaders": 314,
+    "languages": 110
+  },
   "volcano-campi-flegrei-italy": {
     "article": "Phlegraean Fields",
     "dailyReaders": 141,
