@@ -1,0 +1,169 @@
+// @vitest-environment jsdom
+import type { Coordinates, RoundResult } from '@game/core'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { App } from './App.tsx'
+import * as api from './api.ts'
+
+vi.mock('./api.ts')
+
+// The real map needs WebGL. This one guesses the same point on every click.
+vi.mock('./GuessMap.tsx', () => ({
+  GuessMap: ({ onGuess }: { onGuess?: (guess: Coordinates) => void }) => (
+    <button
+      type="button"
+      disabled={!onGuess}
+      onClick={() => onGuess?.({ lat: 1, lon: 2 })}
+    >
+      map
+    </button>
+  ),
+}))
+
+const result = (round: number): RoundResult => ({
+  distanceMeters: 1234,
+  seconds: 7,
+  accuracyPoints: 900,
+  timeBonus: 100,
+  score: 1000,
+  answer: { lat: 0, lon: 0, name: `Place ${round + 1}`, category: 'city' },
+})
+
+beforeEach(() => {
+  vi.resetAllMocks()
+  let games = 0
+  vi.mocked(api.createGame).mockImplementation(async () => ({
+    gameId: `game-${++games}`,
+    imageUrls: ['/image-1', '/image-2'],
+  }))
+  vi.mocked(api.preloadImage).mockResolvedValue()
+  vi.mocked(api.startRound).mockResolvedValue()
+  vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
+    result(round),
+  )
+  // Not every jsdom version can open dialogs.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+})
+
+afterEach(cleanup)
+
+const user = userEvent.setup()
+const click = async (name: string) =>
+  user.click(await screen.findByRole('button', { name }))
+const button = (name: string) =>
+  screen.getByRole<HTMLButtonElement>('button', { name })
+const image = () => screen.getByRole<HTMLImageElement>('img')
+/** jsdom does not load images, so report it as loaded by hand. */
+const showImage = () => image().dispatchEvent(new Event('load'))
+
+async function openGame() {
+  render(<App />)
+  await click('Play')
+  await screen.findByText('Round 1 / 2')
+}
+
+async function playRound() {
+  showImage()
+  await click('map')
+  await waitFor(() => expect(button('Guess').disabled).toBe(false))
+  await click('Guess')
+}
+
+test('starts a game with the chosen category and difficulty', async () => {
+  render(<App />)
+  await user.click(screen.getByLabelText('Volcanoes'))
+  await user.click(screen.getByLabelText('Hard'))
+  await click('Play')
+  expect(api.createGame).toHaveBeenCalledWith({
+    category: 'volcano',
+    difficulty: 'hard',
+  })
+})
+
+test('stays on the menu until the first image is ready', async () => {
+  let ready = () => {}
+  vi.mocked(api.preloadImage).mockReturnValueOnce(
+    new Promise((resolve) => {
+      ready = resolve
+    }),
+  )
+  render(<App />)
+  await click('Play')
+  expect(button('Loading…').disabled).toBe(true)
+  expect(screen.queryByRole('img')).toBeNull()
+  ready()
+  await screen.findByText('Round 1 / 2')
+})
+
+test('explains when the server cannot be reached', async () => {
+  vi.mocked(api.createGame).mockRejectedValue(new Error('offline'))
+  render(<App />)
+  await click('Play')
+  expect((await screen.findByRole('alert')).textContent).toMatch(/server/)
+  expect(button('Play').disabled).toBe(false)
+})
+
+test('starts the clock only once the image is visible', async () => {
+  await openGame()
+  await click('map')
+  expect(api.startRound).not.toHaveBeenCalled()
+  expect(button('Guess').disabled).toBe(true)
+  showImage()
+  await waitFor(() => expect(button('Guess').disabled).toBe(false))
+  expect(api.startRound).toHaveBeenCalledWith('game-1', 0)
+})
+
+test('preloads the next image during the current round', async () => {
+  await openGame()
+  await waitFor(() =>
+    expect(api.preloadImage).toHaveBeenLastCalledWith('/image-2'),
+  )
+})
+
+test('plays a whole game, adding up the score', async () => {
+  await openGame()
+  await playRound()
+  await screen.findByText('Place 1')
+  screen.getByText('1,000 points')
+  expect(api.sendGuess).toHaveBeenCalledWith('game-1', 0, { lat: 1, lon: 2 })
+  expect(button('map').disabled).toBe(true)
+
+  await click('Next round')
+  await screen.findByText('Round 2 / 2')
+  expect(image().getAttribute('src')).toBe('/image-2')
+  expect(screen.queryByText('Place 1')).toBeNull()
+  expect(button('Guess').disabled).toBe(true)
+
+  await playRound()
+  await click('See results')
+  await screen.findByText('2,000 / 10,000 points')
+  screen.getByText('Place 1')
+  screen.getByText('Place 2')
+
+  await click('Play again')
+  await screen.findByText('Round 1 / 2')
+  screen.getByText('0 points')
+})
+
+test('a failed guess can be sent again', async () => {
+  vi.mocked(api.sendGuess).mockRejectedValueOnce(new Error('offline'))
+  await openGame()
+  await playRound()
+  await screen.findByText(/went wrong/)
+  await click('Guess')
+  await screen.findByText('Place 1')
+})
+
+test('asks before leaving a game', async () => {
+  await openGame()
+  const dialog = document.querySelector('dialog')
+  expect(dialog?.open).toBe(false)
+  await click('Menu')
+  expect(dialog?.open).toBe(true)
+  screen.getByText('Round 1 / 2')
+  await click('Leave game')
+  await screen.findByRole('button', { name: 'Play' })
+})
