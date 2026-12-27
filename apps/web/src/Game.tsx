@@ -18,11 +18,12 @@ const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
 
 interface Props {
   game: GameStart
+  satelliteAllowed: boolean
   onPlayAgain: () => Promise<void>
   onExit: () => void
 }
 
-export function Game({ game, onPlayAgain, onExit }: Props) {
+export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const { gameId, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
@@ -147,6 +148,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
       <section className="guess">
         <GuessMap
           round={round}
+          satelliteAllowed={satelliteAllowed}
           thumbnailShown={small}
           guess={guess}
           answer={result?.answer}

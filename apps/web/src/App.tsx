@@ -6,6 +6,8 @@ import { Menu } from './Menu.tsx'
 
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
+  /** Only changes the guess map, so the server does not need to know. */
+  const [satelliteAllowed, setSatelliteAllowed] = useState(true)
   const [game, setGame] = useState<GameStart>()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string>()
@@ -31,6 +33,7 @@ export function App() {
       <Game
         key={game.gameId}
         game={game}
+        satelliteAllowed={satelliteAllowed}
         onPlayAgain={play}
         onExit={() => setGame(undefined)}
       />
@@ -40,6 +43,8 @@ export function App() {
     <Menu
       options={options}
       onChange={setOptions}
+      satelliteAllowed={satelliteAllowed}
+      onSatelliteChange={setSatelliteAllowed}
       onPlay={play}
       loading={loading}
       error={error}

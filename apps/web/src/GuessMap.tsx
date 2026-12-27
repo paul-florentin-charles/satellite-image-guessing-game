@@ -39,6 +39,7 @@ const thumbnailWidth = () => Math.min(260, window.innerWidth * 0.35)
 
 interface Props {
   round: number
+  satelliteAllowed: boolean
   /** The puzzle image covers the map's top left corner. */
   thumbnailShown: boolean
   guess: Coordinates | undefined
@@ -48,6 +49,7 @@ interface Props {
 
 export function GuessMap({
   round,
+  satelliteAllowed,
   thumbnailShown,
   guess,
   answer,
@@ -182,13 +184,15 @@ export function GuessMap({
   return (
     <div className="map">
       <div className="map-canvas" ref={container} />
-      <button
-        type="button"
-        className="map-switch"
-        onClick={() => setSatellite(!satellite)}
-      >
-        {satellite ? 'Map view' : 'Satellite view'}
-      </button>
+      {satelliteAllowed && (
+        <button
+          type="button"
+          className="map-switch"
+          onClick={() => setSatellite(!satellite)}
+        >
+          {satellite ? 'Map view' : 'Satellite view'}
+        </button>
+      )}
     </div>
   )
 }

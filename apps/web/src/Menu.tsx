@@ -34,12 +34,22 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
+  satelliteAllowed: boolean
+  onSatelliteChange: (allowed: boolean) => void
   onPlay: () => void
   loading: boolean
   error: string | undefined
 }
 
-export function Menu({ options, onChange, onPlay, loading, error }: Props) {
+export function Menu({
+  options,
+  onChange,
+  satelliteAllowed,
+  onSatelliteChange,
+  onPlay,
+  loading,
+  error,
+}: Props) {
   return (
     <main className="menu">
       <h1>Where on Earth is it?</h1>
@@ -84,6 +94,15 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
         ]}
         selected={options.timed ?? true}
         onSelect={(timed) => onChange({ ...options, timed })}
+      />
+      <Choice
+        title="Guess map"
+        choices={[
+          [true, 'Map and satellite view'],
+          [false, 'Map only'],
+        ]}
+        selected={satelliteAllowed}
+        onSelect={onSatelliteChange}
       />
       <button
         type="button"

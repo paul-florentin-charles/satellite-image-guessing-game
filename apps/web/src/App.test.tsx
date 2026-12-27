@@ -17,9 +17,16 @@ vi.mock('./api.ts')
 
 // The real map needs WebGL. This one guesses the same point on every click.
 vi.mock('./GuessMap.tsx', () => ({
-  GuessMap: ({ onGuess }: { onGuess?: (guess: Coordinates) => void }) => (
+  GuessMap: ({
+    onGuess,
+    satelliteAllowed,
+  }: {
+    onGuess?: (guess: Coordinates) => void
+    satelliteAllowed: boolean
+  }) => (
     <button
       type="button"
+      data-satellite={satelliteAllowed}
       disabled={!onGuess}
       onClick={() => onGuess?.({ lat: 1, lon: 2 })}
     >
@@ -190,6 +197,17 @@ test('without a timer there is no clock or speed bonus', async () => {
   await playRound()
   await screen.findByText('Place 1')
   expect(screen.queryByText(/speed/)).toBeNull()
+})
+
+test.each([
+  ['Map and satellite view', 'true'],
+  ['Map only', 'false'],
+])('the guess map can be set to "%s"', async (label, allowed) => {
+  render(<App />)
+  await user.click(screen.getByLabelText(label))
+  await click('Play')
+  await screen.findByText('Round 1 / 2')
+  expect(button('map').dataset.satellite).toBe(allowed)
 })
 
 test.each([
