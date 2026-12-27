@@ -7,7 +7,7 @@ import {
 } from '@game/core'
 import { expect, test } from 'vitest'
 import { createApp } from './app.ts'
-import type { Location } from './locations/index.ts'
+import { type Location, locations } from './locations/index.ts'
 import { pickLocations } from './pick-locations.ts'
 
 const place = (id: string): Location => ({
@@ -167,6 +167,26 @@ test('rejects unknown games and options', async () => {
     payload: { category: 'planet' },
   })
   expect(invalid.statusCode).toBe(400)
+})
+
+test('places already seen come back only after all the others', () => {
+  const options = { category: 'city', difficulty: 'easy' } as const
+  const total = locations.filter(
+    (l) => l.category === 'city' && l.difficulty === 'easy',
+  ).length
+  const seen: string[] = []
+  while (seen.length + ROUNDS_PER_GAME <= total) {
+    seen.push(...pickLocations({ ...options, seen }).map((l) => l.id))
+  }
+  expect(new Set(seen).size).toBe(seen.length)
+
+  // Not enough new ones left: the rest were seen longest ago.
+  const next = pickLocations({ ...options, seen }).map((l) => l.id)
+  expect(new Set(next).size).toBe(ROUNDS_PER_GAME)
+  const fresh = next.filter((id) => !seen.includes(id))
+  expect(fresh.length).toBe(total - seen.length)
+  const latest = seen.slice(Math.ceil(seen.length / 2))
+  expect(next.filter((id) => latest.includes(id))).toEqual([])
 })
 
 const options: GameOptions[] = [undefined, ...CATEGORIES].flatMap((category) =>

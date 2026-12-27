@@ -55,6 +55,7 @@ const result = (round: number): RoundResult => ({
   timeBonus: 100,
   score: 1000,
   answer: {
+    id: `place-${round + 1}`,
     lat: 0,
     lon: 0,
     name: `Place ${round + 1}, Country`,

@@ -4,11 +4,11 @@ import {
   CATEGORIES,
   DIFFICULTIES,
   distanceMeters,
-  type GameOptions,
   type GameStart,
   type GuessRequest,
   ROUND_SECONDS,
   type RoundResult,
+  type StartRequest,
   scoreGuess,
 } from '@game/core'
 import Fastify from 'fastify'
@@ -32,7 +32,7 @@ interface Game {
 }
 
 interface AppOptions {
-  pickLocations?: (options: GameOptions) => Location[]
+  pickLocations?: (request: StartRequest) => Location[]
   readImage?: (locationId: string) => Promise<Buffer>
   now?: () => number
 }
@@ -49,6 +49,11 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
+      seen: {
+        type: 'array',
+        maxItems: 5000,
+        items: { type: 'string', maxLength: 200 },
+      },
     },
   },
 }
@@ -88,7 +93,7 @@ export function createApp({
     return game && now() - game.createdAt < GAME_TTL_MS ? game : undefined
   }
 
-  app.post<{ Body: GameOptions }>(
+  app.post<{ Body: StartRequest }>(
     '/api/games',
     { schema: startSchema },
     async (request, reply): Promise<GameStart> => {
@@ -180,7 +185,7 @@ export function createApp({
       game.current += 1
       game.roundStartedAt = undefined
 
-      const { lat, lon, name, category, article } = location
+      const { id, lat, lon, name, category, article } = location
       const meters = guess ? distanceMeters(guess, { lat, lon }) : null
       const score =
         meters === null
@@ -190,7 +195,7 @@ export function createApp({
         ...score,
         distanceMeters: meters,
         seconds,
-        answer: { lat, lon, name, category, article },
+        answer: { id, lat, lon, name, category, article },
       }
       return result
     },

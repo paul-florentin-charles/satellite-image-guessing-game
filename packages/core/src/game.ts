@@ -37,6 +37,11 @@ export interface GameOptions {
   timed?: boolean
 }
 
+export interface StartRequest extends GameOptions {
+  /** Ids of places the player already knows, the latest last. */
+  seen?: string[]
+}
+
 /** Sent before the guesses: must never contain anything identifying a place. */
 export interface GameStart {
   gameId: string
@@ -56,6 +61,7 @@ export interface RoundResult extends RoundScore {
   distanceMeters: number | null
   seconds: number
   answer: Coordinates & {
+    id: string
     name: string
     category: Category
     /** Title of its English Wikipedia article. */

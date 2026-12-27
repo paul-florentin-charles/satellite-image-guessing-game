@@ -7,7 +7,7 @@ import {
 import fameData from './fame.json' with { type: 'json' }
 
 export interface Location extends Coordinates {
-  /** Unique; also the image file name, so never send it to the client. */
+  /** Unique; also the image file name, so never send it before the guess. */
   id: string
   name: string
   /** Title of its English Wikipedia article. */

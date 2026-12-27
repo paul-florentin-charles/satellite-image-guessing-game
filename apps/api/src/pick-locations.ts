@@ -1,20 +1,46 @@
 import { randomInt } from 'node:crypto'
-import { type GameOptions, ROUNDS_PER_GAME } from '@game/core'
+import { ROUNDS_PER_GAME, type StartRequest } from '@game/core'
 import { type Location, locations } from './locations/index.ts'
 
-/** Different random places for one game. */
+function pickRandom(pool: Location[], count: number): Location[] {
+  const rest = [...pool]
+  const picked: Location[] = []
+  while (picked.length < count && rest.length > 0) {
+    picked.push(...rest.splice(randomInt(rest.length), 1))
+  }
+  return picked
+}
+
+/**
+ * Different random places for one game. New places come first; once the
+ * player has seen them all, the ones seen longest ago come back.
+ */
 export function pickLocations({
   category,
   difficulty,
-}: GameOptions): Location[] {
-  const pool = locations.filter(
+  seen = [],
+}: StartRequest): Location[] {
+  const matching = locations.filter(
     (l) =>
       (!category || l.category === category) &&
       (!difficulty || l.difficulty === difficulty),
   )
-  const picked: Location[] = []
-  while (picked.length < ROUNDS_PER_GAME && pool.length > 0) {
-    picked.push(...pool.splice(randomInt(pool.length), 1))
-  }
-  return picked
+  const seenAt = new Map(seen.map((id, index) => [id, index]))
+  const picked = pickRandom(
+    matching.filter((l) => !seenAt.has(l.id)),
+    ROUNDS_PER_GAME,
+  )
+  const missing = ROUNDS_PER_GAME - picked.length
+  if (missing === 0) return picked
+
+  const oldestFirst = matching
+    .filter((l) => seenAt.has(l.id))
+    .sort((a, b) => (seenAt.get(a.id) ?? 0) - (seenAt.get(b.id) ?? 0))
+  // Half of them rather than just enough, so that games do not come back in
+  // the same order.
+  const half = Math.ceil(oldestFirst.length / 2)
+  return [
+    ...picked,
+    ...pickRandom(oldestFirst.slice(0, Math.max(half, missing)), missing),
+  ]
 }
