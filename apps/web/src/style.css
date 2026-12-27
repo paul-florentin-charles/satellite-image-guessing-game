@@ -150,6 +150,10 @@ button:disabled {
 
 .map-switch {
   position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
   top: 12px;
   right: 12px;
 }

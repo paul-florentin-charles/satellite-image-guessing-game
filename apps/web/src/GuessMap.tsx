@@ -59,6 +59,9 @@ export function GuessMap({
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
   const [satellite, setSatellite] = useState(false)
+  /** Borders and labels on top of the satellite view. */
+  const [labels, setLabels] = useState(true)
+  const labelLayers = useRef<string[]>([])
 
   useEffect(() => {
     if (!container.current) return
@@ -81,7 +84,11 @@ export function GuessMap({
         maxzoom: IMAGERY.maxZoom,
         attribution: imageryCreditHtml,
       })
-      // Below borders and labels, which stay visible on top of the imagery.
+      // The style ends with its borders, then its labels.
+      const layers = instance.getStyle().layers
+      const firstLabel = layers.findIndex((l) => l.id.startsWith('boundary'))
+      labelLayers.current = layers.slice(firstLabel).map((l) => l.id)
+      // Below borders and labels, so that they can be shown on the imagery.
       instance.addLayer(
         {
           id: 'satellite',
@@ -89,7 +96,7 @@ export function GuessMap({
           source: 'satellite',
           layout: { visibility: 'none' },
         },
-        instance.getStyle().layers.find((l) => l.id.startsWith('boundary'))?.id,
+        layers[firstLabel]?.id,
       )
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
       instance.addLayer({
@@ -187,17 +194,28 @@ export function GuessMap({
     map.setPaintProperty('path', 'line-color', satellite ? '#fff' : '#111827')
   }, [map, styleReady, satellite])
 
+  useEffect(() => {
+    if (!map || !styleReady) return
+    const visibility = labels || !satellite ? 'visible' : 'none'
+    for (const id of labelLayers.current) {
+      map.setLayoutProperty(id, 'visibility', visibility)
+    }
+  }, [map, styleReady, satellite, labels])
+
   return (
     <div className="map">
       <div className="map-canvas" ref={container} />
       {satelliteAllowed && (
-        <button
-          type="button"
-          className="map-switch"
-          onClick={() => setSatellite(!satellite)}
-        >
-          {satellite ? 'Map view' : 'Satellite view'}
-        </button>
+        <div className="map-switch">
+          {satellite && (
+            <button type="button" onClick={() => setLabels(!labels)}>
+              {labels ? 'Hide labels and borders' : 'Show labels and borders'}
+            </button>
+          )}
+          <button type="button" onClick={() => setSatellite(!satellite)}>
+            {satellite ? 'Map view' : 'Satellite view'}
+          </button>
+        </div>
       )}
     </div>
   )
