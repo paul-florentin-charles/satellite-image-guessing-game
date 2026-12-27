@@ -26,6 +26,8 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
   const [finished, setFinished] = useState(false)
+  /** Shows the image as a thumbnail over a full-width map. */
+  const [small, setSmall] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
   const quitDialog = useRef<HTMLDialogElement>(null)
@@ -87,6 +89,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
       if (url) await preloadImage(url)
       setStartedAt(undefined)
       setTimeUp(false)
+      setSmall(false)
       setGuess(undefined)
       setRound(round + 1)
     })
@@ -103,7 +106,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
   }
 
   return (
-    <main className="game">
+    <main className={small ? 'game small' : 'game'}>
       <header>
         <button type="button" onClick={() => quitDialog.current?.showModal()}>
           Menu
@@ -117,14 +120,22 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
         <strong className="total">{total.toLocaleString('en')} points</strong>
       </header>
       <section className="puzzle">
-        <img
-          key={round}
-          src={imageUrls[round]}
-          alt="Satellite view of a mystery place"
-          onLoad={begin}
-          onError={() => setError('The image could not be loaded.')}
-        />
-        <span className="target" />
+        <button
+          type="button"
+          className="puzzle-toggle"
+          aria-label={small ? 'Enlarge image' : 'Shrink image'}
+          onClick={() => setSmall(!small)}
+        >
+          <img
+            key={round}
+            src={imageUrls[round]}
+            alt="Satellite view of a mystery place"
+            onLoad={begin}
+            onError={() => setError('The image could not be loaded.')}
+          />
+          <span className="target" />
+          <span className="hint">{small ? 'Enlarge' : 'Shrink'}</span>
+        </button>
         <small>
           <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT
           Services GmbH (contains modified Copernicus Sentinel data 2016 &amp;
@@ -135,6 +146,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
       <section className="guess">
         <GuessMap
           round={round}
+          thumbnailShown={small}
           guess={guess}
           answer={result?.answer}
           onGuess={result || timeUp ? undefined : setGuess}

@@ -39,14 +39,25 @@ function createPin(kind: 'guess' | 'answer', label: string) {
   return pin
 }
 
+/** Matches the thumbnail's width in style.css. */
+const thumbnailWidth = () => Math.min(260, window.innerWidth * 0.35)
+
 interface Props {
   round: number
+  /** The puzzle image covers the map's top left corner. */
+  thumbnailShown: boolean
   guess: Coordinates | undefined
   answer: Coordinates | undefined
   onGuess: ((guess: Coordinates) => void) | undefined
 }
 
-export function GuessMap({ round, guess, answer, onGuess }: Props) {
+export function GuessMap({
+  round,
+  thumbnailShown,
+  guess,
+  answer,
+  onGuess,
+}: Props) {
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
@@ -144,13 +155,24 @@ export function GuessMap({ round, guess, answer, onGuess }: Props) {
     })
       .setLngLat([end.lon, end.lat])
       .addTo(map)
-    const bounds = new LngLatBounds()
-    for (const { lat, lon } of path) bounds.extend([lon, lat])
-    map.fitBounds(bounds, { padding: 90, maxZoom: guess ? 12 : 4 })
     return () => {
       marker.remove()
     }
   }, [map, guess, answer])
+
+  useEffect(() => {
+    if (!map || !answer) return
+    const bounds = new LngLatBounds()
+    const path = guess ? shortestPath(guess, answer) : [answer]
+    for (const { lat, lon } of path) bounds.extend([lon, lat])
+    const left = thumbnailShown ? thumbnailWidth() + 60 : 90
+    // The map may just have changed width.
+    map.resize()
+    map.fitBounds(bounds, {
+      padding: { top: 90, right: 90, bottom: 90, left },
+      maxZoom: guess ? 12 : 4,
+    })
+  }, [map, guess, answer, thumbnailShown])
 
   useEffect(() => {
     if (!map || !styleReady) return

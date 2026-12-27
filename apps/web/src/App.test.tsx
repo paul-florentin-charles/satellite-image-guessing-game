@@ -196,6 +196,19 @@ test.each([
   screen.getByText('Place 1')
 })
 
+test('the image shrinks and enlarges on click, and each round starts large', async () => {
+  await openGame()
+  const original = image()
+  await click('Shrink image')
+  await click('Enlarge image')
+  await click('Shrink image')
+  // The same element: loading it again would restart the round.
+  expect(image()).toBe(original)
+  await playRound()
+  await click('Next round')
+  await screen.findByRole('button', { name: 'Shrink image' })
+})
+
 test('asks before leaving a game', async () => {
   await openGame()
   const dialog = document.querySelector('dialog')
