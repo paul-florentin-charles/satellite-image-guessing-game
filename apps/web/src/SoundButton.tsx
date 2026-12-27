@@ -20,7 +20,7 @@ export function SoundButton() {
   return (
     <button
       type="button"
-      className="sound"
+      className="icon-button"
       aria-label={label}
       title={label}
       onClick={() => {

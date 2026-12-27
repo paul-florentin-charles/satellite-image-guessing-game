@@ -18,6 +18,16 @@ vi.mock('./api.ts')
 // jsdom cannot play sound.
 vi.mock('./sounds.ts')
 
+// jsdom does not know the system's theme. This one is dark.
+vi.hoisted(() => {
+  window.matchMedia = () =>
+    ({
+      matches: true,
+      addEventListener() {},
+      removeEventListener() {},
+    }) as unknown as MediaQueryList
+})
+
 // The real map needs WebGL. This one guesses the same point on every click.
 vi.mock('./GuessMap.tsx', () => ({
   GuessMap: ({
@@ -294,6 +304,16 @@ test('sounds can be muted from the menu and the game', async () => {
   await click('Play')
   await screen.findByText('Round 1 / 2')
   button('Mute sounds')
+})
+
+test('the theme follows the system until the player chooses one', async () => {
+  localStorage.clear()
+  render(<App />)
+  await click('Switch to light theme')
+  expect(document.documentElement.dataset.theme).toBe('light')
+  expect(localStorage.getItem('theme')).toBe('light')
+  await click('Switch to dark theme')
+  expect(document.documentElement.dataset.theme).toBe('dark')
 })
 
 test('the image shrinks and enlarges on click, and each round starts large', async () => {

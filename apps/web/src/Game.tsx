@@ -11,10 +11,10 @@ import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { PlaceName } from './PlaceName.tsx'
-import { SoundButton } from './SoundButton.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
+import { Toggles } from './Toggles.tsx'
 
 /** The clock ticks during the last seconds of a round. */
 const TICKING_SECONDS = 5
@@ -151,7 +151,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
         <strong className="total">{total.toLocaleString('en')} points</strong>
-        <SoundButton />
+        <Toggles />
       </header>
       <section className="puzzle">
         <button
