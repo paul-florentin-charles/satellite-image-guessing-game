@@ -449,6 +449,13 @@ dialog form,
   stroke-linejoin: round;
 }
 
+/* Struck through: a gap on both sides keeps the bar readable on the icon. */
+.icon-slash {
+  paint-order: stroke;
+  filter: drop-shadow(1.5px -1.5px 0 var(--surface))
+    drop-shadow(-1.5px 1.5px 0 var(--surface));
+}
+
 .menu th,
 .menu td {
   padding: 6px 12px;

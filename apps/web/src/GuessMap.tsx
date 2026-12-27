@@ -217,6 +217,7 @@ export function GuessMap({
   }, [map, styleReady, satellite, labels])
 
   const otherView = satellite ? 'map' : 'satellite'
+  const overlayLabel = `${labels ? 'Hide' : 'Show'} place names and borders`
 
   return (
     <div className="map">
@@ -226,10 +227,15 @@ export function GuessMap({
           {satellite && (
             <button
               type="button"
-              title="Place names and borders"
+              className="icon-button"
+              aria-label={overlayLabel}
+              title={overlayLabel}
               onClick={() => setLabels(!labels)}
             >
-              {labels ? 'Hide overlay' : 'Show overlay'}
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16h-16z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16" />
+                {!labels && <path d="M2 2l20 20" className="icon-slash" />}
+              </svg>
             </button>
           )}
           <button
