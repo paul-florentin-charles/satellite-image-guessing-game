@@ -84,19 +84,11 @@ export function GuessMap({
         instance.getStyle().layers.find((l) => l.id.startsWith('boundary'))?.id,
       )
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
-      // The white edge keeps the line readable on dark imagery.
-      instance.addLayer({
-        id: 'path-edge',
-        type: 'line',
-        source: 'path',
-        paint: { 'line-color': '#fff', 'line-width': 6 },
-      })
       instance.addLayer({
         id: 'path',
         type: 'line',
         source: 'path',
         paint: {
-          'line-color': '#111827',
           'line-width': 3,
           'line-dasharray': [2, 1.5],
         },
@@ -183,6 +175,8 @@ export function GuessMap({
       'visibility',
       satellite ? 'visible' : 'none',
     )
+    // Dark dashes would disappear on the imagery, white ones on the map.
+    map.setPaintProperty('path', 'line-color', satellite ? '#fff' : '#111827')
   }, [map, styleReady, satellite])
 
   return (
