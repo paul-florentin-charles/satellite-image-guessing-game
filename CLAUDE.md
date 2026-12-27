@@ -1,0 +1,34 @@
+# Satellite guessing game
+
+The player sees a satellite image with a pin at its centre and guesses where on Earth it is. A game has five rounds, scored on accuracy and time.
+
+## Commands
+
+- `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
+- `npm run dev`: API on port 3001, web on port 5173.
+- `npm run typecheck`, `npm run lint`, `npm test`. A Stop hook runs all three.
+- `npm run format`: fix formatting and safe lint issues.
+
+## Layout
+
+- `packages/core`: pure game logic and the types shared by API and web. No I/O, no Node or browser APIs.
+- `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category.
+- `apps/web`: Vite, React and MapLibre.
+- `docs/decisions`: why things are the way they are. Read the relevant note before changing an architectural choice, and add one when making a new choice.
+
+## Adding places
+
+- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, under its difficulty. Then run `npm run images` and look at the new image in `apps/api/images`: right place, not cloudy, at least 8 km wide.
+- Image files are named after the place, so after a rename delete the old image.
+- New category: add it to `Category` in `packages/core/src/game.ts`, then add its file to `locations/index.ts`. For a menu button, also add it to `MENU_CATEGORIES` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`; that needs at least 5 places per difficulty.
+
+## Hard rules
+
+- Never send the client anything that identifies the place before the guess: no coordinates, name, category, location id or map tile URL, including in errors and headers. The player may choose a category, but the server never confirms one. `apps/api/src/app.test.ts` checks this.
+- `apps/web` must never import from `apps/api`: the locations would end up in the browser bundle.
+- Puzzle imagery is the EOX 2016 layer only, with its attribution visible. Newer EOX layers are non-commercial.
+
+## Conventions
+
+- Node 24 runs the TypeScript directly, so there is no API build. Use `.ts`/`.tsx` in relative imports, and no enums, namespaces or parameter properties.
+- Tests sit next to the code as `*.test.ts`.

@@ -1,0 +1,14 @@
+# 6. Five-round games, scored on accuracy and time
+
+2026-12-27, accepted
+
+**Decision:** a game is `ROUNDS_PER_GAME` (5) different places, optionally limited to a category and a difficulty. A round gives up to 5,000 points:
+
+- accuracy: `4000 × e^(-distance / 2000 km)`
+- time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 90 seconds, multiplied by the same accuracy factor
+
+Distances use the WGS84 ellipsoid (`geographiclib-geodesic`). Difficulty decides which places can come up; it does not change the scoring.
+
+**Why:** scaling the time bonus by accuracy stops fast random guesses from paying off. A spherical Earth can be off by about 0.5%, too much for a distance shown to the metre.
+
+**Consequence:** the server times each round from when the browser reports the image is visible, so loading does not count. The next image is preloaded, so a determined cheater could study it before the clock starts. Fix that before scores become competitive.
