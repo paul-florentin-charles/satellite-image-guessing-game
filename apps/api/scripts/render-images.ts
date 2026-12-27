@@ -8,7 +8,10 @@ import { type Location, locations } from '../src/locations/index.ts'
 // The 2016 mosaic (CC BY 4.0). Newer layers are non-commercial: see
 // docs/decisions/0003-imagery-eox-2016.md before changing this.
 const LAYER = 's2cloudless_3857'
-const SIZE_PX = 1024
+/** The imagery's own detail: more pixels than this would add nothing. */
+const METERS_PER_PX = 10
+const MIN_SIZE_PX = 1024
+const MAX_SIZE_PX = 2048
 const EARTH_RADIUS_M = 6378137
 
 function imageUrl({ lat, lon, widthKm }: Location): string {
@@ -17,6 +20,10 @@ function imageUrl({ lat, lon, widthKm }: Location): string {
   const y = EARTH_RADIUS_M * Math.log(Math.tan(Math.PI / 4 + phi / 2))
   // Web Mercator stretches distances by 1 / cos(latitude).
   const half = (widthKm * 1000) / Math.cos(phi) / 2
+  const size = Math.min(
+    MAX_SIZE_PX,
+    Math.max(MIN_SIZE_PX, Math.round((widthKm * 1000) / METERS_PER_PX)),
+  )
   const params = new URLSearchParams({
     service: 'wms',
     request: 'getmap',
@@ -26,8 +33,8 @@ function imageUrl({ lat, lon, widthKm }: Location): string {
     format: 'image/jpeg',
     srs: 'EPSG:3857',
     bbox: [x - half, y - half, x + half, y + half].join(','),
-    width: String(SIZE_PX),
-    height: String(SIZE_PX),
+    width: String(size),
+    height: String(size),
   })
   return `https://tiles.maps.eox.at/wms?${params}`
 }
@@ -37,7 +44,7 @@ await mkdir(imagesDir, { recursive: true })
 
 async function render(location: Location) {
   const response = await fetch(imageUrl(location), {
-    signal: AbortSignal.timeout(30_000),
+    signal: AbortSignal.timeout(60_000),
   })
   if (
     !response.ok ||
