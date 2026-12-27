@@ -70,9 +70,9 @@ function nearestOnLines(point: Coordinates, lines: Position[][]): Coordinates {
 }
 
 /** Counts the edges due east of the point: an odd number means inside. */
-function isInside({ lat, lon }: Coordinates, polygons: Position[][][]) {
+function isInside({ lat, lon }: Coordinates, polygon: Position[][]) {
   let inside = false
-  for (const ring of polygons.flat()) {
+  for (const ring of polygon) {
     for (const [i, [x, y]] of ring.entries()) {
       const [previousX, previousY] = ring.at(i - 1) as Position
       const crosses = y > lat !== previousY > lat
@@ -96,7 +96,7 @@ export function nearestInShape(
   shape: Shape,
 ): { nearest: Coordinates; distanceMeters: number } {
   if (shape.type === 'area') {
-    if (isInside(point, shape.polygons)) {
+    if (shape.polygons.some((polygon) => isInside(point, polygon))) {
       return { nearest: point, distanceMeters: 0 }
     }
     const nearest = nearestOnLines(point, shape.polygons.flat())

@@ -7,12 +7,19 @@ export type Rule =
       region: string
       box?: [west: number, south: number, east: number, north: number]
     }
-  /** A Natural Earth sea, bay or estuary. */
-  | { sea: string }
+  /** A Natural Earth sea, bay or estuary, or the part inside a box. */
+  | {
+      sea: string
+      box?: [west: number, south: number, east: number, north: number]
+    }
+  /** Relations of OpenStreetMap, for example the border of a national park. */
+  | { osm: number[] }
   /** The land around the pin, up to the coast. */
   | { island: true }
-  /** Hand-drawn. "coast" cuts it to the real coastline. */
-  | { outline: Position[]; coast?: true }
+  /** Hand-drawn. "coast" cuts it to the coastline around the pin, or to all. */
+  | { outline: Position[]; coast?: true | 'all' }
+  /** Hand-drawn around an estuary: only the water in it counts. */
+  | { water: Position[] }
   /** Hand-drawn: everything within km of a line. */
   | { along: Position[]; km: number }
   /** A disc around the pin. */
@@ -25,9 +32,6 @@ export const DEFAULT_RADIUS: Partial<
   monument: () => 0.5,
   peak: () => 5,
   volcano: () => 10,
-  // The images were framed around the whole thing.
-  delta: (widthKm) => 0.3 * widthKm,
-  forest: (widthKm) => 0.35 * widthKm,
 }
 
 const radii = (category: Category, sizes: Record<string, number>) =>
@@ -37,6 +41,38 @@ const radii = (category: Category, sizes: Record<string, number>) =>
       { radiusKm },
     ]),
   )
+
+/** Any part of the rainforest counts. */
+const AMAZON: Rule = {
+  outline: [
+    [-50, 0.5],
+    [-51.5, 4.2],
+    [-54, 5.8],
+    [-58, 6.8],
+    [-60.5, 8.3],
+    [-63, 6.3],
+    [-67, 5.5],
+    [-70, 3.2],
+    [-74, 2.3],
+    [-76.8, 0.5],
+    [-78, -2.5],
+    [-78.2, -5.5],
+    [-76, -9],
+    [-73, -12.5],
+    [-69, -14.5],
+    [-65, -16.5],
+    [-62.5, -15.5],
+    [-60, -13.5],
+    [-55, -12.5],
+    [-51.5, -11],
+    [-49.5, -7.5],
+    [-47, -5.5],
+    [-44.5, -3.5],
+    [-44.5, -1.5],
+    [-48, -0.5],
+  ],
+  coast: 'all',
+}
 
 /** By place id. The rest follows the defaults of its category. */
 export const RULES: Record<string, Rule> = {
@@ -493,117 +529,6 @@ export const RULES: Record<string, Rule> = {
     sea: 'Saint Lawrence River',
   },
 
-  'delta-rio-de-la-plata-argentina-and-uruguay': { sea: 'Río de la Plata' },
-  'delta-chesapeake-bay-united-states': { sea: 'Chesapeake Bay' },
-  'delta-san-francisco-bay-united-states': { sea: 'San Francisco Bay' },
-  'delta-delaware-bay-united-states': { sea: 'Delaware Bay' },
-  'delta-st-lawrence-estuary-canada': { sea: 'Saint Lawrence River' },
-  'delta-rhine-and-meuse-delta-netherlands': {
-    outline: [
-      [3.4, 51.35],
-      [4.3, 51.5],
-      [5.9, 51.7],
-      [6.1, 51.95],
-      [5, 52.1],
-      [4.1, 52.1],
-      [3.4, 51.7],
-    ],
-  },
-  'delta-orinoco-delta-venezuela': {
-    outline: [
-      [-62.6, 8.6],
-      [-61, 8.2],
-      [-59.9, 8.5],
-      [-60.8, 9.5],
-      [-62.3, 10],
-    ],
-  },
-  'delta-yangtze-estuary-china': {
-    along: [
-      [120.9, 31.85],
-      [121.3, 31.7],
-      [121.9, 31.3],
-    ],
-    km: 20,
-  },
-  'delta-thames-estuary-united-kingdom': {
-    along: [
-      [0.4, 51.46],
-      [0.75, 51.49],
-      [1.2, 51.55],
-    ],
-    km: 9,
-  },
-  'delta-elbe-estuary-germany': {
-    along: [
-      [9.4, 53.8],
-      [9.1, 53.9],
-      [8.7, 53.95],
-    ],
-    km: 8,
-  },
-  'delta-seine-estuary-france': {
-    along: [
-      [0.5, 49.45],
-      [0.1, 49.43],
-    ],
-    km: 6,
-  },
-  'delta-puget-sound-united-states': {
-    along: [
-      [-122.45, 48.1],
-      [-122.4, 47.6],
-      [-122.5, 47.2],
-    ],
-    km: 15,
-  },
-  'delta-severn-estuary-united-kingdom': {
-    along: [
-      [-2.6, 51.6],
-      [-3, 51.4],
-      [-3.4, 51.3],
-    ],
-    km: 10,
-  },
-  'delta-pearl-river-delta-china': {
-    along: [
-      [113.5, 22.9],
-      [113.7, 22.4],
-      [113.9, 22.1],
-    ],
-    km: 30,
-  },
-  'delta-loire-estuary-france': {
-    along: [
-      [-1.7, 47.23],
-      [-2.2, 47.27],
-    ],
-    km: 6,
-  },
-  'delta-parana-delta-argentina': {
-    along: [
-      [-59.5, -33.7],
-      [-58.6, -34.2],
-    ],
-    km: 22,
-  },
-  'delta-gironde-estuary-france': {
-    along: [
-      [-0.6, 45.05],
-      [-0.8, 45.35],
-      [-1.1, 45.57],
-    ],
-    km: 7,
-  },
-  'delta-humber-estuary-united-kingdom': {
-    along: [
-      [-0.6, 53.7],
-      [-0.2, 53.65],
-      [0.1, 53.57],
-    ],
-    km: 7,
-  },
-
   // The lagoon and its ring of islets, not just the island in the middle.
   ...radii('island', { 'bora-bora-french-polynesia': 6 }),
 
@@ -715,10 +640,338 @@ export const RULES: Record<string, Rule> = {
     km: 4,
   },
 
+  'delta-rio-de-la-plata-argentina-and-uruguay': { sea: 'Río de la Plata' },
+  'delta-chesapeake-bay-united-states': { sea: 'Chesapeake Bay' },
+  'delta-san-francisco-bay-united-states': { sea: 'San Francisco Bay' },
+  'delta-delaware-bay-united-states': { sea: 'Delaware Bay' },
+  'delta-st-lawrence-estuary-canada': {
+    sea: 'Saint Lawrence River',
+    box: [-71.3, 46, -64, 51],
+  },
+  'delta-okavango-delta-botswana': { osm: [349348] },
+  'delta-rhine-and-meuse-delta-netherlands': {
+    outline: [
+      [3.4, 51.35],
+      [4.3, 51.5],
+      [5.9, 51.7],
+      [6.1, 51.95],
+      [5, 52.1],
+      [4.1, 52.1],
+      [3.4, 51.7],
+    ],
+    coast: 'all',
+  },
+  'delta-orinoco-delta-venezuela': {
+    outline: [
+      [-62.6, 8.6],
+      [-61, 8.2],
+      [-59.9, 8.5],
+      [-60.8, 9.5],
+      [-62.3, 10],
+    ],
+    coast: 'all',
+  },
+  'delta-yellow-river-delta-china': {
+    outline: [
+      [118.35, 37.55],
+      [118.2, 38.15],
+      [118.9, 38.4],
+      [119.5, 38],
+      [119.5, 37.5],
+      [119.1, 37.25],
+      [118.7, 37.35],
+    ],
+    coast: 'all',
+  },
+  'delta-colorado-river-delta-mexico': {
+    outline: [
+      [-115.1, 32.5],
+      [-115.4, 32.3],
+      [-115.1, 31.75],
+      [-114.7, 31.55],
+      [-114.55, 31.75],
+      [-114.8, 32.4],
+    ],
+    coast: 'all',
+  },
+  'delta-godavari-delta-india': {
+    outline: [
+      [81.77, 17],
+      [82.4, 16.85],
+      [82.5, 16.5],
+      [81.9, 16.1],
+      [81.5, 16.2],
+      [81.5, 16.6],
+    ],
+    coast: 'all',
+  },
+  'delta-vistula-delta-poland': {
+    outline: [
+      [18.8, 53.9],
+      [18.65, 54.45],
+      [19.5, 54.45],
+      [19.45, 54.1],
+      [19.1, 53.95],
+    ],
+    coast: 'all',
+  },
+  'delta-mackenzie-delta-canada': {
+    outline: [
+      [-134, 67.6],
+      [-135.3, 68],
+      [-136.6, 68.9],
+      [-135.5, 69.5],
+      [-133.7, 69.6],
+      [-133.6, 68.6],
+    ],
+    coast: 'all',
+  },
+  'delta-rhone-delta-france': {
+    outline: [
+      [4.63, 43.7],
+      [4.2, 43.6],
+      [4.05, 43.4],
+      [4.9, 43.25],
+      [4.95, 43.45],
+    ],
+    coast: 'all',
+  },
+  'delta-yukon-delta-united-states': {
+    outline: [
+      [-163.2, 61.9],
+      [-163.2, 63.1],
+      [-164.3, 63.3],
+      [-165.4, 62.6],
+      [-166.3, 61.6],
+      [-164.8, 61.6],
+    ],
+    coast: 'all',
+  },
+  'delta-po-delta-italy': {
+    outline: [
+      [12.1, 44.97],
+      [12.35, 45.2],
+      [12.6, 45],
+      [12.6, 44.8],
+      [12.2, 44.6],
+      [12.1, 44.75],
+    ],
+    coast: 'all',
+  },
+  'delta-krishna-delta-india': {
+    outline: [
+      [80.6, 16.5],
+      [81.2, 16.35],
+      [81.3, 15.95],
+      [80.9, 15.6],
+      [80.4, 15.8],
+      [80.55, 16.2],
+    ],
+    coast: 'all',
+  },
+  'delta-parana-delta-argentina': {
+    outline: [
+      [-60.5, -32.1],
+      [-60, -32.8],
+      [-59.2, -33.3],
+      [-58.45, -33.6],
+      [-58.35, -34.2],
+      [-58.55, -34.45],
+      [-59.2, -34.1],
+      [-60.2, -33.3],
+      [-60.7, -32.7],
+    ],
+  },
+  'delta-ebro-delta-spain': {
+    outline: [
+      [0.55, 40.72],
+      [0.72, 40.84],
+      [0.95, 40.75],
+      [0.75, 40.5],
+      [0.55, 40.58],
+    ],
+    coast: 'all',
+  },
+  'delta-red-river-delta-vietnam': {
+    outline: [
+      [105.4, 21.3],
+      [106, 21.2],
+      [106.75, 21],
+      [106.9, 20.6],
+      [106.3, 19.9],
+      [105.85, 19.9],
+      [105.8, 20.6],
+    ],
+    coast: 'all',
+  },
+  'delta-senegal-river-delta-senegal-and-mauritania': {
+    outline: [
+      [-15.7, 16.5],
+      [-16.1, 16.75],
+      [-16.6, 16.5],
+      [-16.6, 15.9],
+      [-16.35, 15.95],
+      [-16.1, 16.3],
+    ],
+    coast: 'all',
+  },
+  'delta-k-z-l-rmak-delta-turkey': {
+    outline: [
+      [35.85, 41.45],
+      [35.85, 41.8],
+      [36.2, 41.8],
+      [36.25, 41.4],
+      [36, 41.4],
+    ],
+    coast: 'all',
+  },
+  'delta-selenga-delta-russia': {
+    outline: [
+      [106.35, 52.05],
+      [106.1, 52.25],
+      [106.25, 52.4],
+      [106.7, 52.42],
+      [106.95, 52.2],
+      [106.75, 52.05],
+    ],
+  },
+  'delta-mahakam-delta-indonesia': {
+    outline: [
+      [117.2, -0.55],
+      [117.6, -0.2],
+      [117.75, -0.6],
+      [117.5, -1.1],
+      [117.2, -0.95],
+    ],
+    coast: 'all',
+  },
+  'delta-pearl-river-delta-china': {
+    outline: [
+      [112.7, 23],
+      [113.3, 23.3],
+      [114.1, 23],
+      [114.2, 22.5],
+      [113.9, 22.15],
+      [113.4, 22.05],
+      [112.9, 22.3],
+    ],
+  },
+  'delta-yangtze-estuary-china': {
+    water: [
+      [120.5, 31.9],
+      [120.9, 32.15],
+      [121.9, 31.85],
+      [122.1, 31.4],
+      [121.95, 30.9],
+      [121.4, 31.3],
+      [120.9, 31.6],
+    ],
+  },
+  'delta-thames-estuary-united-kingdom': {
+    water: [
+      [0.35, 51.4],
+      [0.35, 51.55],
+      [0.9, 51.65],
+      [1.3, 51.65],
+      [1.3, 51.35],
+      [0.85, 51.3],
+    ],
+  },
+  'delta-elbe-estuary-germany': {
+    water: [
+      [9.55, 53.7],
+      [9.6, 53.85],
+      [9, 54.03],
+      [8.6, 54.05],
+      [8.55, 53.85],
+      [9, 53.75],
+      [9.3, 53.75],
+    ],
+  },
+  'delta-seine-estuary-france': {
+    water: [
+      [0.6, 49.35],
+      [0.6, 49.52],
+      [0, 49.52],
+      [0, 49.36],
+    ],
+  },
+  'delta-severn-estuary-united-kingdom': {
+    water: [
+      [-2.5, 51.75],
+      [-2.9, 51.65],
+      [-3.45, 51.42],
+      [-3.45, 51.18],
+      [-2.9, 51.2],
+      [-2.5, 51.55],
+    ],
+  },
+  'delta-loire-estuary-france': {
+    water: [
+      [-1.6, 47.15],
+      [-1.6, 47.35],
+      [-2.35, 47.35],
+      [-2.35, 47.1],
+    ],
+  },
+  'delta-gironde-estuary-france': {
+    water: [
+      [-0.5, 44.95],
+      [-0.5, 45.25],
+      [-0.9, 45.7],
+      [-1.25, 45.65],
+      [-1.22, 45.55],
+      [-1.08, 45.45],
+      [-0.85, 45.2],
+      [-0.65, 44.95],
+    ],
+  },
+  'delta-humber-estuary-united-kingdom': {
+    water: [
+      [-0.8, 53.65],
+      [-0.75, 53.78],
+      [0, 53.72],
+      [0.13, 53.6],
+      [0.1, 53.5],
+      [-0.3, 53.55],
+    ],
+  },
+  'delta-puget-sound-united-states': {
+    water: [
+      [-123.2, 47.35],
+      [-123.1, 47],
+      [-122.3, 47],
+      [-122.1, 47.9],
+      [-122.3, 48.45],
+      [-122.65, 48.4],
+      [-122.8, 48.15],
+      [-122.6, 47.9],
+      [-122.95, 47.7],
+    ],
+  },
+  'delta-tagus-estuary-portugal': {
+    water: [
+      [-9.35, 38.6],
+      [-9.35, 38.75],
+      [-9.1, 38.8],
+      [-8.95, 39],
+      [-8.85, 39],
+      [-8.8, 38.7],
+      [-9, 38.6],
+    ],
+  },
+  'delta-betsiboka-delta-madagascar': {
+    water: [
+      [46.1, -15.65],
+      [46.45, -15.65],
+      [46.65, -16.1],
+      [46.5, -16.35],
+      [46.2, -16.1],
+    ],
+  },
   'forest-borneo-rainforest': { island: true },
   'forest-yakushima-japan': { island: true },
   'forest-ardennes-belgium-luxembourg-and-france': { region: 'Ardennes' },
-  'forest-bavarian-forest-germany': { region: 'Böhmerwald' },
   'forest-congo-rainforest-dr-congo': {
     outline: [
       [10, 4],
@@ -733,51 +986,151 @@ export const RULES: Record<string, Rule> = {
     ],
     coast: true,
   },
-  'forest-sundarbans-bangladesh-and-india': {
+  'forest-black-forest-germany': { osm: [3255371] },
+  'forest-olympic-national-forest-united-states': { osm: [163767, 163769] },
+  'forest-great-smoky-mountains-united-states': { osm: [2131838] },
+  'forest-bia-owieza-forest-poland-and-belarus': {
+    osm: [252148, 4096466, 14705359],
+  },
+  'forest-gir-forest-india': { osm: [9403363, 21061186] },
+  'forest-harz-germany': { osm: [3734731] },
+  'forest-new-forest-united-kingdom': { osm: [2678988] },
+  'forest-redwood-national-park-united-states': { osm: [215231] },
+  'forest-bwindi-impenetrable-forest-uganda': { osm: [934542] },
+  'forest-khao-yai-thailand': { osm: [2971358] },
+  'forest-thuringian-forest-germany': { osm: [2901217] },
+  'forest-vienna-woods-austria': { osm: [2450802] },
+  'forest-iguacu-atlantic-forest-brazil-and-argentina': {
+    osm: [2639206, 3519998],
+  },
+  'forest-el-yunque-puerto-rico': { osm: [14175177] },
+  'forest-bavarian-forest-germany': { osm: [611246] },
+  'forest-daintree-rainforest-australia': { osm: [8478278] },
+  'forest-manu-rainforest-peru': { osm: [11256967] },
+  'forest-gunung-leuser-indonesia': { osm: [19979673] },
+  'forest-taman-negara-malaysia': { osm: [2790347] },
+  'forest-tai-forest-ivory-coast': { osm: [3588120] },
+  'forest-darien-forest-panama': { osm: [3256775] },
+  'forest-yasuni-rainforest-ecuador': { osm: [207723] },
+  'forest-ituri-rainforest-dr-congo': { osm: [401017] },
+  'forest-compiegne-forest-france': { osm: [3332038] },
+  'forest-nyungwe-forest-rwanda': { osm: [1707121] },
+  'forest-tijuca-forest-brazil': { osm: [1124490] },
+  'forest-waipoua-forest-new-zealand': { osm: [3031364] },
+  'forest-kakamega-forest-kenya': { osm: [14351764] },
+  'forest-mabira-forest-uganda': { osm: [4450892] },
+  'forest-orleans-forest-france': { osm: [17213374] },
+  'forest-sundarbans-bangladesh-and-india': { osm: [14937802] },
+  'forest-fontainebleau-forest-france': {
     outline: [
-      [88.2, 22.3],
-      [89.9, 22.4],
-      [89.9, 21.8],
-      [88.2, 21.6],
+      [2.56, 48.4],
+      [2.62, 48.47],
+      [2.7, 48.47],
+      [2.77, 48.41],
+      [2.76, 48.36],
+      [2.68, 48.33],
+      [2.58, 48.36],
     ],
   },
-  'forest-black-forest-germany': {
-    along: [
-      [7.95, 47.7],
-      [8.2, 48.4],
-      [8.45, 48.85],
+  'forest-forest-of-dean-united-kingdom': {
+    outline: [
+      [-2.68, 51.73],
+      [-2.62, 51.86],
+      [-2.45, 51.86],
+      [-2.48, 51.75],
+      [-2.58, 51.7],
     ],
-    km: 20,
   },
-  'forest-harz-germany': {
-    along: [
-      [10.35, 51.85],
-      [11.15, 51.62],
+  'forest-sherwood-forest-united-kingdom': {
+    outline: [
+      [-1.15, 53.12],
+      [-1.15, 53.27],
+      [-0.97, 53.27],
+      [-1, 53.12],
     ],
-    km: 16,
   },
-  'forest-thuringian-forest-germany': {
-    along: [
-      [10.3, 50.95],
-      [11, 50.5],
+  'forest-aokigahara-japan': {
+    outline: [
+      [138.59, 35.47],
+      [138.63, 35.5],
+      [138.68, 35.49],
+      [138.69, 35.45],
+      [138.66, 35.42],
+      [138.61, 35.44],
     ],
-    km: 12,
+  },
+  'forest-monteverde-cloud-forest-costa-rica': {
+    outline: [
+      [-84.85, 10.4],
+      [-84.72, 10.4],
+      [-84.66, 10.27],
+      [-84.75, 10.2],
+      [-84.84, 10.25],
+    ],
+  },
+  'forest-landes-forest-france': {
+    outline: [
+      [-1.5, 43.6],
+      [-0.3, 44.1],
+      [-0.4, 44.5],
+      [-1.1, 45.5],
+      [-1.5, 45.5],
+    ],
+    coast: true,
+  },
+  'forest-tarkine-australia': {
+    outline: [
+      [144.5, -41.1],
+      [145.3, -41.05],
+      [145.75, -41.45],
+      [145.6, -41.85],
+      [145.2, -42],
+      [144.7, -41.7],
+    ],
+    coast: true,
+  },
+  'forest-valdivian-rainforest-chile': {
+    outline: [
+      [-74.5, -37.5],
+      [-71.6, -37.5],
+      [-71.5, -41],
+      [-71.8, -44],
+      [-72.3, -47.5],
+      [-76, -47.5],
+    ],
+    coast: true,
   },
   'forest-tongass-national-forest-alaska-united-states': {
-    along: [
-      [-135.8, 58.8],
-      [-133, 56.5],
-      [-130.8, 55.2],
+    outline: [
+      [-136.8, 58.2],
+      [-135.5, 59.4],
+      [-133.5, 58.4],
+      [-131.8, 57],
+      [-130.1, 55.9],
+      [-130.1, 54.9],
+      [-131.5, 54.7],
+      [-133.5, 54.6],
+      [-135.4, 56.2],
     ],
-    km: 80,
+    coast: 'all',
   },
   'forest-great-bear-rainforest-canada': {
-    along: [
-      [-129.8, 54.5],
-      [-127, 51.5],
+    outline: [
+      [-130.6, 54.7],
+      [-129.2, 54.9],
+      [-127.5, 53.3],
+      [-126.3, 52.3],
+      [-125.3, 50.7],
+      [-126.5, 50.4],
+      [-128, 51.1],
+      [-128.8, 52],
+      [-130.4, 53.4],
     ],
-    km: 70,
+    coast: 'all',
   },
+  'forest-amazon-rainforest-near-manaus-brazil': AMAZON,
+  'forest-amazon-rainforest-in-rondonia-brazil': AMAZON,
+  'forest-amazon-rainforest-near-iquitos-peru': AMAZON,
 }
 
 /**

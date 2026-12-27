@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.idea"]
+    "includes": ["**", "!.idea", "!**/shapes.json"]
   },
   "formatter": {
     "indentStyle": "space",

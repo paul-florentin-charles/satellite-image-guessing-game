@@ -13,7 +13,7 @@ import {
 
 const SOURCE =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
-const cacheDir = new URL('../natural-earth/', import.meta.url)
+const cacheDir = new URL('../map-data/', import.meta.url)
 const outputFile = new URL('../src/locations/shapes.json', import.meta.url)
 
 /** The lines of large rivers can be a few km off. */
@@ -131,6 +131,56 @@ function named(areas: Area[], name: string): Polygon[] {
   return found
 }
 
+/**
+ * Outlines from OpenStreetMap (ODbL), by relation number. Simplified by the
+ * server to about 200 m.
+ */
+async function loadRelations(ids: number[]): Promise<Map<number, Polygon[]>> {
+  const file = new URL('openstreetmap.json', cacheDir)
+  const cached: Record<string, turf.AllGeoJSON> = JSON.parse(
+    await readFile(file, 'utf8').catch(() => '{}'),
+  )
+  const missing = ids.filter((id) => !cached[id])
+  // The server takes at most 50 per request, and one request per second.
+  for (let i = 0; i < missing.length; i += 20) {
+    const url = new URL('https://nominatim.openstreetmap.org/lookup')
+    url.search = new URLSearchParams({
+      osm_ids: missing
+        .slice(i, i + 20)
+        .map((id) => `R${id}`)
+        .join(),
+      format: 'jsonv2',
+      polygon_geojson: '1',
+      polygon_threshold: '0.002',
+    }).toString()
+    const response = await fetch(url, {
+      headers: { 'user-agent': 'outline-lookup-script/1.0' },
+    })
+    if (!response.ok) throw new Error(`OpenStreetMap: HTTP ${response.status}`)
+    for (const { osm_id, geojson } of await response.json()) {
+      cached[osm_id] = geojson
+    }
+    await writeFile(file, JSON.stringify(cached))
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+  }
+  return new Map(
+    ids.map((id) => {
+      const geometry = cached[id]
+      if (geometry?.type === 'Polygon') {
+        return [id, [geometry.coordinates as Polygon]]
+      }
+      if (geometry?.type === 'MultiPolygon') {
+        return [id, geometry.coordinates as Polygon[]]
+      }
+      throw new Error(`OpenStreetMap relation ${id} has no outline`)
+    }),
+  )
+}
+
+const relations = await loadRelations(
+  Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
+)
+
 /** The parts of the polygons that lie inside the mask. */
 function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
   return polygons.flatMap((polygon) => {
@@ -141,6 +191,31 @@ function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
     const { type, coordinates } = common.geometry
     return (type === 'Polygon' ? [coordinates] : coordinates) as Polygon[]
   })
+}
+
+/** All land that may touch the mask, islands included. */
+function landNear(mask: Polygon): Polygon[] {
+  const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(
+    turf.polygon(mask),
+  )
+  return land
+    .filter(
+      ({ bbox: [w = 0, s = 0, e = 0, n = 0] }) =>
+        w < east && e > west && s < north && n > south,
+    )
+    .map((area) => area.polygon)
+}
+
+/** What is left of the mask without the land. */
+function waterIn(mask: Polygon): Polygon[] {
+  const water = turf.difference(
+    turf.featureCollection(
+      [mask, ...landNear(mask)].map((p) => turf.polygon(p)),
+    ),
+  )
+  if (!water) throw new Error('no water inside the outline')
+  const { type, coordinates } = water.geometry
+  return (type === 'Polygon' ? [coordinates] : coordinates) as Polygon[]
 }
 
 const closed = (outline: Position[]): Polygon => [
@@ -156,15 +231,23 @@ function applyRule(pin: Location, rule: Rule): Shape {
     }
   }
   if ('along' in rule) {
-    return { type: 'line', lines: [rule.along], marginKm: rule.km }
+    const zone = turf.buffer(turf.lineString(rule.along), rule.km)
+    if (!zone) throw new Error('no zone around the line')
+    return asArea([zone.geometry.coordinates as Polygon])
   }
-  if ('sea' in rule) return asArea(named(seas, rule.sea))
+  if ('osm' in rule) {
+    return asArea(rule.osm.flatMap((id) => relations.get(id) ?? []))
+  }
+  if ('water' in rule) return asArea(waterIn(closed(rule.water)))
   if ('island' in rule) return asArea([areaAt(pin, land)])
   if ('outline' in rule) {
     const mask = closed(rule.outline)
-    return asArea(rule.coast ? clip([areaAt(pin, land)], mask) : [mask])
+    if (!rule.coast) return asArea([mask])
+    const ground = rule.coast === 'all' ? landNear(mask) : [areaAt(pin, land)]
+    return asArea(clip(ground, mask))
   }
-  const polygons = named(regions, rule.region)
+  const polygons =
+    'sea' in rule ? named(seas, rule.sea) : named(regions, rule.region)
   if (!rule.box) return asArea(polygons)
   const box = turf.bboxPolygon(rule.box).geometry.coordinates as Polygon
   return asArea(clip(polygons, box))
