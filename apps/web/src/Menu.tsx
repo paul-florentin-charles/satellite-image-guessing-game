@@ -10,7 +10,6 @@ import {
 import type { ReactNode } from 'react'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
-import { playSound } from './sounds.ts'
 import { Toggles } from './Toggles.tsx'
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -140,10 +139,7 @@ function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
             type="radio"
             name={title}
             checked={selected === value}
-            onChange={() => {
-              playSound('click')
-              onSelect(value)
-            }}
+            onChange={() => onSelect(value)}
           />
           {icon}
           {label}

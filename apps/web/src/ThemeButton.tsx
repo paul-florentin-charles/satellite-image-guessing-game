@@ -1,5 +1,4 @@
 import { useState, useSyncExternalStore } from 'react'
-import { playSound } from './sounds.ts'
 import { getTheme, onSystemThemeChange, setTheme } from './theme.ts'
 
 /** From Tabler Icons (icons/LICENSE-tabler). */
@@ -23,7 +22,6 @@ export function ThemeButton() {
       aria-label={label}
       title={label}
       onClick={() => {
-        playSound('click')
         setTheme(other)
         refresh({})
       }}
