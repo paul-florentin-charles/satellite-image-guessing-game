@@ -7,7 +7,10 @@ import {
 import fameData from './fame.json' with { type: 'json' }
 
 export interface Location extends Coordinates {
-  /** Unique; also the image file name, so never send it before the guess. */
+  /**
+   * Unique and permanent. Also the image file name, so never send it before
+   * the guess.
+   */
   id: string
   name: string
   /** Title of its English Wikipedia article. */
@@ -44,6 +47,8 @@ function easiness(id: string, widthKm: number): number {
 
 /** The coordinates are where the pin goes: the centre of the image. */
 type Row = [
+  /** Never change it: the history of players refers to it. */
+  id: string,
   name: string,
   lat: number,
   lon: number,
@@ -52,22 +57,13 @@ type Row = [
   article?: string,
 ]
 
-const toId = (name: string) =>
-  name
-    .normalize('NFD')
-    .replace(/\p{Mark}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-
 /**
  * The difficulty is relative to the category: its easiest third is easy, and
  * so on. This way every category has places for each difficulty.
  */
 export function places(category: Category, rows: Row[]): Location[] {
   return rows
-    .map(([name, lat, lon, widthKm, ownArticle]) => {
-      const id = `${category}-${toId(name)}`
+    .map(([id, name, lat, lon, widthKm, ownArticle]) => {
       const article = ownArticle ?? fame[id]?.article ?? name
       return { id, name, article, category, lat, lon, widthKm }
     })

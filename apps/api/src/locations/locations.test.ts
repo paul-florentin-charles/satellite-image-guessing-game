@@ -16,6 +16,12 @@ test('location ids are unique and safe as file names', () => {
   for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
 })
 
+test('no place has been renumbered or removed', () => {
+  // Players' histories refer to these ids. They stay in fame.json.
+  const ids = new Set(locations.map((l) => l.id))
+  expect(Object.keys(fame).filter((id) => !ids.has(id))).toEqual([])
+})
+
 test.each(locations)('$name has usable coordinates and width', (l) => {
   // Web Mercator, used for the images, stops near 85 degrees.
   expect(Math.abs(l.lat)).toBeLessThan(80)
@@ -30,9 +36,9 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
 
 test('famous places and wide images are easier', () => {
   const [first, second, third] = places('city', [
-    ['Porto, Portugal', 0, 0, 16],
-    ['Paris, France', 0, 0, 12],
-    ['Porto, Portugal', 0, 0, 100],
+    ['city-porto-portugal', 'Porto, Portugal', 0, 0, 16],
+    ['city-paris-france', 'Paris, France', 0, 0, 12],
+    ['city-porto-portugal', 'Porto, Portugal', 0, 0, 100],
   ])
   expect(first).toMatchObject({ name: 'Paris, France', difficulty: 'easy' })
   expect(second).toMatchObject({ widthKm: 100, difficulty: 'medium' })
