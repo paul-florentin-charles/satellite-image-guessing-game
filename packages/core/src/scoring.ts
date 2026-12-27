@@ -3,9 +3,9 @@ export const MAX_TIME_BONUS = 1000
 export const MAX_ROUND_SCORE = MAX_ACCURACY_POINTS + MAX_TIME_BONUS
 
 /** Distance at which accuracy falls to about 37%. */
-const FALLOFF_METERS = 2_000_000
+const FALLOFF_METERS = 1_500_000
 const FULL_BONUS_SECONDS = 10
-const NO_BONUS_SECONDS = 90
+const NO_BONUS_SECONDS = 60
 
 export interface RoundScore {
   accuracyPoints: number

@@ -88,12 +88,12 @@ test('times a round from its start, which cannot be reset', async () => {
   const { clock, post } = await startGame()
   clock.now += 60_000
   expect((await post('0/start')).statusCode).toBe(204)
-  clock.now += 50_000
+  clock.now += 35_000
   await post('0/start')
   const guess = await post('0/guess', perfect)
   expect(guess.json()).toMatchObject({
     distanceMeters: 0,
-    seconds: 50,
+    seconds: 35,
     accuracyPoints: 4000,
     timeBonus: 500,
     score: 4500,

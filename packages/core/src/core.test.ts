@@ -37,11 +37,17 @@ test('formats metres above 1 km and centimetres below', () => {
 
 test('scores accuracy and speed together', () => {
   expect(scoreGuess(0, 5).score).toBe(MAX_ROUND_SCORE)
-  expect(scoreGuess(0, 50)).toMatchObject({
+  expect(scoreGuess(0, 35)).toMatchObject({
     accuracyPoints: 4000,
     timeBonus: 500,
   })
-  expect(scoreGuess(0, 500).timeBonus).toBe(0)
+  expect(scoreGuess(0, 60).timeBonus).toBe(0)
+})
+
+test('accuracy drops quickly over long distances', () => {
+  expect(scoreGuess(100_000, 60).accuracyPoints).toBe(3742)
+  expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(2054)
+  expect(scoreGuess(5_000_000, 60).accuracyPoints).toBe(143)
 })
 
 test('a fast wild guess loses to a slow accurate one', () => {

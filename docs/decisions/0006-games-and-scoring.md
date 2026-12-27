@@ -4,8 +4,8 @@
 
 **Decision:** a game is `ROUNDS_PER_GAME` (5) different places, optionally limited to a category and a difficulty. A round gives up to 5,000 points:
 
-- accuracy: `4000 × e^(-distance / 2000 km)`
-- time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 90 seconds, multiplied by the same accuracy factor
+- accuracy: `4000 × e^(-distance / 1500 km)`
+- time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor
 
 Distances use the WGS84 ellipsoid (`geographiclib-geodesic`). Difficulty decides which places can come up; it does not change the scoring.
 
