@@ -215,6 +215,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           guess={guess}
           answer={result && (result.nearest ?? result.answer)}
           shape={result?.answer.shape}
+          widthKm={result?.answer.widthKm}
           // Reading the names would be cheating.
           namesAllowed={mode === 'guess' || result !== undefined}
           onGuess={result || timeUp ? undefined : setGuess}

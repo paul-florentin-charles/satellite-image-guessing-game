@@ -214,7 +214,7 @@ export function createApp({
       game.current += 1
       game.roundStartedAt = undefined
 
-      const { id, lat, lon, name, category, article } = location
+      const { id, lat, lon, name, category, article, widthKm } = location
       // Without a shape, only the exact point is perfect.
       const shape = game.mode === 'find' ? getShape(id) : undefined
       const measured =
@@ -244,6 +244,7 @@ export function createApp({
           name,
           category,
           article,
+          widthKm,
           ...(shape && { shape }),
         },
       }

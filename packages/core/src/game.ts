@@ -85,6 +85,8 @@ export interface RoundResult extends RoundScore {
     category: Category
     /** Title of its English Wikipedia article. */
     article: string
+    /** Ground width of its image. */
+    widthKm: number
     /** What had to be found, in that mode only. */
     shape?: Shape
   }

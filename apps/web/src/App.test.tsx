@@ -64,6 +64,7 @@ const result = (round: number): RoundResult => ({
     name: `Place ${round + 1}, Country`,
     article: `Article ${round + 1}`,
     category: 'city',
+    widthKm: 10,
   },
 })
 

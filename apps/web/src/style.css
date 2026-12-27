@@ -281,6 +281,11 @@ button:disabled {
   content: "";
 }
 
+.map-pin.zoomable {
+  cursor: zoom-in;
+  user-select: none;
+}
+
 .map-pin.guess {
   display: block;
   width: 26px;

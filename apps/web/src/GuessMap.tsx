@@ -67,6 +67,29 @@ function shapeData(shape: Shape | undefined) {
   })
 }
 
+/** On the copy of the world nearest to a longitude. */
+function shapeBounds(shape: Shape, nearLon: number) {
+  const disc = shape.type === 'line' && shapePoints(shape).length === 1
+  const points = disc
+    ? shapePoints(shape).flatMap((p) => discOutline(p, shape.marginKm))
+    : shapePoints(shape)
+  const bounds = new LngLatBounds()
+  for (const [lon, lat] of points) {
+    bounds.extend([lon + 360 * Math.round((nearLon - lon) / 360), lat])
+  }
+  return bounds
+}
+
+/** The ground a square image shows. */
+function imageBounds({ lat, lon }: Coordinates, widthKm: number) {
+  const height = widthKm / 2 / 111.2
+  const width = height / Math.cos((lat * Math.PI) / 180)
+  return new LngLatBounds(
+    [lon - width, lat - height],
+    [lon + width, lat + height],
+  )
+}
+
 function createPin(kind: 'guess' | 'answer', label: string) {
   const pin = document.createElement('div')
   pin.className = `map-pin ${kind}`
@@ -74,6 +97,30 @@ function createPin(kind: 'guess' | 'answer', label: string) {
   text.textContent = label
   pin.append(text)
   return pin
+}
+
+const isSamePoint = (a: Coordinates, b: Coordinates) =>
+  a.lat === b.lat && a.lon === b.lon
+
+/** Zooms to the whole place, or to what its image showed. */
+function zoomOnDoubleClick(
+  map: MapLibreMap,
+  pin: HTMLElement,
+  lon: number,
+  place: Coordinates,
+  shape: Shape | undefined,
+  widthKm = 100,
+) {
+  pin.classList.add('zoomable')
+  pin.title = 'Double-click to zoom in'
+  pin.addEventListener('dblclick', (event) => {
+    // The map would zoom in one more step.
+    event.stopPropagation()
+    const bounds = shape
+      ? shapeBounds(shape, lon)
+      : imageBounds({ ...place, lon }, widthKm)
+    map.fitBounds(bounds, { padding: shape ? 60 : 0, duration: 1000 })
+  })
 }
 
 /** Matches the thumbnail's width in style.css. */
@@ -88,6 +135,8 @@ interface Props {
   /** The place, or its nearest point if it has a shape. */
   answer: Coordinates | undefined
   shape: Shape | undefined
+  /** Ground width of the puzzle image, once answered. */
+  widthKm: number | undefined
   namesAllowed: boolean
   onGuess: ((guess: Coordinates) => void) | undefined
 }
@@ -99,6 +148,7 @@ export function GuessMap({
   guess,
   answer,
   shape,
+  widthKm,
   namesAllowed,
   onGuess,
 }: Props) {
@@ -207,8 +257,13 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !guess) return
+    const pin = createPin('guess', 'Your guess')
+    // When it is on the place, there is no other pin to zoom in with.
+    if (answer && isSamePoint(guess, answer)) {
+      zoomOnDoubleClick(map, pin, guess.lon, answer, shape, widthKm)
+    }
     const marker = new Marker({
-      element: createPin('guess', 'Your guess'),
+      element: pin,
       anchor: 'bottom',
     })
       .setLngLat([guess.lon, guess.lat])
@@ -216,21 +271,23 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess])
+  }, [map, guess, answer, shape, widthKm])
 
   useEffect(() => {
     // A guess on the place needs no second pin.
     if (!map || !answer) return
-    if (guess?.lat === answer.lat && guess.lon === answer.lon) return
+    if (guess && isSamePoint(guess, answer)) return
     const path = guess ? shortestPath(guess, answer) : [answer]
     // The path's end, not the answer itself: past the antimeridian it lies
     // on the next copy of the world, where the line leads.
     const end = path.at(-1) ?? answer
+    const pin = createPin(
+      'answer',
+      shape && guess ? 'Closest point' : 'Correct place',
+    )
+    zoomOnDoubleClick(map, pin, end.lon, answer, shape, widthKm)
     const marker = new Marker({
-      element: createPin(
-        'answer',
-        shape && guess ? 'Closest point' : 'Correct place',
-      ),
+      element: pin,
       anchor: 'center',
     })
       .setLngLat([end.lon, end.lat])
@@ -238,7 +295,7 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer, shape])
+  }, [map, guess, answer, shape, widthKm])
 
   useEffect(() => {
     if (!map || !answer) return
@@ -247,14 +304,7 @@ export function GuessMap({
     for (const { lat, lon } of path) bounds.extend([lon, lat])
     if (shape) {
       // The path may lead to another copy of the world.
-      const lon = path.at(-1)?.lon ?? answer.lon
-      const disc = shape.type === 'line' && shapePoints(shape).length === 1
-      const points = disc
-        ? shapePoints(shape).flatMap((p) => discOutline(p, shape.marginKm))
-        : shapePoints(shape)
-      for (const [x, y] of points) {
-        bounds.extend([x + 360 * Math.round((lon - x) / 360), y])
-      }
+      bounds.extend(shapeBounds(shape, path.at(-1)?.lon ?? answer.lon))
     }
     const left = thumbnailShown ? thumbnailWidth() + 60 : 90
     // The map may just have changed width.
