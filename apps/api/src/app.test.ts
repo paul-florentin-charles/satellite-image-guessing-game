@@ -4,6 +4,7 @@ import {
   type GameOptions,
   type GameStart,
   type PastGame,
+  type Progress,
   ROUNDS_PER_GAME,
 } from '@game/core'
 import { sql } from 'drizzle-orm'
@@ -338,7 +339,9 @@ function browser(app: ReturnType<typeof createApp>) {
   }
   const history = async () =>
     (await call('GET', '/api/history')).json<PastGame[]>()
-  return { playGame, history }
+  const progress = async () =>
+    (await call('GET', '/api/progress')).json<Progress>()
+  return { playGame, history, progress }
 }
 
 test('a guest keeps a history of finished games, which nobody else sees', async () => {
@@ -359,6 +362,29 @@ test('a guest keeps a history of finished games, which nobody else sees', async 
     expect(score).toBe(rounds.reduce((sum, r) => sum + r.score, 0))
   }
   expect(await browser(app).history()).toEqual([])
+})
+
+test('progress counts finished games of this player only', async () => {
+  const app = createApp({ db })
+  const player = browser(app)
+  const earned = async () =>
+    (await player.progress()).achievements.flatMap((a) => a.earned ?? [])
+  // Left before the end: it must not tell what was in it.
+  await player.playGame({ category: 'sea' }, 4)
+  expect(await earned()).toEqual([])
+  expect((await player.progress()).statistics.guess.rounds).toBe(0)
+
+  await player.playGame({ category: 'sea' })
+  const [game] = await player.history()
+  expect((await earned())[0]?.gameId).toBe(game?.id)
+  const { guess, find } = (await player.progress()).statistics
+  expect(guess).toMatchObject({
+    games: 1,
+    bestTimed: game?.score,
+    categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
+  })
+  expect(find.games).toBe(0)
+  expect((await browser(app).progress()).statistics.guess.games).toBe(0)
 })
 
 test('games do not repeat places a guest has seen in the same mode', async () => {

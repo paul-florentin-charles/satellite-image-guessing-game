@@ -154,6 +154,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   if (finished) {
     return (
       <Summary
+        gameId={gameId}
         mode={mode}
         timed={timed}
         results={results}

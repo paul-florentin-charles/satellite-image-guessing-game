@@ -72,10 +72,9 @@ const withRounds = async (
       ),
     )
     .orderBy(asc(round.number))
-  return games.map((g) => ({
-    ...g,
-    rounds: rounds.filter((r) => r.gameId === g.id),
-  }))
+  const byGame = new Map(games.map((g) => [g.id, [] as Round[]]))
+  for (const r of rounds) byGame.get(r.gameId)?.push(r)
+  return games.map((g) => ({ ...g, rounds: byGame.get(g.id) ?? [] }))
 }
 
 export async function findGame(
@@ -176,13 +175,13 @@ export async function moveGames(db: Database, from: string, to: string) {
 export async function finishedGames(
   db: Database,
   playerId: string,
-  limit: number,
+  /** Leave out for all of them. */
+  limit?: number,
 ): Promise<Game[]> {
-  const games = await db
+  const query = db
     .select()
     .from(game)
     .where(and(eq(game.playerId, playerId), isNotNull(game.finishedAt)))
     .orderBy(desc(game.startedAt))
-    .limit(limit)
-  return withRounds(db, games)
+  return withRounds(db, await (limit ? query.limit(limit) : query))
 }

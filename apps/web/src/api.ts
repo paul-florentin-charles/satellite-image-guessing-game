@@ -4,6 +4,7 @@ import type {
   GameStart,
   Me,
   PastGame,
+  Progress,
   RoundResult,
 } from '@game/core'
 
@@ -46,6 +47,13 @@ export async function sendGuess(
 /** Finished games of this player, the latest first. */
 export async function fetchHistory(): Promise<PastGame[]> {
   const response = await fetch('/api/history')
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.json()
+}
+
+/** Achievements and statistics of this player. */
+export async function fetchProgress(): Promise<Progress> {
+  const response = await fetch('/api/progress')
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response.json()
 }

@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { type Coordinates, IMAGERY, type RoundResult } from '@game/core'
+import {
+  type Coordinates,
+  IMAGERY,
+  type PlayedGame,
+  progress,
+  type RoundResult,
+} from '@game/core'
 import {
   act,
   cleanup,
@@ -81,6 +87,7 @@ beforeEach(() => {
   }))
   vi.mocked(api.preloadImage).mockResolvedValue()
   vi.mocked(api.fetchMe).mockResolvedValue({ canSignIn: true })
+  vi.mocked(api.fetchProgress).mockResolvedValue(progress([]))
   vi.mocked(api.startRound).mockResolvedValue()
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
@@ -430,6 +437,51 @@ test('the profile can be renamed, and deleted only after confirming', async () =
   await click('Delete for good')
   await screen.findByRole('button', { name: 'Sign in with Google' })
   expect(api.deleteAccount).toHaveBeenCalledOnce()
+})
+
+const played: PlayedGame = {
+  id: 'game-1',
+  mode: 'guess',
+  timed: true,
+  mapOnly: false,
+  finishedAt: '2026-12-27T20:00:00.000Z',
+  score: 12_345,
+  rounds: [
+    {
+      placeId: 'a',
+      category: 'sea',
+      distanceMeters: 2_000_000,
+      seconds: 7,
+      score: 1000,
+    },
+  ],
+}
+
+test('shows statistics per mode, and achievements', async () => {
+  vi.mocked(api.fetchProgress).mockResolvedValue(progress([played]))
+  render(<App />)
+  await click('Your progress')
+  await screen.findByText('12,345')
+  screen.getByText('Seas and gulfs')
+  screen.getByText('Achievements: 1 of 18')
+  screen.getByText('Earned on Dec 27, 2026')
+  await user.click(screen.getByRole('radio', { name: 'From names' }))
+  screen.getByText('No finished games yet.')
+})
+
+test('the results show achievements earned in that game only', async () => {
+  const later = { ...played, id: 'game-2', mode: 'find' as const }
+  vi.mocked(api.fetchProgress).mockResolvedValue(progress([played, later]))
+  await openGame()
+  for (const next of ['Next round', 'See results']) {
+    await act(async () => showImage())
+    await click('map')
+    await click('Guess')
+    await click(next)
+  }
+  await screen.findByText('New achievement')
+  screen.getByText('Lift-off')
+  expect(screen.queryByText('Both ways round')).toBeNull()
 })
 
 test('lists the finished games', async () => {

@@ -5,6 +5,7 @@ import { Game } from './Game.tsx'
 import { History } from './History.tsx'
 import { Menu } from './Menu.tsx'
 import { Profile } from './Profile.tsx'
+import { Progress } from './Progress.tsx'
 import { playSound } from './sounds.ts'
 
 const SIGN_IN_FAILED = 'You were not signed in. Please try again.'
@@ -15,7 +16,9 @@ const signInFailed = () =>
 
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
-  const [screen, setScreen] = useState<'menu' | 'history' | 'profile'>('menu')
+  const [screen, setScreen] = useState<
+    'menu' | 'history' | 'progress' | 'profile'
+  >('menu')
   const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
   const [loading, setLoading] = useState(false)
@@ -61,6 +64,7 @@ export function App() {
     )
   }
   if (screen === 'history') return <History onBack={backToMenu} />
+  if (screen === 'progress') return <Progress onBack={backToMenu} />
   if (screen === 'profile' && me?.name !== undefined) {
     return (
       <Profile
@@ -80,6 +84,7 @@ export function App() {
       onChange={setOptions}
       onPlay={play}
       onShowHistory={() => setScreen('history')}
+      onShowProgress={() => setScreen('progress')}
       me={me}
       onShowProfile={() => setScreen('profile')}
       onSignIn={() => signIn().catch(() => setError(SIGN_IN_FAILED))}

@@ -11,6 +11,9 @@ import {
   type Me,
   nearestInShape,
   type PastGame,
+  type PlayedGame,
+  type Progress,
+  progress,
   ROUND_SECONDS,
   type RoundResult,
   SCORING,
@@ -52,6 +55,10 @@ function secondsBetween(shownAt: Date, end: Date, timed: boolean) {
   const seconds = (end.getTime() - shownAt.getTime()) / 1000
   return timed ? Math.min(seconds, ROUND_SECONDS) : seconds
 }
+
+/** How long the player took. */
+const secondsOf = ({ shownAt, guessedAt }: Round, timed: boolean) =>
+  shownAt && guessedAt ? secondsBetween(shownAt, guessedAt, timed) : 0
 
 interface AppOptions {
   db: Database
@@ -366,13 +373,9 @@ export function createApp({
           name: round.placeId,
           article: round.placeId,
         }
-        const { shownAt, guessedAt } = round
         return {
           distanceMeters: round.distanceMeters,
-          seconds:
-            shownAt && guessedAt
-              ? secondsBetween(shownAt, guessedAt, game.timed)
-              : 0,
+          seconds: secondsOf(round, game.timed),
           accuracyPoints: round.accuracyPoints ?? 0,
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
@@ -380,6 +383,38 @@ export function createApp({
         }
       }),
     }))
+  })
+
+  // Only finished games count, so this tells nothing about places to come.
+  app.get('/api/progress', async (request): Promise<Progress> => {
+    const { playerId } = await auth.findPlayer(request.headers)
+    const games = playerId ? await finishedGames(db, playerId) : []
+    const played = games.map(
+      (game): PlayedGame => ({
+        id: game.id,
+        mode: game.mode,
+        ...(game.category && { category: game.category }),
+        ...(game.difficulty && { difficulty: game.difficulty }),
+        timed: game.timed,
+        mapOnly: game.mapOnly,
+        finishedAt: (game.finishedAt ?? game.startedAt).toISOString(),
+        score: game.score ?? 0,
+        rounds: game.rounds.flatMap((round) => {
+          const place = placeOf(round)
+          if (!place) return []
+          return {
+            placeId: place.id,
+            category: place.category,
+            distanceMeters: round.distanceMeters,
+            seconds: secondsOf(round, game.timed),
+            score: round.score ?? 0,
+          }
+        }),
+      }),
+    )
+    return progress(
+      played.sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)),
+    )
   })
 
   return app

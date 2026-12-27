@@ -1,6 +1,6 @@
 # 9. Accounts, history, scoring systems and achievements
 
-2026-12-27, replaces decision 5. **Steps 1 and 2 are built**, the other steps are proposals.
+2026-12-27, replaces decision 5. **Steps 1 to 3 are built**, the other steps are proposals.
 
 ## Decision
 
@@ -19,17 +19,15 @@
 - `user`, `session`, `account`, `verification`: managed by Better Auth.
 - `game`: player, mode (decision 10), category, difficulty, timed, map-only, scoring system and its version, start, end, total score.
 - `round`: game, number, place id, shown at, guessed at, guess coordinates (or none), distance, points.
-- `user_achievement`: player, achievement id, date. Unique per pair, so none is given twice.
 
 Places seen, statistics and personal bests are queries on `round` and `game`. Add summary tables only if those become slow. Active games move from memory to `game` and `round`, so a restart no longer ends them.
 
 ## Code
 
 - `packages/core/src/scoring/`: one pure function per scoring system, each with an id and a version. A game keeps the version it was played with.
-- `packages/core/src/achievements/`: a list of `{ id, name, description, isEarned(progress) }`. Pure, so easy to test.
+- `packages/core/src/progress.ts`: achievements and statistics, from a list of finished games. Pure, so easy to test.
 - `apps/api/src/db/`: tables, migrations, and the only code that queries them.
 - `apps/api/src/auth.ts`: Better Auth and the current player.
-- `apps/api/src/progress/`: runs when a game ends; saves the total and gives new achievements in one transaction.
 - `apps/web`: sign-in, profile, history and achievement screens.
 
 The server decides every score and achievement. The browser only displays them.
@@ -52,6 +50,13 @@ The server decides every score and achievement. The browser only displays them.
 - Players can change their name. It is private until there are leaderboards, which need rules for names.
 - Deleting the account deletes the player, sessions, games and rounds at once.
 - The keys are in `apps/api/.env`, never in git. Without them, everyone is a guest and the button is hidden.
+
+## How step 3 works
+
+- Nothing is saved about achievements. `/api/progress` works them out from all finished games each time, with the game that completed each one, which gives its date and what to show after a game. This replaces the planned `user_achievement` table.
+- So a new achievement counts past games, and achievements follow a guest who signs in. The price: making one harder, or tying its goal to something that grows, such as the number of categories, takes it away from players who have it. Add another one instead.
+- Reading all games of a player takes about half a second for 2,000 of them, measured with PGlite. If that becomes a problem, or when an achievement has to be kept whatever the rules become, save them.
+- Statistics are per mode, because distances mean different things in each, and best scores per timer choice.
 
 ## Steps, each usable on its own
 

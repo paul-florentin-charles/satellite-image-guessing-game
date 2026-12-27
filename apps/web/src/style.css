@@ -512,6 +512,47 @@ dialog form,
   margin: 0 auto 12px;
 }
 
+.menu h2 {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.menu dialog h2 {
+  margin: 16px 0;
+  text-align: left;
+}
+
+.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin: 0;
+  text-align: center;
+}
+
+.figures dt {
+  color: var(--muted);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.new-achievements {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
 .menu > small {
   color: var(--muted);
   text-align: center;
@@ -544,6 +585,14 @@ dialog form,
   text-align: right;
 }
 
+.menu table {
+  border-collapse: collapse;
+}
+
+.menu tfoot th {
+  border-top: 1px solid var(--line);
+}
+
 .menu th:first-child,
 .menu td:first-child {
   text-align: left;
@@ -553,4 +602,46 @@ dialog form,
   .game {
     grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
   }
+}
+
+.achievements {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 940px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievements li {
+  display: flex;
+  gap: 12px;
+  width: min(280px, 85vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.achievements div {
+  display: grid;
+  align-content: start;
+}
+
+.achievements small {
+  color: var(--muted);
+}
+
+.achievements .icon {
+  flex: none;
+}
+
+/* Not faded: the text must stay readable. */
+.achievements li:not(.earned) {
+  border-style: dashed;
+}
+
+.achievements li:not(.earned) .icon {
+  stroke: var(--muted);
 }

@@ -8,8 +8,8 @@ import {
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
-import type { ReactNode } from 'react'
 import { CategoryIcon } from './CategoryIcon.tsx'
+import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
@@ -30,6 +30,7 @@ interface Props {
   onChange: (options: GameOptions) => void
   onPlay: () => void
   onShowHistory: () => void
+  onShowProgress: () => void
   /** Undefined until the server has answered. */
   me: Me | undefined
   onShowProfile: () => void
@@ -43,6 +44,7 @@ export function Menu({
   onChange,
   onPlay,
   onShowHistory,
+  onShowProgress,
   me,
   onShowProfile,
   onSignIn,
@@ -129,6 +131,9 @@ export function Menu({
         <button type="button" onClick={onShowHistory}>
           Your games
         </button>
+        <button type="button" onClick={onShowProgress}>
+          Your progress
+        </button>
         <button
           type="button"
           className="primary"
@@ -142,32 +147,5 @@ export function Menu({
       <ImageryCredit />
       <MapCredit />
     </main>
-  )
-}
-
-interface ChoiceProps<T> {
-  title: string
-  choices: (readonly [value: T, label: string, icon?: ReactNode])[]
-  selected: T
-  onSelect: (value: T) => void
-}
-
-function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
-  return (
-    <fieldset>
-      <legend>{title}</legend>
-      {choices.map(([value, label, icon]) => (
-        <label key={label}>
-          <input
-            type="radio"
-            name={title}
-            checked={selected === value}
-            onChange={() => onSelect(value)}
-          />
-          {icon}
-          {label}
-        </label>
-      ))}
-    </fieldset>
   )
 }
