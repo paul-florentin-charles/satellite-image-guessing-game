@@ -16,6 +16,7 @@ import {
   max,
   sql,
 } from 'drizzle-orm'
+import { newImageKey } from '../lock-image.ts'
 import type { Database } from './database.ts'
 import { game, round } from './schema.ts'
 
@@ -49,6 +50,7 @@ export async function createGame(
         gameId: created.id,
         number,
         placeId,
+        imageKey: newImageKey(),
       })),
     )
     return created.id

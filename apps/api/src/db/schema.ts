@@ -112,6 +112,8 @@ export const round = pgTable(
     /** From 0. */
     number: integer().notNull(),
     placeId: text().notNull(),
+    /** Opens the encrypted image. Only for the player once the round starts. */
+    imageKey: text(),
     shownAt: date(),
     guessedAt: date(),
     /** Null when time ran out without a guess. */

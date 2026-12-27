@@ -8,7 +8,13 @@ import {
   type RoundResult,
 } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
-import { preloadImage, sendGuess, startRound } from './api.ts'
+import {
+  closeImage,
+  openImage,
+  preloadImage,
+  sendGuess,
+  startRound,
+} from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { COMBO_HELP } from './labels.ts'
@@ -41,6 +47,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
+  /** What the round asks: an image to place, or a name to find. */
+  const [image, setImage] = useState<string>()
+  const [placeName, setPlaceName] = useState<string>()
   const [timeUp, setTimeUp] = useState(false)
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
@@ -52,9 +61,6 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const quitDialog = useRef<HTMLDialogElement>(null)
 
   const result = results[round]
-  /** What to look for, when the game gives a name instead of an image. */
-  const placeName =
-    round === 0 ? game.placeName : results[round - 1]?.nextPlaceName
   /** What this round counts for. */
   const multiplier = comboMultiplier(
     results.slice(0, round).map((r) => r.distanceMeters),
@@ -81,17 +87,27 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
     if (next) preloadImage(next).catch(() => {})
   }, [imageUrls, round])
 
-  const begin = () =>
-    run(async () => {
-      await startRound(gameId, round)
-      setStartedAt((current) => current ?? Date.now())
-    })
+  /** Starts the clock, and shows what the round asks at the same time. */
+  async function open(next: number) {
+    const url = imageUrls[next]
+    // First, so that loading does not count.
+    if (url) await preloadImage(url)
+    const { imageKey, placeName } = await startRound(gameId, next)
+    if (url && imageKey) setImage(await openImage(url, imageKey))
+    setPlaceName(placeName)
+    setStartedAt(Date.now())
+  }
 
-  // With an image, the round begins once it is loaded.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only a new round begins
+  const begin = () => run(() => open(round))
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: later rounds are opened by the button
   useEffect(() => {
-    if (mode === 'find') begin()
-  }, [mode, round])
+    begin()
+  }, [])
+
+  useEffect(() => {
+    if (image) return () => closeImage(image)
+  }, [image])
 
   const submit = () =>
     run(async () => {
@@ -129,9 +145,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const nextRound = () =>
     run(async () => {
       playSound('click')
-      const url = imageUrls[round + 1]
-      if (url) await preloadImage(url)
-      setStartedAt(undefined)
+      await open(round + 1)
       setTimeUp(false)
       setSmall(false)
       setGuess(undefined)
@@ -204,13 +218,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
             aria-label={small ? 'Enlarge image' : 'Shrink image'}
             onClick={() => setSmall(!small)}
           >
-            <img
-              key={round}
-              src={imageUrls[round]}
-              alt="Satellite view of a mystery place"
-              onLoad={begin}
-              onError={() => setError('The image could not be loaded.')}
-            />
+            {image && (
+              <img src={image} alt="Satellite view of a mystery place" />
+            )}
             <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
               <path d={CROSS} className="target-edge" />
               <path d={CROSS} />

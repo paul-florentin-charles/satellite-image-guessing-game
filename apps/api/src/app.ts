@@ -18,6 +18,7 @@ import {
   progress,
   ROUND_SECONDS,
   type RoundResult,
+  type RoundStart,
   SCORING_VERSIONS,
   type Shape,
   scoreRound,
@@ -40,6 +41,7 @@ import { deletePlayer, renamePlayer } from './db/players.ts'
 import { imagePath } from './images.ts'
 import { findLocation, type Location, nameToFind } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
+import { lockImage } from './lock-image.ts'
 import {
   type PickRequest,
   pickLocations as pickRandomLocations,
@@ -177,15 +179,12 @@ export function createApp({
         startedAt: new Date(now()),
         placeIds: locations.map((l) => l.id),
       })
-      const placeName =
-        mode === 'find' && locations[0] ? nameToFind(locations[0]) : undefined
       reply.code(201)
       return {
         gameId,
         mode,
         timed,
         rounds: locations.length,
-        ...(placeName && { placeName }),
         imageUrls:
           mode === 'find'
             ? []
@@ -196,6 +195,7 @@ export function createApp({
     },
   )
 
+  // Encrypted: the key comes with the start of the round.
   app.get<{ Params: RoundParams }>(
     '/api/games/:gameId/rounds/:round/image',
     { schema: { params } },
@@ -203,10 +203,12 @@ export function createApp({
       const { gameId, round } = request.params
       const game = await findGame(db, gameId)
       const location = placeOf(game?.rounds[round])
+      const key = game?.rounds[round]?.imageKey
       // One round ahead is allowed, so the browser can preload it.
       if (
         !game ||
         !location ||
+        !key ||
         // The image would help to find the place.
         game.mode === 'find' ||
         round > currentRound(game) + 1
@@ -220,14 +222,14 @@ export function createApp({
         return reply.code(500).send({ error: 'Image unavailable' })
       }
       return reply
-        .type('image/jpeg')
+        .type('application/octet-stream')
         .header('cache-control', 'private, max-age=7200, immutable')
-        .send(image)
+        .send(lockImage(image, key))
     },
   )
 
-  // Called once the round is on screen, so loading time does not count.
-  // Repeating the call does not restart the clock.
+  // Called once the image is loaded, so loading time does not count. Tells
+  // what the round asks. Repeating the call does not restart the clock.
   app.post<{ Params: RoundParams }>(
     '/api/games/:gameId/rounds/:round/start',
     { schema: { params } },
@@ -239,7 +241,13 @@ export function createApp({
         return reply.code(409).send({ error: 'Not the current round' })
       }
       await startRound(db, gameId, round, new Date(now()))
-      return reply.code(204).send()
+      const current = game.rounds[round]
+      const place = placeOf(current)
+      const start: RoundStart =
+        game.mode === 'find'
+          ? { ...(place && { placeName: nameToFind(place) }) }
+          : { ...(current?.imageKey && { imageKey: current.imageKey }) }
+      return start
     },
   )
 
@@ -287,11 +295,8 @@ export function createApp({
       })
       // The same guess sent twice at once: only the first one counts.
       if (!saved) return reply.code(409).send({ error: 'Already answered' })
-      const next =
-        game.mode === 'find' ? placeOf(game.rounds[round + 1]) : undefined
       const result: RoundResult = {
         ...score,
-        ...(next && { nextPlaceName: nameToFind(next) }),
         distanceMeters: meters,
         ...(measured && { nearest: measured.nearest }),
         seconds,

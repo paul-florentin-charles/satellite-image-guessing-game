@@ -21,5 +21,5 @@
 - Estimates can be some km off. Rivers have a 5 km margin, because the lines are simplified and large rivers are wide. Any stretch of a river or part of the Amazon rainforest counts, so names are shown without "at ..." or "near ...", and a game never asks for the same one twice.
 - OpenStreetMap's licence (ODbL) allows paid use, with the credit already in the menu. The elevation data also needs a credit, which is there too. It also asks that changed versions of its data stay open, which `shapes.json` does by being in the public repo. If the repo becomes private, publish the outlines from OpenStreetMap separately.
 - `guess` still measures to the centre of the image, because that is the point it asks for.
-- The name of the first place comes with the game, and each next one with the previous result, so that it shows without waiting. A determined cheater could read it before the clock starts, as with the images (decision 6). The shape is only sent with the result.
+- The name comes with the reply that starts the clock, so it cannot be read earlier. The shape is only sent with the result.
 - Each mode remembers its own places seen.

@@ -21,4 +21,4 @@ New places come first. The server finds the places a player has already been sho
 
 **Why:** scaling the time bonus by accuracy stops fast random guesses from paying off. A spherical Earth can be off by about 0.5%, which would show in the displayed distance.
 
-**Consequence:** the server times each round from when the browser reports the image is visible, so loading does not count. The next image is preloaded, so a determined cheater could study it before the clock starts. Fix that before scores become competitive.
+**Consequence:** the server times each round from when the browser reports the image is visible, so loading does not count. The next image is loaded during the current round, but encrypted, with its size rounded up to 512 KB. The key comes with the reply that starts the clock, so the image can neither be studied earlier nor delay the round. Browsers only decrypt on HTTPS and localhost.

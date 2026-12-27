@@ -6,6 +6,7 @@ import type {
   PastGame,
   Progress,
   RoundResult,
+  RoundStart,
 } from '@game/core'
 
 async function send(
@@ -27,12 +28,16 @@ async function send(
 const post = (url: string, body?: unknown) => send('POST', url, body)
 
 export async function createGame(options: GameOptions): Promise<GameStart> {
+  images.clear()
   return (await post('/api/games', options)).json()
 }
 
-/** Starts the server's clock for this round. */
-export async function startRound(gameId: string, round: number) {
-  await post(`/api/games/${gameId}/rounds/${round}/start`)
+/** Starts the server's clock for this round, and tells what it asks. */
+export async function startRound(
+  gameId: string,
+  round: number,
+): Promise<RoundStart> {
+  return (await post(`/api/games/${gameId}/rounds/${round}/start`)).json()
 }
 
 export async function sendGuess(
@@ -98,9 +103,42 @@ export async function fetchPreview(article: string): Promise<Preview> {
   return { text: extract, imageUrl: thumbnail?.source }
 }
 
-/** Resolves once the image is downloaded, decoded and ready to paint. */
-export async function preloadImage(url: string) {
-  const image = new Image()
-  image.src = url
-  await image.decode()
+/** The encrypted images of this game, by address. */
+const images = new Map<string, Promise<ArrayBuffer>>()
+
+async function download(url: string) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.arrayBuffer()
 }
+
+/** Resolves once the image is downloaded. It cannot be seen without its key. */
+export async function preloadImage(url: string): Promise<ArrayBuffer> {
+  const image = images.get(url) ?? download(url)
+  images.set(url, image)
+  // So that it can be tried again.
+  image.catch(() => images.delete(url))
+  return image
+}
+
+/** Decrypts an image. Returns an address to show, ready to paint. */
+export async function openImage(url: string, key: string): Promise<string> {
+  const data = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: new Uint8Array(12) },
+    await crypto.subtle.importKey(
+      'raw',
+      Uint8Array.from(atob(key), (c) => c.charCodeAt(0)),
+      'AES-GCM',
+      false,
+      ['decrypt'],
+    ),
+    await preloadImage(url),
+  )
+  const image = new Image()
+  image.src = URL.createObjectURL(new Blob([data], { type: 'image/jpeg' }))
+  await image.decode()
+  return image.src
+}
+
+/** Frees the memory of an image that is no longer shown. */
+export const closeImage = (address: string) => URL.revokeObjectURL(address)

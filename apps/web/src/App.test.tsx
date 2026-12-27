@@ -83,12 +83,12 @@ beforeEach(() => {
     timed: options.timed ?? true,
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
-    ...(options.mode === 'find' && { placeName: 'Place 1, Country' }),
   }))
-  vi.mocked(api.preloadImage).mockResolvedValue()
+  vi.mocked(api.preloadImage).mockResolvedValue(new ArrayBuffer())
+  vi.mocked(api.openImage).mockImplementation(async (url) => `${url}-open`)
   vi.mocked(api.fetchMe).mockResolvedValue({ canSignIn: true })
   vi.mocked(api.fetchProgress).mockResolvedValue(progress([]))
-  vi.mocked(api.startRound).mockResolvedValue()
+  vi.mocked(api.startRound).mockResolvedValue({ imageKey: 'key' })
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
   )
@@ -109,8 +109,6 @@ const click = async (name: string) =>
 const button = (name: string) =>
   screen.getByRole<HTMLButtonElement>('button', { name })
 const image = () => screen.getByRole<HTMLImageElement>('img')
-/** jsdom does not load images, so report it as loaded by hand. */
-const showImage = () => image().dispatchEvent(new Event('load'))
 
 async function openGame() {
   render(<App />)
@@ -118,8 +116,20 @@ async function openGame() {
   await screen.findByText('Round 1 / 2')
 }
 
+/** Its clock starts together with the fake time. */
+async function openGameWithFakeTime() {
+  let start = () => {}
+  vi.mocked(api.startRound).mockReturnValueOnce(
+    new Promise((resolve) => {
+      start = () => resolve({ imageKey: 'key' })
+    }),
+  )
+  await openGame()
+  vi.useFakeTimers()
+  await act(async () => start())
+}
+
 async function playRound() {
-  showImage()
   await click('map')
   await waitFor(() => expect(button('Guess').disabled).toBe(false))
   await click('Guess')
@@ -140,7 +150,7 @@ test('stays on the menu until the first image is ready', async () => {
   let ready = () => {}
   vi.mocked(api.preloadImage).mockReturnValueOnce(
     new Promise((resolve) => {
-      ready = resolve
+      ready = () => resolve(new ArrayBuffer())
     }),
   )
   render(<App />)
@@ -159,14 +169,39 @@ test('explains when the server cannot be reached', async () => {
   expect(button('Play').disabled).toBe(false)
 })
 
-test('starts the clock only once the image is visible', async () => {
+test('shows the image as the clock starts, once it is loaded', async () => {
+  let loaded = () => {}
+  vi.mocked(api.preloadImage)
+    // For the menu.
+    .mockResolvedValueOnce(new ArrayBuffer())
+    .mockReturnValue(
+      new Promise((resolve) => {
+        loaded = () => resolve(new ArrayBuffer())
+      }),
+    )
   await openGame()
   await click('map')
   expect(api.startRound).not.toHaveBeenCalled()
+  expect(screen.queryByRole('img')).toBeNull()
   expect(button('Guess').disabled).toBe(true)
-  showImage()
+  loaded()
   await waitFor(() => expect(button('Guess').disabled).toBe(false))
   expect(api.startRound).toHaveBeenCalledWith('game-1', 0)
+  expect(api.openImage).toHaveBeenCalledWith('/image-1', 'key')
+  image()
+})
+
+test('a round that does not start can be tried again', async () => {
+  vi.mocked(api.startRound).mockRejectedValueOnce(new Error('offline'))
+  await openGame()
+  await click('Retry')
+  await playRound()
+  vi.mocked(api.startRound).mockRejectedValueOnce(new Error('offline'))
+  await click('Next round')
+  await screen.findByText(/went wrong/)
+  screen.getByText('Round 1 / 2')
+  await click('Next round')
+  await screen.findByText('Round 2 / 2')
 })
 
 test('credits the imagery in use', async () => {
@@ -185,9 +220,7 @@ test('credits the imagery in use', async () => {
 
 test('preloads the next image during the current round', async () => {
   await openGame()
-  await waitFor(() =>
-    expect(api.preloadImage).toHaveBeenLastCalledWith('/image-2'),
-  )
+  await waitFor(() => expect(api.preloadImage).toHaveBeenCalledWith('/image-2'))
 })
 
 test('plays a whole game, adding up the score', async () => {
@@ -200,7 +233,7 @@ test('plays a whole game, adding up the score', async () => {
 
   await click('Next round')
   await screen.findByText('Round 2 / 2')
-  expect(image().getAttribute('src')).toBe('/image-2')
+  expect(image().getAttribute('src')).toBe('/image-2-open')
   expect(screen.queryByText('Place 1')).toBeNull()
   expect(button('Guess').disabled).toBe(true)
 
@@ -237,7 +270,6 @@ test('links to Wikipedia, with a preview on hover', async () => {
 
 test('Enter sends the guess and opens the next round', async () => {
   await openGame()
-  showImage()
   await click('map')
   await waitFor(() => expect(button('Guess').disabled).toBe(false))
   act(() => (document.activeElement as HTMLElement).blur())
@@ -284,9 +316,7 @@ test.each([
   ['the placed pin', true, { lat: 1, lon: 2 }],
   ['no guess', false, undefined],
 ])('sends %s when time runs out', async (_name, placePin, expected) => {
-  await openGame()
-  vi.useFakeTimers()
-  await act(async () => showImage())
+  await openGameWithFakeTime()
   if (placePin) fireEvent.click(button('map'))
   await act(async () => vi.advanceTimersByTime(59_000))
   expect(screen.getByRole('timer').textContent).toBe('0:01')
@@ -297,9 +327,7 @@ test.each([
 })
 
 test('ticks during the last 5 seconds, then signals the end', async () => {
-  await openGame()
-  vi.useFakeTimers()
-  await act(async () => showImage())
+  await openGameWithFakeTime()
   const played = (name: string) =>
     vi.mocked(sounds.playSound).mock.calls.filter(([n]) => n === name).length
   await act(async () => vi.advanceTimersByTime(54_900))
@@ -314,9 +342,7 @@ test('ticks during the last 5 seconds, then signals the end', async () => {
 })
 
 test('stops ticking once the guess is sent', async () => {
-  await openGame()
-  vi.useFakeTimers()
-  await act(async () => showImage())
+  await openGameWithFakeTime()
   fireEvent.click(button('map'))
   await act(async () => fireEvent.click(button('Guess')))
   await act(async () => vi.advanceTimersByTime(60_000))
@@ -359,19 +385,14 @@ test('the image shrinks and enlarges on click, and each round starts large', asy
 })
 
 test('finds named places on a map without names', async () => {
-  // The names do not wait for the server.
-  let started = () => {}
-  vi.mocked(api.startRound).mockReturnValueOnce(
-    new Promise((resolve) => {
-      started = resolve
-    }),
-  )
+  vi.mocked(api.startRound).mockImplementation(async (_id, round) => ({
+    placeName: `Place ${round + 1}, Country`,
+  }))
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => {
     const plain = result(round)
     const shape = { type: 'area' as const, polygons: [] }
     return {
       ...plain,
-      ...(round === 0 && { nextPlaceName: 'Place 2, Country' }),
       distanceMeters: 0,
       nearest: { lat: 1, lon: 2 },
       answer: { ...plain.answer, shape },
@@ -382,8 +403,7 @@ test('finds named places on a map without names', async () => {
   await click('Play')
   await screen.findByText('Round 1 / 2')
   expect(api.createGame).toHaveBeenCalledWith({ mode: 'find' })
-  screen.getByText('Place 1, Country')
-  started()
+  await screen.findByText('Place 1, Country')
   expect(screen.queryByRole('img')).toBeNull()
   expect(button('map').dataset.names).toBe('false')
 
@@ -474,7 +494,6 @@ test('the results show achievements earned in that game only', async () => {
   vi.mocked(api.fetchProgress).mockResolvedValue(progress([played, later]))
   await openGame()
   for (const next of ['Next round', 'See results']) {
-    await act(async () => showImage())
     await click('map')
     await click('Guess')
     await click(next)
@@ -494,7 +513,6 @@ test('a game shows what each round counts for', async () => {
   screen.getByText(/A miss starts over/)
   await click('Play')
   await screen.findByText('×0.6')
-  await act(async () => showImage())
   await click('map')
   await click('Guess')
   await screen.findByText('1,000 / 3,000')

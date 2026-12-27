@@ -1,3 +1,4 @@
+import { webcrypto } from 'node:crypto'
 import {
   CATEGORIES,
   DIFFICULTIES,
@@ -93,6 +94,36 @@ test('nothing sent before the guess reveals the answer', async () => {
   }
 })
 
+test('the image can only be opened once the clock runs', async () => {
+  const { post, image } = await startGame()
+  const locked = await image(0)
+  expect(locked.body).not.toContain('jpeg')
+  // Its size would tell images apart.
+  expect(locked.rawPayload.length).toBe(512 * 1024 + 16)
+  expect((await post('1/start')).body).not.toContain('Key')
+
+  // As the browser does it.
+  const open = async (data: Buffer, base64: string) => {
+    const key = await webcrypto.subtle.importKey(
+      'raw',
+      Buffer.from(base64, 'base64'),
+      'AES-GCM',
+      false,
+      ['decrypt'],
+    )
+    const iv = new Uint8Array(12)
+    return Buffer.from(
+      await webcrypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data),
+    ).toString('latin1', 0, 4)
+  }
+  const start = (await post('0/start')).json()
+  expect(Object.keys(start)).toEqual(['imageKey'])
+  expect(await open(locked.rawPayload, start.imageKey)).toBe('jpeg')
+  // Each round has its own key.
+  const next = (await image(1)).rawPayload
+  await expect(open(next, start.imageKey)).rejects.toThrow()
+})
+
 test('a missing image does not reveal the answer', async () => {
   const { image } = await startGame(async () => {
     throw new Error('ENOENT secret-1.jpg')
@@ -114,7 +145,7 @@ test('only the current and next images can be loaded', async () => {
 test('times a round from its start, which cannot be reset', async () => {
   const { clock, post } = await startGame()
   clock.now += 60_000
-  expect((await post('0/start')).statusCode).toBe(204)
+  expect((await post('0/start')).statusCode).toBe(200)
   clock.now += 35_000
   await post('0/start')
   const guess = await post('0/guess', perfect)
@@ -171,7 +202,7 @@ test('rounds must be started, played in order and guessed once', async () => {
   expect((await post('0/guess', perfect)).statusCode).toBe(409)
   expect((await post('1/start')).statusCode).toBe(409)
   for (const round of [0, 1, 2]) {
-    expect((await post(`${round}/start`)).statusCode).toBe(204)
+    expect((await post(`${round}/start`)).statusCode).toBe(200)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(200)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(409)
   }
@@ -182,26 +213,16 @@ test('finding a place reveals nothing but its name', async () => {
   const { response, game, post, image } = await startGame(undefined, {
     mode: 'find',
   })
-  const { placeName, ...rest } = game
-  expect(placeName).toBe('Secret Place')
-  expect(rest).toMatchObject({ mode: 'find', imageUrls: [] })
-  const replies = [await image(0), await post('0/start'), await post('1/start')]
-  for (const r of replies) {
+  expect(game).toMatchObject({ mode: 'find', imageUrls: [] })
+  const noImage = await image(0)
+  expect(noImage.statusCode).toBe(404)
+  // Not even the name before the clock runs, nor that of the next round.
+  for (const r of [response, noImage, await post('1/start')]) {
     expect(r.body + JSON.stringify(r.headers)).not.toMatch(leak)
   }
-  expect(JSON.stringify([rest, response.headers])).not.toMatch(leak)
-  expect(replies[0]?.statusCode).toBe(404)
-
-  // Each result names the next place, up to the last.
-  for (const [round, next] of [
-    'Secret Place',
-    'Secret Place',
-    undefined,
-  ].entries()) {
-    await post(`${round}/start`)
-    const result = (await post(`${round}/guess`, perfect)).json()
-    expect(result.nextPlaceName).toBe(next)
-  }
+  const start = await post('0/start')
+  expect(start.json()).toEqual({ placeName: 'Secret Place' })
+  expect(JSON.stringify(start.headers)).not.toMatch(leak)
 })
 
 test('anywhere on the place to find is perfect', async () => {
@@ -242,7 +263,11 @@ test('any stretch of a river to find counts, so none is named', async () => {
       payload: { mode: 'find' },
     })
   ).json<GameStart>()
-  expect(game.placeName).toBe('Nile')
+  const start = await app.inject({
+    method: 'POST',
+    url: `/api/games/${game.gameId}/rounds/0/start`,
+  })
+  expect(start.json()).toEqual({ placeName: 'Nile' })
 })
 
 test('rejects unknown games and options', async () => {
@@ -457,7 +482,7 @@ test('a game goes on after the server restarts', async () => {
     method: 'POST',
     url: `/api/games/${gameId}/rounds/0/start`,
   })
-  expect(response.statusCode).toBe(204)
+  expect(response.statusCode).toBe(200)
 })
 
 test('of two guesses at once, only one counts', async () => {

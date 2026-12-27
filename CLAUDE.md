@@ -27,7 +27,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Hard rules
 
-- Never send the client anything that identifies the place before the guess: no coordinates, name, Wikipedia article, category, location id or map tile URL, including in errors and headers. The player may choose a category, but the server never confirms one. Only exception: in the "find" mode, the server sends the name to look for, one round ahead, and nothing else. `apps/api/src/app.test.ts` checks this.
+- Never send the client anything that identifies the place before the guess: no coordinates, name, Wikipedia article, category, location id or map tile URL, including in errors and headers. The player may choose a category, but the server never confirms one. Only exception: in the "find" mode, the server sends the name to look for when the round starts, and nothing else. Images are sent one round ahead, but encrypted; the key comes when the round starts, because scores are compared. `apps/api/src/app.test.ts` checks this.
 - `apps/web` must never import from `apps/api`: the locations would end up in the browser bundle.
 - All satellite imagery comes from the `IMAGERY` set in `packages/core/src/imagery.ts`, with its credit visible. Before any ads or payments, that set must have `commercialUse: true`. See `docs/decisions/0007-switchable-imagery.md`.
 

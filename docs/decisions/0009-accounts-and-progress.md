@@ -69,6 +69,6 @@ The server decides every score and achievement. The browser only displays them.
 ## Limits to lift first
 
 - **Names on leaderboards:** choosing a nickname is optional. Without one, the name from Google is shown, and the player is told so clearly beforehand.
-- **Leaderboards:** the repo may become private in the future; until then, the answers are in the public repo (decision 4), and the next image can be studied before the clock starts (decision 6).
+- **Leaderboards:** the repo may become private in the future; until then, the answers are in the public repo (decision 4).
 - **Payments:** the 2025 imagery is non-commercial (decision 7).
 - **Personal data:** emails and history need a privacy page, data export and account deletion.
