@@ -34,13 +34,12 @@ export function shortestPath(
   return path
 }
 
-/** To the metre from 1 km up, to the centimetre below. */
+/** "1.3 km" from 1 km up, whole metres below. */
 export function formatDistance(meters: number): string {
-  const [value, unit, digits] =
-    meters >= 1000 ? [meters / 1000, 'km', 3] : [meters, 'm', 2]
-  const number = value.toLocaleString('en', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
+  if (Math.round(meters) < 1000) return `${Math.round(meters)} m`
+  const km = (meters / 1000).toLocaleString('en', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
   })
-  return `${number} ${unit}`
+  return `${km} km`
 }

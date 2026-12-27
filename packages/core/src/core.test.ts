@@ -30,9 +30,11 @@ test('the path handles identical points', () => {
   expect(shortestPath(a, a).at(-1)?.lon).toBeCloseTo(20, 6)
 })
 
-test('formats metres above 1 km and centimetres below', () => {
-  expect(formatDistance(1805342.4)).toBe('1,805.342 km')
-  expect(formatDistance(532.178)).toBe('532.18 m')
+test('formats tenths of a km from 1 km up and metres below', () => {
+  expect(formatDistance(1805342.4)).toBe('1,805.3 km')
+  expect(formatDistance(1300)).toBe('1.3 km')
+  expect(formatDistance(999.7)).toBe('1.0 km')
+  expect(formatDistance(532.178)).toBe('532 m')
 })
 
 test('scores accuracy and speed together', () => {
