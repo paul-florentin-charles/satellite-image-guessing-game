@@ -10,6 +10,8 @@ import {
 import type { ReactNode } from 'react'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
+import { SoundButton } from './SoundButton.tsx'
+import { playSound } from './sounds.ts'
 
 const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
@@ -53,6 +55,7 @@ export function Menu({
 }: Props) {
   return (
     <main className="menu">
+      <SoundButton />
       <h1>Where on Earth is it?</h1>
       <p>
         {ROUNDS_PER_GAME} satellite images. Pin each place on the map: the
@@ -137,7 +140,10 @@ function Choice<T>({ title, choices, selected, onSelect }: ChoiceProps<T>) {
             type="radio"
             name={title}
             checked={selected === value}
-            onChange={() => onSelect(value)}
+            onChange={() => {
+              playSound('click')
+              onSelect(value)
+            }}
           />
           {icon}
           {label}

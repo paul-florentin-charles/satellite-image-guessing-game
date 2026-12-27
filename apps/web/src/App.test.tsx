@@ -12,8 +12,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
 import * as api from './api.ts'
+import * as sounds from './sounds.ts'
 
 vi.mock('./api.ts')
+// jsdom cannot play sound.
+vi.mock('./sounds.ts')
 
 // The real map needs WebGL. This one guesses the same point on every click.
 vi.mock('./GuessMap.tsx', () => ({
@@ -252,6 +255,45 @@ test.each([
   await act(async () => vi.advanceTimersByTime(1_000))
   expect(api.sendGuess).toHaveBeenCalledExactlyOnceWith('game-1', 0, expected)
   screen.getByText('Place 1')
+})
+
+test('ticks during the last 5 seconds, then signals the end', async () => {
+  await openGame()
+  vi.useFakeTimers()
+  await act(async () => showImage())
+  const played = (name: string) =>
+    vi.mocked(sounds.playSound).mock.calls.filter(([n]) => n === name).length
+  await act(async () => vi.advanceTimersByTime(54_900))
+  expect(played('tick')).toBe(0)
+  await act(async () => vi.advanceTimersByTime(200))
+  expect(played('tick')).toBe(1)
+  await act(async () => vi.advanceTimersByTime(4_800))
+  expect(played('tick')).toBe(5)
+  expect(played('timeUp')).toBe(0)
+  await act(async () => vi.advanceTimersByTime(100))
+  expect(played('timeUp')).toBe(1)
+})
+
+test('stops ticking once the guess is sent', async () => {
+  await openGame()
+  vi.useFakeTimers()
+  await act(async () => showImage())
+  fireEvent.click(button('map'))
+  await act(async () => fireEvent.click(button('Guess')))
+  await act(async () => vi.advanceTimersByTime(60_000))
+  expect(sounds.playSound).not.toHaveBeenCalledWith('tick')
+  expect(sounds.playSound).not.toHaveBeenCalledWith('timeUp')
+})
+
+test('sounds can be muted from the menu and the game', async () => {
+  render(<App />)
+  await click('Mute sounds')
+  expect(sounds.setMuted).toHaveBeenLastCalledWith(true)
+  await click('Unmute sounds')
+  expect(sounds.setMuted).toHaveBeenLastCalledWith(false)
+  await click('Play')
+  await screen.findByText('Round 1 / 2')
+  button('Mute sounds')
 })
 
 test('the image shrinks and enlarges on click, and each round starts large', async () => {

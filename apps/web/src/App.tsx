@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { createGame, preloadImage } from './api.ts'
 import { Game } from './Game.tsx'
 import { Menu } from './Menu.tsx'
+import { playSound } from './sounds.ts'
 
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
@@ -19,6 +20,7 @@ export function App() {
       const next = await createGame(options)
       // Load the first image now, so the game never opens on a black screen.
       if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
+      playSound('start')
       setGame(next)
     } catch {
       setGame(undefined)

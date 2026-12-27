@@ -9,6 +9,7 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
+import { playSound } from './sounds.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
@@ -208,11 +209,23 @@ export function GuessMap({
       {satelliteAllowed && (
         <div className="map-switch">
           {satellite && (
-            <button type="button" onClick={() => setLabels(!labels)}>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('click')
+                setLabels(!labels)
+              }}
+            >
               {labels ? 'Hide labels and borders' : 'Show labels and borders'}
             </button>
           )}
-          <button type="button" onClick={() => setSatellite(!satellite)}>
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click')
+              setSatellite(!satellite)
+            }}
+          >
             {satellite ? 'Map view' : 'Satellite view'}
           </button>
         </div>

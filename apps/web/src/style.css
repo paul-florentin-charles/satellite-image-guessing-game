@@ -52,6 +52,17 @@ button:disabled {
   font-weight: 700;
 }
 
+.sound {
+  display: flex;
+  padding: 7px;
+}
+
+.menu .sound {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+}
+
 .total {
   margin-left: auto;
   font-size: 1.25rem;

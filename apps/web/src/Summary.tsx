@@ -1,6 +1,7 @@
 import { formatDistance, MAX_ROUND_SCORE, type RoundResult } from '@game/core'
 import { useState } from 'react'
 import { PlaceName } from './PlaceName.tsx'
+import { SoundButton } from './SoundButton.tsx'
 
 interface Props {
   timed: boolean
@@ -16,6 +17,7 @@ export function Summary({ timed, results, onPlayAgain, onExit }: Props) {
 
   return (
     <main className="menu">
+      <SoundButton />
       <h1>
         {total.toLocaleString('en')} / {max.toLocaleString('en')} points
       </h1>

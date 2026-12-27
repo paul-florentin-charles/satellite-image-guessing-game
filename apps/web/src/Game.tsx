@@ -6,13 +6,23 @@ import {
   ROUND_SECONDS,
   type RoundResult,
 } from '@game/core'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { PlaceName } from './PlaceName.tsx'
+import { SoundButton } from './SoundButton.tsx'
 import { Summary } from './Summary.tsx'
+import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
+
+/** The clock ticks during the last seconds of a round. */
+const TICKING_SECONDS = 5
+
+function resultSound(score: number) {
+  if (score >= 0.8 * MAX_ROUND_SCORE) return 'bullseye'
+  return score >= 0.3 * MAX_ROUND_SCORE ? 'near' : 'far'
+}
 
 /** Four arms around a dot, which marks the exact point. */
 const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
@@ -71,16 +81,27 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
     run(async () => {
       const next = await sendGuess(gameId, round, guess)
       setResults((previous) => [...previous, next])
+      // Running out of time has its own sound.
+      if (!timeUp) playSound(resultSound(next.score))
     })
 
   useEffect(() => {
     if (!timed || startedAt === undefined || result) return
     const left = startedAt + ROUND_SECONDS * 1000 - Date.now()
-    const timeout = setTimeout(() => {
-      setError(undefined)
-      setTimeUp(true)
-    }, left)
-    return () => clearTimeout(timeout)
+    const timeouts = [
+      setTimeout(() => {
+        playSound('timeUp')
+        setError(undefined)
+        setTimeUp(true)
+      }, left),
+    ]
+    for (let second = 1; second <= TICKING_SECONDS; second++) {
+      const delay = left - second * 1000
+      if (delay >= 0) {
+        timeouts.push(setTimeout(() => playSound('tick'), delay))
+      }
+    }
+    return () => timeouts.forEach(clearTimeout)
   }, [timed, startedAt, result])
 
   // Send whatever is on the map when time runs out. After an error the
@@ -89,8 +110,14 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
     if (timeUp && !result && !busy && !error) submit()
   })
 
+  const placePin = useCallback((pin: Coordinates) => {
+    playSound('pin')
+    setGuess(pin)
+  }, [])
+
   const nextRound = () =>
     run(async () => {
+      playSound('click')
       const url = imageUrls[round + 1]
       if (url) await preloadImage(url)
       setStartedAt(undefined)
@@ -99,6 +126,11 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       setGuess(undefined)
       setRound(round + 1)
     })
+
+  const finish = () => {
+    playSound('finish')
+    setFinished(true)
+  }
 
   if (finished) {
     return (
@@ -124,13 +156,17 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
         <strong className="total">{total.toLocaleString('en')} points</strong>
+        <SoundButton />
       </header>
       <section className="puzzle">
         <button
           type="button"
           className="puzzle-toggle"
           aria-label={small ? 'Enlarge image' : 'Shrink image'}
-          onClick={() => setSmall(!small)}
+          onClick={() => {
+            playSound('click')
+            setSmall(!small)
+          }}
         >
           <img
             key={round}
@@ -153,7 +189,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           thumbnailShown={small}
           guess={guess}
           answer={result?.answer}
-          onGuess={result || timeUp ? undefined : setGuess}
+          onGuess={result || timeUp ? undefined : placePin}
         />
         <footer>
           <div role="status">
@@ -184,7 +220,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
             <button
               type="button"
               className="primary"
-              onClick={isLast ? () => setFinished(true) : nextRound}
+              onClick={isLast ? finish : nextRound}
               disabled={busy}
             >
               {isLast ? 'See results' : 'Next round'}
