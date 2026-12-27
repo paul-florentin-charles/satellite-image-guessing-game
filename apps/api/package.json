@@ -7,6 +7,7 @@
     "dev": "node --watch src/main.ts",
     "start": "node src/main.ts",
     "images": "node scripts/render-images.ts",
+    "fame": "node scripts/fetch-fame.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {

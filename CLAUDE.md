@@ -5,6 +5,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 ## Commands
 
 - `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
+- `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it.
 - `npm run dev`: API on port 3001, web on port 5173.
 - `npm run typecheck`, `npm run lint`, `npm test`. A Stop hook runs all three.
 - `npm run format`: fix formatting and safe lint issues.
@@ -18,9 +19,9 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Adding places
 
-- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, under its difficulty. Then run `npm run images` and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide.
+- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`. Then run `npm run images` and `npm run fame`, and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide.
 - Image files are named after the place, so after a rename delete the old image.
-- New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`, then add its file to `locations/index.ts`. It needs at least 5 places per difficulty.
+- New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`, then add its file to `locations/index.ts`. It needs at least 15 places, 5 per difficulty.
 
 ## Hard rules
 

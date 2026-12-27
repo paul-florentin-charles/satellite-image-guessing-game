@@ -1,0 +1,239 @@
+// Measures how well known each location is, from its English Wikipedia
+// article: daily readers and the number of languages it exists in. The result
+// feeds the difficulty. Locations already measured are kept; use --force to
+// measure them all again.
+import { readFileSync } from 'node:fs'
+import { writeFile } from 'node:fs/promises'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { distanceMeters } from '@game/core'
+import { type Location, locations } from '../src/locations/index.ts'
+import type { Fame } from '../src/locations/location.ts'
+
+/**
+ * For places whose article is not simply their name up to the first comma.
+ * Deltas and estuaries use their river, unless their own
+ * article is well read: few are.
+ */
+const ARTICLES: Record<string, string> = {
+  'forest-amazon-rainforest-near-iquitos-peru': 'Iquitos',
+  'forest-amazon-rainforest-in-rondonia-brazil': 'Rondônia',
+  'peninsula-italian-peninsula': 'Italy',
+  'monument-pyramids-of-giza-egypt': 'Great Pyramid of Giza',
+  'city-new-york-united-states': 'New York City',
+  'city-washington-d-c-united-states': 'Washington, D.C.',
+  'mountain-patagonian-andes-chile-and-argentina': 'Patagonia',
+  'volcano-taal-philippines': 'Taal Volcano',
+  'volcano-villarrica-chile': 'Villarrica (volcano)',
+  'island-newfoundland-canada': 'Newfoundland (island)',
+  'island-isabela-galapagos-ecuador': 'Isabela Island (Galápagos)',
+  'island-sao-miguel-azores-portugal': 'São Miguel Island',
+  'peninsula-sinai-egypt': 'Sinai Peninsula',
+  'desert-sahara-grand-erg-oriental-algeria': 'Sahara',
+  'desert-white-sands-united-states': 'White Sands National Park',
+  'forest-borneo-rainforest': 'Borneo',
+  'forest-congo-rainforest-dr-congo': 'Congo Basin',
+  'forest-iguacu-atlantic-forest-brazil-and-argentina': 'Iguaçu National Park',
+  'forest-amazon-rainforest-near-manaus-brazil': 'Amazon rainforest',
+  'forest-landes-forest-france': 'Landes forest',
+  'forest-monteverde-cloud-forest-costa-rica':
+    'Monteverde Cloud Forest Reserve',
+  'forest-bwindi-impenetrable-forest-uganda':
+    'Bwindi Impenetrable National Park',
+  'forest-valdivian-rainforest-chile': 'Valdivian temperate forests',
+  'forest-tai-forest-ivory-coast': 'Taï National Park',
+  'forest-olympic-national-forest-united-states': 'Olympic National Park',
+  'delta-nile-delta-egypt': 'Nile',
+  'delta-mississippi-delta-united-states': 'Mississippi River',
+  'delta-ganges-delta-bangladesh-and-india': 'Ganges',
+  'delta-mouth-of-the-amazon-brazil': 'Amazon River',
+  'delta-thames-estuary-united-kingdom': 'River Thames',
+  'delta-po-delta-italy': 'Po (river)',
+  'delta-danube-delta-romania-and-ukraine': 'Danube',
+  'delta-tagus-estuary-portugal': 'Tagus',
+  'delta-seine-estuary-france': 'Seine',
+  'delta-rhone-delta-france': 'Rhône',
+  'delta-gironde-estuary-france': 'Garonne',
+  'delta-ebro-delta-spain': 'Ebro',
+  'delta-rhine-and-meuse-delta-netherlands': 'Rhine',
+  'delta-volga-delta-russia': 'Volga',
+  'delta-mekong-delta-vietnam': 'Mekong',
+  'delta-niger-delta-nigeria': 'Niger River',
+  'delta-elbe-estuary-germany': 'Elbe',
+  'delta-st-lawrence-estuary-canada': 'St. Lawrence River',
+  'delta-loire-estuary-france': 'Loire',
+  'delta-lena-delta-russia': 'Lena (river)',
+  'delta-yukon-delta-united-states': 'Yukon River',
+  'delta-irrawaddy-delta-myanmar': 'Irrawaddy River',
+  'delta-orinoco-delta-venezuela': 'Orinoco',
+  'delta-yellow-river-delta-china': 'Yellow River',
+  'delta-indus-delta-pakistan': 'Indus River',
+  'delta-betsiboka-delta-madagascar': 'Betsiboka River',
+  'delta-zambezi-delta-mozambique': 'Zambezi',
+  'delta-red-river-delta-vietnam': 'Red River (Asia)',
+  'delta-mahakam-delta-indonesia': 'Mahakam River',
+  'delta-selenga-delta-russia': 'Selenga River',
+  'delta-mackenzie-delta-canada': 'Mackenzie River',
+}
+
+const BATCH = 50
+const ATTEMPTS = 5
+const fameFile = new URL('../src/locations/fame.json', import.meta.url)
+
+interface Page {
+  title: string
+  missing?: boolean
+  pageprops?: { wikibase_item?: string; disambiguation?: string }
+  coordinates?: { lat: number; lon: number }[]
+  pageviews?: Record<string, number | null>
+}
+
+interface QueryResponse {
+  continue?: Record<string, string>
+  query: {
+    normalized?: { from: string; to: string }[]
+    redirects?: { from: string; to: string }[]
+    pages: Page[]
+  }
+}
+
+async function get<T>(
+  host: string,
+  params: Record<string, string>,
+  attempt = 1,
+): Promise<T> {
+  const query = new URLSearchParams({
+    format: 'json',
+    formatversion: '2',
+    ...params,
+  })
+  const response = await fetch(`https://${host}/w/api.php?${query}`, {
+    headers: { 'user-agent': 'node-script/1.0' },
+    signal: AbortSignal.timeout(60_000),
+  })
+  if (response.status === 429 && attempt < ATTEMPTS) {
+    const seconds = Number(response.headers.get('retry-after')) || 10
+    console.log(`${host} asks to wait ${seconds} s`)
+    await sleep(seconds * 1000)
+    return get(host, params, attempt + 1)
+  }
+  if (!response.ok) throw new Error(`${host} answered ${response.status}`)
+  // Stay well below the rate limit.
+  await sleep(500)
+  return (await response.json()) as T
+}
+
+const articleOf = ({ id, name }: Location) =>
+  ARTICLES[id] ?? name.replace(/,.*/, '')
+
+function median(values: number[]): number {
+  const sorted = values.toSorted((a, b) => a - b)
+  return sorted[Math.floor(sorted.length / 2)] ?? 0
+}
+
+/** The article's pages by requested title, following redirects. */
+async function fetchPages(titles: string[]): Promise<Map<string, Page>> {
+  const pages = new Map<string, Page>()
+  const renamed = new Map<string, string>()
+  let next: Record<string, string> | undefined = {}
+  while (next) {
+    const { query, ...rest }: QueryResponse = await get('en.wikipedia.org', {
+      action: 'query',
+      redirects: '1',
+      prop: 'pageprops|coordinates|pageviews',
+      colimit: 'max',
+      titles: titles.join('|'),
+      ...next,
+    })
+    for (const { from, to } of [
+      ...(query.normalized ?? []),
+      ...(query.redirects ?? []),
+    ]) {
+      renamed.set(from, to)
+    }
+    for (const page of query.pages) {
+      pages.set(page.title, { ...pages.get(page.title), ...page })
+    }
+    next = rest.continue
+  }
+  const resolve = (title: string): string => {
+    const to = renamed.get(title)
+    return to ? resolve(to) : title
+  }
+  return new Map(
+    titles.flatMap((title) => {
+      const page = pages.get(resolve(title))
+      return page ? [[title, page] as const] : []
+    }),
+  )
+}
+
+async function fetchLanguages(items: string[]): Promise<Map<string, number>> {
+  const { entities } = await get<{
+    entities: Record<string, { sitelinks?: Record<string, unknown> }>
+  }>('www.wikidata.org', {
+    action: 'wbgetentities',
+    props: 'sitelinks',
+    ids: items.join('|'),
+  })
+  const notLanguages = /^(commons|species|meta|wikidata|abstract|sources)wiki$/
+  return new Map(
+    Object.entries(entities).map(([item, { sitelinks = {} }]) => [
+      item,
+      Object.keys(sitelinks).filter(
+        (site) => site.endsWith('wiki') && !notLanguages.test(site),
+      ).length,
+    ]),
+  )
+}
+
+const force = process.argv.includes('--force')
+const known: Record<string, Fame> = JSON.parse(readFileSync(fameFile, 'utf8'))
+const fame = new Map(
+  Object.entries(known).filter(([id]) => locations.some((l) => l.id === id)),
+)
+const todo = locations.filter((l) => force || !fame.has(l.id))
+console.log(`${todo.length} of ${locations.length} places to measure`)
+
+for (let i = 0; i < todo.length; i += BATCH) {
+  const batch = todo.slice(i, i + BATCH)
+  const pages = await fetchPages([...new Set(batch.map(articleOf))])
+  const items = [...pages.values()].flatMap(
+    (page) => page.pageprops?.wikibase_item ?? [],
+  )
+  const languages = await fetchLanguages([...new Set(items)])
+  for (const location of batch) {
+    const page = pages.get(articleOf(location))
+    const item = page?.pageprops?.wikibase_item
+    if (!page || !item || page.pageprops?.disambiguation !== undefined) {
+      console.error(`${location.id}: no article "${articleOf(location)}"`)
+      process.exitCode = 1
+      continue
+    }
+    const at = page.coordinates?.[0]
+    const km = at && distanceMeters(at, location) / 1000
+    // An article chosen by hand is taken as right.
+    const chosen = location.id in ARTICLES
+    if (
+      !chosen &&
+      (km === undefined || km > Math.max(30, location.widthKm / 2))
+    ) {
+      console.warn(
+        `${location.id}: check "${page.title}", ${km === undefined ? 'which has no coordinates' : `${Math.round(km)} km away`}`,
+      )
+    }
+    fame.set(location.id, {
+      article: page.title,
+      // The median ignores days when the place was in the news.
+      dailyReaders: median(
+        Object.values(page.pageviews ?? {}).flatMap((views) => views ?? []),
+      ),
+      languages: languages.get(item) ?? 0,
+    })
+  }
+}
+
+const sorted = [...fame].sort(([a], [b]) => (a < b ? -1 : 1))
+await writeFile(
+  fameFile,
+  `${JSON.stringify(Object.fromEntries(sorted), null, 2)}\n`,
+)

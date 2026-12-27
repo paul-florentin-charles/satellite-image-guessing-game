@@ -1,6 +1,7 @@
 import { CATEGORIES, DIFFICULTIES, ROUNDS_PER_GAME } from '@game/core'
 import { expect, test } from 'vitest'
 import { locations } from './index.ts'
+import { fame, places } from './location.ts'
 
 test('location ids are unique and safe as file names', () => {
   const ids = locations.map((l) => l.id)
@@ -14,6 +15,18 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
   expect(Math.abs(l.lon)).toBeLessThanOrEqual(180)
   // Closer than this, the imagery (10 m per pixel) looks blurry.
   expect(l.widthKm).toBeGreaterThanOrEqual(8)
+  expect(fame[l.id], 'run: npm run fame').toBeDefined()
+})
+
+test('famous places and wide images are easier', () => {
+  const [first, second, third] = places('city', [
+    ['Porto, Portugal', 0, 0, 16],
+    ['Paris, France', 0, 0, 12],
+    ['Porto, Portugal', 0, 0, 100],
+  ])
+  expect(first).toMatchObject({ name: 'Paris, France', difficulty: 'easy' })
+  expect(second).toMatchObject({ widthKm: 100, difficulty: 'medium' })
+  expect(third).toMatchObject({ widthKm: 16, difficulty: 'hard' })
 })
 
 test.each(CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d] as const)))(
