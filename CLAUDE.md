@@ -20,7 +20,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, under its difficulty. Then run `npm run images` and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide.
 - Image files are named after the place, so after a rename delete the old image.
-- New category: add it to `Category` in `packages/core/src/game.ts`, then add its file to `locations/index.ts`. For a menu button, also add it to `MENU_CATEGORIES` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`; that needs at least 5 places per difficulty.
+- New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`, then add its file to `locations/index.ts`. It needs at least 5 places per difficulty.
 
 ## Hard rules
 

@@ -1,11 +1,14 @@
 import { cities } from './cities.ts'
 import { deltas } from './deltas.ts'
+import { deserts } from './deserts.ts'
+import { forests } from './forests.ts'
 import { islands } from './islands.ts'
 import { lakes } from './lakes.ts'
 import type { Location } from './location.ts'
+import { monuments } from './monuments.ts'
 import { mountains } from './mountains.ts'
-import { others } from './others.ts'
 import { peaks } from './peaks.ts'
+import { peninsulas } from './peninsulas.ts'
 import { volcanoes } from './volcanoes.ts'
 
 export type { Location } from './location.ts'
@@ -18,5 +21,8 @@ export const locations: Location[] = [
   ...volcanoes,
   ...islands,
   ...deltas,
-  ...others,
+  ...monuments,
+  ...peninsulas,
+  ...deserts,
+  ...forests,
 ]

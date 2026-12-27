@@ -1,8 +1,8 @@
 import {
+  CATEGORIES,
   DIFFICULTIES,
   type GameOptions,
   type GameStart,
-  MENU_CATEGORIES,
   ROUNDS_PER_GAME,
 } from '@game/core'
 import { expect, test } from 'vitest'
@@ -13,14 +13,14 @@ import { pickLocations } from './pick-locations.ts'
 const place = (id: string): Location => ({
   id,
   name: 'Secret Place',
-  category: 'nature',
+  category: 'desert',
   difficulty: 'easy',
   lat: 12.345,
   lon: 67.891,
   widthKm: 10,
 })
 
-const leak = /secret|12\.345|67\.891|nature/i
+const leak = /secret|12\.345|67\.891|desert/i
 
 async function startGame(
   readImage = async () => Buffer.from('jpeg'),
@@ -168,12 +168,11 @@ test('rejects unknown games and options', async () => {
   expect(invalid.statusCode).toBe(400)
 })
 
-const options: GameOptions[] = [undefined, ...MENU_CATEGORIES].flatMap(
-  (category) =>
-    [undefined, ...DIFFICULTIES].map((difficulty) => ({
-      ...(category && { category }),
-      ...(difficulty && { difficulty }),
-    })),
+const options: GameOptions[] = [undefined, ...CATEGORIES].flatMap((category) =>
+  [undefined, ...DIFFICULTIES].map((difficulty) => ({
+    ...(category && { category }),
+    ...(difficulty && { difficulty }),
+  })),
 )
 
 test.each(options)('picks different matching places for %o', (option) => {

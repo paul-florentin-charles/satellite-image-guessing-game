@@ -1,4 +1,4 @@
-import { DIFFICULTIES, MENU_CATEGORIES, ROUNDS_PER_GAME } from '@game/core'
+import { CATEGORIES, DIFFICULTIES, ROUNDS_PER_GAME } from '@game/core'
 import { expect, test } from 'vitest'
 import { locations } from './index.ts'
 
@@ -16,11 +16,12 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
   expect(l.widthKm).toBeGreaterThanOrEqual(8)
 })
 
-test.each(
-  MENU_CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d] as const)),
-)('there are enough places for a %s game on %s', (category, difficulty) => {
-  const matching = locations.filter(
-    (l) => l.category === category && l.difficulty === difficulty,
-  )
-  expect(matching.length).toBeGreaterThanOrEqual(ROUNDS_PER_GAME)
-})
+test.each(CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d] as const)))(
+  'there are enough places for a %s game on %s',
+  (category, difficulty) => {
+    const matching = locations.filter(
+      (l) => l.category === category && l.difficulty === difficulty,
+    )
+    expect(matching.length).toBeGreaterThanOrEqual(ROUNDS_PER_GAME)
+  },
+)

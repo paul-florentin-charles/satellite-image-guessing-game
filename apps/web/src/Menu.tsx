@@ -1,21 +1,25 @@
 import {
+  CATEGORIES,
+  type Category,
   DIFFICULTIES,
   type Difficulty,
   type GameOptions,
-  MENU_CATEGORIES,
-  type MenuCategory,
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
 
-const CATEGORY_LABELS: Record<MenuCategory, string> = {
+const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
+  monument: 'Famous monuments',
   lake: 'Lakes',
   mountain: 'Mountain ranges',
   peak: 'Mountain peaks',
   volcano: 'Volcanoes',
   island: 'Islands',
+  peninsula: 'Peninsulas',
   delta: 'Deltas and estuaries',
+  desert: 'Deserts',
+  forest: 'Forests',
 }
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -44,7 +48,7 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
         title="Category"
         choices={[
           [undefined, 'Mix of everything'],
-          ...MENU_CATEGORIES.map((c) => [c, CATEGORY_LABELS[c]] as const),
+          ...CATEGORIES.map((c) => [c, CATEGORY_LABELS[c]] as const),
         ]}
         selected={options.category}
         onSelect={(category) => onChange({ ...options, category })}

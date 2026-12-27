@@ -3,41 +3,33 @@ import type { RoundScore } from './scoring.ts'
 
 export const ROUNDS_PER_GAME = 5
 
-export type Category =
-  | 'city'
-  | 'lake'
-  | 'mountain'
-  | 'peak'
-  | 'volcano'
-  | 'island'
-  | 'delta'
-  | 'landmark'
-  | 'nature'
-
-export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
-
-export type Difficulty = (typeof DIFFICULTIES)[number]
-
 /**
- * Categories with their own button in the menu. Each needs at least
- * ROUNDS_PER_GAME places per difficulty, which a test in apps/api checks.
- * Places of other categories only appear in mixed games.
+ * In menu order. Each needs at least ROUNDS_PER_GAME places per difficulty,
+ * which a test in apps/api checks.
  */
-export const MENU_CATEGORIES = [
+export const CATEGORIES = [
   'city',
+  'monument',
   'lake',
   'mountain',
   'peak',
   'volcano',
   'island',
+  'peninsula',
   'delta',
-] as const satisfies Category[]
+  'desert',
+  'forest',
+] as const
 
-export type MenuCategory = (typeof MENU_CATEGORIES)[number]
+export type Category = (typeof CATEGORIES)[number]
+
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
+
+export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export interface GameOptions {
   /** Leave out to mix all categories. */
-  category?: MenuCategory
+  category?: Category
   /** Leave out to mix all difficulties. */
   difficulty?: Difficulty
   /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */

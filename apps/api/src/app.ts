@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import {
+  CATEGORIES,
   DIFFICULTIES,
   distanceMeters,
   type GameOptions,
   type GameStart,
   type GuessRequest,
-  MENU_CATEGORIES,
   ROUND_SECONDS,
   type RoundResult,
   scoreGuess,
@@ -46,7 +46,7 @@ const startSchema = {
   body: {
     type: 'object',
     properties: {
-      category: { type: 'string', enum: MENU_CATEGORIES },
+      category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
     },
