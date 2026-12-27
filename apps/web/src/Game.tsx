@@ -163,7 +163,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   }
 
   return (
-    <main className={`game ${mode} ${small ? 'small' : ''}`}>
+    <main
+      className={`game ${mode === 'find' ? 'find' : ''} ${small ? 'small' : ''}`}
+    >
       <header>
         <button type="button" onClick={() => quitDialog.current?.showModal()}>
           Menu
