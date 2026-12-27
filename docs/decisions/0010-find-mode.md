@@ -6,7 +6,7 @@
 
 `npm run shapes` writes the ground each place covers to `apps/api/src/locations/shapes.json`:
 
-- from [Natural Earth](https://www.naturalearthdata.com) (public domain), where it has the place: lakes, islands, rivers, most mountain ranges and deserts, many deltas and peninsulas
+- from [Natural Earth](https://www.naturalearthdata.com) (public domain), where it has the place: seas (with the smaller seas inside them), lakes, islands, rivers, most mountain ranges and deserts, many deltas and peninsulas
 - cities: their official limits in OpenStreetMap, without the sea; for Sydney and Melbourne, whose official city is only the centre, the built-up area up to 25 km from the pin
 - most forests: the outline of the forest or its national park in OpenStreetMap
 - estuaries: the water between their shores

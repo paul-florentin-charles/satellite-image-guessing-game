@@ -2759,6 +2759,311 @@
     "dailyReaders": 314,
     "languages": 110
   },
+  "sea-adriatic-sea": {
+    "article": "Adriatic Sea",
+    "dailyReaders": 471,
+    "languages": 149
+  },
+  "sea-aegean-sea": {
+    "article": "Aegean Sea",
+    "dailyReaders": 584,
+    "languages": 141
+  },
+  "sea-alboran-sea": {
+    "article": "Alboran Sea",
+    "dailyReaders": 56,
+    "languages": 70
+  },
+  "sea-andaman-sea": {
+    "article": "Andaman Sea",
+    "dailyReaders": 184,
+    "languages": 110
+  },
+  "sea-arabian-sea": {
+    "article": "Arabian Sea",
+    "dailyReaders": 399,
+    "languages": 138
+  },
+  "sea-baffin-bay": {
+    "article": "Baffin Bay",
+    "dailyReaders": 83,
+    "languages": 95
+  },
+  "sea-balearic-sea": {
+    "article": "Balearic Sea",
+    "dailyReaders": 44,
+    "languages": 69
+  },
+  "sea-baltic-sea": {
+    "article": "Baltic Sea",
+    "dailyReaders": 759,
+    "languages": 188
+  },
+  "sea-banda-sea": {
+    "article": "Banda Sea",
+    "dailyReaders": 40,
+    "languages": 77
+  },
+  "sea-barents-sea": {
+    "article": "Barents Sea",
+    "dailyReaders": 289,
+    "languages": 111
+  },
+  "sea-bass-strait": {
+    "article": "Bass Strait",
+    "dailyReaders": 152,
+    "languages": 75
+  },
+  "sea-bay-of-bengal": {
+    "article": "Bay of Bengal",
+    "dailyReaders": 516,
+    "languages": 127
+  },
+  "sea-bay-of-biscay": {
+    "article": "Bay of Biscay",
+    "dailyReaders": 330,
+    "languages": 102
+  },
+  "sea-bay-of-fundy": {
+    "article": "Bay of Fundy",
+    "dailyReaders": 261,
+    "languages": 68
+  },
+  "sea-black-sea": {
+    "article": "Black Sea",
+    "dailyReaders": 1232,
+    "languages": 221
+  },
+  "sea-bohai-sea": {
+    "article": "Bohai Sea",
+    "dailyReaders": 115,
+    "languages": 70
+  },
+  "sea-caribbean-sea": {
+    "article": "Caribbean Sea",
+    "dailyReaders": 482,
+    "languages": 179
+  },
+  "sea-celebes-sea": {
+    "article": "Celebes Sea",
+    "dailyReaders": 51,
+    "languages": 92
+  },
+  "sea-coral-sea": {
+    "article": "Coral Sea",
+    "dailyReaders": 182,
+    "languages": 97
+  },
+  "sea-east-china-sea": {
+    "article": "East China Sea",
+    "dailyReaders": 140,
+    "languages": 106
+  },
+  "sea-english-channel": {
+    "article": "English Channel",
+    "dailyReaders": 664,
+    "languages": 124
+  },
+  "sea-gulf-of-aden": {
+    "article": "Gulf of Aden",
+    "dailyReaders": 189,
+    "languages": 104
+  },
+  "sea-gulf-of-aqaba": {
+    "article": "Gulf of Aqaba",
+    "dailyReaders": 172,
+    "languages": 93
+  },
+  "sea-gulf-of-bothnia": {
+    "article": "Gulf of Bothnia",
+    "dailyReaders": 130,
+    "languages": 87
+  },
+  "sea-gulf-of-california": {
+    "article": "Gulf of California",
+    "dailyReaders": 321,
+    "languages": 88
+  },
+  "sea-gulf-of-carpentaria": {
+    "article": "Gulf of Carpentaria",
+    "dailyReaders": 111,
+    "languages": 78
+  },
+  "sea-gulf-of-finland": {
+    "article": "Gulf of Finland",
+    "dailyReaders": 176,
+    "languages": 103
+  },
+  "sea-gulf-of-guinea": {
+    "article": "Gulf of Guinea",
+    "dailyReaders": 200,
+    "languages": 113
+  },
+  "sea-gulf-of-mexico": {
+    "article": "Gulf of Mexico",
+    "dailyReaders": 1576,
+    "languages": 129
+  },
+  "sea-gulf-of-oman": {
+    "article": "Gulf of Oman",
+    "dailyReaders": 129,
+    "languages": 101
+  },
+  "sea-gulf-of-riga": {
+    "article": "Gulf of Riga",
+    "dailyReaders": 24,
+    "languages": 73
+  },
+  "sea-gulf-of-saint-lawrence": {
+    "article": "Gulf of St. Lawrence",
+    "dailyReaders": 103,
+    "languages": 81
+  },
+  "sea-gulf-of-suez": {
+    "article": "Gulf of Suez",
+    "dailyReaders": 45,
+    "languages": 77
+  },
+  "sea-gulf-of-thailand": {
+    "article": "Gulf of Thailand",
+    "dailyReaders": 137,
+    "languages": 97
+  },
+  "sea-gulf-of-tonkin": {
+    "article": "Gulf of Tonkin",
+    "dailyReaders": 95,
+    "languages": 66
+  },
+  "sea-hudson-bay": {
+    "article": "Hudson Bay",
+    "dailyReaders": 546,
+    "languages": 105
+  },
+  "sea-ionian-sea": {
+    "article": "Ionian Sea",
+    "dailyReaders": 210,
+    "languages": 119
+  },
+  "sea-irish-sea": {
+    "article": "Irish Sea",
+    "dailyReaders": 233,
+    "languages": 111
+  },
+  "sea-java-sea": {
+    "article": "Java Sea",
+    "dailyReaders": 64,
+    "languages": 103
+  },
+  "sea-kattegat": {
+    "article": "Kattegat",
+    "dailyReaders": 263,
+    "languages": 83
+  },
+  "sea-labrador-sea": {
+    "article": "Labrador Sea",
+    "dailyReaders": 58,
+    "languages": 84
+  },
+  "sea-ligurian-sea": {
+    "article": "Ligurian Sea",
+    "dailyReaders": 63,
+    "languages": 110
+  },
+  "sea-mediterranean-sea": {
+    "article": "Mediterranean Sea",
+    "dailyReaders": 1612,
+    "languages": 236
+  },
+  "sea-mozambique-channel": {
+    "article": "Mozambique Channel",
+    "dailyReaders": 59,
+    "languages": 85
+  },
+  "sea-north-sea": {
+    "article": "North Sea",
+    "dailyReaders": 690,
+    "languages": 181
+  },
+  "sea-norwegian-sea": {
+    "article": "Norwegian Sea",
+    "dailyReaders": 98,
+    "languages": 107
+  },
+  "sea-persian-gulf": {
+    "article": "Persian Gulf",
+    "dailyReaders": 565,
+    "languages": 148
+  },
+  "sea-red-sea": {
+    "article": "Red Sea",
+    "dailyReaders": 900,
+    "languages": 182
+  },
+  "sea-sea-of-azov": {
+    "article": "Sea of Azov",
+    "dailyReaders": 353,
+    "languages": 131
+  },
+  "sea-sea-of-japan": {
+    "article": "Sea of Japan",
+    "dailyReaders": 317,
+    "languages": 128
+  },
+  "sea-sea-of-marmara": {
+    "article": "Sea of Marmara",
+    "dailyReaders": 272,
+    "languages": 124
+  },
+  "sea-sea-of-okhotsk": {
+    "article": "Sea of Okhotsk",
+    "dailyReaders": 210,
+    "languages": 108
+  },
+  "sea-skagerrak": {
+    "article": "Skagerrak",
+    "dailyReaders": 118,
+    "languages": 82
+  },
+  "sea-south-china-sea": {
+    "article": "South China Sea",
+    "dailyReaders": 397,
+    "languages": 137
+  },
+  "sea-strait-of-malacca": {
+    "article": "Strait of Malacca",
+    "dailyReaders": 442,
+    "languages": 105
+  },
+  "sea-sulu-sea": {
+    "article": "Sulu Sea",
+    "dailyReaders": 53,
+    "languages": 86
+  },
+  "sea-tasman-sea": {
+    "article": "Tasman Sea",
+    "dailyReaders": 175,
+    "languages": 94
+  },
+  "sea-timor-sea": {
+    "article": "Timor Sea",
+    "dailyReaders": 48,
+    "languages": 91
+  },
+  "sea-tyrrhenian-sea": {
+    "article": "Tyrrhenian Sea",
+    "dailyReaders": 277,
+    "languages": 109
+  },
+  "sea-white-sea": {
+    "article": "White Sea",
+    "dailyReaders": 227,
+    "languages": 110
+  },
+  "sea-yellow-sea": {
+    "article": "Yellow Sea",
+    "dailyReaders": 209,
+    "languages": 107
+  },
   "volcano-arenal-volcano-costa-rica": {
     "article": "Arenal Volcano",
     "dailyReaders": 121,

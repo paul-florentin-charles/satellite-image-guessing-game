@@ -7,9 +7,9 @@ export type Rule =
       region: string
       box?: [west: number, south: number, east: number, north: number]
     }
-  /** A Natural Earth sea, bay or estuary, or the part inside a box. */
+  /** Natural Earth seas, bays or estuaries, or the part inside a box. */
   | {
-      sea: string
+      sea: string | string[]
       box?: [west: number, south: number, east: number, north: number]
     }
   /** Relations of OpenStreetMap, for example the border of a national park. */
@@ -76,6 +76,44 @@ const AMAZON: Rule = {
 
 /** By place id. The rest follows the defaults of its category. */
 export const RULES: Record<string, Rule> = {
+  // Natural Earth leaves out the seas inside a sea. Here, they count.
+  'sea-mediterranean-sea': {
+    sea: [
+      'Mediterranean Sea',
+      'Tyrrhenian Sea',
+      'Ionian Sea',
+      'Adriatic Sea',
+      'Aegean Sea',
+      'Sea of Crete',
+      'Balearic Sea',
+      'Alboran Sea',
+      'Ligurian Sea',
+      'Gulf of Sidra',
+      'Golfe du Lion',
+      'Gulf of Gabès',
+    ],
+  },
+  'sea-baltic-sea': {
+    sea: [
+      'Baltic Sea',
+      'Gulf of Bothnia',
+      'Gulf of Finland',
+      'Gulf of Riga',
+      'Mecklenburger Bucht',
+    ],
+  },
+  'sea-aegean-sea': { sea: ['Aegean Sea', 'Sea of Crete'] },
+  'sea-red-sea': { sea: ['Red Sea', 'Gulf of Suez', 'Gulf of Aqaba'] },
+  'sea-gulf-of-mexico': { sea: ['Gulf of Mexico', 'Bahía de Campeche'] },
+  'sea-gulf-of-guinea': {
+    sea: ['Gulf of Guinea', 'Bight of Benin', 'Bight of Biafra'],
+  },
+  'sea-coral-sea': { sea: ['Coral Sea', 'Great Barrier Reef'] },
+  'sea-caribbean-sea': { sea: ['Caribbean Sea', 'Gulf of Honduras'] },
+  'sea-south-china-sea': { sea: ['South China Sea', 'Gulf of Tonkin'] },
+  'sea-yellow-sea': { sea: ['Yellow Sea', 'Bo Hai'] },
+  'sea-bohai-sea': { sea: ['Bo Hai'] },
+  'sea-gulf-of-california': { sea: ['Golfo de California'] },
   ...radii('monument', {
     'pyramids-of-giza-egypt': 1,
     'palace-of-versailles-france': 1.5,

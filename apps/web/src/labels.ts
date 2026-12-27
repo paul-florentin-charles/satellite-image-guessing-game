@@ -3,6 +3,7 @@ import type { Category, Difficulty } from '@game/core'
 export const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
   monument: 'Famous monuments',
+  sea: 'Seas and gulfs',
   lake: 'Lakes',
   river: 'Rivers',
   mountain: 'Mountain ranges',

@@ -261,7 +261,9 @@ function applyRule(pin: Location, rule: Rule): Shape {
     return asArea(clip(ground, mask))
   }
   const polygons =
-    'sea' in rule ? named(seas, rule.sea) : named(regions, rule.region)
+    'sea' in rule
+      ? [rule.sea].flat().flatMap((name) => named(seas, name))
+      : named(regions, rule.region)
   if (!rule.box) return asArea(polygons)
   const box = turf.bboxPolygon(rule.box).geometry.coordinates as Polygon
   return asArea(clip(polygons, box))
@@ -301,6 +303,7 @@ function build(pin: Location): Shape {
   if (rule) return applyRule(pin, rule)
   if (pin.category === 'river') return river(pin)
   if (pin.category === 'island') return applyRule(pin, { island: true })
+  if (pin.category === 'sea') return applyRule(pin, { sea: pin.name })
   if (pin.category === 'lake') {
     const caspian = seas.filter((s) => s.name === 'Caspian Sea')
     return asArea([areaAt(pin, [...lakes, ...caspian])])

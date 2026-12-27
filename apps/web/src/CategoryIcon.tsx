@@ -22,6 +22,10 @@ const PATHS: Record<Category | 'mix', string[]> = {
     'M9 18l0 .01',
   ],
   monument: ['M8 18l2 -13l2 -2l2 2l2 13', 'M5 21v-3h14v3', 'M3 21l18 0'],
+  sea: [
+    'M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2',
+    'M12 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+  ],
   lake: [
     'M3 7c3 -2 6 -2 9 0s6 2 9 0',
     'M3 17c3 -2 6 -2 9 0s6 2 9 0',
