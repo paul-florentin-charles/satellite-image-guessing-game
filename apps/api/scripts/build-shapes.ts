@@ -5,6 +5,7 @@ import { nearestInShape, type Position, type Shape } from '@game/core'
 import * as turf from '@turf/turf'
 import { type Location, locations } from '../src/locations/index.ts'
 import {
+  CITY_LIMITS,
   DEFAULT_RADIUS,
   RIVER_NUMBERS,
   RULES,
@@ -18,7 +19,7 @@ const outputFile = new URL('../src/locations/shapes.json', import.meta.url)
 
 /** The lines of large rivers can be a few km off. */
 const RIVER_MARGIN_KM = 5
-/** Suburbs run on for hundreds of km; a city stops here. */
+/** Without official limits: suburbs run on for hundreds of km. */
 const CITY_RADIUS_KM = 25
 
 type Polygon = Position[][]
@@ -177,9 +178,10 @@ async function loadRelations(ids: number[]): Promise<Map<number, Polygon[]>> {
   )
 }
 
-const relations = await loadRelations(
-  Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
-)
+const relations = await loadRelations([
+  ...Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
+  ...Object.values(CITY_LIMITS).flat(),
+])
 
 /** The parts of the polygons that lie inside the mask. */
 function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
@@ -193,7 +195,10 @@ function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
   })
 }
 
-/** All land that may touch the mask, islands included. */
+/**
+ * All land that may touch the mask, islands included. Cropped to a box around
+ * it, because cutting with the coastline of a whole continent takes seconds.
+ */
 function landNear(mask: Polygon): Polygon[] {
   const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(
     turf.polygon(mask),
@@ -203,7 +208,16 @@ function landNear(mask: Polygon): Polygon[] {
       ({ bbox: [w = 0, s = 0, e = 0, n = 0] }) =>
         w < east && e > west && s < north && n > south,
     )
-    .map((area) => area.polygon)
+    .map(
+      (area) =>
+        turf.bboxClip(turf.polygon(area.polygon), [
+          west - 0.1,
+          south - 0.1,
+          east + 0.1,
+          north + 0.1,
+        ]).geometry.coordinates as Polygon,
+    )
+    .filter((polygon) => polygon.length > 0)
 }
 
 /** What is left of the mask without the land. */
@@ -290,6 +304,17 @@ function build(pin: Location): Shape {
   if (pin.category === 'lake') {
     const caspian = seas.filter((s) => s.name === 'Caspian Sea')
     return asArea([areaAt(pin, [...lakes, ...caspian])])
+  }
+  const limits = CITY_LIMITS[pin.id]
+  if (limits) {
+    // Many reach far into the sea, or include remote islands.
+    const parts = limits
+      .flatMap((id) => relations.get(id) ?? [])
+      .flatMap((polygon) => clip(landNear(polygon), polygon))
+      .filter(
+        (part) => nearestInShape(pin, asArea([part])).distanceMeters < 40_000,
+      )
+    return asArea(parts)
   }
   if (pin.category === 'city') {
     const disc = turf.circle([pin.lon, pin.lat], CITY_RADIUS_KM)
@@ -379,9 +404,11 @@ for (const place of locations) {
     console.error(`${place.id}: ${error}`)
   }
 }
-const unused = Object.keys({ ...RULES, ...RIVER_NUMBERS }).filter(
-  (id) => !shapes[id],
-)
+const unused = Object.keys({
+  ...RULES,
+  ...RIVER_NUMBERS,
+  ...CITY_LIMITS,
+}).filter((id) => !shapes[id])
 if (unused.length > 0) console.error('Rules without a place:', unused)
 
 // One place per line keeps diffs readable.

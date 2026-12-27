@@ -20,7 +20,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Adding places
 
-- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame` and `npm run shapes`, and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide. Forests, and deltas unknown to Natural Earth, also need a rule in `apps/api/scripts/shape-rules.ts`.
+- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame` and `npm run shapes`, and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide. Cities, forests, and deltas unknown to Natural Earth also need their outline in `apps/api/scripts/shape-rules.ts`.
 - Image files are named after the place, so after a rename delete the old image.
 - New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 15 places, 5 per difficulty.
 
