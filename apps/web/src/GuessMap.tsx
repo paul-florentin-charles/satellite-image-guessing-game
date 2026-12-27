@@ -307,6 +307,14 @@ export function GuessMap({
       <div className="map-canvas" ref={container} />
       {satelliteAllowed && (
         <div className="map-switch">
+          <button
+            type="button"
+            className="view-button"
+            style={{ backgroundImage: `url("${THUMBNAILS[otherView]}")` }}
+            onClick={() => setSatellite(!satellite)}
+          >
+            <span>{satellite ? 'Map' : 'Satellite'}</span>
+          </button>
           {satellite && (
             <button
               type="button"
@@ -321,14 +329,6 @@ export function GuessMap({
               </svg>
             </button>
           )}
-          <button
-            type="button"
-            className="view-button"
-            style={{ backgroundImage: `url("${THUMBNAILS[otherView]}")` }}
-            onClick={() => setSatellite(!satellite)}
-          >
-            <span>{satellite ? 'Map' : 'Satellite'}</span>
-          </button>
         </div>
       )}
     </div>

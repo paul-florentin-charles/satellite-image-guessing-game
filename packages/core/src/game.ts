@@ -61,11 +61,7 @@ export interface GameStart {
   rounds: number
   /** One per round, in order. Empty when looking for named places. */
   imageUrls: string[]
-}
-
-/** Sent as a round's clock starts. */
-export interface RoundStart {
-  /** The place to find, in that mode only. */
+  /** The first place to find, in that mode only. */
   placeName?: string
 }
 
@@ -76,6 +72,8 @@ export interface GuessRequest {
 
 /** Sent after a guess. */
 export interface RoundResult extends RoundScore {
+  /** The next place to find, sent early so that it shows at once. */
+  nextPlaceName?: string
   /** Null when time ran out before a guess was made. */
   distanceMeters: number | null
   /** Where the distance is measured to. The guess itself when it is on it. */

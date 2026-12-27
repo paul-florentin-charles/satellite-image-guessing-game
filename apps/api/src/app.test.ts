@@ -7,7 +7,7 @@ import {
 } from '@game/core'
 import { expect, test } from 'vitest'
 import { createApp } from './app.ts'
-import { type Location, locations } from './locations/index.ts'
+import { type Location, locations, nameToFind } from './locations/index.ts'
 import { pickLocations } from './pick-locations.ts'
 
 const place = (id: string): Location => ({
@@ -103,9 +103,7 @@ test('only the current and next images can be loaded', async () => {
 test('times a round from its start, which cannot be reset', async () => {
   const { clock, post } = await startGame()
   clock.now += 60_000
-  const start = await post('0/start')
-  expect(start.statusCode).toBe(200)
-  expect(start.json()).toEqual({})
+  expect((await post('0/start')).statusCode).toBe(204)
   clock.now += 35_000
   await post('0/start')
   const guess = await post('0/guess', perfect)
@@ -161,23 +159,37 @@ test('rounds must be started, played in order and guessed once', async () => {
   expect((await post('0/guess', perfect)).statusCode).toBe(409)
   expect((await post('1/start')).statusCode).toBe(409)
   for (const round of [0, 1, 2]) {
-    expect((await post(`${round}/start`)).statusCode).toBe(200)
+    expect((await post(`${round}/start`)).statusCode).toBe(204)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(200)
     expect((await post(`${round}/guess`, perfect)).statusCode).toBe(409)
   }
   expect((await post('3/start')).statusCode).toBe(409)
 })
 
-test('finding a place only reveals its name, once its round starts', async () => {
-  const { response, post, image } = await startGame(undefined, { mode: 'find' })
-  expect(response.json()).toMatchObject({ mode: 'find', imageUrls: [] })
-  const early = [response, await image(0), await post('1/start')]
-  for (const r of early) {
+test('finding a place reveals nothing but its name', async () => {
+  const { response, game, post, image } = await startGame(undefined, {
+    mode: 'find',
+  })
+  const { placeName, ...rest } = game
+  expect(placeName).toBe('Secret Place')
+  expect(rest).toMatchObject({ mode: 'find', imageUrls: [] })
+  const replies = [await image(0), await post('0/start'), await post('1/start')]
+  for (const r of replies) {
     expect(r.body + JSON.stringify(r.headers)).not.toMatch(leak)
   }
-  const start = await post('0/start')
-  expect(start.json()).toEqual({ placeName: 'Secret Place' })
-  expect((await image(0)).statusCode).toBe(404)
+  expect(JSON.stringify([rest, response.headers])).not.toMatch(leak)
+  expect(replies[0]?.statusCode).toBe(404)
+
+  // Each result names the next place, up to the last.
+  for (const [round, next] of [
+    'Secret Place',
+    'Secret Place',
+    undefined,
+  ].entries()) {
+    await post(`${round}/start`)
+    const result = (await post(`${round}/guess`, perfect)).json()
+    expect(result.nextPlaceName).toBe(next)
+  }
 })
 
 test('anywhere on the place to find is perfect', async () => {
@@ -206,18 +218,14 @@ test('any stretch of a river to find counts, so none is named', async () => {
       { ...place('r'), category: 'river', name: 'Nile at Qena, Egypt' },
     ],
   })
-  const { gameId } = (
+  const game = (
     await app.inject({
       method: 'POST',
       url: '/api/games',
       payload: { mode: 'find' },
     })
   ).json<GameStart>()
-  const start = await app.inject({
-    method: 'POST',
-    url: `/api/games/${gameId}/rounds/0/start`,
-  })
-  expect(start.json()).toEqual({ placeName: 'Nile' })
+  expect(game.placeName).toBe('Nile')
 })
 
 test('rejects unknown games and options', async () => {
@@ -253,6 +261,18 @@ test('places already seen come back only after all the others', () => {
   expect(fresh.length).toBe(total - seen.length)
   const latest = seen.slice(Math.ceil(seen.length / 2))
   expect(next.filter((id) => latest.includes(id))).toEqual([])
+})
+
+test('a game never asks for the same river or forest twice', () => {
+  const amazon = locations.filter((l) => nameToFind(l) === 'Amazon Rainforest')
+  expect(amazon.length).toBe(3)
+  // Leaves few other places, so that repeats would be likely.
+  const others = locations.filter((l) => l.category === 'forest').slice(8)
+  const seen = others.filter((l) => !amazon.includes(l)).map((l) => l.id)
+  for (let i = 0; i < 50; i++) {
+    const names = pickLocations({ category: 'forest', seen }).map(nameToFind)
+    expect(new Set(names).size).toBe(ROUNDS_PER_GAME)
+  }
 })
 
 const options: GameOptions[] = [undefined, ...CATEGORIES].flatMap((category) =>

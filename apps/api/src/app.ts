@@ -11,14 +11,13 @@ import {
   nearestInShape,
   ROUND_SECONDS,
   type RoundResult,
-  type RoundStart,
   type Shape,
   type StartRequest,
   scoreGuess,
 } from '@game/core'
 import Fastify from 'fastify'
 import { imagePath } from './images.ts'
-import type { Location } from './locations/index.ts'
+import { type Location, nameToFind } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
 import { pickLocations as pickRandomLocations } from './pick-locations.ts'
 
@@ -50,9 +49,10 @@ interface RoundParams {
   round: number
 }
 
-/** Any stretch of a river counts, so do not ask for a particular one. */
-const nameToFind = ({ category, name }: Location) =>
-  category === 'river' ? name.replace(/ at .*/, '') : name
+function placeToFind(game: Game, round: number): string | undefined {
+  const location = game.locations[round]
+  return game.mode === 'find' && location ? nameToFind(location) : undefined
+}
 
 const startSchema = {
   body: {
@@ -117,20 +117,23 @@ export function createApp({
       const gameId = randomUUID()
       const { mode = 'guess', timed = true, ...filters } = request.body
       const locations = pickLocations(filters)
-      games.set(gameId, {
+      const game: Game = {
         mode,
         timed,
         createdAt: now(),
         locations,
         current: 0,
         roundStartedAt: undefined,
-      })
+      }
+      games.set(gameId, game)
+      const placeName = placeToFind(game, 0)
       reply.code(201)
       return {
         gameId,
         mode,
         timed,
         rounds: locations.length,
+        ...(placeName && { placeName }),
         imageUrls:
           mode === 'find'
             ? []
@@ -171,8 +174,7 @@ export function createApp({
     },
   )
 
-  // Called once the image is on screen, so loading time does not count. The
-  // name of a place to find is only sent now, so the clock cannot be beaten.
+  // Called once the round is on screen, so loading time does not count.
   // Repeating the call does not restart the clock.
   app.post<{ Params: RoundParams }>(
     '/api/games/:gameId/rounds/:round/start',
@@ -187,12 +189,7 @@ export function createApp({
         return reply.code(409).send({ error: 'Not the current round' })
       }
       game.roundStartedAt ??= now()
-      const location = game.locations[game.current]
-      const start: RoundStart =
-        game.mode === 'find' && location
-          ? { placeName: nameToFind(location) }
-          : {}
-      return start
+      return reply.code(204).send()
     },
   )
 
@@ -233,8 +230,10 @@ export function createApp({
         meters === null
           ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
           : scoreGuess(meters, game.timed ? seconds : undefined)
+      const nextPlaceName = placeToFind(game, game.current)
       const result: RoundResult = {
         ...score,
+        ...(nextPlaceName && { nextPlaceName }),
         distanceMeters: meters,
         ...(measured && { nearest: measured.nearest }),
         seconds,

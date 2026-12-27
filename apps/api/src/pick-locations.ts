@@ -1,12 +1,15 @@
 import { randomInt } from 'node:crypto'
 import { ROUNDS_PER_GAME, type StartRequest } from '@game/core'
-import { type Location, locations } from './locations/index.ts'
+import { type Location, locations, nameToFind } from './locations/index.ts'
 
 function pickRandom(pool: Location[], count: number): Location[] {
-  const rest = [...pool]
+  let rest = [...pool]
   const picked: Location[] = []
   while (picked.length < count && rest.length > 0) {
-    picked.push(...rest.splice(randomInt(rest.length), 1))
+    const place = rest[randomInt(rest.length)] as Location
+    picked.push(place)
+    // Also drops other parts of the same river or forest.
+    rest = rest.filter((l) => nameToFind(l) !== nameToFind(place))
   }
   return picked
 }
@@ -33,8 +36,9 @@ export function pickLocations({
   const missing = ROUNDS_PER_GAME - picked.length
   if (missing === 0) return picked
 
+  const names = new Set(picked.map(nameToFind))
   const oldestFirst = matching
-    .filter((l) => seenAt.has(l.id))
+    .filter((l) => seenAt.has(l.id) && !names.has(nameToFind(l)))
     .sort((a, b) => (seenAt.get(a.id) ?? 0) - (seenAt.get(b.id) ?? 0))
   // Half of them rather than just enough, so that games do not come back in
   // the same order.

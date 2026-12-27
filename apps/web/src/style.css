@@ -187,9 +187,8 @@ button:disabled {
 .map-switch {
   position: absolute;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   top: 12px;
   right: 12px;
@@ -264,10 +263,11 @@ button:disabled {
   grid-template: auto minmax(0, 1fr) / 1fr;
 }
 
+/* Centred in the room left between the clock and the points. */
 .prompt {
+  flex: 1;
   margin: 0;
-  padding: 6px 16px 12px;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 400;
   text-align: center;
 }

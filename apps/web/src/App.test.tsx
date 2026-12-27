@@ -76,9 +76,10 @@ beforeEach(() => {
     timed: options.timed ?? true,
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
+    ...(options.mode === 'find' && { placeName: 'Place 1, Country' }),
   }))
   vi.mocked(api.preloadImage).mockResolvedValue()
-  vi.mocked(api.startRound).mockResolvedValue({})
+  vi.mocked(api.startRound).mockResolvedValue()
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
   )
@@ -349,14 +350,19 @@ test('the image shrinks and enlarges on click, and each round starts large', asy
 })
 
 test('finds named places on a map without names', async () => {
-  vi.mocked(api.startRound).mockImplementation(async (_id, round) => ({
-    placeName: `Place ${round + 1}, Country`,
-  }))
+  // The names do not wait for the server.
+  let started = () => {}
+  vi.mocked(api.startRound).mockReturnValueOnce(
+    new Promise((resolve) => {
+      started = resolve
+    }),
+  )
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => {
     const plain = result(round)
     const shape = { type: 'area' as const, polygons: [] }
     return {
       ...plain,
+      ...(round === 0 && { nextPlaceName: 'Place 2, Country' }),
       distanceMeters: 0,
       nearest: { lat: 1, lon: 2 },
       answer: { ...plain.answer, shape },
@@ -367,7 +373,8 @@ test('finds named places on a map without names', async () => {
   await click('Play')
   await screen.findByText('Round 1 / 2')
   expect(api.createGame).toHaveBeenCalledWith({ mode: 'find' })
-  await screen.findByText('Place 1, Country')
+  screen.getByText('Place 1, Country')
+  started()
   expect(screen.queryByRole('img')).toBeNull()
   expect(button('map').dataset.names).toBe('false')
 
@@ -376,7 +383,8 @@ test('finds named places on a map without names', async () => {
   await screen.findByText(/Right on it!/)
   expect(button('map').dataset.names).toBe('true')
   await click('Next round')
-  await screen.findByText('Place 2, Country')
+  await screen.findByText('Round 2 / 2')
+  screen.getByText('Place 2, Country')
   expect(button('map').dataset.names).toBe('false')
   await click('map')
   await click('Guess')

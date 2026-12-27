@@ -38,8 +38,6 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
-  /** What to look for, when the game gives a name instead of an image. */
-  const [placeName, setPlaceName] = useState<string>()
   const [timeUp, setTimeUp] = useState(false)
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
@@ -51,6 +49,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   const quitDialog = useRef<HTMLDialogElement>(null)
 
   const result = results[round]
+  /** What to look for, when the game gives a name instead of an image. */
+  const placeName =
+    round === 0 ? game.placeName : results[round - 1]?.nextPlaceName
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const isLast = round === rounds - 1
 
@@ -75,8 +76,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
 
   const begin = () =>
     run(async () => {
-      const start = await startRound(gameId, round)
-      setPlaceName(start.placeName)
+      await startRound(gameId, round)
       setStartedAt((current) => current ?? Date.now())
     })
 
@@ -125,7 +125,6 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       const url = imageUrls[round + 1]
       if (url) await preloadImage(url)
       setStartedAt(undefined)
-      setPlaceName(undefined)
       setTimeUp(false)
       setSmall(false)
       setGuess(undefined)
@@ -175,6 +174,11 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
+        {placeName && (
+          <h2 className="prompt">
+            Find <strong>{placeName}</strong>
+          </h2>
+        )}
         <strong className="total">{total.toLocaleString('en')} points</strong>
         <Toggles />
       </header>
@@ -202,17 +206,6 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         </section>
       )}
       <section className="guess">
-        {mode === 'find' && (
-          <h2 className="prompt">
-            {placeName ? (
-              <>
-                Find <strong>{placeName}</strong>
-              </>
-            ) : (
-              '…'
-            )}
-          </h2>
-        )}
         <GuessMap
           round={round}
           satelliteAllowed={satelliteAllowed}

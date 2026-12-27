@@ -79,3 +79,13 @@ export function places(category: Category, rows: Row[]): Location[] {
       ] as Difficulty,
     }))
 }
+
+/**
+ * What to ask for when the place has to be found by name. Any stretch of the
+ * Nile or part of the Amazon rainforest counts, so none is singled out.
+ */
+export function nameToFind({ category, name }: Location): string {
+  if (category === 'river') return name.replace(/ at .*/, '')
+  if (category === 'forest') return name.replace(/ (near|in) .*/, '')
+  return name
+}

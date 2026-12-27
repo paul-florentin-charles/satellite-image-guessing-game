@@ -3,7 +3,6 @@ import type {
   GameOptions,
   GameStart,
   RoundResult,
-  RoundStart,
   StartRequest,
 } from '@game/core'
 import { addSeen, getSeen } from './seen.ts'
@@ -29,11 +28,8 @@ export async function createGame(options: GameOptions): Promise<GameStart> {
 }
 
 /** Starts the server's clock for this round. */
-export async function startRound(
-  gameId: string,
-  round: number,
-): Promise<RoundStart> {
-  return (await post(`/api/games/${gameId}/rounds/${round}/start`)).json()
+export async function startRound(gameId: string, round: number) {
+  await post(`/api/games/${gameId}/rounds/${round}/start`)
 }
 
 export async function sendGuess(

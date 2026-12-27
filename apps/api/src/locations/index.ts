@@ -12,7 +12,7 @@ import { peninsulas } from './peninsulas.ts'
 import { rivers } from './rivers.ts'
 import { volcanoes } from './volcanoes.ts'
 
-export type { Location } from './location.ts'
+export { type Location, nameToFind } from './location.ts'
 
 export const locations: Location[] = [
   ...cities,
