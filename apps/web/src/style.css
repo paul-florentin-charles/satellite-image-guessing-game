@@ -699,7 +699,7 @@ dialog form,
 
 /* Stays in place when the options open. */
 .menu.home {
-  justify-content: flex-start;
+  align-content: start;
   padding-top: max(64px, 14vh);
 }
 
