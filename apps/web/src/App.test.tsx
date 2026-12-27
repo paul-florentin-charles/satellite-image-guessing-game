@@ -393,6 +393,38 @@ test('finds named places on a map without names', async () => {
   expect((await screen.findAllByText('On it')).length).toBe(2)
 })
 
+test('lists the finished games', async () => {
+  vi.mocked(api.fetchHistory).mockResolvedValue([
+    {
+      id: 'game-1',
+      mode: 'find',
+      category: 'lake',
+      timed: false,
+      startedAt: '2026-12-27T20:00:00.000Z',
+      score: 1000,
+      rounds: [{ ...result(0), distanceMeters: 0 }],
+    },
+  ])
+  render(<App />)
+  await click('Your games')
+  await screen.findByText('From names · Lakes · No timer')
+  screen.getByText('1,000 / 5,000')
+  screen.getByText('On it')
+  await click('Menu')
+  await screen.findByRole('button', { name: 'Play' })
+})
+
+test('the history explains when it is empty or cannot be loaded', async () => {
+  vi.mocked(api.fetchHistory).mockResolvedValueOnce([])
+  render(<App />)
+  await click('Your games')
+  await screen.findByText('No finished games yet.')
+  await click('Menu')
+  vi.mocked(api.fetchHistory).mockRejectedValueOnce(new Error('offline'))
+  await click('Your games')
+  await screen.findByRole('alert')
+})
+
 test('asks before leaving a game', async () => {
   await openGame()
   const dialog = document.querySelector('dialog')

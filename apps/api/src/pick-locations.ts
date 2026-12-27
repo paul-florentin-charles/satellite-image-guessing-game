@@ -1,6 +1,11 @@
 import { randomInt } from 'node:crypto'
-import { ROUNDS_PER_GAME, type StartRequest } from '@game/core'
+import { type GameOptions, ROUNDS_PER_GAME } from '@game/core'
 import { type Location, locations, nameToFind } from './locations/index.ts'
+
+export interface PickRequest extends GameOptions {
+  /** Ids of places the player already knows, the latest last. */
+  seen?: string[]
+}
 
 function pickRandom(pool: Location[], count: number): Location[] {
   let rest = [...pool]
@@ -22,7 +27,7 @@ export function pickLocations({
   category,
   difficulty,
   seen = [],
-}: StartRequest): Location[] {
+}: PickRequest): Location[] {
   const matching = locations.filter(
     (l) =>
       (!category || l.category === category) &&

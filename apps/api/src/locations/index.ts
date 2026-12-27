@@ -28,3 +28,7 @@ export const locations: Location[] = [
   ...deserts,
   ...forests,
 ]
+
+const byId = new Map(locations.map((l) => [l.id, l]))
+
+export const findLocation = (id: string): Location | undefined => byId.get(id)

@@ -1,4 +1,4 @@
-import type { RoundResult } from '@game/core'
+import type { PastRound } from '@game/core'
 import { useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
 
@@ -6,7 +6,7 @@ import { fetchPreview, type Preview } from './api.ts'
  * Links the place, but not its country, to its Wikipedia article, with a
  * preview on hover.
  */
-export function PlaceName({ answer }: { answer: RoundResult['answer'] }) {
+export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
   const [open, setOpen] = useState(false)
   const [preview, setPreview] = useState<Preview>()
 

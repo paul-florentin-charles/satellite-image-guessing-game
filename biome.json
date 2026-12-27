@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.idea", "!**/shapes.json"]
+    "includes": ["**", "!.idea", "!**/shapes.json", "!apps/api/migrations"]
   },
   "formatter": {
     "indentStyle": "space",

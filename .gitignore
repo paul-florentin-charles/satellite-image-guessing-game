@@ -13,6 +13,9 @@ dist/
 # Rendered puzzle images (recreate with: npm run images)
 /apps/api/images
 
+# The local database: players and their games
+/apps/api/data
+
 # Outlines downloaded by: npm run shapes
 /apps/api/map-data
 

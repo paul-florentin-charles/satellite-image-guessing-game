@@ -3,11 +3,16 @@ import {
   DIFFICULTIES,
   type GameOptions,
   type GameStart,
+  type PastGame,
   ROUNDS_PER_GAME,
 } from '@game/core'
+import { sql } from 'drizzle-orm'
 import { expect, test } from 'vitest'
 import { createApp } from './app.ts'
+import { openDatabase } from './db/database.ts'
+import { round as roundTable } from './db/schema.ts'
 import { type Location, locations, nameToFind } from './locations/index.ts'
+import type { PickRequest } from './pick-locations.ts'
 import { pickLocations } from './pick-locations.ts'
 
 const place = (id: string): Location => ({
@@ -21,6 +26,9 @@ const place = (id: string): Location => ({
   widthKm: 10,
 })
 
+/** Starting Postgres takes a second, so all tests share it. */
+const { db } = await openDatabase()
+
 const leak = /secret|12\.345|67\.891|desert/i
 
 async function startGame(
@@ -29,7 +37,9 @@ async function startGame(
 ) {
   const clock = { now: 1_000_000 }
   const app = createApp({
+    db,
     pickLocations: () => ['secret-1', 'secret-2', 'secret-3'].map(place),
+    findPlace: place,
     readImage,
     // A disc of 100 km around the pin.
     getShape: () => ({
@@ -213,10 +223,15 @@ test('anywhere on the place to find is perfect', async () => {
 })
 
 test('any stretch of a river to find counts, so none is named', async () => {
+  const nile: Location = {
+    ...place('r'),
+    category: 'river',
+    name: 'Nile at Qena, Egypt',
+  }
   const app = createApp({
-    pickLocations: () => [
-      { ...place('r'), category: 'river', name: 'Nile at Qena, Egypt' },
-    ],
+    db,
+    pickLocations: () => [nile],
+    findPlace: () => nile,
   })
   const game = (
     await app.inject({
@@ -286,4 +301,132 @@ test.each(options)('picks different matching places for %o', (option) => {
   const picked = pickLocations(option)
   expect(new Set(picked.map((l) => l.id)).size).toBe(ROUNDS_PER_GAME)
   for (const l of picked) expect(l).toMatchObject(option)
+})
+
+/** Plays whole games as one browser would, keeping its cookies. */
+function browser(app: ReturnType<typeof createApp>) {
+  let cookie = ''
+  const call = async (
+    method: 'GET' | 'POST',
+    url: string,
+    payload?: object,
+  ) => {
+    const response = await app.inject({
+      method,
+      url,
+      headers: cookie ? { cookie } : {},
+      ...(payload && { payload }),
+    })
+    const cookies = [response.headers['set-cookie'] ?? []].flat()
+    if (cookies.length > 0) {
+      cookie = cookies.map((c) => c.split(';')[0]).join('; ')
+    }
+    return response
+  }
+  const playGame = async (gameOptions: GameOptions, rounds = Infinity) => {
+    const game = (
+      await call('POST', '/api/games', gameOptions)
+    ).json<GameStart>()
+    const ids: string[] = []
+    for (let i = 0; i < Math.min(rounds, game.rounds); i++) {
+      const url = `/api/games/${game.gameId}/rounds/${i}`
+      await call('POST', `${url}/start`)
+      const result = await call('POST', `${url}/guess`, perfect)
+      ids.push(result.json().answer.id)
+    }
+    return ids
+  }
+  const history = async () =>
+    (await call('GET', '/api/history')).json<PastGame[]>()
+  return { playGame, history }
+}
+
+test('a guest keeps a history of finished games, which nobody else sees', async () => {
+  const app = createApp({ db })
+  const player = browser(app)
+  expect(await player.history()).toEqual([])
+  await player.playGame({ category: 'lake', timed: false })
+  await player.playGame({ mode: 'find', difficulty: 'easy' })
+  // Left halfway.
+  await player.playGame({}, 2)
+
+  const games = await player.history()
+  expect(games.length).toBe(2)
+  expect(games[0]).toMatchObject({ mode: 'find', difficulty: 'easy' })
+  expect(games[1]).toMatchObject({ category: 'lake', timed: false })
+  for (const { score, rounds } of games) {
+    expect(rounds.length).toBe(ROUNDS_PER_GAME)
+    expect(score).toBe(rounds.reduce((sum, r) => sum + r.score, 0))
+  }
+  expect(await browser(app).history()).toEqual([])
+})
+
+test('games do not repeat places a guest has seen in the same mode', async () => {
+  const app = createApp({ db })
+  const player = browser(app)
+  const options = { category: 'island', difficulty: 'easy' } as const
+  const first = [
+    ...(await player.playGame(options)),
+    ...(await player.playGame(options)),
+    ...(await player.playGame(options)),
+  ]
+  expect(new Set(first).size).toBe(first.length)
+})
+
+test('each mode remembers its own places, the latest last', async () => {
+  const requests: PickRequest[] = []
+  const app = createApp({
+    db,
+    findPlace: place,
+    pickLocations: (request) => {
+      requests.push(request)
+      return ['b', 'a'].map(place)
+    },
+  })
+  const player = browser(app)
+  await player.playGame({})
+  await player.playGame({ mode: 'find' })
+  await player.playGame({})
+  expect(requests.map((r) => r.seen)).toEqual([[], [], ['b', 'a']])
+})
+
+test('a game goes on after the server restarts', async () => {
+  const first = createApp({ db })
+  const { gameId } = (
+    await first.inject({ method: 'POST', url: '/api/games', payload: {} })
+  ).json<GameStart>()
+  await first.close()
+  const response = await createApp({ db }).inject({
+    method: 'POST',
+    url: `/api/games/${gameId}/rounds/0/start`,
+  })
+  expect(response.statusCode).toBe(204)
+})
+
+test('of two guesses at once, only one counts', async () => {
+  const { post } = await startGame()
+  await post('0/start')
+  const both = await Promise.all([
+    post('0/guess', perfect),
+    post('0/guess', perfect),
+  ])
+  expect(both.map((r) => r.statusCode).sort()).toEqual([200, 409])
+})
+
+test('a database error does not reveal the answer', async () => {
+  const own = await openDatabase()
+  const app = createApp({
+    db: own.db,
+    pickLocations: () => [place('secret-1')],
+    findPlace: place,
+  })
+  await own.db.execute(sql`drop table ${roundTable}`)
+  const response = await app.inject({
+    method: 'POST',
+    url: '/api/games',
+    payload: {},
+  })
+  expect(response.statusCode).toBe(500)
+  expect(response.body).not.toMatch(leak)
+  await own.close()
 })

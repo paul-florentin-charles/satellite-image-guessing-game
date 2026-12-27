@@ -1,6 +1,6 @@
 # 9. Accounts, history, scoring systems and achievements
 
-2026-12-27, **proposed, not built**, would replace decision 5
+2026-12-27, replaces decision 5. **Step 1 is built**, the other steps are proposals.
 
 ## Decision
 
@@ -28,16 +28,21 @@ Places seen, statistics and personal bests are queries on `round` and `game`. Ad
 - `packages/core/src/scoring/`: one pure function per scoring system, each with an id and a version. A game keeps the version it was played with.
 - `packages/core/src/achievements/`: a list of `{ id, name, description, isEarned(progress) }`. Pure, so easy to test.
 - `apps/api/src/db/`: tables, migrations, and the only code that queries them.
-- `apps/api/src/auth/`: Better Auth and the current player.
+- `apps/api/src/auth.ts`: Better Auth and the current player.
 - `apps/api/src/progress/`: runs when a game ends; saves the total and gives new achievements in one transaction.
 - `apps/web`: sign-in, profile, history and achievement screens.
 
 The server decides every score and achievement. The browser only displays them.
 
-## Before building
+## How step 1 works
 
-- **Place ids must stop depending on names.** Today a rename changes the id, which would cut that place off from players' history.
-- The "map only" choice must be sent to the server. It relies on the browser, so it cannot be fully enforced.
+- The guest account is created with the first game, not on the first visit. The session cookie lasts a year and is renewed by playing. Without it, a guest's history cannot be recovered until step 2.
+- Better Auth is only called from our own routes. Its own routes (`/api/auth/*`) are not exposed until sign-in needs them.
+- Points are saved with each round, so the history shows what the player saw at the time. `game.scoring` tells which system gave them.
+- Place ids are written in the place lists and never change, so a rename keeps the history.
+- "Map only" is saved as the browser reports it, so it is not proof.
+- PGlite allows one process at a time on its folder, `apps/api/data`. Going online needs a real Postgres and a small change in `db/database.ts`.
+- Guests who never come back stay in the database. Clean them up before going online.
 
 ## Steps, each usable on its own
 

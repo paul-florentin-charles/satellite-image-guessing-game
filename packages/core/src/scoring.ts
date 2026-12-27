@@ -1,3 +1,6 @@
+/** Saved with each game. Change it whenever the points would change. */
+export const SCORING = 'distance-time-1'
+
 export const MAX_ROUND_SCORE = 5000
 const MAX_TIME_BONUS = 1000
 

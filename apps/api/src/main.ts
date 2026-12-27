@@ -1,5 +1,20 @@
+import { fileURLToPath } from 'node:url'
 import { createApp } from './app.ts'
+import { openDatabase } from './db/database.ts'
 
 const port = Number(process.env.PORT ?? 3001)
-const address = await createApp().listen({ port, host: '127.0.0.1' })
+const folder =
+  process.env.DATA_FOLDER ?? fileURLToPath(new URL('../data', import.meta.url))
+
+const { db, close } = await openDatabase(folder)
+const app = createApp({ db })
+const address = await app.listen({ port, host: '127.0.0.1' })
 console.log(`API listening on ${address}`)
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, async () => {
+    await app.close()
+    await close()
+    process.exit()
+  })
+}

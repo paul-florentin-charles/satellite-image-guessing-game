@@ -7,6 +7,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 - `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
 - `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it.
 - `npm run shapes`: work out the ground each place covers, for the "find" mode. Needed after adding or moving a place.
+- `npm run migration -- --name what-changes`: write a migration after changing `apps/api/src/db/schema.ts`. The API applies it when it starts. Never edit or regenerate one that has been committed.
 - `npm run dev`: API on port 3001, web on port 5173.
 - `npm run typecheck`, `npm run lint`, `npm test`. A Stop hook runs all three.
 - `npm run format`: fix formatting and safe lint issues.
@@ -14,7 +15,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 ## Layout
 
 - `packages/core`: pure game logic and the types shared by API and web. No I/O, no Node or browser APIs.
-- `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category.
+- `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category. Only `src/db/` queries the database, which is PGlite: Postgres inside the API, saved in the gitignored `apps/api/data`. Stop the API before opening that folder with anything else.
 - `apps/web`: Vite, React and MapLibre.
 - `docs/decisions`: why things are the way they are. Read the relevant note before changing an architectural choice, and add one when making a new choice.
 

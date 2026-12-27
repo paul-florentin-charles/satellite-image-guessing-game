@@ -448,6 +448,37 @@ dialog form,
   margin: 0;
 }
 
+.history {
+  display: grid;
+  gap: 8px;
+  width: min(760px, 92vw);
+}
+
+.history details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.history summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.history summary strong {
+  margin-left: auto;
+}
+
+.history time {
+  color: var(--muted);
+}
+
+.history table {
+  margin: 0 auto 12px;
+}
+
 .menu > small {
   color: var(--muted);
   text-align: center;

@@ -2,13 +2,13 @@ import type { GameOptions, GameStart } from '@game/core'
 import { useState } from 'react'
 import { createGame, preloadImage } from './api.ts'
 import { Game } from './Game.tsx'
+import { History } from './History.tsx'
 import { Menu } from './Menu.tsx'
 import { playSound } from './sounds.ts'
 
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
-  /** Only changes the guess map, so the server does not need to know. */
-  const [satelliteAllowed, setSatelliteAllowed] = useState(true)
+  const [historyShown, setHistoryShown] = useState(false)
   const [game, setGame] = useState<GameStart>()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string>()
@@ -35,19 +35,19 @@ export function App() {
       <Game
         key={game.gameId}
         game={game}
-        satelliteAllowed={satelliteAllowed}
+        satelliteAllowed={!options.mapOnly}
         onPlayAgain={play}
         onExit={() => setGame(undefined)}
       />
     )
   }
+  if (historyShown) return <History onBack={() => setHistoryShown(false)} />
   return (
     <Menu
       options={options}
       onChange={setOptions}
-      satelliteAllowed={satelliteAllowed}
-      onSatelliteChange={setSatelliteAllowed}
       onPlay={play}
+      onShowHistory={() => setHistoryShown(true)}
       loading={loading}
       error={error}
     />

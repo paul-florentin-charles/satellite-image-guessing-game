@@ -1,8 +1,6 @@
 import {
   CATEGORIES,
-  type Category,
   DIFFICULTIES,
-  type Difficulty,
   GAME_MODES,
   type GameMode,
   type GameOptions,
@@ -12,28 +10,8 @@ import {
 import type { ReactNode } from 'react'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
+import { CATEGORY_LABELS, DIFFICULTY_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
-
-const CATEGORY_LABELS: Record<Category, string> = {
-  city: 'Cities',
-  monument: 'Famous monuments',
-  lake: 'Lakes',
-  river: 'Rivers',
-  mountain: 'Mountain ranges',
-  peak: 'Mountain peaks',
-  volcano: 'Volcanoes',
-  island: 'Islands',
-  peninsula: 'Peninsulas',
-  delta: 'Deltas and estuaries',
-  desert: 'Deserts',
-  forest: 'Forests',
-}
-
-const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-}
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
   guess: {
@@ -49,9 +27,8 @@ const MODES: Record<GameMode, { label: string; help: string }> = {
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
-  satelliteAllowed: boolean
-  onSatelliteChange: (allowed: boolean) => void
   onPlay: () => void
+  onShowHistory: () => void
   loading: boolean
   error: string | undefined
 }
@@ -59,9 +36,8 @@ interface Props {
 export function Menu({
   options,
   onChange,
-  satelliteAllowed,
-  onSatelliteChange,
   onPlay,
+  onShowHistory,
   loading,
   error,
 }: Props) {
@@ -118,20 +94,25 @@ export function Menu({
       <Choice
         title="Guess map"
         choices={[
-          [true, 'Map and satellite view'],
-          [false, 'Map only'],
+          [false, 'Map and satellite view'],
+          [true, 'Map only'],
         ]}
-        selected={satelliteAllowed}
-        onSelect={onSatelliteChange}
+        selected={options.mapOnly ?? false}
+        onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
       />
-      <button
-        type="button"
-        className="primary"
-        onClick={onPlay}
-        disabled={loading}
-      >
-        {loading ? 'Loading…' : 'Play'}
-      </button>
+      <div className="actions">
+        <button type="button" onClick={onShowHistory}>
+          Your games
+        </button>
+        <button
+          type="button"
+          className="primary"
+          onClick={onPlay}
+          disabled={loading}
+        >
+          {loading ? 'Loading…' : 'Play'}
+        </button>
+      </div>
       {error && <p role="alert">{error}</p>}
       <ImageryCredit />
       <MapCredit />

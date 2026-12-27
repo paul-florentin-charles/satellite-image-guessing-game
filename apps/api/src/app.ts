@@ -1,44 +1,59 @@
-import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import {
   CATEGORIES,
   DIFFICULTIES,
   distanceMeters,
   GAME_MODES,
-  type GameMode,
+  type GameOptions,
   type GameStart,
   type GuessRequest,
   nearestInShape,
+  type PastGame,
   ROUND_SECONDS,
   type RoundResult,
+  SCORING,
   type Shape,
-  type StartRequest,
   scoreGuess,
 } from '@game/core'
-import Fastify from 'fastify'
+import Fastify, { type FastifyError } from 'fastify'
+import { createAuth } from './auth.ts'
+import type { Database } from './db/database.ts'
+import {
+  createGame,
+  findGame,
+  finishedGames,
+  type Game,
+  type Round,
+  saveGuess,
+  seenPlaces,
+  startRound,
+} from './db/games.ts'
 import { imagePath } from './images.ts'
-import { type Location, nameToFind } from './locations/index.ts'
+import { findLocation, type Location, nameToFind } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
-import { pickLocations as pickRandomLocations } from './pick-locations.ts'
+import {
+  type PickRequest,
+  pickLocations as pickRandomLocations,
+} from './pick-locations.ts'
 
-const GAME_TTL_MS = 2 * 60 * 60 * 1000
+const HISTORY_LENGTH = 50
 
 /** Lets a guess sent as the countdown ends still arrive in time. */
 const GRACE_SECONDS = 5
 
-interface Game {
-  mode: GameMode
-  timed: boolean
-  createdAt: number
-  locations: Location[]
-  /** Index of the round being played; past the end once the game is over. */
-  current: number
-  /** When the current round's image was shown. */
-  roundStartedAt: number | undefined
+/** The round being played; past the last one once the game is over. */
+const currentRound = (game: Game) =>
+  game.rounds.filter((r) => r.guessedAt).length
+
+function secondsBetween(shownAt: Date, end: Date, timed: boolean) {
+  const seconds = (end.getTime() - shownAt.getTime()) / 1000
+  return timed ? Math.min(seconds, ROUND_SECONDS) : seconds
 }
 
 interface AppOptions {
-  pickLocations?: (request: StartRequest) => Location[]
+  db: Database
+  pickLocations?: (request: PickRequest) => Location[]
+  findPlace?: (id: string) => Location | undefined
   readImage?: (locationId: string) => Promise<Buffer>
   getShape?: (locationId: string) => Shape | undefined
   now?: () => number
@@ -49,11 +64,6 @@ interface RoundParams {
   round: number
 }
 
-function placeToFind(game: Game, round: number): string | undefined {
-  const location = game.locations[round]
-  return game.mode === 'find' && location ? nameToFind(location) : undefined
-}
-
 const startSchema = {
   body: {
     type: 'object',
@@ -62,11 +72,7 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
-      seen: {
-        type: 'array',
-        maxItems: 5000,
-        items: { type: 'string', maxLength: 200 },
-      },
+      mapOnly: { type: 'boolean' },
     },
   },
 }
@@ -94,39 +100,59 @@ const guessSchema = {
 }
 
 export function createApp({
+  db,
   pickLocations = pickRandomLocations,
+  findPlace = findLocation,
   readImage = (id) => readFile(imagePath(id)),
   getShape = (id) => shapes[id],
   now = Date.now,
-}: AppOptions = {}) {
+}: AppOptions) {
   const app = Fastify()
-  const games = new Map<string, Game>()
+  const auth = createAuth(db)
 
-  function findGame(id: string): Game | undefined {
-    const game = games.get(id)
-    return game && now() - game.createdAt < GAME_TTL_MS ? game : undefined
-  }
+  // Messages of the database and others may contain the id of the place.
+  app.setErrorHandler((error: FastifyError, _request, reply) => {
+    if (error.statusCode && error.statusCode < 500) return reply.send(error)
+    console.error(error)
+    return reply.code(500).send({ error: 'Something went wrong' })
+  })
 
-  app.post<{ Body: StartRequest }>(
+  const placeOf = (round: Round | undefined) =>
+    round && findPlace(round.placeId)
+
+  app.post<{ Body: GameOptions }>(
     '/api/games',
     { schema: startSchema },
     async (request, reply): Promise<GameStart> => {
-      for (const id of games.keys()) {
-        if (!findGame(id)) games.delete(id)
-      }
-      const gameId = randomUUID()
-      const { mode = 'guess', timed = true, ...filters } = request.body
-      const locations = pickLocations(filters)
-      const game: Game = {
+      const {
+        mode = 'guess',
+        timed = true,
+        mapOnly = false,
+        category,
+        difficulty,
+      } = request.body
+      const { playerId, cookies } = await auth.findOrCreatePlayer(
+        request.headers,
+      )
+      if (cookies.length > 0) reply.header('set-cookie', cookies)
+      const locations = pickLocations({
+        ...(category && { category }),
+        ...(difficulty && { difficulty }),
+        seen: await seenPlaces(db, playerId, mode),
+      })
+      const gameId = await createGame(db, {
+        playerId,
         mode,
+        category,
+        difficulty,
         timed,
-        createdAt: now(),
-        locations,
-        current: 0,
-        roundStartedAt: undefined,
-      }
-      games.set(gameId, game)
-      const placeName = placeToFind(game, 0)
+        mapOnly,
+        scoring: SCORING,
+        startedAt: new Date(now()),
+        placeIds: locations.map((l) => l.id),
+      })
+      const placeName =
+        mode === 'find' && locations[0] ? nameToFind(locations[0]) : undefined
       reply.code(201)
       return {
         gameId,
@@ -149,15 +175,15 @@ export function createApp({
     { schema: { params } },
     async (request, reply) => {
       const { gameId, round } = request.params
-      const game = findGame(gameId)
-      const location = game?.locations[round]
+      const game = await findGame(db, gameId)
+      const location = placeOf(game?.rounds[round])
       // One round ahead is allowed, so the browser can preload it.
       if (
         !game ||
         !location ||
         // The image would help to find the place.
         game.mode === 'find' ||
-        round > game.current + 1
+        round > currentRound(game) + 1
       ) {
         return reply.code(404).send({ error: 'Image not found' })
       }
@@ -180,15 +206,13 @@ export function createApp({
     '/api/games/:gameId/rounds/:round/start',
     { schema: { params } },
     async (request, reply) => {
-      const game = findGame(request.params.gameId)
+      const { gameId, round } = request.params
+      const game = await findGame(db, gameId)
       if (!game) return reply.code(404).send({ error: 'Game not found' })
-      if (
-        request.params.round !== game.current ||
-        game.current >= game.locations.length
-      ) {
+      if (round !== currentRound(game) || round >= game.rounds.length) {
         return reply.code(409).send({ error: 'Not the current round' })
       }
-      game.roundStartedAt ??= now()
+      await startRound(db, gameId, round, new Date(now()))
       return reply.code(204).send()
     },
   )
@@ -197,22 +221,19 @@ export function createApp({
     '/api/games/:gameId/rounds/:round/guess',
     { schema: guessSchema },
     async (request, reply) => {
-      const game = findGame(request.params.gameId)
+      const { gameId, round } = request.params
+      const game = await findGame(db, gameId)
       if (!game) return reply.code(404).send({ error: 'Game not found' })
-      const location = game.locations[game.current]
-      if (
-        !location ||
-        request.params.round !== game.current ||
-        game.roundStartedAt === undefined
-      ) {
+      const shownAt = game.rounds[round]?.shownAt
+      const location = placeOf(game.rounds[round])
+      if (!location || !shownAt || round !== currentRound(game)) {
         return reply.code(409).send({ error: 'Not the current round' })
       }
-      const elapsed = (now() - game.roundStartedAt) / 1000
-      const seconds = game.timed ? Math.min(elapsed, ROUND_SECONDS) : elapsed
+      const guessedAt = new Date(now())
+      const elapsed = secondsBetween(shownAt, guessedAt, false)
+      const seconds = secondsBetween(shownAt, guessedAt, game.timed)
       const tooLate = game.timed && elapsed > ROUND_SECONDS + GRACE_SECONDS
       const guess = tooLate ? undefined : request.body.guess
-      game.current += 1
-      game.roundStartedAt = undefined
 
       const { id, lat, lon, name, category, article, widthKm } = location
       // Without a shape, only the exact point is perfect.
@@ -230,10 +251,19 @@ export function createApp({
         meters === null
           ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
           : scoreGuess(meters, game.timed ? seconds : undefined)
-      const nextPlaceName = placeToFind(game, game.current)
+      const saved = await saveGuess(db, game, round, {
+        ...score,
+        guess,
+        distanceMeters: meters,
+        guessedAt,
+      })
+      // The same guess sent twice at once: only the first one counts.
+      if (!saved) return reply.code(409).send({ error: 'Already answered' })
+      const next =
+        game.mode === 'find' ? placeOf(game.rounds[round + 1]) : undefined
       const result: RoundResult = {
         ...score,
-        ...(nextPlaceName && { nextPlaceName }),
+        ...(next && { nextPlaceName: nameToFind(next) }),
         distanceMeters: meters,
         ...(measured && { nearest: measured.nearest }),
         seconds,
@@ -251,6 +281,40 @@ export function createApp({
       return result
     },
   )
+
+  app.get('/api/history', async (request): Promise<PastGame[]> => {
+    const { playerId } = await auth.findPlayer(request.headers)
+    if (!playerId) return []
+    const games = await finishedGames(db, playerId, HISTORY_LENGTH)
+    return games.map((game) => ({
+      id: game.id,
+      mode: game.mode,
+      ...(game.category && { category: game.category }),
+      ...(game.difficulty && { difficulty: game.difficulty }),
+      timed: game.timed,
+      mapOnly: game.mapOnly,
+      startedAt: game.startedAt.toISOString(),
+      score: game.score ?? 0,
+      rounds: game.rounds.map((round) => {
+        const { name, article } = placeOf(round) ?? {
+          name: round.placeId,
+          article: round.placeId,
+        }
+        const { shownAt, guessedAt } = round
+        return {
+          distanceMeters: round.distanceMeters,
+          seconds:
+            shownAt && guessedAt
+              ? secondsBetween(shownAt, guessedAt, game.timed)
+              : 0,
+          accuracyPoints: round.accuracyPoints ?? 0,
+          timeBonus: round.timeBonus ?? 0,
+          score: round.score ?? 0,
+          answer: { name, article },
+        }
+      }),
+    }))
+  })
 
   return app
 }

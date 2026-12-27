@@ -2,10 +2,9 @@ import type {
   Coordinates,
   GameOptions,
   GameStart,
+  PastGame,
   RoundResult,
-  StartRequest,
 } from '@game/core'
-import { addSeen, getSeen } from './seen.ts'
 
 async function post(url: string, body?: unknown): Promise<Response> {
   const response = await fetch(url, {
@@ -20,11 +19,7 @@ async function post(url: string, body?: unknown): Promise<Response> {
 }
 
 export async function createGame(options: GameOptions): Promise<GameStart> {
-  const request: StartRequest = {
-    ...options,
-    seen: getSeen(options.mode ?? 'guess'),
-  }
-  return (await post('/api/games', request)).json()
+  return (await post('/api/games', options)).json()
 }
 
 /** Starts the server's clock for this round. */
@@ -38,9 +33,14 @@ export async function sendGuess(
   guess: Coordinates | undefined,
 ): Promise<RoundResult> {
   const url = `/api/games/${gameId}/rounds/${round}/guess`
-  const result: RoundResult = await (await post(url, { guess })).json()
-  addSeen(result.answer.shape ? 'find' : 'guess', result.answer.id)
-  return result
+  return (await post(url, { guess })).json()
+}
+
+/** Finished games of this player, the latest first. */
+export async function fetchHistory(): Promise<PastGame[]> {
+  const response = await fetch('/api/history')
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.json()
 }
 
 export interface Preview {

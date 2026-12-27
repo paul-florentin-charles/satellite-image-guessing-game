@@ -46,11 +46,8 @@ export interface GameOptions {
   difficulty?: Difficulty
   /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */
   timed?: boolean
-}
-
-export interface StartRequest extends GameOptions {
-  /** Ids of places the player already knows, the latest last. */
-  seen?: string[]
+  /** Set to true to play without the satellite view of the map. */
+  mapOnly?: boolean
 }
 
 /** Sent before the guesses: must never contain anything identifying a place. */
@@ -90,4 +87,21 @@ export interface RoundResult extends RoundScore {
     /** What had to be found, in that mode only. */
     shape?: Shape
   }
+}
+
+/** A round in the player's history. */
+export interface PastRound extends RoundScore {
+  distanceMeters: number | null
+  seconds: number
+  answer: Pick<RoundResult['answer'], 'name' | 'article'>
+}
+
+export interface PastGame extends GameOptions {
+  id: string
+  mode: GameMode
+  timed: boolean
+  /** ISO date and time. */
+  startedAt: string
+  score: number
+  rounds: PastRound[]
 }
