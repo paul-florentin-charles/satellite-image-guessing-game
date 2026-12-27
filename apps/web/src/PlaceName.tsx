@@ -35,7 +35,9 @@ export function PlaceName({ answer }: { answer: RoundResult['answer'] }) {
           <span className="preview-card">
             {preview.imageUrl && <img src={preview.imageUrl} alt="" />}
             <span className="preview-text">{preview.text}</span>
-            <small>From Wikipedia, CC BY-SA 4.0</small>
+            <small className="preview-credit">
+              From Wikipedia, CC BY-SA 4.0
+            </small>
           </span>
         </span>
       )}

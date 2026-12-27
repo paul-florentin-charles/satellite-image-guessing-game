@@ -296,7 +296,7 @@ button:disabled {
   -webkit-line-clamp: 5;
 }
 
-.place .preview small {
+.preview-credit {
   display: block;
   padding: 0 12px 8px;
   color: #6b7280;
@@ -358,12 +358,12 @@ dialog form,
   margin: 0;
 }
 
-.menu small {
+.menu > small {
   color: #6b7280;
   text-align: center;
 }
 
-.menu small a {
+.menu > small a {
   color: inherit;
 }
 
