@@ -110,6 +110,25 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
+.play {
+  padding: 12px 56px;
+  font-size: 1.25rem;
+}
+
+.options summary {
+  color: var(--accent);
+  text-align: center;
+  cursor: pointer;
+}
+
+.options > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+
 .listing {
   display: flex;
   flex-direction: column;
@@ -676,4 +695,14 @@ dialog form,
   flex-basis: 100%;
   color: var(--muted);
   text-align: center;
+}
+
+/* Stays in place when the options open. */
+.menu.home {
+  justify-content: flex-start;
+  padding-top: max(64px, 14vh);
+}
+
+.menu .options small {
+  color: var(--muted);
 }

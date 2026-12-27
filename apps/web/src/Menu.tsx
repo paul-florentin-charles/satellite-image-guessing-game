@@ -26,6 +26,14 @@ const MODES: Record<GameMode, { label: string; help: string }> = {
   },
 }
 
+/** What is not as usual, to see it without opening the options. */
+const changed = ({ category, difficulty, timed, mapOnly }: GameOptions) => [
+  ...(category ? [CATEGORY_LABELS[category]] : []),
+  ...(difficulty ? [DIFFICULTY_LABELS[difficulty]] : []),
+  ...(timed === false ? ['No timer'] : []),
+  ...(mapOnly ? ['Map only'] : []),
+]
+
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
@@ -58,7 +66,7 @@ export function Menu({
 }: Props) {
   const mode = options.mode ?? 'guess'
   return (
-    <main className="menu">
+    <main className="menu home">
       <Toggles />
       {me && (me.name !== undefined || me.canSignIn) && (
         <div className="account">
@@ -88,55 +96,73 @@ export function Menu({
         selected={mode}
         onSelect={(next) => onChange({ ...options, mode: next })}
       />
-      <Choice
-        title="Category"
-        choices={[
-          [
-            undefined,
-            'Mix of everything',
-            <CategoryIcon key="mix" name="mix" />,
-          ],
-          ...CATEGORIES.map(
-            (c) =>
+      <button
+        type="button"
+        className="primary play"
+        onClick={onPlay}
+        disabled={loading}
+      >
+        {loading ? 'Loading…' : 'Play'}
+      </button>
+      {error && <p role="alert">{error}</p>}
+      <details className="options">
+        <summary>{['Options', ...changed(options)].join(' · ')}</summary>
+        <div>
+          <Choice
+            title="Category"
+            choices={[
               [
-                c,
-                CATEGORY_LABELS[c],
-                <CategoryIcon key={c} name={c} />,
-              ] as const,
-          ),
-        ]}
-        selected={options.category}
-        onSelect={(category) => onChange({ ...options, category })}
-      />
-      <div className="choices">
-        <Choice
-          title="Difficulty"
-          choices={[
-            [undefined, 'Mixed'],
-            ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
-          ]}
-          selected={options.difficulty}
-          onSelect={(difficulty) => onChange({ ...options, difficulty })}
-        />
-        <Choice
-          title="Timer"
-          choices={[
-            [true, `${ROUND_SECONDS} seconds per round`],
-            [false, 'No timer'],
-          ]}
-          selected={options.timed ?? true}
-          onSelect={(timed) => onChange({ ...options, timed })}
-        />
-        <Choice
-          title="Guess map"
-          choices={[
-            [false, 'Map and satellite view'],
-            [true, 'Map only'],
-          ]}
-          selected={options.mapOnly ?? false}
-          onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
-        />
-      </div>
+                undefined,
+                'Mix of everything',
+                <CategoryIcon key="mix" name="mix" />,
+              ],
+              ...CATEGORIES.map(
+                (c) =>
+                  [
+                    c,
+                    CATEGORY_LABELS[c],
+                    <CategoryIcon key={c} name={c} />,
+                  ] as const,
+              ),
+            ]}
+            selected={options.category}
+            onSelect={(category) => onChange({ ...options, category })}
+          />
+          <div className="choices">
+            <Choice
+              title="Difficulty"
+              choices={[
+                [undefined, 'Mixed'],
+                ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
+              ]}
+              selected={options.difficulty}
+              onSelect={(difficulty) => onChange({ ...options, difficulty })}
+            />
+            <Choice
+              title="Timer"
+              choices={[
+                [true, `${ROUND_SECONDS} seconds per round`],
+                [false, 'No timer'],
+              ]}
+              selected={options.timed ?? true}
+              onSelect={(timed) => onChange({ ...options, timed })}
+            />
+            <Choice
+              title="Guess map"
+              choices={[
+                [false, 'Map and satellite view'],
+                [true, 'Map only'],
+              ]}
+              selected={options.mapOnly ?? false}
+              onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
+            />
+          </div>
+          <small>
+            Leaderboards count games with a mix of everything, mixed difficulty
+            and the timer.
+          </small>
+        </div>
+      </details>
       <small>
         Close{(options.timed ?? true) && ' and quick'} guesses earn the most.{' '}
         {COMBO_HELP}
@@ -151,16 +177,7 @@ export function Menu({
         <button type="button" onClick={onShowLeaderboards}>
           Leaderboards
         </button>
-        <button
-          type="button"
-          className="primary"
-          onClick={onPlay}
-          disabled={loading}
-        >
-          {loading ? 'Loading…' : 'Play'}
-        </button>
       </div>
-      {error && <p role="alert">{error}</p>}
       <ImageryCredit />
       <MapCredit />
     </main>

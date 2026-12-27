@@ -148,6 +148,22 @@ test('starts a game with the chosen category and difficulty', async () => {
   })
 })
 
+test('the closed options tell what is not as usual', async () => {
+  render(<App />)
+  const summary = screen.getByText('Options')
+  expect(summary.closest('details')?.open).toBe(false)
+  await user.click(summary)
+  for (const label of ['Lakes', 'Hard', 'No timer', 'Map only']) {
+    await user.click(screen.getByLabelText(label))
+  }
+  screen.getByText('Options · Lakes · Hard · No timer · Map only')
+  // Still there after a game.
+  await click('Play')
+  await click('Menu')
+  await click('Leave game')
+  await screen.findByText('Options · Lakes · Hard · No timer · Map only')
+})
+
 test('stays on the menu until the first image is ready', async () => {
   let ready = () => {}
   vi.mocked(api.preloadImage).mockReturnValueOnce(
