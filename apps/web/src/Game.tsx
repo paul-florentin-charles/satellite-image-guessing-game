@@ -158,10 +158,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
           type="button"
           className="puzzle-toggle"
           aria-label={small ? 'Enlarge image' : 'Shrink image'}
-          onClick={() => {
-            playSound('click')
-            setSmall(!small)
-          }}
+          onClick={() => setSmall(!small)}
         >
           <img
             key={round}
