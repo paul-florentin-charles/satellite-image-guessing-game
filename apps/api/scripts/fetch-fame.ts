@@ -16,6 +16,33 @@ import type { Fame } from '../src/locations/location.ts'
  * article is well read: few are.
  */
 const ARTICLES: Record<string, string> = {
+  'river-po-at-cremona-italy': 'Po (river)',
+  'mountain-sierra-nevada-spain': 'Sierra Nevada (Spain)',
+  'monument-christ-the-redeemer-brazil': 'Christ the Redeemer (statue)',
+  'delta-severn-estuary-united-kingdom': 'River Severn',
+  'delta-vistula-delta-poland': 'Vistula',
+  'delta-k-z-l-rmak-delta-turkey': 'Kızılırmak River',
+  'delta-godavari-delta-india': 'Godavari River',
+  'delta-krishna-delta-india': 'Krishna River',
+  'delta-colorado-river-delta-mexico': 'Colorado River',
+  'delta-yangtze-estuary-china': 'Yangtze',
+  'delta-senegal-river-delta-senegal-and-mauritania': 'Senegal River',
+  'delta-parana-delta-argentina': 'Paraná River',
+  'desert-great-sand-dunes-united-states':
+    'Great Sand Dunes National Park and Preserve',
+  'desert-lencois-maranhenses-brazil': 'Lençóis Maranhenses National Park',
+  'forest-redwood-national-park-united-states':
+    'Redwood National and State Parks',
+  'forest-compiegne-forest-france': 'Forest of Compiègne',
+  'forest-orleans-forest-france': 'Forest of Orléans',
+  'volcano-katla-iceland': 'Katla (volcano)',
+  'forest-el-yunque-puerto-rico': 'El Yunque National Forest',
+  'forest-darien-forest-panama': 'Darién National Park',
+  'forest-manu-rainforest-peru': 'Manú National Park',
+  'forest-yasuni-rainforest-ecuador': 'Yasuní National Park',
+  'forest-khao-yai-thailand': 'Khao Yai National Park',
+  'forest-gunung-leuser-indonesia': 'Gunung Leuser National Park',
+  'forest-gir-forest-india': 'Gir National Park',
   'forest-amazon-rainforest-near-iquitos-peru': 'Iquitos',
   'forest-amazon-rainforest-in-rondonia-brazil': 'Rondônia',
   'peninsula-italian-peninsula': 'Italy',

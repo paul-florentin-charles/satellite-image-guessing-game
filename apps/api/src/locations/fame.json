@@ -9,6 +9,16 @@
     "dailyReaders": 1743,
     "languages": 238
   },
+  "city-auckland-new-zealand": {
+    "article": "Auckland",
+    "dailyReaders": 1506,
+    "languages": 136
+  },
+  "city-bangkok-thailand": {
+    "article": "Bangkok",
+    "dailyReaders": 2288,
+    "languages": 224
+  },
   "city-barcelona-spain": {
     "article": "Barcelona",
     "dailyReaders": 2143,
@@ -18,6 +28,21 @@
     "article": "Berlin",
     "dailyReaders": 4412,
     "languages": 270
+  },
+  "city-bordeaux-france": {
+    "article": "Bordeaux",
+    "dailyReaders": 711,
+    "languages": 163
+  },
+  "city-boston-united-states": {
+    "article": "Boston",
+    "dailyReaders": 3190,
+    "languages": 184
+  },
+  "city-brasilia-brazil": {
+    "article": "Brasília",
+    "dailyReaders": 1080,
+    "languages": 203
   },
   "city-budapest-hungary": {
     "article": "Budapest",
@@ -49,10 +74,30 @@
     "dailyReaders": 1800,
     "languages": 207
   },
+  "city-dakar-senegal": {
+    "article": "Dakar",
+    "dailyReaders": 828,
+    "languages": 155
+  },
+  "city-doha-qatar": {
+    "article": "Doha",
+    "dailyReaders": 907,
+    "languages": 169
+  },
   "city-dubai-united-arab-emirates": {
     "article": "Dubai",
     "dailyReaders": 2912,
     "languages": 184
+  },
+  "city-geneva-switzerland": {
+    "article": "Geneva",
+    "dailyReaders": 1250,
+    "languages": 169
+  },
+  "city-havana-cuba": {
+    "article": "Havana",
+    "dailyReaders": 831,
+    "languages": 167
   },
   "city-helsinki-finland": {
     "article": "Helsinki",
@@ -94,10 +139,30 @@
     "dailyReaders": 1034,
     "languages": 165
   },
+  "city-madrid-spain": {
+    "article": "Madrid",
+    "dailyReaders": 2102,
+    "languages": 257
+  },
+  "city-marrakesh-morocco": {
+    "article": "Marrakesh",
+    "dailyReaders": 1010,
+    "languages": 121
+  },
   "city-marseille-france": {
     "article": "Marseille",
     "dailyReaders": 1178,
     "languages": 162
+  },
+  "city-melbourne-australia": {
+    "article": "Melbourne",
+    "dailyReaders": 2434,
+    "languages": 178
+  },
+  "city-mexico-city-mexico": {
+    "article": "Mexico City",
+    "dailyReaders": 3065,
+    "languages": 226
   },
   "city-miami-united-states": {
     "article": "Miami",
@@ -108,6 +173,26 @@
     "article": "Montreal",
     "dailyReaders": 2533,
     "languages": 166
+  },
+  "city-moscow-russia": {
+    "article": "Moscow",
+    "dailyReaders": 2621,
+    "languages": 282
+  },
+  "city-mumbai-india": {
+    "article": "Mumbai",
+    "dailyReaders": 2960,
+    "languages": 201
+  },
+  "city-naples-italy": {
+    "article": "Naples",
+    "dailyReaders": 1415,
+    "languages": 172
+  },
+  "city-new-orleans-united-states": {
+    "article": "New Orleans",
+    "dailyReaders": 2572,
+    "languages": 146
   },
   "city-new-york-united-states": {
     "article": "New York City",
@@ -123,6 +208,11 @@
     "article": "Porto",
     "dailyReaders": 832,
     "languages": 122
+  },
+  "city-prague-czech-republic": {
+    "article": "Prague",
+    "dailyReaders": 2805,
+    "languages": 223
   },
   "city-rio-de-janeiro-brazil": {
     "article": "Rio de Janeiro",
@@ -149,6 +239,16 @@
     "dailyReaders": 3306,
     "languages": 163
   },
+  "city-seoul-south-korea": {
+    "article": "Seoul",
+    "dailyReaders": 2234,
+    "languages": 222
+  },
+  "city-shanghai-china": {
+    "article": "Shanghai",
+    "dailyReaders": 2850,
+    "languages": 212
+  },
   "city-singapore": {
     "article": "Singapore",
     "dailyReaders": 8924,
@@ -164,10 +264,20 @@
     "dailyReaders": 2484,
     "languages": 225
   },
+  "city-tel-aviv-israel": {
+    "article": "Tel Aviv",
+    "dailyReaders": 1972,
+    "languages": 161
+  },
   "city-tokyo-japan": {
     "article": "Tokyo",
     "dailyReaders": 3931,
     "languages": 268
+  },
+  "city-toronto-canada": {
+    "article": "Toronto",
+    "dailyReaders": 3305,
+    "languages": 188
   },
   "city-vancouver-canada": {
     "article": "Vancouver",
@@ -178,6 +288,11 @@
     "article": "Venice",
     "dailyReaders": 2345,
     "languages": 187
+  },
+  "city-vienna-austria": {
+    "article": "Vienna",
+    "dailyReaders": 2573,
+    "languages": 244
   },
   "city-washington-d-c-united-states": {
     "article": "Washington, D.C.",
@@ -194,10 +309,20 @@
     "dailyReaders": 521,
     "languages": 57
   },
+  "delta-colorado-river-delta-mexico": {
+    "article": "Colorado River",
+    "dailyReaders": 691,
+    "languages": 97
+  },
   "delta-danube-delta-romania-and-ukraine": {
     "article": "Danube",
     "dailyReaders": 1818,
     "languages": 179
+  },
+  "delta-delaware-bay-united-states": {
+    "article": "Delaware Bay",
+    "dailyReaders": 61,
+    "languages": 34
   },
   "delta-ebro-delta-spain": {
     "article": "Ebro",
@@ -219,6 +344,11 @@
     "dailyReaders": 79,
     "languages": 81
   },
+  "delta-godavari-delta-india": {
+    "article": "Godavari River",
+    "dailyReaders": 336,
+    "languages": 87
+  },
   "delta-humber-estuary-united-kingdom": {
     "article": "Humber",
     "dailyReaders": 145,
@@ -233,6 +363,16 @@
     "article": "Irrawaddy River",
     "dailyReaders": 138,
     "languages": 86
+  },
+  "delta-k-z-l-rmak-delta-turkey": {
+    "article": "Kızılırmak River",
+    "dailyReaders": 46,
+    "languages": 71
+  },
+  "delta-krishna-delta-india": {
+    "article": "Krishna River",
+    "dailyReaders": 186,
+    "languages": 82
   },
   "delta-lena-delta-russia": {
     "article": "Lena River",
@@ -289,6 +429,11 @@
     "dailyReaders": 272,
     "languages": 101
   },
+  "delta-parana-delta-argentina": {
+    "article": "Paraná River",
+    "dailyReaders": 155,
+    "languages": 88
+  },
   "delta-pearl-river-delta-china": {
     "article": "Pearl River Delta",
     "dailyReaders": 357,
@@ -298,6 +443,11 @@
     "article": "Po (river)",
     "dailyReaders": 214,
     "languages": 108
+  },
+  "delta-puget-sound-united-states": {
+    "article": "Puget Sound",
+    "dailyReaders": 560,
+    "languages": 43
   },
   "delta-red-river-delta-vietnam": {
     "article": "Red River (Asia)",
@@ -319,6 +469,11 @@
     "dailyReaders": 450,
     "languages": 87
   },
+  "delta-san-francisco-bay-united-states": {
+    "article": "San Francisco Bay",
+    "dailyReaders": 256,
+    "languages": 63
+  },
   "delta-seine-estuary-france": {
     "article": "Seine",
     "dailyReaders": 421,
@@ -328,6 +483,16 @@
     "article": "Selenga",
     "dailyReaders": 29,
     "languages": 66
+  },
+  "delta-senegal-river-delta-senegal-and-mauritania": {
+    "article": "Senegal River",
+    "dailyReaders": 73,
+    "languages": 86
+  },
+  "delta-severn-estuary-united-kingdom": {
+    "article": "River Severn",
+    "dailyReaders": 309,
+    "languages": 71
   },
   "delta-st-lawrence-estuary-canada": {
     "article": "St. Lawrence River",
@@ -344,10 +509,20 @@
     "dailyReaders": 852,
     "languages": 124
   },
+  "delta-vistula-delta-poland": {
+    "article": "Vistula",
+    "dailyReaders": 309,
+    "languages": 114
+  },
   "delta-volga-delta-russia": {
     "article": "Volga",
     "dailyReaders": 766,
     "languages": 180
+  },
+  "delta-yangtze-estuary-china": {
+    "article": "Yangtze",
+    "dailyReaders": 819,
+    "languages": 161
   },
   "delta-yellow-river-delta-china": {
     "article": "Yellow River",
@@ -369,6 +544,31 @@
     "dailyReaders": 775,
     "languages": 99
   },
+  "desert-badain-jaran-desert-china": {
+    "article": "Badain Jaran Desert",
+    "dailyReaders": 47,
+    "languages": 40
+  },
+  "desert-black-rock-desert-united-states": {
+    "article": "Black Rock Desert",
+    "dailyReaders": 96,
+    "languages": 27
+  },
+  "desert-bonneville-salt-flats-united-states": {
+    "article": "Bonneville Salt Flats",
+    "dailyReaders": 219,
+    "languages": 24
+  },
+  "desert-chihuahuan-desert-mexico-and-united-states": {
+    "article": "Chihuahuan Desert",
+    "dailyReaders": 237,
+    "languages": 48
+  },
+  "desert-danakil-desert-ethiopia": {
+    "article": "Danakil Desert",
+    "dailyReaders": 57,
+    "languages": 42
+  },
   "desert-dasht-e-kavir-iran": {
     "article": "Great Salt Desert",
     "dailyReaders": 46,
@@ -384,20 +584,55 @@
     "dailyReaders": 789,
     "languages": 77
   },
+  "desert-eastern-desert-egypt": {
+    "article": "Eastern Desert",
+    "dailyReaders": 45,
+    "languages": 45
+  },
   "desert-ennedi-plateau-sahara-chad": {
     "article": "Ennedi Plateau",
     "dailyReaders": 48,
     "languages": 34
+  },
+  "desert-erg-chebbi-morocco": {
+    "article": "Erg Chebbi",
+    "dailyReaders": 54,
+    "languages": 21
+  },
+  "desert-gibson-desert-australia": {
+    "article": "Gibson Desert",
+    "dailyReaders": 46,
+    "languages": 49
   },
   "desert-gobi-desert-mongolia-and-china": {
     "article": "Gobi Desert",
     "dailyReaders": 736,
     "languages": 112
   },
+  "desert-great-basin-desert-united-states": {
+    "article": "Great Basin Desert",
+    "dailyReaders": 169,
+    "languages": 38
+  },
+  "desert-great-sand-dunes-united-states": {
+    "article": "Great Sand Dunes National Park and Preserve",
+    "dailyReaders": 126,
+    "languages": 35
+  },
+  "desert-great-sand-sea-egypt-and-libya": {
+    "article": "Great Sand Sea",
+    "dailyReaders": 43,
+    "languages": 24
+  },
   "desert-great-sandy-desert-australia": {
     "article": "Great Sandy Desert",
     "dailyReaders": 60,
     "languages": 55
+  },
+  "desert-great-victoria-desert-australia": {
+    "article": "Great Victoria Desert",
+    "dailyReaders": 81,
+    "languages": 77
   },
   "desert-kalahari-desert-southern-africa": {
     "article": "Kalahari Desert",
@@ -409,10 +644,40 @@
     "dailyReaders": 147,
     "languages": 89
   },
+  "desert-karoo-south-africa": {
+    "article": "Karoo",
+    "dailyReaders": 122,
+    "languages": 41
+  },
   "desert-kyzylkum-desert-uzbekistan-and-kazakhstan": {
     "article": "Kyzylkum Desert",
     "dailyReaders": 56,
     "languages": 73
+  },
+  "desert-lencois-maranhenses-brazil": {
+    "article": "Lençóis Maranhenses National Park",
+    "dailyReaders": 269,
+    "languages": 45
+  },
+  "desert-libyan-desert-libya-and-egypt": {
+    "article": "Libyan Desert",
+    "dailyReaders": 72,
+    "languages": 63
+  },
+  "desert-mojave-desert-united-states": {
+    "article": "Mojave Desert",
+    "dailyReaders": 745,
+    "languages": 67
+  },
+  "desert-monument-valley-united-states": {
+    "article": "Monument Valley",
+    "dailyReaders": 520,
+    "languages": 51
+  },
+  "desert-nafud-desert-saudi-arabia": {
+    "article": "Nafud desert",
+    "dailyReaders": 62,
+    "languages": 48
   },
   "desert-namib-desert-namibia": {
     "article": "Namib",
@@ -423,6 +688,16 @@
     "article": "Negev",
     "dailyReaders": 329,
     "languages": 86
+  },
+  "desert-nubian-desert-sudan": {
+    "article": "Nubian Desert",
+    "dailyReaders": 26,
+    "languages": 50
+  },
+  "desert-patagonian-desert-argentina": {
+    "article": "Patagonian Desert",
+    "dailyReaders": 85,
+    "languages": 49
   },
   "desert-richat-structure-sahara-mauritania": {
     "article": "Richat Structure",
@@ -454,6 +729,21 @@
     "dailyReaders": 77,
     "languages": 46
   },
+  "desert-siwa-oasis-egypt": {
+    "article": "Siwa Oasis",
+    "dailyReaders": 359,
+    "languages": 57
+  },
+  "desert-sonoran-desert-mexico-and-united-states": {
+    "article": "Sonoran Desert",
+    "dailyReaders": 503,
+    "languages": 65
+  },
+  "desert-syrian-desert-syria-jordan-and-iraq": {
+    "article": "Syrian desert",
+    "dailyReaders": 61,
+    "languages": 70
+  },
   "desert-tabernas-desert-spain": {
     "article": "Tabernas Desert",
     "dailyReaders": 145,
@@ -463,6 +753,11 @@
     "article": "Taklamakan Desert",
     "dailyReaders": 412,
     "languages": 91
+  },
+  "desert-tenere-niger": {
+    "article": "Ténéré",
+    "dailyReaders": 48,
+    "languages": 44
   },
   "desert-thar-desert-india-and-pakistan": {
     "article": "Thar Desert",
@@ -499,6 +794,11 @@
     "dailyReaders": 1604,
     "languages": 90
   },
+  "forest-aokigahara-japan": {
+    "article": "Aokigahara",
+    "dailyReaders": 765,
+    "languages": 51
+  },
   "forest-ardennes-belgium-luxembourg-and-france": {
     "article": "Ardennes",
     "dailyReaders": 418,
@@ -529,6 +829,11 @@
     "dailyReaders": 58,
     "languages": 44
   },
+  "forest-compiegne-forest-france": {
+    "article": "Forest of Compiègne",
+    "dailyReaders": 36,
+    "languages": 22
+  },
   "forest-congo-rainforest-dr-congo": {
     "article": "Congo Basin",
     "dailyReaders": 361,
@@ -539,25 +844,85 @@
     "dailyReaders": 139,
     "languages": 10
   },
+  "forest-darien-forest-panama": {
+    "article": "Darién National Park",
+    "dailyReaders": 23,
+    "languages": 37
+  },
+  "forest-el-yunque-puerto-rico": {
+    "article": "El Yunque National Forest",
+    "dailyReaders": 128,
+    "languages": 17
+  },
   "forest-fontainebleau-forest-france": {
     "article": "Forest of Fontainebleau",
     "dailyReaders": 42,
     "languages": 27
+  },
+  "forest-forest-of-dean-united-kingdom": {
+    "article": "Forest of Dean",
+    "dailyReaders": 254,
+    "languages": 24
+  },
+  "forest-gir-forest-india": {
+    "article": "Gir National Park",
+    "dailyReaders": 182,
+    "languages": 45
+  },
+  "forest-great-bear-rainforest-canada": {
+    "article": "Great Bear Rainforest",
+    "dailyReaders": 64,
+    "languages": 9
+  },
+  "forest-great-smoky-mountains-united-states": {
+    "article": "Great Smoky Mountains",
+    "dailyReaders": 518,
+    "languages": 30
+  },
+  "forest-gunung-leuser-indonesia": {
+    "article": "Gunung Leuser National Park",
+    "dailyReaders": 26,
+    "languages": 35
+  },
+  "forest-harz-germany": {
+    "article": "Harz",
+    "dailyReaders": 126,
+    "languages": 55
   },
   "forest-iguacu-atlantic-forest-brazil-and-argentina": {
     "article": "Iguaçu National Park",
     "dailyReaders": 46,
     "languages": 40
   },
+  "forest-ituri-rainforest-dr-congo": {
+    "article": "Ituri Rainforest",
+    "dailyReaders": 32,
+    "languages": 16
+  },
   "forest-kakamega-forest-kenya": {
     "article": "Kakamega Forest",
     "dailyReaders": 10,
     "languages": 17
   },
+  "forest-khao-yai-thailand": {
+    "article": "Khao Yai National Park",
+    "dailyReaders": 47,
+    "languages": 40
+  },
   "forest-landes-forest-france": {
     "article": "Landes forest",
     "dailyReaders": 25,
     "languages": 18
+  },
+  "forest-mabira-forest-uganda": {
+    "article": "Mabira Forest",
+    "dailyReaders": 8,
+    "languages": 10
+  },
+  "forest-manu-rainforest-peru": {
+    "article": "Manu National Park",
+    "dailyReaders": 22,
+    "languages": 45
   },
   "forest-monteverde-cloud-forest-costa-rica": {
     "article": "Monteverde Cloud Forest Reserve",
@@ -569,10 +934,30 @@
     "dailyReaders": 258,
     "languages": 31
   },
+  "forest-nyungwe-forest-rwanda": {
+    "article": "Nyungwe Forest",
+    "dailyReaders": 14,
+    "languages": 35
+  },
   "forest-olympic-national-forest-united-states": {
     "article": "Olympic National Park",
     "dailyReaders": 250,
     "languages": 54
+  },
+  "forest-orleans-forest-france": {
+    "article": "Forest of Orléans",
+    "dailyReaders": 3,
+    "languages": 13
+  },
+  "forest-redwood-national-park-united-states": {
+    "article": "Redwood National and State Parks",
+    "dailyReaders": 193,
+    "languages": 28
+  },
+  "forest-sherwood-forest-united-kingdom": {
+    "article": "Sherwood Forest",
+    "dailyReaders": 235,
+    "languages": 37
   },
   "forest-sundarbans-bangladesh-and-india": {
     "article": "Sundarbans",
@@ -583,6 +968,21 @@
     "article": "Taï National Park",
     "dailyReaders": 17,
     "languages": 48
+  },
+  "forest-taman-negara-malaysia": {
+    "article": "Taman Negara",
+    "dailyReaders": 33,
+    "languages": 33
+  },
+  "forest-tarkine-australia": {
+    "article": "Tarkine",
+    "dailyReaders": 19,
+    "languages": 4
+  },
+  "forest-thuringian-forest-germany": {
+    "article": "Thuringian Forest",
+    "dailyReaders": 42,
+    "languages": 40
   },
   "forest-tijuca-forest-brazil": {
     "article": "Tijuca National Park",
@@ -599,20 +999,45 @@
     "dailyReaders": 55,
     "languages": 22
   },
+  "forest-vienna-woods-austria": {
+    "article": "Vienna Woods",
+    "dailyReaders": 55,
+    "languages": 42
+  },
+  "forest-waipoua-forest-new-zealand": {
+    "article": "Waipoua Forest",
+    "dailyReaders": 15,
+    "languages": 12
+  },
   "forest-yakushima-japan": {
     "article": "Yakushima",
     "dailyReaders": 129,
     "languages": 55
+  },
+  "forest-yasuni-rainforest-ecuador": {
+    "article": "Yasuní National Park",
+    "dailyReaders": 25,
+    "languages": 30
   },
   "island-bali-indonesia": {
     "article": "Bali",
     "dailyReaders": 2446,
     "languages": 72
   },
+  "island-barbados": {
+    "article": "Barbados",
+    "dailyReaders": 2460,
+    "languages": 240
+  },
   "island-bora-bora-french-polynesia": {
     "article": "Bora Bora",
     "dailyReaders": 872,
     "languages": 67
+  },
+  "island-bornholm-denmark": {
+    "article": "Bornholm",
+    "dailyReaders": 210,
+    "languages": 80
   },
   "island-corsica-france": {
     "article": "Corsica",
@@ -649,6 +1074,16 @@
     "dailyReaders": 403,
     "languages": 94
   },
+  "island-hainan-china": {
+    "article": "Hainan",
+    "dailyReaders": 840,
+    "languages": 120
+  },
+  "island-hispaniola-haiti-and-dominican-republic": {
+    "article": "Hispaniola",
+    "dailyReaders": 1803,
+    "languages": 115
+  },
   "island-hokkaido-japan": {
     "article": "Hokkaido",
     "dailyReaders": 1439,
@@ -684,10 +1119,30 @@
     "dailyReaders": 2968,
     "languages": 245
   },
+  "island-jeju-island-south-korea": {
+    "article": "Jeju Island",
+    "dailyReaders": 768,
+    "languages": 68
+  },
   "island-kangaroo-island-australia": {
     "article": "Kangaroo Island",
     "dailyReaders": 190,
     "languages": 55
+  },
+  "island-lanzarote-spain": {
+    "article": "Lanzarote",
+    "dailyReaders": 553,
+    "languages": 68
+  },
+  "island-lesbos-greece": {
+    "article": "Lesbos",
+    "dailyReaders": 554,
+    "languages": 81
+  },
+  "island-long-island-united-states": {
+    "article": "Long Island",
+    "dailyReaders": 1429,
+    "languages": 80
   },
   "island-madagascar": {
     "article": "Madagascar",
@@ -708,6 +1163,11 @@
     "article": "Malta",
     "dailyReaders": 4560,
     "languages": 275
+  },
+  "island-martinique-france": {
+    "article": "Martinique",
+    "dailyReaders": 1477,
+    "languages": 156
   },
   "island-mauritius": {
     "article": "Mauritius",
@@ -784,6 +1244,21 @@
     "dailyReaders": 1913,
     "languages": 145
   },
+  "island-trinidad-trinidad-and-tobago": {
+    "article": "Trinidad",
+    "dailyReaders": 473,
+    "languages": 78
+  },
+  "island-vancouver-island-canada": {
+    "article": "Vancouver Island",
+    "dailyReaders": 565,
+    "languages": 78
+  },
+  "island-zanzibar-tanzania": {
+    "article": "Zanzibar",
+    "dailyReaders": 2353,
+    "languages": 107
+  },
   "lake-aral-sea-kazakhstan-and-uzbekistan": {
     "article": "Aral Sea",
     "dailyReaders": 1082,
@@ -804,10 +1279,20 @@
     "dailyReaders": 1184,
     "languages": 153
   },
+  "lake-great-bear-lake-canada": {
+    "article": "Great Bear Lake",
+    "dailyReaders": 200,
+    "languages": 73
+  },
   "lake-great-salt-lake-united-states": {
     "article": "Great Salt Lake",
     "dailyReaders": 513,
     "languages": 69
+  },
+  "lake-great-slave-lake-canada": {
+    "article": "Great Slave Lake",
+    "dailyReaders": 403,
+    "languages": 74
   },
   "lake-issyk-kul-kyrgyzstan": {
     "article": "Issyk-Kul",
@@ -829,10 +1314,20 @@
     "dailyReaders": 137,
     "languages": 89
   },
+  "lake-lake-biwa-japan": {
+    "article": "Lake Biwa",
+    "dailyReaders": 160,
+    "languages": 61
+  },
   "lake-lake-chad-central-africa": {
     "article": "Lake Chad",
     "dailyReaders": 343,
     "languages": 103
+  },
+  "lake-lake-champlain-united-states-and-canada": {
+    "article": "Lake Champlain",
+    "dailyReaders": 296,
+    "languages": 50
   },
   "lake-lake-como-italy": {
     "article": "Lake Como",
@@ -849,6 +1344,11 @@
     "dailyReaders": 529,
     "languages": 101
   },
+  "lake-lake-eyre-australia": {
+    "article": "Kati Thanda–Lake Eyre",
+    "dailyReaders": 103,
+    "languages": 71
+  },
   "lake-lake-garda-italy": {
     "article": "Lake Garda",
     "dailyReaders": 241,
@@ -863,6 +1363,11 @@
     "article": "Lake Huron",
     "dailyReaders": 310,
     "languages": 99
+  },
+  "lake-lake-kivu-dr-congo-and-rwanda": {
+    "article": "Lake Kivu",
+    "dailyReaders": 164,
+    "languages": 81
   },
   "lake-lake-ladoga-russia": {
     "article": "Lake Ladoga",
@@ -883,6 +1388,16 @@
     "article": "Lake Michigan",
     "dailyReaders": 640,
     "languages": 105
+  },
+  "lake-lake-nasser-egypt-and-sudan": {
+    "article": "Lake Nasser",
+    "dailyReaders": 148,
+    "languages": 58
+  },
+  "lake-lake-neuchatel-switzerland": {
+    "article": "Lake Neuchâtel",
+    "dailyReaders": 24,
+    "languages": 55
   },
   "lake-lake-nicaragua-nicaragua": {
     "article": "Lake Nicaragua",
@@ -908,6 +1423,11 @@
     "article": "Lake Tahoe",
     "dailyReaders": 1007,
     "languages": 58
+  },
+  "lake-lake-tana-ethiopia": {
+    "article": "Lake Tana",
+    "dailyReaders": 82,
+    "languages": 75
   },
   "lake-lake-tanganyika-east-africa": {
     "article": "Lake Tanganyika",
@@ -949,6 +1469,16 @@
     "dailyReaders": 622,
     "languages": 157
   },
+  "lake-lake-volta-ghana": {
+    "article": "Lake Volta",
+    "dailyReaders": 92,
+    "languages": 58
+  },
+  "lake-lake-winnipeg-canada": {
+    "article": "Lake Winnipeg",
+    "dailyReaders": 156,
+    "languages": 75
+  },
   "lake-loch-ness-united-kingdom": {
     "article": "Loch Ness",
     "dailyReaders": 571,
@@ -964,35 +1494,85 @@
     "dailyReaders": 87,
     "languages": 76
   },
+  "lake-vattern-sweden": {
+    "article": "Vättern",
+    "dailyReaders": 38,
+    "languages": 64
+  },
+  "monument-abu-simbel-egypt": {
+    "article": "Abu Simbel",
+    "dailyReaders": 625,
+    "languages": 86
+  },
   "monument-acropolis-of-athens-greece": {
     "article": "Acropolis of Athens",
     "dailyReaders": 864,
     "languages": 93
+  },
+  "monument-alcatraz-island-united-states": {
+    "article": "Alcatraz Island",
+    "dailyReaders": 815,
+    "languages": 63
+  },
+  "monument-alhambra-spain": {
+    "article": "Alhambra",
+    "dailyReaders": 1236,
+    "languages": 91
   },
   "monument-angkor-wat-cambodia": {
     "article": "Angkor Wat",
     "dailyReaders": 2033,
     "languages": 135
   },
+  "monument-aswan-dam-egypt": {
+    "article": "Aswan High Dam",
+    "dailyReaders": 273,
+    "languages": 99
+  },
   "monument-borobudur-indonesia": {
     "article": "Borobudur",
     "dailyReaders": 477,
     "languages": 91
+  },
+  "monument-brandenburg-gate-germany": {
+    "article": "Brandenburg Gate",
+    "dailyReaders": 776,
+    "languages": 84
+  },
+  "monument-buckingham-palace-united-kingdom": {
+    "article": "Buckingham Palace",
+    "dailyReaders": 1241,
+    "languages": 93
   },
   "monument-burj-khalifa-united-arab-emirates": {
     "article": "Burj Khalifa",
     "dailyReaders": 3186,
     "languages": 140
   },
+  "monument-chateau-de-chambord-france": {
+    "article": "Château de Chambord",
+    "dailyReaders": 254,
+    "languages": 54
+  },
   "monument-chichen-itza-mexico": {
     "article": "Chichen Itza",
     "dailyReaders": 1525,
     "languages": 99
   },
+  "monument-christ-the-redeemer-brazil": {
+    "article": "Christ the Redeemer (statue)",
+    "dailyReaders": 1784,
+    "languages": 93
+  },
   "monument-colosseum-italy": {
     "article": "Colosseum",
     "dailyReaders": 2593,
     "languages": 143
+  },
+  "monument-dome-of-the-rock-jerusalem": {
+    "article": "Dome of the Rock",
+    "dailyReaders": 1030,
+    "languages": 86
   },
   "monument-eiffel-tower-france": {
     "article": "Eiffel Tower",
@@ -1009,25 +1589,105 @@
     "dailyReaders": 1684,
     "languages": 107
   },
+  "monument-golden-temple-india": {
+    "article": "Golden Temple",
+    "dailyReaders": 1038,
+    "languages": 85
+  },
   "monument-great-mosque-of-mecca-saudi-arabia": {
     "article": "Masjid al-Haram",
     "dailyReaders": 747,
     "languages": 105
+  },
+  "monument-great-wall-of-china-at-badaling-china": {
+    "article": "Great Wall of China",
+    "dailyReaders": 3133,
+    "languages": 177
+  },
+  "monument-hagia-sophia-turkey": {
+    "article": "Hagia Sophia",
+    "dailyReaders": 2247,
+    "languages": 141
+  },
+  "monument-himeji-castle-japan": {
+    "article": "Himeji Castle",
+    "dailyReaders": 544,
+    "languages": 77
   },
   "monument-hoover-dam-united-states": {
     "article": "Hoover Dam",
     "dailyReaders": 1085,
     "languages": 70
   },
+  "monument-itaipu-dam-brazil-and-paraguay": {
+    "article": "Itaipu Dam",
+    "dailyReaders": 286,
+    "languages": 56
+  },
+  "monument-karnak-egypt": {
+    "article": "Karnak",
+    "dailyReaders": 413,
+    "languages": 65
+  },
+  "monument-kennedy-space-center-united-states": {
+    "article": "Kennedy Space Center",
+    "dailyReaders": 448,
+    "languages": 71
+  },
+  "monument-leaning-tower-of-pisa-italy": {
+    "article": "Leaning Tower of Pisa",
+    "dailyReaders": 1253,
+    "languages": 115
+  },
+  "monument-lincoln-memorial-united-states": {
+    "article": "Lincoln Memorial",
+    "dailyReaders": 445,
+    "languages": 52
+  },
   "monument-machu-picchu-peru": {
     "article": "Machu Picchu",
     "dailyReaders": 2776,
     "languages": 133
   },
+  "monument-masada-israel": {
+    "article": "Masada",
+    "dailyReaders": 576,
+    "languages": 66
+  },
+  "monument-mont-saint-michel-france": {
+    "article": "Mont-Saint-Michel",
+    "dailyReaders": 1407,
+    "languages": 86
+  },
+  "monument-moscow-kremlin-russia": {
+    "article": "Kremlin",
+    "dailyReaders": 774,
+    "languages": 93
+  },
+  "monument-mount-rushmore-united-states": {
+    "article": "Mount Rushmore",
+    "dailyReaders": 2427,
+    "languages": 91
+  },
+  "monument-nazca-lines-peru": {
+    "article": "Nazca lines",
+    "dailyReaders": 679,
+    "languages": 67
+  },
+  "monument-neuschwanstein-castle-germany": {
+    "article": "Neuschwanstein Castle",
+    "dailyReaders": 1866,
+    "languages": 90
+  },
   "monument-palace-of-versailles-france": {
     "article": "Palace of Versailles",
     "dailyReaders": 1401,
     "languages": 106
+  },
+  "monument-palm-jumeirah-united-arab-emirates": {
+    "article": "Palm Jumeirah",
+    "dailyReaders": 320,
+    "languages": 36
   },
   "monument-persepolis-iran": {
     "article": "Persepolis",
@@ -1039,6 +1699,21 @@
     "dailyReaders": 1970,
     "languages": 102
   },
+  "monument-petronas-towers-malaysia": {
+    "article": "Petronas Towers",
+    "dailyReaders": 830,
+    "languages": 89
+  },
+  "monument-pompeii-italy": {
+    "article": "Pompeii",
+    "dailyReaders": 1978,
+    "languages": 106
+  },
+  "monument-potala-palace-china": {
+    "article": "Potala Palace",
+    "dailyReaders": 422,
+    "languages": 84
+  },
   "monument-pyramids-of-giza-egypt": {
     "article": "Great Pyramid of Giza",
     "dailyReaders": 2476,
@@ -1048,6 +1723,21 @@
     "article": "Sagrada Família",
     "dailyReaders": 3423,
     "languages": 103
+  },
+  "monument-schonbrunn-palace-austria": {
+    "article": "Schönbrunn Palace",
+    "dailyReaders": 615,
+    "languages": 65
+  },
+  "monument-shwedagon-pagoda-myanmar": {
+    "article": "Shwedagon Pagoda",
+    "dailyReaders": 191,
+    "languages": 54
+  },
+  "monument-sigiriya-sri-lanka": {
+    "article": "Sigiriya",
+    "dailyReaders": 493,
+    "languages": 61
   },
   "monument-st-peter-s-basilica-vatican-city": {
     "article": "St. Peter's Basilica",
@@ -1064,6 +1754,11 @@
     "dailyReaders": 2657,
     "languages": 119
   },
+  "monument-sydney-opera-house-australia": {
+    "article": "Sydney Opera House",
+    "dailyReaders": 865,
+    "languages": 96
+  },
   "monument-taj-mahal-india": {
     "article": "Taj Mahal",
     "dailyReaders": 3410,
@@ -1073,6 +1768,11 @@
     "article": "Teotihuacan",
     "dailyReaders": 1310,
     "languages": 70
+  },
+  "monument-terracotta-army-china": {
+    "article": "Terracotta Army",
+    "dailyReaders": 2006,
+    "languages": 91
   },
   "monument-the-pentagon-united-states": {
     "article": "The Pentagon",
@@ -1084,10 +1784,30 @@
     "dailyReaders": 994,
     "languages": 104
   },
+  "monument-tikal-guatemala": {
+    "article": "Tikal",
+    "dailyReaders": 380,
+    "languages": 69
+  },
+  "monument-valley-of-the-kings-egypt": {
+    "article": "Valley of the Kings",
+    "dailyReaders": 608,
+    "languages": 81
+  },
+  "monument-windsor-castle-united-kingdom": {
+    "article": "Windsor Castle",
+    "dailyReaders": 1174,
+    "languages": 82
+  },
   "mountain-alaska-range-united-states": {
     "article": "Alaska Range",
     "dailyReaders": 98,
     "languages": 48
+  },
+  "mountain-alborz-iran": {
+    "article": "Alborz",
+    "dailyReaders": 127,
+    "languages": 79
   },
   "mountain-alps": {
     "article": "Alps",
@@ -1118,6 +1838,11 @@
     "article": "Atlas Mountains",
     "dailyReaders": 589,
     "languages": 92
+  },
+  "mountain-balkan-mountains-bulgaria": {
+    "article": "Balkan Mountains",
+    "dailyReaders": 158,
+    "languages": 78
   },
   "mountain-brooks-range-united-states": {
     "article": "Brooks Range",
@@ -1159,6 +1884,16 @@
     "dailyReaders": 230,
     "languages": 74
   },
+  "mountain-ethiopian-highlands-ethiopia": {
+    "article": "Ethiopian Highlands",
+    "dailyReaders": 123,
+    "languages": 66
+  },
+  "mountain-great-dividing-range-australia": {
+    "article": "Great Dividing Range",
+    "dailyReaders": 219,
+    "languages": 69
+  },
   "mountain-himalayas-nepal": {
     "article": "Himalayas",
     "dailyReaders": 1543,
@@ -1189,10 +1924,25 @@
     "dailyReaders": 225,
     "languages": 78
   },
+  "mountain-massif-central-france": {
+    "article": "Massif Central",
+    "dailyReaders": 127,
+    "languages": 59
+  },
+  "mountain-pamir-mountains-tajikistan": {
+    "article": "Pamir Mountains",
+    "dailyReaders": 447,
+    "languages": 89
+  },
   "mountain-patagonian-andes-chile-and-argentina": {
     "article": "Patagonia",
     "dailyReaders": 2907,
     "languages": 96
+  },
+  "mountain-pindus-greece": {
+    "article": "Pindus",
+    "dailyReaders": 46,
+    "languages": 56
   },
   "mountain-pyrenees-france-and-spain": {
     "article": "Pyrenees",
@@ -1218,6 +1968,16 @@
     "article": "Scandinavian Mountains",
     "dailyReaders": 132,
     "languages": 74
+  },
+  "mountain-sierra-madre-oriental-mexico": {
+    "article": "Sierra Madre Oriental",
+    "dailyReaders": 78,
+    "languages": 36
+  },
+  "mountain-sierra-nevada-spain": {
+    "article": "Sierra Nevada (Spain)",
+    "dailyReaders": 185,
+    "languages": 55
   },
   "mountain-sierra-nevada-united-states": {
     "article": "Sierra Nevada",
@@ -1249,10 +2009,25 @@
     "dailyReaders": 391,
     "languages": 99
   },
+  "mountain-tibesti-mountains-chad": {
+    "article": "Tibesti Mountains",
+    "dailyReaders": 100,
+    "languages": 47
+  },
   "mountain-ural-mountains-russia": {
     "article": "Ural Mountains",
     "dailyReaders": 840,
     "languages": 136
+  },
+  "mountain-verkhoyansk-range-russia": {
+    "article": "Verkhoyansk Range",
+    "dailyReaders": 32,
+    "languages": 54
+  },
+  "mountain-vosges-france": {
+    "article": "Vosges",
+    "dailyReaders": 174,
+    "languages": 61
   },
   "mountain-western-ghats-india": {
     "article": "Western Ghats",
@@ -1268,6 +2043,11 @@
     "article": "Aconcagua",
     "dailyReaders": 904,
     "languages": 108
+  },
+  "peak-aneto-spain": {
+    "article": "Aneto",
+    "dailyReaders": 49,
+    "languages": 51
   },
   "peak-annapurna-nepal": {
     "article": "Annapurna",
@@ -1289,6 +2069,11 @@
     "dailyReaders": 1318,
     "languages": 98
   },
+  "peak-dhaulagiri-nepal": {
+    "article": "Dhaulagiri",
+    "dailyReaders": 222,
+    "languages": 90
+  },
   "peak-eiger-switzerland": {
     "article": "Eiger",
     "dailyReaders": 280,
@@ -1299,10 +2084,20 @@
     "dailyReaders": 187,
     "languages": 43
   },
+  "peak-galdh-piggen-norway": {
+    "article": "Galdhøpiggen",
+    "dailyReaders": 99,
+    "languages": 52
+  },
   "peak-gerlachovsky-stit-slovakia": {
     "article": "Gerlachovský štít",
     "dailyReaders": 61,
     "languages": 54
+  },
+  "peak-grand-teton-united-states": {
+    "article": "Grand Teton",
+    "dailyReaders": 132,
+    "languages": 24
   },
   "peak-grossglockner-austria": {
     "article": "Grossglockner",
@@ -1344,6 +2139,11 @@
     "dailyReaders": 1096,
     "languages": 84
   },
+  "peak-moldoveanu-peak-romania": {
+    "article": "Moldoveanu Peak",
+    "dailyReaders": 38,
+    "languages": 47
+  },
   "peak-mont-blanc-france-and-italy": {
     "article": "Mont Blanc",
     "dailyReaders": 954,
@@ -1353,6 +2153,11 @@
     "article": "Monte Rosa",
     "dailyReaders": 113,
     "languages": 52
+  },
+  "peak-monte-viso-italy": {
+    "article": "Monte Viso",
+    "dailyReaders": 36,
+    "languages": 36
   },
   "peak-mount-assiniboine-canada": {
     "article": "Mount Assiniboine",
@@ -1369,6 +2174,11 @@
     "dailyReaders": 5427,
     "languages": 217
   },
+  "peak-mount-kailash-china": {
+    "article": "Mount Kailash",
+    "dailyReaders": 937,
+    "languages": 86
+  },
   "peak-mount-kenya-kenya": {
     "article": "Mount Kenya",
     "dailyReaders": 256,
@@ -1378,6 +2188,11 @@
     "article": "Mount Kinabalu",
     "dailyReaders": 230,
     "languages": 70
+  },
+  "peak-mount-kosciuszko-australia": {
+    "article": "Mount Kosciuszko",
+    "dailyReaders": 462,
+    "languages": 84
   },
   "peak-mount-logan-canada": {
     "article": "Mount Logan",
@@ -1389,10 +2204,20 @@
     "dailyReaders": 853,
     "languages": 104
   },
+  "peak-mount-robson-canada": {
+    "article": "Mount Robson",
+    "dailyReaders": 140,
+    "languages": 32
+  },
   "peak-mount-sinai-egypt": {
     "article": "Mount Sinai",
     "dailyReaders": 773,
     "languages": 84
+  },
+  "peak-mount-washington-united-states": {
+    "article": "Mount Washington",
+    "dailyReaders": 459,
+    "languages": 33
   },
   "peak-mount-whitney-united-states": {
     "article": "Mount Whitney",
@@ -1414,10 +2239,20 @@
     "dailyReaders": 406,
     "languages": 31
   },
+  "peak-puncak-jaya-indonesia": {
+    "article": "Puncak Jaya",
+    "dailyReaders": 410,
+    "languages": 75
+  },
   "peak-rock-of-gibraltar": {
     "article": "Rock of Gibraltar",
     "dailyReaders": 420,
     "languages": 45
+  },
+  "peak-snowdon-united-kingdom": {
+    "article": "Snowdon",
+    "dailyReaders": 265,
+    "languages": 49
   },
   "peak-sugarloaf-mountain-brazil": {
     "article": "Sugarloaf Mountain",
@@ -1444,6 +2279,16 @@
     "dailyReaders": 242,
     "languages": 73
   },
+  "peninsula-alaska-peninsula-united-states": {
+    "article": "Alaska Peninsula",
+    "dailyReaders": 68,
+    "languages": 62
+  },
+  "peninsula-anatolia-turkey": {
+    "article": "Anatolia",
+    "dailyReaders": 1781,
+    "languages": 141
+  },
   "peninsula-arabian-peninsula": {
     "article": "Arabian Peninsula",
     "dailyReaders": 811,
@@ -1453,6 +2298,11 @@
     "article": "Baja California",
     "dailyReaders": 847,
     "languages": 105
+  },
+  "peninsula-balkan-peninsula": {
+    "article": "Balkans",
+    "dailyReaders": 2223,
+    "languages": 155
   },
   "peninsula-banks-peninsula-new-zealand": {
     "article": "Banks Peninsula",
@@ -1464,30 +2314,75 @@
     "dailyReaders": 1242,
     "languages": 108
   },
+  "peninsula-cap-bon-tunisia": {
+    "article": "Cape Bon",
+    "dailyReaders": 27,
+    "languages": 36
+  },
   "peninsula-cape-cod-united-states": {
     "article": "Cape Cod",
     "dailyReaders": 685,
     "languages": 46
+  },
+  "peninsula-cape-peninsula-south-africa": {
+    "article": "Cape Peninsula",
+    "dailyReaders": 44,
+    "languages": 32
   },
   "peninsula-cape-york-peninsula-australia": {
     "article": "Cape York Peninsula",
     "dailyReaders": 144,
     "languages": 64
   },
+  "peninsula-chalkidiki-greece": {
+    "article": "Chalkidiki",
+    "dailyReaders": 102,
+    "languages": 51
+  },
   "peninsula-cornwall-united-kingdom": {
     "article": "Cornwall",
     "dailyReaders": 1593,
     "languages": 115
+  },
+  "peninsula-cotentin-peninsula-france": {
+    "article": "Cotentin Peninsula",
+    "dailyReaders": 102,
+    "languages": 50
   },
   "peninsula-crimea": {
     "article": "Crimea",
     "dailyReaders": 1630,
     "languages": 157
   },
+  "peninsula-delmarva-peninsula-united-states": {
+    "article": "Delmarva Peninsula",
+    "dailyReaders": 248,
+    "languages": 35
+  },
+  "peninsula-dingle-peninsula-ireland": {
+    "article": "Dingle Peninsula",
+    "dailyReaders": 61,
+    "languages": 26
+  },
+  "peninsula-eyre-peninsula-australia": {
+    "article": "Eyre Peninsula",
+    "dailyReaders": 38,
+    "languages": 31
+  },
   "peninsula-florida-united-states": {
     "article": "Florida",
     "dailyReaders": 4496,
     "languages": 214
+  },
+  "peninsula-gallipoli-turkey": {
+    "article": "Gallipoli",
+    "dailyReaders": 247,
+    "languages": 62
+  },
+  "peninsula-gargano-italy": {
+    "article": "Gargano",
+    "dailyReaders": 53,
+    "languages": 33
   },
   "peninsula-gaspe-peninsula-canada": {
     "article": "Gaspé Peninsula",
@@ -1509,6 +2404,11 @@
     "dailyReaders": 5939,
     "languages": 322
   },
+  "peninsula-izu-peninsula-japan": {
+    "article": "Izu Peninsula",
+    "dailyReaders": 107,
+    "languages": 34
+  },
   "peninsula-jutland-denmark": {
     "article": "Jutland",
     "dailyReaders": 443,
@@ -1518,6 +2418,16 @@
     "article": "Kamchatka Peninsula",
     "dailyReaders": 571,
     "languages": 100
+  },
+  "peninsula-kathiawar-india": {
+    "article": "Kathiawar",
+    "dailyReaders": 122,
+    "languages": 39
+  },
+  "peninsula-kenai-peninsula-united-states": {
+    "article": "Kenai Peninsula",
+    "dailyReaders": 87,
+    "languages": 38
   },
   "peninsula-kola-peninsula-russia": {
     "article": "Kola Peninsula",
@@ -1529,6 +2439,11 @@
     "dailyReaders": 1492,
     "languages": 157
   },
+  "peninsula-malay-peninsula": {
+    "article": "Malay Peninsula",
+    "dailyReaders": 237,
+    "languages": 95
+  },
   "peninsula-musandam-peninsula-oman": {
     "article": "Musandam Peninsula",
     "dailyReaders": 64,
@@ -1538,6 +2453,16 @@
     "article": "Nicoya Peninsula",
     "dailyReaders": 39,
     "languages": 24
+  },
+  "peninsula-noto-peninsula-japan": {
+    "article": "Noto Peninsula",
+    "dailyReaders": 35,
+    "languages": 31
+  },
+  "peninsula-nova-scotia-canada": {
+    "article": "Nova Scotia",
+    "dailyReaders": 1956,
+    "languages": 134
   },
   "peninsula-paraguana-peninsula-venezuela": {
     "article": "Paraguaná Peninsula",
@@ -1549,6 +2474,21 @@
     "dailyReaders": 546,
     "languages": 89
   },
+  "peninsula-salento-italy": {
+    "article": "Salento",
+    "dailyReaders": 134,
+    "languages": 49
+  },
+  "peninsula-scandinavian-peninsula": {
+    "article": "Scandinavian Peninsula",
+    "dailyReaders": 198,
+    "languages": 88
+  },
+  "peninsula-shandong-peninsula-china": {
+    "article": "Shandong Peninsula",
+    "dailyReaders": 65,
+    "languages": 45
+  },
   "peninsula-sinai-egypt": {
     "article": "Sinai Peninsula",
     "dailyReaders": 802,
@@ -1558,6 +2498,21 @@
     "article": "Snæfellsnes",
     "dailyReaders": 41,
     "languages": 36
+  },
+  "peninsula-upper-peninsula-of-michigan-united-states": {
+    "article": "Upper Peninsula of Michigan",
+    "dailyReaders": 475,
+    "languages": 25
+  },
+  "peninsula-valdes-peninsula-argentina": {
+    "article": "Valdés Peninsula",
+    "dailyReaders": 28,
+    "languages": 50
+  },
+  "peninsula-yamal-peninsula-russia": {
+    "article": "Yamal Peninsula",
+    "dailyReaders": 81,
+    "languages": 55
   },
   "peninsula-yucatan-mexico": {
     "article": "Yucatán",
@@ -1624,6 +2579,16 @@
     "dailyReaders": 1023,
     "languages": 171
   },
+  "river-guadalquivir-at-seville-spain": {
+    "article": "Guadalquivir",
+    "dailyReaders": 138,
+    "languages": 77
+  },
+  "river-hudson-river-at-west-point-united-states": {
+    "article": "Hudson River",
+    "dailyReaders": 738,
+    "languages": 91
+  },
   "river-indus-river-at-sukkur-pakistan": {
     "article": "Indus River",
     "dailyReaders": 569,
@@ -1644,6 +2609,11 @@
     "dailyReaders": 193,
     "languages": 104
   },
+  "river-mackenzie-river-at-fort-simpson-canada": {
+    "article": "Mackenzie River",
+    "dailyReaders": 265,
+    "languages": 81
+  },
   "river-mekong-at-phnom-penh-cambodia": {
     "article": "Mekong",
     "dailyReaders": 504,
@@ -1653,6 +2623,11 @@
     "article": "Mississippi River",
     "dailyReaders": 1695,
     "languages": 173
+  },
+  "river-missouri-river-at-omaha-united-states": {
+    "article": "Missouri River",
+    "dailyReaders": 705,
+    "languages": 105
   },
   "river-murray-river-at-renmark-australia": {
     "article": "Murray River",
@@ -1664,6 +2639,11 @@
     "dailyReaders": 353,
     "languages": 156
   },
+  "river-nile-at-khartoum-sudan": {
+    "article": "Nile",
+    "dailyReaders": 1643,
+    "languages": 230
+  },
   "river-nile-at-qena-egypt": {
     "article": "Nile",
     "dailyReaders": 1643,
@@ -1674,6 +2654,16 @@
     "dailyReaders": 109,
     "languages": 112
   },
+  "river-ohio-river-at-louisville-united-states": {
+    "article": "Ohio River",
+    "dailyReaders": 694,
+    "languages": 88
+  },
+  "river-orange-river-at-vioolsdrif-south-africa-and-namibia": {
+    "article": "Orange River",
+    "dailyReaders": 125,
+    "languages": 89
+  },
   "river-orinoco-at-ciudad-bolivar-venezuela": {
     "article": "Orinoco",
     "dailyReaders": 272,
@@ -1683,6 +2673,11 @@
     "article": "Paraná River",
     "dailyReaders": 155,
     "languages": 88
+  },
+  "river-po-at-cremona-italy": {
+    "article": "Po (river)",
+    "dailyReaders": 214,
+    "languages": 108
   },
   "river-rhine-at-the-loreley-germany": {
     "article": "Rhine",
@@ -1719,6 +2714,21 @@
     "dailyReaders": 410,
     "languages": 129
   },
+  "river-ural-river-at-atyrau-kazakhstan": {
+    "article": "Ural (river)",
+    "dailyReaders": 124,
+    "languages": 112
+  },
+  "river-uruguay-river-at-salto-uruguay-and-argentina": {
+    "article": "Uruguay River",
+    "dailyReaders": 48,
+    "languages": 85
+  },
+  "river-vistula-at-warsaw-poland": {
+    "article": "Vistula",
+    "dailyReaders": 309,
+    "languages": 114
+  },
   "river-volga-at-volgograd-russia": {
     "article": "Volga",
     "dailyReaders": 766,
@@ -1739,15 +2749,30 @@
     "dailyReaders": 157,
     "languages": 103
   },
+  "river-yukon-river-at-dawson-city-canada": {
+    "article": "Yukon River",
+    "dailyReaders": 211,
+    "languages": 92
+  },
   "river-zambezi-at-victoria-falls-zambia-and-zimbabwe": {
     "article": "Zambezi",
     "dailyReaders": 314,
     "languages": 110
   },
+  "volcano-arenal-volcano-costa-rica": {
+    "article": "Arenal Volcano",
+    "dailyReaders": 121,
+    "languages": 41
+  },
   "volcano-campi-flegrei-italy": {
     "article": "Phlegraean Fields",
     "dailyReaders": 141,
     "languages": 73
+  },
+  "volcano-chimborazo-ecuador": {
+    "article": "Chimborazo",
+    "dailyReaders": 345,
+    "languages": 82
   },
   "volcano-cotopaxi-ecuador": {
     "article": "Cotopaxi",
@@ -1774,6 +2799,11 @@
     "dailyReaders": 96,
     "languages": 60
   },
+  "volcano-katla-iceland": {
+    "article": "Katla (volcano)",
+    "dailyReaders": 51,
+    "languages": 46
+  },
   "volcano-kilimanjaro-tanzania": {
     "article": "Mount Kilimanjaro",
     "dailyReaders": 1895,
@@ -1794,10 +2824,30 @@
     "dailyReaders": 512,
     "languages": 77
   },
+  "volcano-mayon-philippines": {
+    "article": "Mayon",
+    "dailyReaders": 339,
+    "languages": 68
+  },
+  "volcano-mount-agung-indonesia": {
+    "article": "Mount Agung",
+    "dailyReaders": 87,
+    "languages": 53
+  },
   "volcano-mount-ararat-turkey": {
     "article": "Mount Ararat",
     "dailyReaders": 808,
     "languages": 106
+  },
+  "volcano-mount-aso-japan": {
+    "article": "Mount Aso",
+    "dailyReaders": 119,
+    "languages": 48
+  },
+  "volcano-mount-baker-united-states": {
+    "article": "Mount Baker",
+    "dailyReaders": 180,
+    "languages": 37
   },
   "volcano-mount-bromo-indonesia": {
     "article": "Mount Bromo",
@@ -1844,6 +2894,11 @@
     "dailyReaders": 1116,
     "languages": 68
   },
+  "volcano-mount-ruapehu-new-zealand": {
+    "article": "Mount Ruapehu",
+    "dailyReaders": 193,
+    "languages": 51
+  },
   "volcano-mount-shasta-united-states": {
     "article": "Mount Shasta",
     "dailyReaders": 445,
@@ -1874,10 +2929,25 @@
     "dailyReaders": 1231,
     "languages": 125
   },
+  "volcano-nevado-del-ruiz-colombia": {
+    "article": "Nevado del Ruiz",
+    "dailyReaders": 110,
+    "languages": 53
+  },
   "volcano-ngorongoro-crater-tanzania": {
     "article": "Ngorongoro Conservation Area",
     "dailyReaders": 198,
     "languages": 60
+  },
+  "volcano-ol-doinyo-lengai-tanzania": {
+    "article": "Ol Doinyo Lengai",
+    "dailyReaders": 78,
+    "languages": 46
+  },
+  "volcano-paricutin-mexico": {
+    "article": "Parícutin",
+    "dailyReaders": 293,
+    "languages": 55
   },
   "volcano-piton-de-la-fournaise-reunion": {
     "article": "Piton de la Fournaise",
@@ -1888,6 +2958,11 @@
     "article": "Popocatépetl",
     "dailyReaders": 293,
     "languages": 71
+  },
+  "volcano-sakurajima-japan": {
+    "article": "Sakurajima",
+    "dailyReaders": 177,
+    "languages": 50
   },
   "volcano-santorini-greece": {
     "article": "Santorini",
@@ -1913,6 +2988,11 @@
     "article": "Volcán de Colima",
     "dailyReaders": 45,
     "languages": 45
+  },
+  "volcano-volcan-de-fuego-guatemala": {
+    "article": "Volcán de Fuego",
+    "dailyReaders": 175,
+    "languages": 48
   },
   "volcano-yellowstone-caldera-united-states": {
     "article": "Yellowstone Caldera",
