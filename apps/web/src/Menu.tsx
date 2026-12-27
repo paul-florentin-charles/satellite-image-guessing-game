@@ -65,7 +65,7 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
       <Choice
         title="Timer"
         choices={[
-          [true, `${ROUND_SECONDS} seconds per round, with a speed bonus`],
+          [true, `${ROUND_SECONDS} seconds per round`],
           [false, 'No timer'],
         ]}
         selected={options.timed ?? true}
