@@ -12,7 +12,10 @@ const CATEGORY_LABELS: Record<MenuCategory, string> = {
   city: 'Cities',
   lake: 'Lakes',
   mountain: 'Mountain ranges',
+  peak: 'Mountain peaks',
   volcano: 'Volcanoes',
+  island: 'Islands',
+  delta: 'Deltas and estuaries',
 }
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
