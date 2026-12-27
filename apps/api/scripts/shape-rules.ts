@@ -194,7 +194,7 @@ export const RULES: Record<string, Rule> = {
   },
   'mountain-rocky-mountains-colorado-united-states': {
     region: 'ROCKY MOUNTAINS',
-    box: [-109.1, 36.9, -102, 41],
+    box: [-108.3, 36.9, -104.6, 41],
   },
   'mountain-rocky-mountains-canada': {
     region: 'ROCKY MOUNTAINS',
@@ -204,15 +204,56 @@ export const RULES: Record<string, Rule> = {
     region: 'ATLAS MOUNTAINS',
     box: [-12, 28, -1.7, 36],
   },
+  // Natural Earth adds the ranges next to these two.
+  'mountain-karakoram-pakistan-and-china': {
+    outline: [
+      [74, 36.5],
+      [74.6, 36.9],
+      [75.6, 36.7],
+      [76.6, 36.2],
+      [77.6, 35.7],
+      [78.3, 34.9],
+      [78, 34.3],
+      [77.3, 34.4],
+      [76.5, 35],
+      [75.5, 35.5],
+      [74.6, 35.9],
+      [74.1, 36.1],
+    ],
+  },
+  'mountain-hindu-kush-pakistan-and-afghanistan': {
+    outline: [
+      [67.3, 34.6],
+      [68.2, 35.4],
+      [69.3, 35.9],
+      [70.5, 36.5],
+      [71.6, 36.95],
+      [73.2, 37],
+      [74, 36.8],
+      [73.6, 36.4],
+      [72.6, 35.9],
+      [71.8, 35.3],
+      [70.8, 35],
+      [69.5, 35],
+      [68.6, 34.5],
+      [67.6, 34.3],
+    ],
+  },
+  'mountain-vosges-france': { region: 'Vosges', box: [6, 47.5, 8, 49] },
   'mountain-great-dividing-range-australia': { region: 'GREAT DIVIDING RANGE' },
   'mountain-massif-central-france': { region: 'Massif Central' },
   'mountain-dolomites-italy': {
     outline: [
-      [11.4, 46],
-      [11.4, 46.7],
-      [12.5, 46.75],
-      [12.5, 46.2],
-      [11.9, 46],
+      [11.35, 46.45],
+      [11.6, 46.7],
+      [11.95, 46.8],
+      [12.3, 46.73],
+      [12.5, 46.65],
+      [12.4, 46.4],
+      [12.3, 46.15],
+      [11.95, 46.1],
+      [11.7, 46.2],
+      [11.45, 46.3],
     ],
   },
   'mountain-western-ghats-india': {
@@ -561,10 +602,6 @@ export const RULES: Record<string, Rule> = {
       [58.4, 43.8],
       [58.3, 45.4],
     ],
-  },
-
-  'river-st-lawrence-river-at-quebec-city-canada': {
-    sea: 'Saint Lawrence River',
   },
 
   // The lagoon and its ring of islets, not just the island in the middle.
@@ -1172,36 +1209,103 @@ export const RULES: Record<string, Rule> = {
 }
 
 /**
- * Natural Earth river numbers. Needed where a river changes name on the way,
- * or where another river is nearer to the pin.
+ * Rivers from source to mouth, as OpenStreetMap relations, by name to find.
+ * It splits those with other names upstream or downstream.
  */
-export const RIVER_NUMBERS: Record<string, number[]> = {
-  // With the White and the Blue Nile.
-  'river-nile-at-qena-egypt': [4, 14, 16, 17, 19, 73, 85],
-  'river-nile-at-khartoum-sudan': [4, 14, 16, 17, 19, 73, 85],
-  'river-danube-at-the-iron-gates-serbia-and-romania': [25, 38],
-  'river-mississippi-river-at-memphis-united-states': [3, 156],
-  'river-amazon-river-at-santarem-brazil': [2],
-  'river-congo-river-at-kinshasa-dr-congo': [43, 45],
-  'river-yellow-river-at-baotou-china': [66, 95],
-  'river-rhine-at-the-loreley-germany': [105, 140, 150, 151],
-  'river-yangtze-at-chongqing-china': [1, 15, 18],
-  'river-euphrates-at-deir-ez-zor-syria': [62, 65, 69],
-  'river-indus-river-at-sukkur-pakistan': [56, 63],
-  'river-brahmaputra-river-at-guwahati-india': [42, 47, 51],
-  'river-mekong-at-phnom-penh-cambodia': [40, 46],
-  'river-columbia-river-at-bonneville-united-states': [64, 103],
-  'river-dnieper-at-kyiv-ukraine': [116, 121],
-  'river-tigris-at-baghdad-iraq': [120, 135],
-  'river-amur-at-khabarovsk-russia': [72, 93],
-  'river-lena-river-at-yakutsk-russia': [12, 21, 22],
-  'river-ob-river-at-surgut-russia': [24, 114],
-  'river-yukon-river-at-dawson-city-canada': [53],
-  'river-murray-river-at-renmark-australia': [54, 97],
-  'river-yenisei-at-krasnoyarsk-russia': [113, 145],
-  'river-tagus-at-toledo-spain': [165, 198],
-  'river-orange-river-at-vioolsdrif-south-africa-and-namibia': [98, 222],
+export const RIVERS: Record<string, number | number[]> = {
+  'Amazon River': 2295651,
+  Amur: 197653,
+  'Brahmaputra River': 1067987,
+  'Colorado River': 2718127,
+  'Columbia River': 2183775,
+  'Congo River': 2237396,
+  Danube: 89652,
+  Dnieper: 2086905,
+  Douro: 2566210,
+  Elbe: 123822,
+  Euphrates: 10106318,
+  // With the Padma.
+  Ganges: [1236345, 21452868],
+  Guadalquivir: 290000,
+  'Hudson River': 2148192,
+  'Indus River': 1159233,
+  'Irrawaddy River': 231955,
+  'Lena River': 166171,
+  Loire: 132818,
+  'Mackenzie River': 2824475,
+  Mekong: 215354,
+  'Mississippi River': 1756854,
+  'Missouri River': 1756890,
+  'Murray River': 2203587,
+  'Niger River': 9110137,
+  // With the White Nile and the Blue Nile.
+  Nile: [50793, 50790, 1657491],
+  'Ob River': 2469254,
+  'Ohio River': 2182501,
+  'Orange River': 2248461,
+  Orinoco: 1083284,
+  'Paraná River': 421678,
+  Po: 2146941,
+  Rhine: 123924,
+  Rhône: 1075117,
+  'Rio Grande': 2716682,
+  Seine: 962076,
+  'St. Lawrence River': 6122656,
+  Tagus: 2127463,
+  Tigris: 2188548,
+  'Ural River': 214415,
+  'Uruguay River': 380835,
+  Vistula: 34392,
+  Volga: 1730417,
+  // With the Jinsha, the Tongtian and the Tuotuo.
+  Yangtze: [9392345, 9075912, 9392346, 9392347],
+  'Yellow River': 171843,
+  Yenisei: 181988,
+  'Yukon River': 3319121,
+  Zambezi: 318455,
 }
+
+/** What OpenStreetMap lacks, by name to find. */
+export const RIVER_GAPS: Record<
+  string,
+  { naturalEarth?: string; line: Position[] }
+> = {
+  'Congo River': {
+    naturalEarth: 'Lualaba',
+    line: [
+      [26.44, -8.27],
+      [26.85, -7.6],
+      [26.95, -6.75],
+      [26.91, -6.05],
+      [26.93, -5.61],
+    ],
+  },
+  Guadalquivir: {
+    line: [
+      [-3.41, 37.91],
+      [-3.2, 37.87],
+      [-2.97, 37.84],
+    ],
+  },
+}
+
+/**
+ * Ranges that keep their outline. The others lose the ground that is not
+ * rugged, but these are low, or drawn closely by hand already.
+ */
+export const RANGES_AS_DRAWN = [
+  'mountain-ural-mountains-russia',
+  'mountain-kunlun-mountains-china',
+  'mountain-scandinavian-mountains-norway-and-sweden',
+  'mountain-great-dividing-range-australia',
+  'mountain-western-ghats-india',
+  'mountain-tatra-mountains-slovakia-and-poland',
+  'mountain-sierra-nevada-spain',
+  'mountain-cordillera-blanca-peru',
+  'mountain-dolomites-italy',
+  'mountain-karakoram-pakistan-and-china',
+  'mountain-hindu-kush-pakistan-and-afghanistan',
+]
 
 /**
  * Official city limits, as OpenStreetMap relations. Sydney and Melbourne are

@@ -11,7 +11,11 @@ export function MapCredit() {
     <small>
       Map: <a href="https://openfreemap.org">OpenFreeMap</a> ©{' '}
       <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from{' '}
-      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+      Elevation:{' '}
+      <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
+        Terrain Tiles
+      </a>
     </small>
   )
 }

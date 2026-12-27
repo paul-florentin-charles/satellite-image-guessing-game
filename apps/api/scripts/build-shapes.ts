@@ -3,11 +3,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { nearestInShape, type Position, type Shape } from '@game/core'
 import * as turf from '@turf/turf'
-import { type Location, locations } from '../src/locations/index.ts'
+import { type Location, locations, nameToFind } from '../src/locations/index.ts'
+import { mountainsIn } from './relief.ts'
 import {
   CITY_LIMITS,
   DEFAULT_RADIUS,
-  RIVER_NUMBERS,
+  RANGES_AS_DRAWN,
+  RIVER_GAPS,
+  RIVERS,
   RULES,
   type Rule,
 } from './shape-rules.ts'
@@ -17,7 +20,7 @@ const SOURCE =
 const cacheDir = new URL('../map-data/', import.meta.url)
 const outputFile = new URL('../src/locations/shapes.json', import.meta.url)
 
-/** The lines of large rivers can be a few km off. */
+/** Lines are simplified, and large rivers are some km wide. */
 const RIVER_MARGIN_KM = 5
 /** Without official limits: suburbs run on for hundreds of km. */
 const CITY_RADIUS_KM = 25
@@ -27,7 +30,6 @@ type Polygon = Position[][]
 interface Feature {
   name: string
   kind: string
-  number: number | undefined
   geometry: { type: string; coordinates: unknown }
 }
 
@@ -59,7 +61,6 @@ async function load(name: string): Promise<Feature[]> {
       }) => ({
         name: p.NAME ?? p.name ?? '',
         kind: p.FEATURECLA ?? p.featurecla ?? '',
-        number: p.rivernum,
         geometry,
       }),
     )
@@ -80,7 +81,7 @@ const loadAreas = async (...names: string[]): Promise<Area[]> =>
   })
 
 await mkdir(cacheDir, { recursive: true })
-const [regions, seas, lakes, land, urban, rivers] = await Promise.all([
+const [regions, seas, lakes, land, urban, riverLines] = await Promise.all([
   loadAreas('ne_10m_geography_regions_polys'),
   loadAreas('ne_10m_geography_marine_polys'),
   loadAreas(
@@ -96,14 +97,6 @@ const [regions, seas, lakes, land, urban, rivers] = await Promise.all([
 const size = (area: Area) => turf.area(turf.polygon(area.polygon))
 
 const asArea = (polygons: Polygon[]): Shape => ({ type: 'area', polygons })
-
-/** Some features have no points at all. */
-const linesOf = ({ geometry }: Feature) =>
-  (
-    (geometry.type === 'LineString'
-      ? [geometry.coordinates]
-      : geometry.coordinates) as Position[][]
-  ).filter((line) => line.length > 0)
 
 /** The smallest area around the pin, or else the nearest within 60 km. */
 function areaAt(pin: Location, areas: Area[]): Polygon {
@@ -133,11 +126,11 @@ function named(areas: Area[], name: string): Polygon[] {
 }
 
 /**
- * Outlines from OpenStreetMap (ODbL), by relation number. Simplified by the
- * server to about 200 m.
+ * Features of OpenStreetMap (ODbL), by relation number, simplified by the
+ * server to a number of degrees.
  */
-async function loadRelations(ids: number[]): Promise<Map<number, Polygon[]>> {
-  const file = new URL('openstreetmap.json', cacheDir)
+async function loadRelations(ids: number[], threshold: number) {
+  const file = new URL(`openstreetmap-${threshold}.json`, cacheDir)
   const cached: Record<string, turf.AllGeoJSON> = JSON.parse(
     await readFile(file, 'utf8').catch(() => '{}'),
   )
@@ -152,7 +145,7 @@ async function loadRelations(ids: number[]): Promise<Map<number, Polygon[]>> {
         .join(),
       format: 'jsonv2',
       polygon_geojson: '1',
-      polygon_threshold: '0.002',
+      polygon_threshold: String(threshold),
     }).toString()
     const response = await fetch(url, {
       headers: { 'user-agent': 'outline-lookup-script/1.0' },
@@ -164,24 +157,37 @@ async function loadRelations(ids: number[]): Promise<Map<number, Polygon[]>> {
     await writeFile(file, JSON.stringify(cached))
     await new Promise((resolve) => setTimeout(resolve, 1500))
   }
-  return new Map(
-    ids.map((id) => {
-      const geometry = cached[id]
-      if (geometry?.type === 'Polygon') {
-        return [id, [geometry.coordinates as Polygon]]
-      }
-      if (geometry?.type === 'MultiPolygon') {
-        return [id, geometry.coordinates as Polygon[]]
-      }
-      throw new Error(`OpenStreetMap relation ${id} has no outline`)
-    }),
-  )
+  return cached
 }
 
-const relations = await loadRelations([
-  ...Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
-  ...Object.values(CITY_LIMITS).flat(),
-])
+const outlines = await loadRelations(
+  [
+    ...Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
+    ...Object.values(CITY_LIMITS).flat(),
+  ],
+  0.002,
+)
+const rivers = await loadRelations(Object.values(RIVERS).flat(), 0.01)
+
+function outlineOf(id: number): Polygon[] {
+  const geometry = outlines[id]
+  if (geometry?.type === 'Polygon') return [geometry.coordinates as Polygon]
+  if (geometry?.type === 'MultiPolygon') {
+    return geometry.coordinates as Polygon[]
+  }
+  throw new Error(`OpenStreetMap relation ${id} has no outline`)
+}
+
+function linesOf(id: number): Position[][] {
+  const geometry = rivers[id]
+  if (geometry?.type === 'LineString') {
+    return [geometry.coordinates as Position[]]
+  }
+  if (geometry?.type === 'MultiLineString') {
+    return geometry.coordinates as Position[][]
+  }
+  throw new Error(`OpenStreetMap relation ${id} has no line`)
+}
 
 /** The parts of the polygons that lie inside the mask. */
 function clip(polygons: Polygon[], mask: Polygon): Polygon[] {
@@ -250,7 +256,7 @@ function applyRule(pin: Location, rule: Rule): Shape {
     return asArea([zone.geometry.coordinates as Polygon])
   }
   if ('osm' in rule) {
-    return asArea(rule.osm.flatMap((id) => relations.get(id) ?? []))
+    return asArea(rule.osm.flatMap(outlineOf))
   }
   if ('water' in rule) return asArea(waterIn(closed(rule.water)))
   if ('island' in rule) return asArea([areaAt(pin, land)])
@@ -270,24 +276,23 @@ function applyRule(pin: Location, rule: Rule): Shape {
 }
 
 function river(pin: Location): Shape {
-  const numbers =
-    RIVER_NUMBERS[pin.id] ??
-    rivers
-      .filter((feature) => linesOf(feature).length > 0)
-      .map((feature) => ({
-        number: feature.number,
-        meters: nearestInShape(pin, {
-          type: 'line',
-          lines: linesOf(feature),
-          marginKm: 0,
-        }).distanceMeters,
-      }))
-      .sort((a, b) => a.meters - b.meters)
-      .slice(0, 1)
-      .map((r) => r.number)
-  const lines = rivers
-    .filter((r) => numbers.includes(r.number))
-    .flatMap(linesOf)
+  const name = nameToFind(pin)
+  const ids = RIVERS[name]
+  if (!ids) throw new Error('needs a relation in RIVERS')
+  const lines = [ids].flat().flatMap(linesOf)
+  const gap = RIVER_GAPS[name]
+  if (gap) lines.push(gap.line)
+  if (gap?.naturalEarth) {
+    for (const { name, geometry } of riverLines) {
+      if (name !== gap.naturalEarth) continue
+      const { type, coordinates } = geometry
+      lines.push(
+        ...((type === 'LineString'
+          ? [coordinates]
+          : coordinates) as Position[][]),
+      )
+    }
+  }
   return { type: 'line', lines, marginKm: RIVER_MARGIN_KM }
 }
 
@@ -312,7 +317,7 @@ function build(pin: Location): Shape {
   if (limits) {
     // Many reach far into the sea, or include remote islands.
     const parts = limits
-      .flatMap((id) => relations.get(id) ?? [])
+      .flatMap(outlineOf)
       .flatMap((polygon) => clip(landNear(polygon), polygon))
       .filter(
         (part) => nearestInShape(pin, asArea([part])).distanceMeters < 40_000,
@@ -394,7 +399,15 @@ const shapes: Record<string, Shape> = {}
 let failures = 0
 for (const place of locations) {
   try {
-    const shape = simplify(build(place))
+    let rough = build(place)
+    if (
+      place.category === 'mountain' &&
+      rough.type === 'area' &&
+      !RANGES_AS_DRAWN.includes(place.id)
+    ) {
+      rough = asArea(await mountainsIn(rough.polygons))
+    }
+    const shape = simplify(rough)
     const { distanceMeters } = nearestInShape(place, shape)
     if (distanceMeters > 5000) {
       console.warn(
@@ -409,7 +422,6 @@ for (const place of locations) {
 }
 const unused = Object.keys({
   ...RULES,
-  ...RIVER_NUMBERS,
   ...CITY_LIMITS,
 }).filter((id) => !shapes[id])
 if (unused.length > 0) console.error('Rules without a place:', unused)
