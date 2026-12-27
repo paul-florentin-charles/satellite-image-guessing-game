@@ -1,0 +1,35 @@
+/tmp
+/out-tsc
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/.pnp
+.pnp.js
+
+dist/
+
+# Rendered puzzle images (recreate with: npm run images)
+/apps/api/images
+
+# IDE
+/.idea
+/.vscode
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Test output
+/coverage
+
+# Claude Code: personal settings and the installer script
+/.claude/settings.local.json
+/CLAUDE.local.md
+/install.cmd
