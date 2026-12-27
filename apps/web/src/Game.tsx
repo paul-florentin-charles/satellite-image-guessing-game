@@ -13,6 +13,9 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { Summary } from './Summary.tsx'
 import { Timer } from './Timer.tsx'
 
+/** Four arms around a dot, which marks the exact point. */
+const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
+
 interface Props {
   game: GameStart
   onPlayAgain: () => Promise<void>
@@ -134,7 +137,10 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
             onLoad={begin}
             onError={() => setError('The image could not be loaded.')}
           />
-          <span className="target" />
+          <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
+            <path d={CROSS} className="target-edge" />
+            <path d={CROSS} />
+          </svg>
         </button>
         <ShortImageryCredit />
       </section>
