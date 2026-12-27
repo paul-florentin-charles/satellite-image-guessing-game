@@ -66,7 +66,13 @@ export function GuessMap({
       container: container.current,
       style: 'https://tiles.openfreemap.org/styles/liberty',
       ...WORLD,
+      attributionControl: { compact: true },
     })
+    // Start with the credits folded behind their (i) button. That is allowed
+    // because the menu shows them too.
+    container.current
+      .querySelector('.maplibregl-compact-show')
+      ?.classList.remove('maplibregl-compact-show')
     instance.on('style.load', () => {
       instance.addSource('satellite', {
         type: 'raster',

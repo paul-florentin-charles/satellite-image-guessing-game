@@ -9,7 +9,7 @@ import {
 } from '@game/core'
 import type { ReactNode } from 'react'
 import { CategoryIcon } from './CategoryIcon.tsx'
-import { ImageryCredit } from './ImageryCredit.tsx'
+import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 
 const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
@@ -115,6 +115,7 @@ export function Menu({
       </button>
       {error && <p role="alert">{error}</p>}
       <ImageryCredit />
+      <MapCredit />
     </main>
   )
 }

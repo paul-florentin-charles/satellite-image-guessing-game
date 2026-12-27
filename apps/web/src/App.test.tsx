@@ -147,6 +147,8 @@ test('credits the imagery in use', async () => {
   render(<App />)
   expect(link(credit.name)).toContain(credit.url)
   expect(link(licence.name)).toBe(licence.url)
+  // Required here because the map starts with its credits folded.
+  expect(link('OpenStreetMap')).toContain('openstreetmap.org/copyright')
   cleanup()
   await openGame()
   expect(link(`© ${credit.shortName}`)).toContain(credit.url)

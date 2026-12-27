@@ -2,6 +2,20 @@ import { IMAGERY } from '@game/core'
 
 const { credit, licence } = IMAGERY
 
+/**
+ * For the menu. OpenStreetMap accepts a credit there instead of on the map:
+ * https://osmfoundation.org/wiki/Licence/Attribution_Guidelines
+ */
+export function MapCredit() {
+  return (
+    <small>
+      Map: <a href="https://openfreemap.org">OpenFreeMap</a> ©{' '}
+      <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from{' '}
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+    </small>
+  )
+}
+
 /** The full credit, for the menu. */
 export function ImageryCredit() {
   return (
