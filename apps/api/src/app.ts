@@ -180,7 +180,7 @@ export function createApp({
       game.current += 1
       game.roundStartedAt = undefined
 
-      const { lat, lon, name, category } = location
+      const { lat, lon, name, category, article } = location
       const meters = guess ? distanceMeters(guess, { lat, lon }) : null
       const score =
         meters === null
@@ -190,7 +190,7 @@ export function createApp({
         ...score,
         distanceMeters: meters,
         seconds,
-        answer: { lat, lon, name, category },
+        answer: { lat, lon, name, category, article },
       }
       return result
     },

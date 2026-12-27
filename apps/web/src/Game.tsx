@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { PlaceName } from './PlaceName.tsx'
 import { Summary } from './Summary.tsx'
 import { Timer } from './Timer.tsx'
 
@@ -160,7 +161,9 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
               error
             ) : result ? (
               <>
-                <strong>{result.answer.name}</strong>
+                <strong>
+                  <PlaceName answer={result.answer} />
+                </strong>
                 <br />
                 {result.distanceMeters === null
                   ? "Time's up! "

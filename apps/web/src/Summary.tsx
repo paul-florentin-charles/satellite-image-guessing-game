@@ -1,5 +1,6 @@
 import { formatDistance, MAX_ROUND_SCORE, type RoundResult } from '@game/core'
 import { useState } from 'react'
+import { PlaceName } from './PlaceName.tsx'
 
 interface Props {
   timed: boolean
@@ -36,7 +37,9 @@ export function Summary({ timed, results, onPlayAgain, onExit }: Props) {
         <tbody>
           {results.map((r) => (
             <tr key={r.answer.name}>
-              <td>{r.answer.name}</td>
+              <td>
+                <PlaceName answer={r.answer} />
+              </td>
               <td>
                 {r.distanceMeters === null
                   ? 'No guess'

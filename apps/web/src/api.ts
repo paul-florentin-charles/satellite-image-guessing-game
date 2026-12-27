@@ -35,6 +35,21 @@ export async function sendGuess(
   return (await post(url, { guess })).json()
 }
 
+export interface Preview {
+  text: string
+  imageUrl: string | undefined
+}
+
+/** The start of a Wikipedia article. Only for places already revealed. */
+export async function fetchPreview(article: string): Promise<Preview> {
+  const response = await fetch(
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article)}`,
+  )
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  const { extract, thumbnail } = await response.json()
+  return { text: extract, imageUrl: thumbnail?.source }
+}
+
 /** Resolves once the image is downloaded, decoded and ready to paint. */
 export async function preloadImage(url: string) {
   const image = new Image()

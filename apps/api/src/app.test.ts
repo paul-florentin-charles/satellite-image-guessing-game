@@ -13,6 +13,7 @@ import { pickLocations } from './pick-locations.ts'
 const place = (id: string): Location => ({
   id,
   name: 'Secret Place',
+  article: 'Secret Article',
   category: 'desert',
   difficulty: 'easy',
   lat: 12.345,
@@ -100,7 +101,7 @@ test('times a round from its start, which cannot be reset', async () => {
     accuracyPoints: 4000,
     timeBonus: 500,
     score: 4500,
-    answer: { name: 'Secret Place' },
+    answer: { name: 'Secret Place', article: 'Secret Article' },
   })
 })
 

@@ -246,6 +246,63 @@ button:disabled {
   background: var(--answer);
 }
 
+.place {
+  position: relative;
+}
+
+.place-link {
+  color: inherit;
+}
+
+/* The padding bridges the gap, so the mouse can move onto the preview. */
+.preview {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.game .preview {
+  top: auto;
+  bottom: 100%;
+}
+
+.preview-card {
+  display: block;
+  width: min(300px, 80vw);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 40%);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.preview-text {
+  display: -webkit-box;
+  margin: 10px 12px 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.place .preview small {
+  display: block;
+  padding: 0 12px 8px;
+  color: #6b7280;
+  text-align: left;
+}
+
 dialog {
   border: 0;
   border-radius: 12px;

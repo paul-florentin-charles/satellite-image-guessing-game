@@ -41,7 +41,13 @@ const result = (round: number): RoundResult => ({
   accuracyPoints: 900,
   timeBonus: 100,
   score: 1000,
-  answer: { lat: 0, lon: 0, name: `Place ${round + 1}`, category: 'city' },
+  answer: {
+    lat: 0,
+    lon: 0,
+    name: `Place ${round + 1}`,
+    article: `Article ${round + 1}`,
+    category: 'city',
+  },
 })
 
 beforeEach(() => {
@@ -176,6 +182,25 @@ test('plays a whole game, adding up the score', async () => {
   await click('Play again')
   await screen.findByText('Round 1 / 2')
   screen.getByText('0 points')
+})
+
+test('links to Wikipedia, with a preview on hover', async () => {
+  vi.mocked(api.fetchPreview).mockResolvedValue({
+    text: 'A nice place.',
+    imageUrl: undefined,
+  })
+  await openGame()
+  await playRound()
+  const link = await screen.findByRole<HTMLAnchorElement>('link', {
+    name: 'Place 1',
+  })
+  expect(link.href).toBe('https://en.wikipedia.org/wiki/Article%201')
+  expect(api.fetchPreview).not.toHaveBeenCalled()
+  await user.hover(link)
+  await screen.findByText('A nice place.')
+  expect(api.fetchPreview).toHaveBeenCalledWith('Article 1')
+  await user.unhover(link)
+  expect(screen.queryByText('A nice place.')).toBeNull()
 })
 
 test('a failed guess can be sent again', async () => {

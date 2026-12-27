@@ -55,5 +55,10 @@ export interface RoundResult extends RoundScore {
   /** Null when time ran out before a guess was made. */
   distanceMeters: number | null
   seconds: number
-  answer: Coordinates & { name: string; category: Category }
+  answer: Coordinates & {
+    name: string
+    category: Category
+    /** Title of its English Wikipedia article. */
+    article: string
+  }
 }

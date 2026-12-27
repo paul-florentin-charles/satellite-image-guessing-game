@@ -10,6 +10,8 @@ export interface Location extends Coordinates {
   /** Unique; also the image file name, so never send it to the client. */
   id: string
   name: string
+  /** Title of its English Wikipedia article. */
+  article: string
   category: Category
   difficulty: Difficulty
   /** Ground width of the image. */
@@ -41,7 +43,14 @@ function easiness(id: string, widthKm: number): number {
 }
 
 /** The coordinates are where the pin goes: the centre of the image. */
-type Row = [name: string, lat: number, lon: number, widthKm: number]
+type Row = [
+  name: string,
+  lat: number,
+  lon: number,
+  widthKm: number,
+  /** Leave out to link to the article its fame is measured from. */
+  article?: string,
+]
 
 const toId = (name: string) =>
   name
@@ -57,9 +66,10 @@ const toId = (name: string) =>
  */
 export function places(category: Category, rows: Row[]): Location[] {
   return rows
-    .map(([name, lat, lon, widthKm]) => {
+    .map(([name, lat, lon, widthKm, ownArticle]) => {
       const id = `${category}-${toId(name)}`
-      return { id, name, category, lat, lon, widthKm }
+      const article = ownArticle ?? fame[id]?.article ?? name
+      return { id, name, article, category, lat, lon, widthKm }
     })
     .sort((a, b) => easiness(b.id, b.widthKm) - easiness(a.id, a.widthKm))
     .map((place, rank) => ({
