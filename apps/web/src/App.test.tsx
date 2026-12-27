@@ -128,11 +128,15 @@ test('starts the clock only once the image is visible', async () => {
 })
 
 test('credits the imagery in use', async () => {
-  await openGame()
+  const { credit, licence } = IMAGERY
   const link = (name: string) =>
     screen.getByRole<HTMLAnchorElement>('link', { name }).href
-  expect(link(IMAGERY.credit.name)).toContain(IMAGERY.credit.url)
-  expect(link(IMAGERY.licence.name)).toBe(IMAGERY.licence.url)
+  render(<App />)
+  expect(link(credit.name)).toContain(credit.url)
+  expect(link(licence.name)).toBe(licence.url)
+  cleanup()
+  await openGame()
+  expect(link(`© ${credit.shortName}`)).toContain(credit.url)
 })
 
 test('preloads the next image during the current round', async () => {

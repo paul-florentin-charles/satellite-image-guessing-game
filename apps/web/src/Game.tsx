@@ -9,7 +9,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
-import { ImageryCredit } from './ImageryCredit.tsx'
+import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { Summary } from './Summary.tsx'
 import { Timer } from './Timer.tsx'
 
@@ -136,7 +136,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
           />
           <span className="target" />
         </button>
-        <ImageryCredit />
+        <ShortImageryCredit />
       </section>
       <section className="guess">
         <GuessMap

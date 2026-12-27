@@ -8,7 +8,7 @@ export interface ImagerySet {
   tilesUrl: string
   maxZoom: number
   /** Shown next to the imagery, as its licence requires. */
-  credit: { name: string; url: string; details: string }
+  credit: { name: string; shortName: string; url: string; details: string }
   licence: { name: string; url: string }
   commercialUse: boolean
 }
@@ -27,6 +27,7 @@ function eoxCloudless(
     maxZoom: 14,
     credit: {
       name: 'EOxCloudless',
+      shortName: 'EOX',
       url: 'https://cloudless.eox.at',
       details: `by EOX IT Services GmbH (Contains modified Copernicus Sentinel data ${dataYears})`,
     },

@@ -7,6 +7,7 @@ import {
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
+import { ImageryCredit } from './ImageryCredit.tsx'
 
 const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
@@ -80,6 +81,7 @@ export function Menu({ options, onChange, onPlay, loading, error }: Props) {
         {loading ? 'Loading…' : 'Play'}
       </button>
       {error && <p role="alert">{error}</p>}
+      <ImageryCredit />
     </main>
   )
 }
