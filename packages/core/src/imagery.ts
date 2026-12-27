@@ -52,4 +52,4 @@ export const IMAGERY_SETS = {
 } satisfies Record<string, ImagerySet>
 
 /** The set in use. After changing it, run: npm run images */
-export const IMAGERY: ImagerySet = IMAGERY_SETS.eox2016
+export const IMAGERY: ImagerySet = IMAGERY_SETS.eox2025
