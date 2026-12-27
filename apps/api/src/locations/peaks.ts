@@ -8,6 +8,10 @@ export const peaks = places('peak', {
     ['Table Mountain, South Africa', -33.9628, 18.4098, 20],
     ['Denali, United States', 63.0692, -151.007, 50],
     ['Mount Olympus, Greece', 40.0853, 22.3586, 50],
+    ['Sugarloaf Mountain, Brazil', -22.9486, -43.1566, 12],
+    ['Rock of Gibraltar', 36.1309, -5.3446, 16],
+    ['Jungfrau, Switzerland', 46.5368, 7.9626, 40],
+    ['Mount Sinai, Egypt', 28.5394, 33.975, 100],
   ],
   medium: [
     ['Half Dome, United States', 37.7459, -119.5332, 16],
@@ -19,6 +23,10 @@ export const peaks = places('peak', {
     ['Zugspitze, Germany and Austria', 47.4211, 10.9853, 24],
     ['Grossglockner, Austria', 47.0742, 12.6947, 24],
     ['Ben Nevis, United Kingdom', 56.7969, -5.0036, 24],
+    ['Monte Rosa, Switzerland and Italy', 45.9369, 7.8668, 24],
+    ['Pikes Peak, United States', 38.8405, -105.0442, 40],
+    ['Mount Whitney, United States', 36.5786, -118.292, 30],
+    ['Musala, Bulgaria', 42.1792, 23.5853, 40],
   ],
   hard: [
     ['K2, Pakistan and China', 35.8808, 76.5158, 90],
@@ -30,5 +38,9 @@ export const peaks = places('peak', {
     ['Triglav, Slovenia', 46.3783, 13.8367, 24],
     ['Kebnekaise, Sweden', 67.9, 18.5167, 40],
     ['Mount Logan, Canada', 60.5672, -140.4055, 160],
+    ['Kangchenjunga, Nepal and India', 27.7025, 88.1475, 90],
+    ['Huascarán, Peru', -9.1214, -77.6042, 40],
+    ['Mount Assiniboine, Canada', 50.8697, -115.6509, 30],
+    ['Gerlachovský štít, Slovakia', 49.1641, 20.134, 30],
   ],
 })

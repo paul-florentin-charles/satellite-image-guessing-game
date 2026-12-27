@@ -10,6 +10,10 @@ export const islands = places('island', {
     ['Crete, Greece', 35.23, 24.9, 290],
     ['Cuba', 21.7, -79.3, 1250],
     ['Sri Lanka', 7.75, 80.75, 480],
+    ['Ireland', 53.4, -8, 520],
+    ['Puerto Rico', 18.22, -66.43, 220],
+    ['Hokkaido, Japan', 43.4, 142.8, 560],
+    ['Newfoundland, Canada', 48.7, -56, 620],
   ],
   medium: [
     ['Mallorca, Spain', 39.62, 2.98, 120],
@@ -20,6 +24,10 @@ export const islands = places('island', {
     ['Bali, Indonesia', -8.38, 115.13, 170],
     ['Taiwan', 23.75, 121, 420],
     ['Tasmania, Australia', -42, 146.6, 420],
+    ['Rhodes, Greece', 36.2, 27.95, 110],
+    ['Gotland, Sweden', 57.45, 18.5, 170],
+    ['Fuerteventura, Spain', 28.4, -14, 130],
+    ['Ibiza, Spain', 38.98, 1.43, 60],
   ],
   hard: [
     ['Socotra, Yemen', 12.48, 53.9, 160],
@@ -30,5 +38,9 @@ export const islands = places('island', {
     ['Isle of Skye, United Kingdom', 57.3, -6.25, 90],
     ['Isabela, Galápagos, Ecuador', -0.55, -91.1, 180],
     ['Madeira, Portugal', 32.75, -17, 75],
+    ['Réunion, France', -21.13, 55.53, 90],
+    ['Kangaroo Island, Australia', -35.83, 137.2, 170],
+    ['Phú Quốc, Vietnam', 10.23, 103.97, 70],
+    ['São Miguel, Azores, Portugal', 37.78, -25.5, 80],
   ],
 })

@@ -10,6 +10,10 @@ export const lakes = places('lake', {
     ['Lake Geneva, Switzerland and France', 46.45, 6.55, 90],
     ['Dead Sea, Jordan and Israel', 31.5, 35.48, 90],
     ['Great Salt Lake, United States', 41.15, -112.5, 150],
+    ['Lake Erie, Canada and United States', 42.15, -81.3, 420],
+    ['Lake Ontario, Canada and United States', 43.65, -77.8, 330],
+    ['Lake Huron, Canada and United States', 44.8, -82.3, 420],
+    ['Aral Sea, Kazakhstan and Uzbekistan', 45, 59.5, 450],
   ],
   medium: [
     ['Lake Titicaca, Peru and Bolivia', -15.8, -69.4, 200],
@@ -20,6 +24,10 @@ export const lakes = places('lake', {
     ['Lake Constance, Germany, Austria and Switzerland', 47.63, 9.37, 70],
     ['Lake Tahoe, United States', 39.09, -120.04, 50],
     ['Loch Ness, United Kingdom', 57.3, -4.45, 50],
+    ['Lake Chad, Central Africa', 13.1, 14.5, 250],
+    ['Vänern, Sweden', 58.9, 13.3, 180],
+    ['Lake Balaton, Hungary', 46.83, 17.73, 90],
+    ['Lake Maggiore, Italy and Switzerland', 45.98, 8.65, 70],
   ],
   hard: [
     ['Crater Lake, United States', 42.94, -122.1, 20],
@@ -30,5 +38,9 @@ export const lakes = places('lake', {
     ['Lake Turkana, Kenya and Ethiopia', 3.6, 36.05, 300],
     ['Lake Nicaragua, Nicaragua', 11.55, -85.4, 200],
     ['Lake Ladoga, Russia', 60.85, 31.5, 250],
+    ['Lake Onega, Russia', 61.7, 35.4, 260],
+    ['Qinghai Lake, China', 36.9, 100.2, 130],
+    ['Lake Urmia, Iran', 37.7, 45.4, 160],
+    ['Lake Taupō, New Zealand', -38.8, 175.9, 60],
   ],
 })

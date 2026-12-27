@@ -9,6 +9,10 @@ export const volcanoes = places('volcano', {
     ['Mauna Loa, Hawaii, United States', 19.475, -155.608, 160],
     ['Mount Teide, Tenerife, Spain', 28.2723, -16.6425, 90],
     ['Santorini, Greece', 36.404, 25.396, 24],
+    ['Yellowstone Caldera, United States', 44.43, -110.55, 110],
+    ['Haleakalā, Hawaii, United States', 20.7097, -156.2533, 80],
+    ['Campi Flegrei, Italy', 40.827, 14.139, 24],
+    ['Ngorongoro Crater, Tanzania', -3.17, 35.58, 60],
   ],
   medium: [
     ['Krakatoa, Indonesia', -6.102, 105.423, 70],
@@ -19,6 +23,10 @@ export const volcanoes = places('volcano', {
     ['Stromboli, Italy', 38.789, 15.213, 14],
     ['Mount Taranaki, New Zealand', -39.2968, 174.0634, 50],
     ['Taal, Philippines', 14.01, 120.998, 50],
+    ['Hekla, Iceland', 63.9833, -19.6667, 60],
+    ['Mount Shasta, United States', 41.4092, -122.1949, 50],
+    ['Mount Merapi, Indonesia', -7.5407, 110.4457, 40],
+    ['Mount Bromo, Indonesia', -7.9425, 112.95, 40],
   ],
   hard: [
     ['Mount Pinatubo, Philippines', 15.13, 120.35, 40],
@@ -29,5 +37,9 @@ export const volcanoes = places('volcano', {
     ['Erta Ale, Ethiopia', 13.6, 40.67, 50],
     ['Mount Ararat, Turkey', 39.7019, 44.2983, 50],
     ['Mount Pelée, Martinique', 14.8096, -61.1661, 60],
+    ['Villarrica, Chile', -39.42, -71.93, 50],
+    ['Klyuchevskaya Sopka, Russia', 56.056, 160.642, 90],
+    ['Volcán de Colima, Mexico', 19.5125, -103.6167, 40],
+    ['Mount Cameroon, Cameroon', 4.2167, 9.1722, 80],
   ],
 })

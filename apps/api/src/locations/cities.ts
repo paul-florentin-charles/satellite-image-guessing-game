@@ -10,6 +10,10 @@ export const cities = places('city', {
     ['Sydney, Australia', -33.8568, 151.2153, 16],
     ['Rio de Janeiro, Brazil', -22.94, -43.19, 24],
     ['Dubai, United Arab Emirates', 25.15, 55.2, 26],
+    ['Tokyo, Japan', 35.66, 139.78, 30],
+    ['Los Angeles, United States', 34.03, -118.3, 50],
+    ['Las Vegas, United States', 36.13, -115.16, 30],
+    ['Miami, United States', 25.79, -80.18, 26],
   ],
   medium: [
     ['Rome, Italy', 41.8931, 12.4828, 10],
@@ -21,6 +25,10 @@ export const cities = places('city', {
     ['Singapore', 1.29, 103.85, 24],
     ['Washington, D.C., United States', 38.8895, -77.0353, 12],
     ['Chicago, United States', 41.8819, -87.6278, 20],
+    ['Berlin, Germany', 52.5186, 13.3763, 14],
+    ['Seattle, United States', 47.61, -122.33, 24],
+    ['Athens, Greece', 37.955, 23.72, 24],
+    ['Copenhagen, Denmark', 55.68, 12.59, 18],
   ],
   hard: [
     ['Lyon, France', 45.7578, 4.832, 10],
@@ -31,5 +39,9 @@ export const cities = places('city', {
     ['Stockholm, Sweden', 59.3251, 18.0711, 14],
     ['Lisbon, Portugal', 38.7139, -9.1394, 20],
     ['Saint Petersburg, Russia', 59.9398, 30.3146, 18],
+    ['Marseille, France', 43.3, 5.37, 18],
+    ['Porto, Portugal', 41.147, -8.62, 16],
+    ['Helsinki, Finland', 60.17, 24.94, 18],
+    ['Montreal, Canada', 45.51, -73.57, 24],
   ],
 })

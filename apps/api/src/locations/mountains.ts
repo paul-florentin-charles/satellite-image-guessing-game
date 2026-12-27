@@ -10,6 +10,10 @@ export const mountains = places('mountain', {
     ['Southern Alps, New Zealand', -43.6, 170.2, 600],
     ['Atlas Mountains, Morocco', 31.8, -6, 800],
     ['Apennines, Italy', 42.5, 13.5, 700],
+    ['Scandinavian Mountains, Norway and Sweden', 65.5, 14.5, 1000],
+    ['Patagonian Andes, Chile and Argentina', -49.5, -73.4, 600],
+    ['Dinaric Alps, Western Balkans', 43.6, 17.8, 600],
+    ['Cascade Range, United States', 46.5, -121.5, 500],
   ],
   medium: [
     ['Rocky Mountains, Canada', 51.5, -116.5, 300],
@@ -20,6 +24,10 @@ export const mountains = places('mountain', {
     ['Alaska Range, United States', 63.07, -151, 300],
     ['Dolomites, Italy', 46.41, 11.85, 80],
     ['Tian Shan, China and Kyrgyzstan', 42.1, 80, 500],
+    ['Rocky Mountains, Colorado, United States', 39.2, -106.2, 500],
+    ['Taurus Mountains, Turkey', 37.2, 33.8, 500],
+    ['Cantabrian Mountains, Spain', 43.1, -5, 300],
+    ['Jura Mountains, France and Switzerland', 46.7, 6.1, 250],
   ],
   hard: [
     ['Appalachian Mountains, United States', 40.7, -77.5, 250],
@@ -30,5 +38,9 @@ export const mountains = places('mountain', {
     ['Rwenzori Mountains, Uganda and DR Congo', 0.386, 29.87, 100],
     ['Hindu Kush, Pakistan and Afghanistan', 36.25, 71.84, 300],
     ['Cordillera Blanca, Peru', -9.12, -77.6, 150],
+    ['Western Ghats, India', 10.2, 77.1, 300],
+    ['Kunlun Mountains, China', 35.9, 82.5, 500],
+    ['Brooks Range, United States', 68.2, -152, 500],
+    ['Hoggar Mountains, Algeria', 23.2, 5.6, 300],
   ],
 })

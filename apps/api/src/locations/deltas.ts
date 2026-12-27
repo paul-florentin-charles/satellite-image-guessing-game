@@ -11,6 +11,10 @@ export const deltas = places('delta', {
     ['Thames Estuary, United Kingdom', 51.5, 0.75, 100],
     ['Po Delta, Italy', 44.95, 12.4, 60],
     ['Danube Delta, Romania and Ukraine', 45.1, 29.4, 110],
+    ['Chesapeake Bay, United States', 38.3, -76.3, 330],
+    ['Tagus Estuary, Portugal', 38.72, -9.02, 50],
+    ['Seine Estuary, France', 49.43, 0.25, 50],
+    ['Pearl River Delta, China', 22.6, 113.7, 200],
   ],
   medium: [
     ['Rhône Delta, France', 43.5, 4.6, 80],
@@ -21,6 +25,10 @@ export const deltas = places('delta', {
     ['Okavango Delta, Botswana', -19.3, 22.8, 220],
     ['Mekong Delta, Vietnam', 9.9, 106.2, 260],
     ['Niger Delta, Nigeria', 5, 6.2, 320],
+    ['Elbe Estuary, Germany', 53.87, 9.05, 90],
+    ['Humber Estuary, United Kingdom', 53.62, -0.15, 80],
+    ['St. Lawrence Estuary, Canada', 48.3, -69.3, 300],
+    ['Loire Estuary, France', 47.27, -2.05, 70],
   ],
   hard: [
     ['Lena Delta, Russia', 72.9, 126.5, 300],
@@ -31,5 +39,9 @@ export const deltas = places('delta', {
     ['Indus Delta, Pakistan', 24, 67.8, 220],
     ['Betsiboka Delta, Madagascar', -15.95, 46.35, 90],
     ['Zambezi Delta, Mozambique', -18.6, 36.1, 150],
+    ['Red River Delta, Vietnam', 20.2, 106.4, 140],
+    ['Mahakam Delta, Indonesia', -0.6, 117.45, 100],
+    ['Selenga Delta, Russia', 52.27, 106.5, 80],
+    ['Mackenzie Delta, Canada', 68.9, -135, 220],
   ],
 })
