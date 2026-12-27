@@ -4,6 +4,7 @@ import {
   GAME_MODES,
   type GameMode,
   type GameOptions,
+  type Me,
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
@@ -29,6 +30,10 @@ interface Props {
   onChange: (options: GameOptions) => void
   onPlay: () => void
   onShowHistory: () => void
+  /** Undefined until the server has answered. */
+  me: Me | undefined
+  onShowProfile: () => void
+  onSignIn: () => void
   loading: boolean
   error: string | undefined
 }
@@ -38,6 +43,9 @@ export function Menu({
   onChange,
   onPlay,
   onShowHistory,
+  me,
+  onShowProfile,
+  onSignIn,
   loading,
   error,
 }: Props) {
@@ -45,6 +53,23 @@ export function Menu({
   return (
     <main className="menu">
       <Toggles />
+      {me && (me.name !== undefined || me.canSignIn) && (
+        <div className="account">
+          {me.name !== undefined ? (
+            <button type="button" onClick={onShowProfile} title="Your profile">
+              {me.name}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onSignIn}
+              title="Keeps your games, on every device"
+            >
+              Sign in with Google
+            </button>
+          )}
+        </div>
+      )}
       <h1>Where on Earth is it?</h1>
       <p>{MODES[mode].help}</p>
       <Choice

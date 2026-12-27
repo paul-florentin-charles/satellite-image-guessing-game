@@ -7,6 +7,8 @@ import {
   type GameOptions,
   type GameStart,
   type GuessRequest,
+  MAX_NAME_LENGTH,
+  type Me,
   nearestInShape,
   type PastGame,
   ROUND_SECONDS,
@@ -16,7 +18,7 @@ import {
   scoreGuess,
 } from '@game/core'
 import Fastify, { type FastifyError } from 'fastify'
-import { createAuth } from './auth.ts'
+import { createAuth, type GoogleKeys } from './auth.ts'
 import type { Database } from './db/database.ts'
 import {
   createGame,
@@ -28,6 +30,7 @@ import {
   seenPlaces,
   startRound,
 } from './db/games.ts'
+import { deletePlayer, renamePlayer } from './db/players.ts'
 import { imagePath } from './images.ts'
 import { findLocation, type Location, nameToFind } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
@@ -52,6 +55,8 @@ function secondsBetween(shownAt: Date, end: Date, timed: boolean) {
 
 interface AppOptions {
   db: Database
+  /** Leave out to have guests only. */
+  google?: GoogleKeys | undefined
   pickLocations?: (request: PickRequest) => Location[]
   findPlace?: (id: string) => Location | undefined
   readImage?: (locationId: string) => Promise<Buffer>
@@ -99,8 +104,19 @@ const guessSchema = {
   },
 }
 
+const renameSchema = {
+  body: {
+    type: 'object',
+    required: ['name'],
+    properties: {
+      name: { type: 'string', maxLength: MAX_NAME_LENGTH, pattern: '\\S' },
+    },
+  },
+}
+
 export function createApp({
   db,
+  google,
   pickLocations = pickRandomLocations,
   findPlace = findLocation,
   readImage = (id) => readFile(imagePath(id)),
@@ -108,7 +124,7 @@ export function createApp({
   now = Date.now,
 }: AppOptions) {
   const app = Fastify()
-  const auth = createAuth(db)
+  const auth = createAuth(db, google)
 
   // Messages of the database and others may contain the id of the place.
   app.setErrorHandler((error: FastifyError, _request, reply) => {
@@ -281,6 +297,56 @@ export function createApp({
       return result
     },
   )
+
+  app.get('/api/me', async (request, reply): Promise<Me> => {
+    const { name, cookies } = await auth.findPlayer(request.headers)
+    if (cookies.length > 0) reply.header('set-cookie', cookies)
+    return { ...(name !== undefined && { name }), canSignIn: !!google }
+  })
+
+  app.patch<{ Body: { name: string } }>(
+    '/api/me',
+    { schema: renameSchema },
+    async (request, reply) => {
+      const player = await auth.findPlayer(request.headers)
+      if (!player.playerId || player.name === undefined) {
+        return reply.code(401).send({ error: 'Not signed in' })
+      }
+      const name = request.body.name.trim()
+      await renamePlayer(db, player.playerId, name)
+      return { name }
+    },
+  )
+
+  app.delete('/api/me', async (request, reply) => {
+    const { playerId, name } = await auth.findPlayer(request.headers)
+    if (!playerId || name === undefined) {
+      return reply.code(401).send({ error: 'Not signed in' })
+    }
+    const cookies = await auth.signOut(request.headers)
+    await deletePlayer(db, playerId)
+    return reply.header('set-cookie', cookies).code(204).send()
+  })
+
+  app.post('/api/sign-in', async (request, reply) => {
+    if (!google) return reply.code(404).send({ error: 'No sign-in here' })
+    const { url, cookies } = await auth.startSignIn(request.headers)
+    return reply.header('set-cookie', cookies).send({ url })
+  })
+
+  app.post('/api/sign-out', async (request, reply) => {
+    const cookies = await auth.signOut(request.headers)
+    return reply.header('set-cookie', cookies).code(204).send()
+  })
+
+  // The only route of Better Auth that is open to the outside.
+  app.get('/api/auth/callback/google', async (request, reply) => {
+    const response = await auth.finishSignIn(request.url, request.headers)
+    const location = response.headers.get('location')
+    const cookies = response.headers.getSetCookie()
+    if (cookies.length > 0) reply.header('set-cookie', cookies)
+    return reply.redirect(location ?? '/?sign-in=failed')
+  })
 
   app.get('/api/history', async (request): Promise<PastGame[]> => {
     const { playerId } = await auth.findPlayer(request.headers)

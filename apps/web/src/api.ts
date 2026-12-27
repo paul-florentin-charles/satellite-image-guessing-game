@@ -2,13 +2,18 @@ import type {
   Coordinates,
   GameOptions,
   GameStart,
+  Me,
   PastGame,
   RoundResult,
 } from '@game/core'
 
-async function post(url: string, body?: unknown): Promise<Response> {
+async function send(
+  method: 'POST' | 'PATCH' | 'DELETE',
+  url: string,
+  body?: unknown,
+): Promise<Response> {
   const response = await fetch(url, {
-    method: 'POST',
+    method,
     ...(body !== undefined && {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
@@ -17,6 +22,8 @@ async function post(url: string, body?: unknown): Promise<Response> {
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response
 }
+
+const post = (url: string, body?: unknown) => send('POST', url, body)
 
 export async function createGame(options: GameOptions): Promise<GameStart> {
   return (await post('/api/games', options)).json()
@@ -41,6 +48,31 @@ export async function fetchHistory(): Promise<PastGame[]> {
   const response = await fetch('/api/history')
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response.json()
+}
+
+export async function fetchMe(): Promise<Me> {
+  const response = await fetch('/api/me')
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.json()
+}
+
+/** Leaves for Google, which sends the player back here. */
+export async function signIn() {
+  const { url } = await (await post('/api/sign-in')).json()
+  window.location.assign(url)
+}
+
+export async function signOut() {
+  await post('/api/sign-out')
+}
+
+/** Returns the name as saved. */
+export async function renamePlayer(name: string): Promise<string> {
+  return (await (await send('PATCH', '/api/me', { name })).json()).name
+}
+
+export async function deleteAccount() {
+  await send('DELETE', '/api/me')
 }
 
 export interface Preview {

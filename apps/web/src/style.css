@@ -44,6 +44,11 @@ button.primary {
   color: #fff;
 }
 
+button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 button:disabled {
   opacity: 0.5;
   cursor: default;
@@ -86,6 +91,34 @@ button:disabled {
   position: fixed;
   top: 8px;
   right: 16px;
+}
+
+.account {
+  position: fixed;
+  top: 8px;
+  left: 16px;
+}
+
+.account button {
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rename {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rename input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
 }
 
 .total {
@@ -421,7 +454,7 @@ dialog form,
 }
 
 .menu h1,
-.menu p {
+.menu > p {
   margin: 0;
   text-align: center;
 }

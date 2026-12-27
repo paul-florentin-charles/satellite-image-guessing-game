@@ -1,6 +1,6 @@
 # 9. Accounts, history, scoring systems and achievements
 
-2026-12-27, replaces decision 5. **Step 1 is built**, the other steps are proposals.
+2026-12-27, replaces decision 5. **Steps 1 and 2 are built**, the other steps are proposals.
 
 ## Decision
 
@@ -36,13 +36,22 @@ The server decides every score and achievement. The browser only displays them.
 
 ## How step 1 works
 
-- The guest account is created with the first game, not on the first visit. The session cookie lasts a year and is renewed by playing. Without it, a guest's history cannot be recovered until step 2.
-- Better Auth is only called from our own routes. Its own routes (`/api/auth/*`) are not exposed until sign-in needs them.
+- The guest account is created with the first game, not on the first visit. The session cookie lasts a year and is renewed by playing. Without it, a guest's history cannot be recovered.
 - Points are saved with each round, so the history shows what the player saw at the time. `game.scoring` tells which system gave them.
 - Place ids are written in the place lists and never change, so a rename keeps the history.
 - "Map only" is saved as the browser reports it, so it is not proof.
 - PGlite allows one process at a time on its folder, `apps/api/data`. Going online needs a real Postgres and a small change in `db/database.ts`.
 - Guests who never come back stay in the database. Clean them up before going online.
+
+## How step 2 works
+
+- Google only, for now. Email and password can come later; that needs a service to send emails.
+- Our own routes call Better Auth. Of its routes, only `/api/auth/callback/google` is open to the outside, so options we do not use cannot be reached.
+- When a guest signs in, `onLinkAccount` moves their games to the account, also if it already exists from another device. Better Auth then deletes the guest. If moving fails, so does the sign-in, and the guest stays.
+- From Google we keep the name, email and account id. Not the picture, nor the tokens, which would only serve to act in the player's name.
+- Players can change their name. It is private until there are leaderboards, which need rules for names.
+- Deleting the account deletes the player, sessions, games and rounds at once.
+- The keys are in `apps/api/.env`, never in git. Without them, everyone is a guest and the button is hidden.
 
 ## Steps, each usable on its own
 

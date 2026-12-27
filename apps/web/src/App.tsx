@@ -1,17 +1,36 @@
-import type { GameOptions, GameStart } from '@game/core'
-import { useState } from 'react'
-import { createGame, preloadImage } from './api.ts'
+import type { GameOptions, GameStart, Me } from '@game/core'
+import { useEffect, useState } from 'react'
+import { createGame, fetchMe, preloadImage, signIn } from './api.ts'
 import { Game } from './Game.tsx'
 import { History } from './History.tsx'
 import { Menu } from './Menu.tsx'
+import { Profile } from './Profile.tsx'
 import { playSound } from './sounds.ts'
+
+const SIGN_IN_FAILED = 'You were not signed in. Please try again.'
+
+/** The server adds this to the address when signing in did not work. */
+const signInFailed = () =>
+  new URLSearchParams(window.location.search).get('sign-in') === 'failed'
 
 export function App() {
   const [options, setOptions] = useState<GameOptions>({})
-  const [historyShown, setHistoryShown] = useState(false)
+  const [screen, setScreen] = useState<'menu' | 'history' | 'profile'>('menu')
+  const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState(() =>
+    signInFailed() ? SIGN_IN_FAILED : undefined,
+  )
+
+  useEffect(() => {
+    // Playing works without knowing who it is.
+    fetchMe().then(setMe, () => {})
+    // Otherwise reloading the page would show the error again.
+    if (signInFailed()) window.history.replaceState(null, '', '/')
+  }, [])
+
+  const backToMenu = () => setScreen('menu')
 
   async function play() {
     setLoading(true)
@@ -41,13 +60,29 @@ export function App() {
       />
     )
   }
-  if (historyShown) return <History onBack={() => setHistoryShown(false)} />
+  if (screen === 'history') return <History onBack={backToMenu} />
+  if (screen === 'profile' && me?.name !== undefined) {
+    return (
+      <Profile
+        name={me.name}
+        onRenamed={(name) => setMe({ ...me, name })}
+        onLeft={() => {
+          setMe({ canSignIn: me.canSignIn })
+          backToMenu()
+        }}
+        onBack={backToMenu}
+      />
+    )
+  }
   return (
     <Menu
       options={options}
       onChange={setOptions}
       onPlay={play}
-      onShowHistory={() => setHistoryShown(true)}
+      onShowHistory={() => setScreen('history')}
+      me={me}
+      onShowProfile={() => setScreen('profile')}
+      onSignIn={() => signIn().catch(() => setError(SIGN_IN_FAILED))}
       loading={loading}
       error={error}
     />

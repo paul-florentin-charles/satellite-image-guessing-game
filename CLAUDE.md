@@ -15,7 +15,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 ## Layout
 
 - `packages/core`: pure game logic and the types shared by API and web. No I/O, no Node or browser APIs.
-- `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category. Only `src/db/` queries the database, which is PGlite: Postgres inside the API, saved in the gitignored `apps/api/data`. Stop the API before opening that folder with anything else.
+- `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category. Only `src/db/` queries the database, which is PGlite: Postgres inside the API, saved in the gitignored `apps/api/data`. Stop the API before opening that folder with anything else. Google sign-in needs keys in `apps/api/.env`, see `.env.example`.
 - `apps/web`: Vite, React and MapLibre.
 - `docs/decisions`: why things are the way they are. Read the relevant note before changing an architectural choice, and add one when making a new choice.
 

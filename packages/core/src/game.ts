@@ -105,3 +105,13 @@ export interface PastGame extends GameOptions {
   score: number
   rounds: PastRound[]
 }
+
+export const MAX_NAME_LENGTH = 40
+
+/** What the browser knows about who is playing. */
+export interface Me {
+  /** Only for players who signed in. Guests have none. */
+  name?: string
+  /** False when this server has no sign-in set up. */
+  canSignIn: boolean
+}

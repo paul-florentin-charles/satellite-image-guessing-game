@@ -167,6 +167,11 @@ export async function seenPlaces(
   return rows.map((r) => r.placeId)
 }
 
+/** When a guest signs in, their games follow them. */
+export async function moveGames(db: Database, from: string, to: string) {
+  await db.update(game).set({ playerId: to }).where(eq(game.playerId, from))
+}
+
 /** Finished games, the latest first. */
 export async function finishedGames(
   db: Database,

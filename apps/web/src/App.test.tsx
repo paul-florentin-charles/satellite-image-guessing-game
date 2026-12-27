@@ -80,6 +80,7 @@ beforeEach(() => {
     ...(options.mode === 'find' && { placeName: 'Place 1, Country' }),
   }))
   vi.mocked(api.preloadImage).mockResolvedValue()
+  vi.mocked(api.fetchMe).mockResolvedValue({ canSignIn: true })
   vi.mocked(api.startRound).mockResolvedValue()
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
@@ -391,6 +392,44 @@ test('finds named places on a map without names', async () => {
   await click('Guess')
   await click('See results')
   expect((await screen.findAllByText('On it')).length).toBe(2)
+})
+
+test('signs in, or explains why it did not work', async () => {
+  window.history.replaceState(null, '', '/?sign-in=failed')
+  vi.mocked(api.signIn).mockResolvedValue()
+  render(<App />)
+  screen.getByText('You were not signed in. Please try again.')
+  expect(window.location.search).toBe('')
+  await click('Sign in with Google')
+  expect(api.signIn).toHaveBeenCalledOnce()
+})
+
+test('offers no sign-in when the server has none', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue({ canSignIn: false })
+  render(<App />)
+  await act(async () => {})
+  expect(screen.queryByRole('button', { name: /Sign in/ })).toBeNull()
+})
+
+test('the profile can be renamed, and deleted only after confirming', async () => {
+  vi.mocked(api.fetchMe).mockResolvedValue({ name: 'Ada', canSignIn: true })
+  vi.mocked(api.renamePlayer).mockResolvedValue('Grace')
+  vi.mocked(api.deleteAccount).mockResolvedValue()
+  render(<App />)
+  await click('Ada')
+  const input = screen.getByRole('textbox', { name: 'Name' })
+  await user.clear(input)
+  expect(button('Save').disabled).toBe(true)
+  await user.type(input, 'Grace')
+  await click('Save')
+  await screen.findByText('Name saved.')
+  await click('Menu')
+  await click('Grace')
+  await click('Delete account')
+  expect(api.deleteAccount).not.toHaveBeenCalled()
+  await click('Delete for good')
+  await screen.findByRole('button', { name: 'Sign in with Google' })
+  expect(api.deleteAccount).toHaveBeenCalledOnce()
 })
 
 test('lists the finished games', async () => {
