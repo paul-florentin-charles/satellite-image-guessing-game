@@ -7,6 +7,13 @@
 - accuracy: `4000 × e^(-distance / 1500 km)`
 - time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor
 
+That is "classic" scoring. The player can choose another, with the same maximum of 25,000 per game:
+
+- **Precision:** the same, with 250 km instead of 1500 km.
+- **Combo:** classic points multiplied by 0.6, 0.8, 1, 1.2 or 1.4, by the number of guesses within 1,000 km just before, without a break. A perfect game averages 1.
+
+Best scores are kept per scoring. Averages in the statistics are calculated again in classic points, so that all games compare.
+
 When time runs out, the pin on the map is sent; with no pin the round scores 0. The server refuses guesses more than 5 seconds late.
 
 Games can also be played with no timer: then accuracy alone gives up to 5,000 points.

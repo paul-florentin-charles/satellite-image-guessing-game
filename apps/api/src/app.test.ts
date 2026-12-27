@@ -77,6 +77,7 @@ test('nothing sent before the guess reveals the answer', async () => {
     'imageUrls',
     'mode',
     'rounds',
+    'scoring',
     'timed',
   ])
   const invalidGuess = await post('0/guess', { guess: { lat: 91, lon: 0 } })
@@ -380,11 +381,41 @@ test('progress counts finished games of this player only', async () => {
   const { guess, find } = (await player.progress()).statistics
   expect(guess).toMatchObject({
     games: 1,
-    bestTimed: game?.score,
+    best: [{ scoring: 'classic', timed: game?.score, untimed: null }],
     categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
   })
   expect(find.games).toBe(0)
   expect((await browser(app).progress()).statistics.guess.games).toBe(0)
+})
+
+test('combo games raise the points round after round', async () => {
+  const { game, post } = await startGame(undefined, {
+    scoring: 'combo',
+    timed: false,
+  })
+  expect(game.scoring).toBe('combo')
+  const scores = []
+  for (const round of [0, 1, 2]) {
+    await post(`${round}/start`)
+    const { score, multiplier } = (await post(`${round}/guess`, perfect)).json()
+    scores.push([multiplier, score])
+  }
+  expect(scores).toEqual([
+    [0.6, 3000],
+    [0.8, 4000],
+    [1, 5000],
+  ])
+})
+
+test('the history tells how a game was scored', async () => {
+  const player = browser(createApp({ db }))
+  await player.playGame({ scoring: 'combo' })
+  await player.playGame({ scoring: 'precision' })
+  await player.playGame({})
+  const games = await player.history()
+  expect(games.map((g) => g.scoring)).toEqual(['classic', 'precision', 'combo'])
+  expect(games[2]?.rounds[0]?.multiplier).toBe(0.6)
+  expect(games[0]?.rounds[0]).not.toHaveProperty('multiplier')
 })
 
 test('games do not repeat places a guest has seen in the same mode', async () => {

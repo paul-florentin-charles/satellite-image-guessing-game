@@ -13,13 +13,13 @@ const round = (values: Partial<PlayedRound> = {}): PlayedRound => ({
   category: 'lake',
   distanceMeters: 500_000,
   seconds: 20,
-  score: 3000,
   ...values,
 })
 const game = (values: Partial<PlayedGame> = {}): PlayedGame => ({
   id: `game-${++made}`,
   mode: 'guess',
   timed: true,
+  scoring: 'classic',
   mapOnly: false,
   finishedAt: new Date(made * 60_000).toISOString(),
   score: 10_000,
@@ -43,8 +43,7 @@ test('a new player has earned nothing', () => {
     averageScore: 0,
     averageMeters: null,
     averageSeconds: 0,
-    bestTimed: null,
-    bestUntimed: null,
+    best: [],
     categories: [],
   })
 })
@@ -83,7 +82,7 @@ test('a clean sweep needs every place of the game', () => {
 })
 
 test('running out of time is not a quick guess', () => {
-  const none = round({ distanceMeters: null, seconds: 1, score: 0 })
+  const none = round({ distanceMeters: null, seconds: 1 })
   expect(find([game({ rounds: [none] })], 'quick')?.count).toBe(0)
   const quick = round({ distanceMeters: 99_000, seconds: 4.9 })
   expect(find([game({ rounds: [quick] })], 'quick')?.earned).toBeDefined()
@@ -110,30 +109,59 @@ test('the same place or category counts once', () => {
   expect(find(games, 'categories-5')?.count).toBe(1)
 })
 
-test('statistics keep modes and timers apart', () => {
+test('score achievements only count games with their scoring', () => {
+  const score = 25_000
+  expect(earned([game({ score, scoring: 'combo' })])).toEqual(['first-game'])
+  expect(earned([game({ score, scoring: 'precision' })])).toEqual([
+    'first-game',
+    'precision-15000',
+  ])
+})
+
+test('the combo achievement needs a round played at the full multiplier', () => {
+  const near = () => round({ distanceMeters: 1000 })
+  const combo = (rounds: PlayedRound[]) =>
+    find([game({ scoring: 'combo', rounds })], 'combo-full')
+  expect(combo([near(), near(), near(), near()])?.count).toBe(3)
+  expect(combo([near(), near(), near(), near(), round()])?.earned).toBeDefined()
+  const far = () => round({ distanceMeters: 5_000_000 })
+  expect(combo([near(), near(), far(), near(), near()])?.count).toBe(2)
+})
+
+test('statistics keep modes, scorings and timers apart', () => {
   const games = [
     game({
       score: 9000,
       rounds: [
-        round({ distanceMeters: 100, score: 4000, seconds: 10 }),
-        round({ distanceMeters: null, score: 0, seconds: 60 }),
-        round({ category: 'city', distanceMeters: 300, score: 5000 }),
+        round({ distanceMeters: 0, seconds: 10 }),
+        round({ distanceMeters: null, seconds: 60 }),
+        round({ category: 'city', distanceMeters: 0, seconds: 35 }),
       ],
     }),
     game({ score: 12_000, timed: false, rounds: [] }),
+    game({ score: 7000, scoring: 'combo', rounds: [] }),
     game({ mode: 'find', score: 20_000 }),
   ]
   expect(statistics(games, 'guess')).toEqual({
-    games: 2,
+    games: 3,
     rounds: 3,
-    averageScore: 3000,
-    averageMeters: 200,
-    averageSeconds: 30,
-    bestTimed: 9000,
-    bestUntimed: 12_000,
+    averageScore: 9500 / 3,
+    averageMeters: 0,
+    averageSeconds: 35,
+    best: [
+      { scoring: 'classic', timed: 9000, untimed: 12_000 },
+      { scoring: 'combo', timed: 7000, untimed: null },
+    ],
     categories: [
-      { category: 'city', rounds: 1, averageScore: 5000, averageMeters: 300 },
-      { category: 'lake', rounds: 2, averageScore: 2000, averageMeters: 100 },
+      { category: 'city', rounds: 1, averageScore: 4500, averageMeters: 0 },
+      { category: 'lake', rounds: 2, averageScore: 2500, averageMeters: 0 },
     ],
   })
+})
+
+test('averages compare games scored differently', () => {
+  const averageScore = (values: Partial<PlayedGame>) =>
+    statistics([game({ ...values, rounds: [round()] })], 'guess').averageScore
+  expect(averageScore({ scoring: 'precision' })).toBe(averageScore({}))
+  expect(averageScore({ timed: false })).toBeGreaterThan(averageScore({}))
 })

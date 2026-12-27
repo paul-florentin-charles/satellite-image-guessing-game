@@ -72,6 +72,11 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.combo {
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
 .timer.urgent {
   color: var(--danger);
   font-weight: 700;
@@ -470,6 +475,13 @@ dialog form,
   padding: 12px 16px;
 }
 
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
 .menu label {
   display: flex;
   align-items: center;
@@ -644,4 +656,10 @@ dialog form,
 
 .achievements li:not(.earned) .icon {
   stroke: var(--muted);
+}
+
+.menu fieldset small {
+  flex-basis: 100%;
+  color: var(--muted);
+  text-align: center;
 }

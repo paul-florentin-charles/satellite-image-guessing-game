@@ -1,8 +1,9 @@
 import {
   type Coordinates,
+  comboMultiplier,
   formatDistance,
   type GameStart,
-  MAX_ROUND_SCORE,
+  maxScore,
   ROUND_SECONDS,
   type RoundResult,
 } from '@game/core'
@@ -19,9 +20,10 @@ import { Toggles } from './Toggles.tsx'
 /** The clock ticks during the last seconds of a round. */
 const TICKING_SECONDS = 5
 
-function resultSound(score: number) {
-  if (score >= 0.8 * MAX_ROUND_SCORE) return 'bullseye'
-  return score >= 0.3 * MAX_ROUND_SCORE ? 'near' : 'far'
+function resultSound(result: RoundResult) {
+  const share = result.score / maxScore(result)
+  if (share >= 0.8) return 'bullseye'
+  return share >= 0.3 ? 'near' : 'far'
 }
 
 /** Four arms around a dot, which marks the exact point. */
@@ -35,7 +37,7 @@ interface Props {
 }
 
 export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
-  const { gameId, mode, rounds, imageUrls, timed } = game
+  const { gameId, mode, rounds, imageUrls, timed, scoring } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
   const [timeUp, setTimeUp] = useState(false)
@@ -52,6 +54,11 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
   /** What to look for, when the game gives a name instead of an image. */
   const placeName =
     round === 0 ? game.placeName : results[round - 1]?.nextPlaceName
+  /** What this round counts for. */
+  const multiplier =
+    scoring === 'combo'
+      ? comboMultiplier(results.slice(0, round).map((r) => r.distanceMeters))
+      : undefined
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const isLast = round === rounds - 1
 
@@ -91,7 +98,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       const next = await sendGuess(gameId, round, guess)
       setResults((previous) => [...previous, next])
       // Running out of time has its own sound.
-      if (!timeUp) playSound(resultSound(next.score))
+      if (!timeUp) playSound(resultSound(next))
     })
 
   useEffect(() => {
@@ -178,6 +185,11 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
+        {multiplier !== undefined && (
+          <strong className="combo" title="Points of this round">
+            ×{multiplier}
+          </strong>
+        )}
         {placeName && (
           <h2 className="prompt">
             Find <strong>{placeName}</strong>
@@ -242,7 +254,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
                   `${result.accuracyPoints.toLocaleString('en')} accuracy + ${result.timeBonus.toLocaleString('en')} speed = `}
                 <strong>
                   {result.score.toLocaleString('en')} /{' '}
-                  {MAX_ROUND_SCORE.toLocaleString('en')}
+                  {maxScore(result).toLocaleString('en')}
                 </strong>
               </>
             ) : (

@@ -81,6 +81,7 @@ beforeEach(() => {
     gameId: `game-${++games}`,
     mode: options.mode ?? 'guess',
     timed: options.timed ?? true,
+    scoring: options.scoring ?? 'classic',
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
     ...(options.mode === 'find' && { placeName: 'Place 1, Country' }),
@@ -443,6 +444,7 @@ const played: PlayedGame = {
   id: 'game-1',
   mode: 'guess',
   timed: true,
+  scoring: 'classic',
   mapOnly: false,
   finishedAt: '2026-12-27T20:00:00.000Z',
   score: 12_345,
@@ -452,7 +454,6 @@ const played: PlayedGame = {
       category: 'sea',
       distanceMeters: 2_000_000,
       seconds: 7,
-      score: 1000,
     },
   ],
 }
@@ -463,7 +464,7 @@ test('shows statistics per mode, and achievements', async () => {
   await click('Your progress')
   await screen.findByText('12,345')
   screen.getByText('Seas and gulfs')
-  screen.getByText('Achievements: 1 of 18')
+  screen.getByText('Achievements: 1 of 20')
   screen.getByText('Earned on Dec 27, 2026')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
@@ -484,6 +485,27 @@ test('the results show achievements earned in that game only', async () => {
   expect(screen.queryByText('Both ways round')).toBeNull()
 })
 
+test('a combo game shows what each round counts for', async () => {
+  vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => ({
+    ...result(round),
+    distanceMeters: 1000,
+    multiplier: round === 0 ? 0.6 : 0.8,
+  }))
+  render(<App />)
+  await user.click(await screen.findByRole('radio', { name: 'Combo' }))
+  screen.getByText(/A miss starts over/)
+  await click('Play')
+  await screen.findByText('×0.6')
+  await act(async () => showImage())
+  await click('map')
+  await click('Guess')
+  await screen.findByText('1,000 / 3,000')
+  // It belongs to the round on screen until the next one starts.
+  screen.getByText('×0.6')
+  await click('Next round')
+  await screen.findByText('×0.8')
+})
+
 test('lists the finished games', async () => {
   vi.mocked(api.fetchHistory).mockResolvedValue([
     {
@@ -491,6 +513,7 @@ test('lists the finished games', async () => {
       mode: 'find',
       category: 'lake',
       timed: false,
+      scoring: 'precision',
       startedAt: '2026-12-27T20:00:00.000Z',
       score: 1000,
       rounds: [{ ...result(0), distanceMeters: 0 }],
@@ -498,7 +521,7 @@ test('lists the finished games', async () => {
   ])
   render(<App />)
   await click('Your games')
-  await screen.findByText('From names · Lakes · No timer')
+  await screen.findByText('From names · Lakes · Precision · No timer')
   screen.getByText('1,000 / 5,000')
   screen.getByText('On it')
   await click('Menu')

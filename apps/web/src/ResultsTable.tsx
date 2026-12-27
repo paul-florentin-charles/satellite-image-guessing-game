@@ -8,6 +8,7 @@ interface Props {
 }
 
 export function ResultsTable({ mode, timed, results }: Props) {
+  const combo = results.some((r) => r.multiplier !== undefined)
   return (
     <table>
       <thead>
@@ -21,6 +22,7 @@ export function ResultsTable({ mode, timed, results }: Props) {
               <th>Speed</th>
             </>
           )}
+          {combo && <th>Combo</th>}
           <th>Score</th>
         </tr>
       </thead>
@@ -44,6 +46,7 @@ export function ResultsTable({ mode, timed, results }: Props) {
                 <td>{r.timeBonus.toLocaleString('en')}</td>
               </>
             )}
+            {combo && <td>×{r.multiplier}</td>}
             <td>
               <strong>{r.score.toLocaleString('en')}</strong>
             </td>

@@ -4,6 +4,13 @@ import {
   type Difficulty,
   type GameMode,
 } from './game.ts'
+import {
+  COMBO_MULTIPLIERS,
+  comboLength,
+  SCORINGS,
+  type Scoring,
+  scoreGuess,
+} from './scoring.ts'
 
 /** A finished game, as far as achievements and statistics need it. */
 export interface PlayedGame {
@@ -12,6 +19,7 @@ export interface PlayedGame {
   category?: Category
   difficulty?: Difficulty
   timed: boolean
+  scoring: Scoring
   mapOnly: boolean
   /** ISO date and time. */
   finishedAt: string
@@ -26,7 +34,6 @@ export interface PlayedRound {
   /** Null when time ran out before a guess was made. */
   distanceMeters: number | null
   seconds: number
-  score: number
 }
 
 export interface Achievement {
@@ -57,6 +64,23 @@ const countWithin = (rounds: PlayedRound[], meters: number) =>
 
 const bestScore = (games: PlayedGame[]) =>
   Math.max(0, ...games.map((g) => g.score))
+
+const withScoring = (games: PlayedGame[], scoring: Scoring) =>
+  games.filter((g) => g.scoring === scoring)
+
+const bestClassic = (games: PlayedGame[]) =>
+  bestScore(withScoring(games, 'classic'))
+
+/** The longest combo built up before a round, so one that paid off. */
+const longestCombo = (games: PlayedGame[]) =>
+  Math.max(
+    0,
+    ...withScoring(games, 'combo').flatMap(({ rounds }) =>
+      rounds.map((_, i) =>
+        comboLength(rounds.slice(0, i).map((r) => r.distanceMeters)),
+      ),
+    ),
+  )
 
 /**
  * Achievements are worked out from the saved games every time, so a new one
@@ -174,31 +198,45 @@ const RULES: Rule[] = [
   {
     id: 'score-15000',
     name: 'Navigator',
-    description: 'Score 15,000 points in a game',
+    description: 'Score 15,000 points in a classic game',
     goal: 15_000,
-    count: bestScore,
+    count: bestClassic,
   },
   {
     id: 'score-22500',
     name: 'Cartographer',
-    description: 'Score 22,500 points in a game',
+    description: 'Score 22,500 points in a classic game',
     goal: 22_500,
-    count: bestScore,
+    count: bestClassic,
   },
   {
     id: 'hard-15000',
     name: 'Off the beaten track',
-    description: 'Score 15,000 points in a hard game',
+    description: 'Score 15,000 points in a hard classic game',
     goal: 15_000,
-    count: (games) => bestScore(games.filter((g) => g.difficulty === 'hard')),
+    count: (games) => bestClassic(games.filter((g) => g.difficulty === 'hard')),
   },
   {
     id: 'map-only-15000',
     name: 'Old school',
-    description: 'Score 15,000 points from images with the map only',
+    description: 'Score 15,000 classic points from images with the map only',
     goal: 15_000,
     count: (games) =>
-      bestScore(games.filter((g) => g.mapOnly && g.mode === 'guess')),
+      bestClassic(games.filter((g) => g.mapOnly && g.mode === 'guess')),
+  },
+  {
+    id: 'precision-15000',
+    name: 'Eagle eye',
+    description: 'Score 15,000 points in a precision game',
+    goal: 15_000,
+    count: (games) => bestScore(withScoring(games, 'precision')),
+  },
+  {
+    id: 'combo-full',
+    name: 'On fire',
+    description: `Reach the ×${COMBO_MULTIPLIERS.at(-1)} multiplier in a combo game`,
+    goal: COMBO_MULTIPLIERS.length - 1,
+    count: longestCombo,
   },
 ]
 
@@ -223,6 +261,7 @@ export function achievements(games: PlayedGame[]): Achievement[] {
 
 interface RoundStatistics {
   rounds: number
+  /** In classic points, whatever the game was scored with. */
   averageScore: number
   /** Of the rounds with a guess. Null without any. */
   averageMeters: number | null
@@ -230,22 +269,29 @@ interface RoundStatistics {
 
 export interface Statistics extends RoundStatistics {
   games: number
-  /** Kept apart: without a timer, all points are for accuracy. */
-  bestTimed: number | null
-  bestUntimed: number | null
+  /** Only for scorings played. Without a timer, all points are for accuracy. */
+  best: { scoring: Scoring; timed: number | null; untimed: number | null }[]
   averageSeconds: number
   /** Only categories played, in menu order. */
   categories: ({ category: Category } & RoundStatistics)[]
 }
+
+type TimedRound = PlayedRound & { timed: boolean }
 
 const average = (values: number[]) =>
   values.length > 0
     ? values.reduce((sum, value) => sum + value, 0) / values.length
     : null
 
-const roundStatistics = (rounds: PlayedRound[]): RoundStatistics => ({
+/** Calculated again, to compare rounds of games scored differently. */
+const classicPoints = ({ distanceMeters, seconds, timed }: TimedRound) =>
+  distanceMeters === null
+    ? 0
+    : scoreGuess(distanceMeters, timed ? seconds : undefined).score
+
+const roundStatistics = (rounds: TimedRound[]): RoundStatistics => ({
   rounds: rounds.length,
-  averageScore: average(rounds.map((r) => r.score)) ?? 0,
+  averageScore: average(rounds.map(classicPoints)) ?? 0,
   averageMeters: average(rounds.flatMap((r) => r.distanceMeters ?? [])),
 })
 
@@ -255,16 +301,25 @@ const roundStatistics = (rounds: PlayedRound[]): RoundStatistics => ({
  */
 export function statistics(all: PlayedGame[], mode: GameMode): Statistics {
   const games = all.filter((g) => g.mode === mode)
-  const rounds = roundsOf(games)
-  const best = (timed: boolean) => {
-    const matching = games.filter((g) => g.timed === timed)
+  const rounds = games.flatMap(({ timed, rounds }) =>
+    rounds.map((r) => ({ ...r, timed })),
+  )
+  const best = (played: PlayedGame[], timed: boolean) => {
+    const matching = played.filter((g) => g.timed === timed)
     return matching.length > 0 ? bestScore(matching) : null
   }
   return {
     ...roundStatistics(rounds),
     games: games.length,
-    bestTimed: best(true),
-    bestUntimed: best(false),
+    best: SCORINGS.flatMap((scoring) => {
+      const played = withScoring(games, scoring)
+      if (played.length === 0) return []
+      return {
+        scoring,
+        timed: best(played, true),
+        untimed: best(played, false),
+      }
+    }),
     averageSeconds: average(rounds.map((r) => r.seconds)) ?? 0,
     categories: CATEGORIES.flatMap((category) => {
       const own = rounds.filter((r) => r.category === category)

@@ -7,17 +7,23 @@ import {
   type Me,
   ROUND_SECONDS,
   ROUNDS_PER_GAME,
+  SCORINGS,
 } from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
-import { CATEGORY_LABELS, DIFFICULTY_LABELS } from './labels.ts'
+import {
+  CATEGORY_LABELS,
+  DIFFICULTY_LABELS,
+  SCORING_HELP,
+  SCORING_LABELS,
+} from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
   guess: {
     label: 'Guess the place from an image',
-    help: `${ROUNDS_PER_GAME} satellite images. Pin each place on the map: the closer, the more points.`,
+    help: `${ROUNDS_PER_GAME} satellite images. Pin each place on the map.`,
   },
   find: {
     label: 'Find the place from its name',
@@ -100,32 +106,41 @@ export function Menu({
         selected={options.category}
         onSelect={(category) => onChange({ ...options, category })}
       />
+      <div className="choices">
+        <Choice
+          title="Difficulty"
+          choices={[
+            [undefined, 'Mixed'],
+            ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
+          ]}
+          selected={options.difficulty}
+          onSelect={(difficulty) => onChange({ ...options, difficulty })}
+        />
+        <Choice
+          title="Timer"
+          choices={[
+            [true, `${ROUND_SECONDS} seconds per round`],
+            [false, 'No timer'],
+          ]}
+          selected={options.timed ?? true}
+          onSelect={(timed) => onChange({ ...options, timed })}
+        />
+        <Choice
+          title="Guess map"
+          choices={[
+            [false, 'Map and satellite view'],
+            [true, 'Map only'],
+          ]}
+          selected={options.mapOnly ?? false}
+          onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
+        />
+      </div>
       <Choice
-        title="Difficulty"
-        choices={[
-          [undefined, 'Mixed'],
-          ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
-        ]}
-        selected={options.difficulty}
-        onSelect={(difficulty) => onChange({ ...options, difficulty })}
-      />
-      <Choice
-        title="Timer"
-        choices={[
-          [true, `${ROUND_SECONDS} seconds per round`],
-          [false, 'No timer'],
-        ]}
-        selected={options.timed ?? true}
-        onSelect={(timed) => onChange({ ...options, timed })}
-      />
-      <Choice
-        title="Guess map"
-        choices={[
-          [false, 'Map and satellite view'],
-          [true, 'Map only'],
-        ]}
-        selected={options.mapOnly ?? false}
-        onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
+        title="Scoring"
+        choices={SCORINGS.map((s) => [s, SCORING_LABELS[s]] as const)}
+        selected={options.scoring ?? 'classic'}
+        onSelect={(scoring) => onChange({ ...options, scoring })}
+        help={SCORING_HELP[options.scoring ?? 'classic']}
       />
       <div className="actions">
         <button type="button" onClick={onShowHistory}>

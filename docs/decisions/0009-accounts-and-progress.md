@@ -1,6 +1,6 @@
 # 9. Accounts, history, scoring systems and achievements
 
-2026-12-27, replaces decision 5. **Steps 1 to 3 are built**, the other steps are proposals.
+2026-12-27, replaces decision 5. **Steps 1 to 3 and more scoring systems are built**, the rest is a proposal.
 
 ## Decision
 
@@ -24,7 +24,7 @@ Places seen, statistics and personal bests are queries on `round` and `game`. Ad
 
 ## Code
 
-- `packages/core/src/scoring/`: one pure function per scoring system, each with an id and a version. A game keeps the version it was played with.
+- `packages/core/src/scoring.ts`: the scoring systems (decision 6), each with a version. A game keeps the version it was played with.
 - `packages/core/src/progress.ts`: achievements and statistics, from a list of finished games. Pure, so easy to test.
 - `apps/api/src/db/`: tables, migrations, and the only code that queries them.
 - `apps/api/src/auth.ts`: Better Auth and the current player.
@@ -68,6 +68,7 @@ The server decides every score and achievement. The browser only displays them.
 
 ## Limits to lift first
 
-- **Leaderboards:** the answers are in the public repo (decision 4), and the next image can be studied before the clock starts (decision 6).
+- **Names on leaderboards:** choosing a nickname is optional. Without one, the name from Google is shown, and the player is told so clearly beforehand.
+- **Leaderboards:** the repo may become private in the future; until then, the answers are in the public repo (decision 4), and the next image can be studied before the clock starts (decision 6).
 - **Payments:** the 2025 imagery is non-commercial (decision 7).
 - **Personal data:** emails and history need a privacy page, data export and account deletion.

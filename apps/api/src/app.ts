@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import {
   CATEGORIES,
+  comboMultiplier,
   DIFFICULTIES,
   distanceMeters,
   GAME_MODES,
@@ -16,9 +17,11 @@ import {
   progress,
   ROUND_SECONDS,
   type RoundResult,
-  SCORING,
+  SCORING_VERSIONS,
+  SCORINGS,
   type Shape,
-  scoreGuess,
+  scoreRound,
+  scoringOf,
 } from '@game/core'
 import Fastify, { type FastifyError } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
@@ -84,6 +87,7 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
+      scoring: { type: 'string', enum: SCORINGS },
       mapOnly: { type: 'boolean' },
     },
   },
@@ -150,6 +154,7 @@ export function createApp({
       const {
         mode = 'guess',
         timed = true,
+        scoring = 'classic',
         mapOnly = false,
         category,
         difficulty,
@@ -170,7 +175,7 @@ export function createApp({
         difficulty,
         timed,
         mapOnly,
-        scoring: SCORING,
+        scoring: SCORING_VERSIONS[scoring],
         startedAt: new Date(now()),
         placeIds: locations.map((l) => l.id),
       })
@@ -181,6 +186,7 @@ export function createApp({
         gameId,
         mode,
         timed,
+        scoring,
         rounds: locations.length,
         ...(placeName && { placeName }),
         imageUrls:
@@ -270,12 +276,14 @@ export function createApp({
               distanceMeters: distanceMeters(guess, { lat, lon }),
             })
       const meters = measured?.distanceMeters ?? null
-      const score =
-        meters === null
-          ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
-          : scoreGuess(meters, game.timed ? seconds : undefined)
+      const score = scoreRound(scoringOf(game.scoring), {
+        distanceMeters: meters,
+        seconds: game.timed ? seconds : undefined,
+        previous: game.rounds.slice(0, round).map((r) => r.distanceMeters),
+      })
+      const { multiplier: _, ...points } = score
       const saved = await saveGuess(db, game, round, {
-        ...score,
+        ...points,
         guess,
         distanceMeters: meters,
         guessedAt,
@@ -365,10 +373,11 @@ export function createApp({
       ...(game.category && { category: game.category }),
       ...(game.difficulty && { difficulty: game.difficulty }),
       timed: game.timed,
+      scoring: scoringOf(game.scoring),
       mapOnly: game.mapOnly,
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
-      rounds: game.rounds.map((round) => {
+      rounds: game.rounds.map((round, i) => {
         const { name, article } = placeOf(round) ?? {
           name: round.placeId,
           article: round.placeId,
@@ -379,6 +388,11 @@ export function createApp({
           accuracyPoints: round.accuracyPoints ?? 0,
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
+          ...(scoringOf(game.scoring) === 'combo' && {
+            multiplier: comboMultiplier(
+              game.rounds.slice(0, i).map((r) => r.distanceMeters),
+            ),
+          }),
           answer: { name, article },
         }
       }),
@@ -396,6 +410,7 @@ export function createApp({
         ...(game.category && { category: game.category }),
         ...(game.difficulty && { difficulty: game.difficulty }),
         timed: game.timed,
+        scoring: scoringOf(game.scoring),
         mapOnly: game.mapOnly,
         finishedAt: (game.finishedAt ?? game.startedAt).toISOString(),
         score: game.score ?? 0,
@@ -407,7 +422,6 @@ export function createApp({
             category: place.category,
             distanceMeters: round.distanceMeters,
             seconds: secondsOf(round, game.timed),
-            score: round.score ?? 0,
           }
         }),
       }),

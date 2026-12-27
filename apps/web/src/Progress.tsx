@@ -3,6 +3,7 @@ import {
   GAME_MODES,
   type GameMode,
   type Progress as ProgressData,
+  ROUND_SECONDS,
   type Statistics as StatisticsData,
 } from '@game/core'
 import { useEffect, useState } from 'react'
@@ -10,7 +11,7 @@ import { AchievementList } from './AchievementList.tsx'
 import { fetchProgress } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
-import { CATEGORY_LABELS } from './labels.ts'
+import { CATEGORY_LABELS, SCORING_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 const MODE_LABELS: Record<GameMode, string> = {
@@ -69,13 +70,29 @@ function Statistics({ data }: { data: StatisticsData }) {
     <>
       <dl className="figures">
         <Figure label="Games" value={data.games.toLocaleString('en')} />
-        <Figure label="Best score, timed" value={points(data.bestTimed)} />
-        <Figure label="Best score, no timer" value={points(data.bestUntimed)} />
         <Figure
           label="Average time"
           value={`${data.averageSeconds.toFixed(1)} s`}
         />
       </dl>
+      <table>
+        <thead>
+          <tr>
+            <th>Best scores</th>
+            <th>{ROUND_SECONDS} seconds</th>
+            <th>No timer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.best.map(({ scoring, timed, untimed }) => (
+            <tr key={scoring}>
+              <td>{SCORING_LABELS[scoring]}</td>
+              <td>{points(timed)}</td>
+              <td>{points(untimed)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <table>
         <thead>
           <tr>
@@ -107,6 +124,9 @@ function Statistics({ data }: { data: StatisticsData }) {
           </tr>
         </tfoot>
       </table>
+      {data.best.some((b) => b.scoring !== 'classic') && (
+        <small>Averages are in classic points, whatever the scoring.</small>
+      )}
     </>
   )
 }
