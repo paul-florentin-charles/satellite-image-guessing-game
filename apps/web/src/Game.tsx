@@ -1,0 +1,176 @@
+import {
+  type Coordinates,
+  formatDistance,
+  type GameStart,
+  MAX_ROUND_SCORE,
+  type RoundResult,
+} from '@game/core'
+import { useEffect, useRef, useState } from 'react'
+import { preloadImage, sendGuess, startRound } from './api.ts'
+import { GuessMap } from './GuessMap.tsx'
+import { Summary } from './Summary.tsx'
+import { Timer } from './Timer.tsx'
+
+interface Props {
+  game: GameStart
+  onPlayAgain: () => Promise<void>
+  onExit: () => void
+}
+
+export function Game({ game, onPlayAgain, onExit }: Props) {
+  const { gameId, imageUrls } = game
+  const [round, setRound] = useState(0)
+  const [startedAt, setStartedAt] = useState<number>()
+  const [guess, setGuess] = useState<Coordinates>()
+  const [results, setResults] = useState<RoundResult[]>([])
+  const [finished, setFinished] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+  const quitDialog = useRef<HTMLDialogElement>(null)
+
+  const result = results[round]
+  const total = results.reduce((sum, r) => sum + r.score, 0)
+  const isLast = round === imageUrls.length - 1
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true)
+    setError(undefined)
+    try {
+      await action()
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Load the next image while this round is being played.
+  useEffect(() => {
+    const next = imageUrls[round + 1]
+    // A failure shows up when the round opens, where it can be retried.
+    if (next) preloadImage(next).catch(() => {})
+  }, [imageUrls, round])
+
+  const begin = () =>
+    run(async () => {
+      await startRound(gameId, round)
+      setStartedAt((current) => current ?? Date.now())
+    })
+
+  const submit = () =>
+    run(async () => {
+      if (!guess) return
+      const next = await sendGuess(gameId, round, guess)
+      setResults((previous) => [...previous, next])
+    })
+
+  const nextRound = () =>
+    run(async () => {
+      const url = imageUrls[round + 1]
+      if (url) await preloadImage(url)
+      setStartedAt(undefined)
+      setGuess(undefined)
+      setRound(round + 1)
+    })
+
+  if (finished) {
+    return (
+      <Summary results={results} onPlayAgain={onPlayAgain} onExit={onExit} />
+    )
+  }
+
+  return (
+    <main className="game">
+      <header>
+        <button type="button" onClick={() => quitDialog.current?.showModal()}>
+          Menu
+        </button>
+        <span>
+          Round {round + 1} / {imageUrls.length}
+        </span>
+        <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
+        <strong className="total">{total.toLocaleString('en')} points</strong>
+      </header>
+      <section className="puzzle">
+        <img
+          key={round}
+          src={imageUrls[round]}
+          alt="Satellite view of a mystery place"
+          onLoad={begin}
+          onError={() => setError('The image could not be loaded.')}
+        />
+        <span className="target" />
+        <small>
+          <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT
+          Services GmbH (contains modified Copernicus Sentinel data 2016 &amp;
+          2017),{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>
+        </small>
+      </section>
+      <section className="guess">
+        <GuessMap
+          round={round}
+          guess={guess}
+          answer={result?.answer}
+          onGuess={result ? undefined : setGuess}
+        />
+        <footer>
+          <div role="status">
+            {error ? (
+              error
+            ) : result ? (
+              <>
+                <strong>{result.answer.name}</strong>
+                <br />
+                {formatDistance(result.distanceMeters)} away:{' '}
+                {result.accuracyPoints.toLocaleString('en')} accuracy +{' '}
+                {result.timeBonus.toLocaleString('en')} speed ={' '}
+                <strong>
+                  {result.score.toLocaleString('en')} /{' '}
+                  {MAX_ROUND_SCORE.toLocaleString('en')}
+                </strong>
+              </>
+            ) : (
+              'Click the map where you think the place is'
+            )}
+          </div>
+          {result ? (
+            <button
+              type="button"
+              className="primary"
+              onClick={isLast ? () => setFinished(true) : nextRound}
+              disabled={busy}
+            >
+              {isLast ? 'See results' : 'Next round'}
+            </button>
+          ) : startedAt === undefined && error ? (
+            <button type="button" onClick={begin} disabled={busy}>
+              Retry
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="primary"
+              onClick={submit}
+              disabled={busy || !guess || startedAt === undefined}
+            >
+              Guess
+            </button>
+          )}
+        </footer>
+      </section>
+      <dialog ref={quitDialog} aria-labelledby="quit-title">
+        <h2 id="quit-title">Leave this game?</h2>
+        <p>Your score will be lost. The clock keeps running.</p>
+        <form method="dialog">
+          <button type="submit" className="primary">
+            Keep playing
+          </button>
+          <button type="button" onClick={onExit}>
+            Leave game
+          </button>
+        </form>
+      </dialog>
+    </main>
+  )
+}

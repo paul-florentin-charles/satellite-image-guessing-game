@@ -1,0 +1,221 @@
+:root {
+  --guess: #2563eb;
+  --answer: #15803d;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+button {
+  padding: 8px 20px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: var(--guess);
+  background: var(--guess);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.game {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+  height: 100vh;
+}
+
+.game header {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 16px;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  margin-left: auto;
+  font-size: 1.25rem;
+}
+
+.puzzle {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.puzzle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The place is always at the centre of the image. */
+.target {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #dc2626;
+  transform: translate(-50%, -50%);
+}
+
+.puzzle small {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4px 8px;
+  background: rgb(255 255 255 / 85%);
+}
+
+.guess {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.map {
+  flex: 1;
+  min-height: 0;
+}
+
+.game footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px 16px;
+}
+
+/* The guess is a blue drop, the answer a green disc with a star. */
+.map-pin::before {
+  display: block;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 60%);
+  content: "";
+}
+
+.map-pin.guess {
+  display: block;
+  width: 26px;
+  height: 32px;
+}
+
+.map-pin.guess::before {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 0;
+  background: var(--guess);
+  transform: rotate(45deg);
+}
+
+.map-pin.answer::before {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--answer);
+  color: #fff;
+  font-size: 20px;
+  line-height: 29px;
+  text-align: center;
+  content: "★";
+}
+
+.map-pin span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.map-pin.guess span {
+  background: var(--guess);
+}
+
+.map-pin.answer span {
+  background: var(--answer);
+}
+
+dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+dialog form,
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.menu {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.menu h1,
+.menu p {
+  margin: 0;
+  text-align: center;
+}
+
+.menu fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.menu th,
+.menu td {
+  padding: 6px 12px;
+  text-align: right;
+}
+
+.menu th:first-child,
+.menu td:first-child {
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .game {
+    grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
+  }
+}
