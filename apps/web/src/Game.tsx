@@ -134,7 +134,6 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
             onError={() => setError('The image could not be loaded.')}
           />
           <span className="target" />
-          <span className="hint">{small ? 'Enlarge' : 'Shrink'}</span>
         </button>
         <small>
           <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT

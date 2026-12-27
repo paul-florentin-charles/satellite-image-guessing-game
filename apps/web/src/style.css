@@ -82,15 +82,18 @@ button:disabled {
   object-fit: cover;
 }
 
-.hint {
+/* Drawn on top of the image, to show that it can be clicked. */
+.puzzle-toggle::after {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgb(255 255 255 / 85%);
-  color: #111;
-  font-size: 14px;
+  inset: 0;
+  border: 4px solid transparent;
+  transition: border-color 0.15s;
+  content: "";
+}
+
+.puzzle-toggle:hover::after,
+.puzzle-toggle:focus-visible::after {
+  border-color: #facc15;
 }
 
 /* The place is always at the centre of the image. */
@@ -168,13 +171,6 @@ button:disabled {
   height: auto;
   aspect-ratio: 1;
   cursor: zoom-in;
-}
-
-.small .hint {
-  top: 6px;
-  right: 6px;
-  padding: 2px 6px;
-  font-size: 12px;
 }
 
 .small .puzzle small {
