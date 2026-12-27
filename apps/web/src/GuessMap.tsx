@@ -9,11 +9,20 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
-import { playSound } from './sounds.ts'
+import mapThumbnail from './map-thumbnail.png'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
 setWorkerUrl(workerUrl)
+
+/** Backgrounds for the view button: both show North Africa. */
+const THUMBNAILS = {
+  map: mapThumbnail,
+  satellite: IMAGERY.tilesUrl
+    .replace('{z}', '3')
+    .replace('{x}', '4')
+    .replace('{y}', '3'),
+}
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
@@ -204,6 +213,8 @@ export function GuessMap({
     }
   }, [map, styleReady, satellite, labels])
 
+  const otherView = satellite ? 'map' : 'satellite'
+
   return (
     <div className="map">
       <div className="map-canvas" ref={container} />
@@ -212,22 +223,19 @@ export function GuessMap({
           {satellite && (
             <button
               type="button"
-              onClick={() => {
-                playSound('click')
-                setLabels(!labels)
-              }}
+              title="Place names and borders"
+              onClick={() => setLabels(!labels)}
             >
-              {labels ? 'Hide labels and borders' : 'Show labels and borders'}
+              {labels ? 'Hide overlay' : 'Show overlay'}
             </button>
           )}
           <button
             type="button"
-            onClick={() => {
-              playSound('click')
-              setSatellite(!satellite)
-            }}
+            className="view-button"
+            style={{ backgroundImage: `url("${THUMBNAILS[otherView]}")` }}
+            onClick={() => setSatellite(!satellite)}
           >
-            {satellite ? 'Map view' : 'Satellite view'}
+            <span>{satellite ? 'Map' : 'Satellite'}</span>
           </button>
         </div>
       )}
