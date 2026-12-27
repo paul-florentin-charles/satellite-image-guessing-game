@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { preloadImage, sendGuess, startRound } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
+import { ImageryCredit } from './ImageryCredit.tsx'
 import { Summary } from './Summary.tsx'
 import { Timer } from './Timer.tsx'
 
@@ -135,12 +136,7 @@ export function Game({ game, onPlayAgain, onExit }: Props) {
           />
           <span className="target" />
         </button>
-        <small>
-          <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT
-          Services GmbH (contains modified Copernicus Sentinel data 2016 &amp;
-          2017),{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>
-        </small>
+        <ImageryCredit />
       </section>
       <section className="guess">
         <GuessMap

@@ -18,7 +18,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Adding places
 
-- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, under its difficulty. Then run `npm run images` and look at the new image in `apps/api/images`: right place, not cloudy, at least 8 km wide.
+- A place is one line in its category's file: `['Name, Country', lat, lon, widthKm]`, under its difficulty. Then run `npm run images` and look at the new image in the `apps/api/images` folder of the set in use: right place, not cloudy, at least 8 km wide.
 - Image files are named after the place, so after a rename delete the old image.
 - New category: add it to `Category` in `packages/core/src/game.ts`, then add its file to `locations/index.ts`. For a menu button, also add it to `MENU_CATEGORIES` and `CATEGORY_LABELS` in `apps/web/src/Menu.tsx`; that needs at least 5 places per difficulty.
 
@@ -26,7 +26,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - Never send the client anything that identifies the place before the guess: no coordinates, name, category, location id or map tile URL, including in errors and headers. The player may choose a category, but the server never confirms one. `apps/api/src/app.test.ts` checks this.
 - `apps/web` must never import from `apps/api`: the locations would end up in the browser bundle.
-- Satellite imagery (puzzles and guess map) is the EOX 2016 layer only, with its attribution visible. Newer EOX layers are non-commercial.
+- All satellite imagery comes from the `IMAGERY` set in `packages/core/src/imagery.ts`, with its credit visible. Before any ads or payments, that set must have `commercialUse: true`. See `docs/decisions/0007-switchable-imagery.md`.
 
 ## Conventions
 

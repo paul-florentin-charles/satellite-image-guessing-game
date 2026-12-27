@@ -1,4 +1,4 @@
-import { type Coordinates, shortestPath } from '@game/core'
+import { type Coordinates, IMAGERY, shortestPath } from '@game/core'
 import {
   type GeoJSONSource,
   LngLatBounds,
@@ -8,18 +8,13 @@ import {
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
+import { imageryCreditHtml } from './ImageryCredit.tsx'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
 setWorkerUrl(workerUrl)
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
-
-// The same CC BY layer as the puzzle images: newer ones are non-commercial.
-const SATELLITE_TILES =
-  'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
-const SATELLITE_ATTRIBUTION =
-  '<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017)'
 
 const lineData = (path: Coordinates[]) => ({
   type: 'Feature' as const,
@@ -73,10 +68,10 @@ export function GuessMap({
     instance.on('style.load', () => {
       instance.addSource('satellite', {
         type: 'raster',
-        tiles: [SATELLITE_TILES],
+        tiles: [IMAGERY.tilesUrl],
         tileSize: 256,
-        maxzoom: 14,
-        attribution: SATELLITE_ATTRIBUTION,
+        maxzoom: IMAGERY.maxZoom,
+        attribution: imageryCreditHtml,
       })
       // Below borders and labels, which stay visible on top of the imagery.
       instance.addLayer(

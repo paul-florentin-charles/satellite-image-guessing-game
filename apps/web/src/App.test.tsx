@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { Coordinates, RoundResult } from '@game/core'
+import { type Coordinates, IMAGERY, type RoundResult } from '@game/core'
 import {
   act,
   cleanup,
@@ -125,6 +125,14 @@ test('starts the clock only once the image is visible', async () => {
   showImage()
   await waitFor(() => expect(button('Guess').disabled).toBe(false))
   expect(api.startRound).toHaveBeenCalledWith('game-1', 0)
+})
+
+test('credits the imagery in use', async () => {
+  await openGame()
+  const link = (name: string) =>
+    screen.getByRole<HTMLAnchorElement>('link', { name }).href
+  expect(link(IMAGERY.credit.name)).toContain(IMAGERY.credit.url)
+  expect(link(IMAGERY.licence.name)).toBe(IMAGERY.licence.url)
 })
 
 test('preloads the next image during the current round', async () => {

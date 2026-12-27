@@ -1,18 +1,18 @@
-// Downloads one image per location. Existing images are kept; use --force
-// after changing a location's coordinates or width.
+// Downloads one image per location from the imagery set in use. Existing
+// images are kept; use --force after changing a location's coordinates or
+// width.
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
+import { IMAGERY } from '@game/core'
 import { imagePath, imagesDir } from '../src/images.ts'
 import { type Location, locations } from '../src/locations/index.ts'
 
-// The 2016 mosaic (CC BY 4.0). Newer layers are non-commercial: see
-// docs/decisions/0003-imagery-eox-2016.md before changing this.
-const LAYER = 's2cloudless_3857'
 /** The imagery's own detail: more pixels than this would add nothing. */
 const METERS_PER_PX = 10
 const MIN_SIZE_PX = 1024
 const MAX_SIZE_PX = 2048
 const EARTH_RADIUS_M = 6378137
+const ATTEMPTS = 3
 
 function imageUrl({ lat, lon, widthKm }: Location): string {
   const phi = (lat * Math.PI) / 180
@@ -28,7 +28,7 @@ function imageUrl({ lat, lon, widthKm }: Location): string {
     service: 'wms',
     request: 'getmap',
     version: '1.1.1',
-    layers: LAYER,
+    layers: IMAGERY.wmsLayer,
     styles: '',
     format: 'image/jpeg',
     srs: 'EPSG:3857',
@@ -36,11 +36,8 @@ function imageUrl({ lat, lon, widthKm }: Location): string {
     width: String(size),
     height: String(size),
   })
-  return `https://tiles.maps.eox.at/wms?${params}`
+  return `${IMAGERY.wmsUrl}?${params}`
 }
-
-const force = process.argv.includes('--force')
-await mkdir(imagesDir, { recursive: true })
 
 async function render(location: Location) {
   const response = await fetch(imageUrl(location), {
@@ -50,23 +47,37 @@ async function render(location: Location) {
     !response.ok ||
     !response.headers.get('content-type')?.startsWith('image/jpeg')
   ) {
-    throw new Error(`${location.id}: EOX answered ${response.status}`)
+    throw new Error(`the server answered ${response.status}`)
   }
   await writeFile(
     imagePath(location.id),
     Buffer.from(await response.arrayBuffer()),
   )
-  console.log(`Rendered ${location.id}`)
 }
 
-const queue = locations.filter((l) => force || !existsSync(imagePath(l.id)))
-console.log(`${queue.length} of ${locations.length} images to render`)
+const force = process.argv.includes('--force')
+await mkdir(imagesDir, { recursive: true })
+
+const queue = locations
+  .filter((l) => force || !existsSync(imagePath(l.id)))
+  .map((location) => ({ location, attempt: 1 }))
+console.log(
+  `${IMAGERY.id}: ${queue.length} of ${locations.length} images to render`,
+)
 
 // Few at a time, to be polite to a free public service.
 await Promise.all(
   Array.from({ length: 3 }, async () => {
     for (let next = queue.shift(); next; next = queue.shift()) {
-      await render(next)
+      const { location, attempt } = next
+      try {
+        await render(location)
+        console.log(`Rendered ${location.id}`)
+      } catch (error) {
+        console.error(`${location.id}, attempt ${attempt}: ${error}`)
+        if (attempt < ATTEMPTS) queue.push({ location, attempt: attempt + 1 })
+        else process.exitCode = 1
+      }
     }
   }),
 )
