@@ -22,6 +22,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
 import * as api from './api.ts'
+import { forgetData, outdateData } from './data.ts'
 import * as sounds from './sounds.ts'
 
 vi.mock('./api.ts')
@@ -80,6 +81,7 @@ const result = (round: number): RoundResult => ({
 
 beforeEach(() => {
   vi.resetAllMocks()
+  forgetData()
   let games = 0
   vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
@@ -288,6 +290,37 @@ test('links to Wikipedia, with a preview on hover', async () => {
   expect(api.fetchPreview).toHaveBeenCalledWith('Article 1')
   await user.unhover(link)
   expect(screen.queryByText('A nice place.')).toBeNull()
+})
+
+test('the map can be recentered once the answer is there', async () => {
+  await openGame()
+  expect(screen.queryByText('Recenter')).toBeNull()
+  await playRound()
+  await click('Recenter')
+  expect(button('Next round').disabled).toBe(false)
+  await click('Next round')
+  await screen.findByText('Round 2 / 2')
+  expect(screen.queryByText('Recenter')).toBeNull()
+})
+
+test('a screen opened before shows its last data while it loads', async () => {
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([entry])
+  render(<App />)
+  await click('Leaderboards')
+  await screen.findByText('1. Grace')
+  await click('Menu')
+  // As if some time had passed.
+  outdateData()
+  vi.mocked(api.fetchLeaderboard).mockReturnValue(new Promise(() => {}))
+  await click('Leaderboards')
+  screen.getByText('1. Grace')
+  expect(api.fetchLeaderboard).toHaveBeenCalledTimes(2)
+  // Another list has nothing to do with it.
+  await click('Menu')
+  forgetData()
+  await click('Leaderboards')
+  expect(screen.queryByText('1. Grace')).toBeNull()
+  screen.getByText('Loading…')
 })
 
 test('Enter sends the guess and opens the next round', async () => {
@@ -569,10 +602,13 @@ test('the account menu closes by itself, and signs out', async () => {
 
   await click('Ada Lovelace')
   await click('Sign out')
+  expect(api.signOut).not.toHaveBeenCalled()
+  await click('Sign out now')
   await screen.findByText('You are still signed in. Please try again.')
   vi.mocked(api.signOut).mockResolvedValue()
   await click('Ada Lovelace')
   await click('Sign out')
+  await click('Sign out now')
   await screen.findByRole('button', { name: 'Sign in with Google' })
 })
 
@@ -602,13 +638,10 @@ test('shows statistics per mode, and achievements', async () => {
   await screen.findByText('12,345')
   screen.getByText('Seas and gulfs')
   screen.getByText('Achievements: 1 of 22')
-  expect(api.signOut).not.toHaveBeenCalled()
-  await click('Sign out now')
   screen.getByText('Earned on Dec 27, 2026')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
 })
-  await click('Sign out now')
 
 test('the results show achievements earned in that game only', async () => {
   const later = { ...played, id: 'game-2', mode: 'find' as const }
@@ -671,7 +704,8 @@ test('the history explains when it is empty or cannot be loaded', async () => {
   await click('Your games')
   await screen.findByText('No finished games yet.')
   await click('Menu')
-  vi.mocked(api.fetchHistory).mockRejectedValueOnce(new Error('offline'))
+  forgetData()
+  vi.mocked(api.fetchHistory).mockRejectedValue(new Error('offline'))
   await click('Your games')
   await screen.findByRole('alert')
 })

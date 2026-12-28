@@ -1,0 +1,7 @@
+/**
+ * The screens with a map. MapLibre is most of the code of this site, so App
+ * loads them after the menu is there.
+ */
+export { Game } from './Game.tsx'
+export { Learn } from './Learn.tsx'
+export { Tutorial } from './Tutorial.tsx'

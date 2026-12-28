@@ -1,4 +1,5 @@
 import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { Loading } from './Loading.tsx'
 
 /** Four arms around a dot, which marks the exact point. */
 const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
@@ -6,12 +7,13 @@ const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
 interface Props {
   /** Undefined while it loads. */
   image: string | undefined
+  loading?: boolean
   small: boolean
   onToggle: () => void
 }
 
 /** The satellite image to guess, which a click makes smaller or larger. */
-export function Puzzle({ image, small, onToggle }: Props) {
+export function Puzzle({ image, loading, small, onToggle }: Props) {
   return (
     <section className="puzzle">
       <button
@@ -34,6 +36,7 @@ export function Puzzle({ image, small, onToggle }: Props) {
           <path d={CROSS} />
         </svg>
       </button>
+      {(loading || !image) && <Loading over="parent" />}
       <ShortImageryCredit />
     </section>
   )

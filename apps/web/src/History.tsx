@@ -1,6 +1,6 @@
 import { maxGameScore, type PastGame } from '@game/core'
-import { useEffect, useState } from 'react'
-import { fetchHistory } from './api.ts'
+import { historyData, useData } from './data.ts'
+import { Loading } from './Loading.tsx'
 import {
   CATEGORY_LABELS,
   DIFFICULTY_LABELS,
@@ -22,18 +22,14 @@ function describe({ mode, category, difficulty, timed, scoring }: PastGame) {
 
 /** The player's finished games, the latest first. */
 export function History({ onBack }: { onBack: () => void }) {
-  const [games, setGames] = useState<PastGame[]>()
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    fetchHistory().then(setGames, () => setFailed(true))
-  }, [])
+  const { data: games, failed } = useData(historyData)
 
   return (
     <main className="menu">
       <Toggles />
       <h1>Your games</h1>
       {failed && <p role="alert">Could not load your games.</p>}
+      {!games && !failed && <Loading />}
       {games?.length === 0 && <p>No finished games yet.</p>}
       {games && games.length > 0 && (
         <div className="history">

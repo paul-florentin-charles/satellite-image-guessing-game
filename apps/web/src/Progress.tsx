@@ -2,15 +2,15 @@ import {
   formatDistance,
   GAME_MODES,
   type GameMode,
-  type Progress as ProgressData,
   ROUND_SECONDS,
   type Statistics as StatisticsData,
 } from '@game/core'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
-import { fetchProgress } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
+import { progressData, useData } from './data.ts'
+import { Loading } from './Loading.tsx'
 import { CATEGORY_LABELS, MODE_LABELS, SCORING_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
@@ -22,13 +22,8 @@ const distance = (meters: number | null) =>
 
 /** The player's achievements and statistics. */
 export function Progress({ onBack }: { onBack: () => void }) {
-  const [data, setData] = useState<ProgressData>()
-  const [failed, setFailed] = useState(false)
+  const { data, failed } = useData(progressData)
   const [mode, setMode] = useState<GameMode>('guess')
-
-  useEffect(() => {
-    fetchProgress().then(setData, () => setFailed(true))
-  }, [])
 
   const earned = data?.achievements.filter((a) => a.earned).length
   return (
@@ -36,6 +31,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
       <Toggles />
       <h1>Your progress</h1>
       {failed && <p role="alert">Could not load your progress.</p>}
+      {!data && !failed && <Loading />}
       {data && (
         <>
           <h2>Statistics</h2>

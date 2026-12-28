@@ -8,10 +8,12 @@ import {
   type LeaderboardPeriod,
   type Me,
 } from '@game/core'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { fetchLeaderboard } from './api.ts'
 import { Choice } from './Choice.tsx'
+import { useData } from './data.ts'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
+import { Loading } from './Loading.tsx'
 import { DIFFICULTY_LABELS, MODE_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
@@ -27,21 +29,10 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   const [mode, setMode] = useState<GameMode>('guess')
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY)
   const [period, setPeriod] = useState<LeaderboardPeriod>('week')
-  const [entries, setEntries] = useState<LeaderboardEntry[]>()
-  const [failed, setFailed] = useState(false)
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: joining or leaving changes the list
-  useEffect(() => {
-    let current = true
-    setFailed(false)
-    fetchLeaderboard(mode, difficulty, period).then(
-      (loaded) => current && setEntries(loaded),
-      () => current && setFailed(true),
-    )
-    return () => {
-      current = false
-    }
-  }, [mode, difficulty, period, me])
+  const { data: entries, failed } = useData({
+    key: `leaderboard ${mode} ${difficulty} ${period}`,
+    load: () => fetchLeaderboard(mode, difficulty, period),
+  })
 
   return (
     <main className="menu">
@@ -74,10 +65,12 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
       </div>
       {failed ? (
         <p role="alert">Could not load the leaderboard.</p>
-      ) : entries?.length === 0 ? (
+      ) : !entries ? (
+        <Loading />
+      ) : entries.length === 0 ? (
         <p>No scores yet.</p>
       ) : (
-        entries && <Entries entries={entries} />
+        <Entries entries={entries} />
       )}
       <small>
         The best game of each player. Only games with a mix of everything count.

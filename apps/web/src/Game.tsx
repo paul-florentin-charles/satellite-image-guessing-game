@@ -18,6 +18,7 @@ import {
   sendGuess,
   startRound,
 } from './api.ts'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { COMBO_HELP, describeOptions } from './labels.ts'
 import { useCountUp } from './motion.ts'
@@ -59,6 +60,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
   const [finished, setFinished] = useState(false)
   /** Shows the image as a thumbnail over a full-width map. */
   const [small, setSmall] = useState(false)
+  const [recentered, setRecentered] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
   const quitDialog = useRef<HTMLDialogElement>(null)
@@ -226,7 +228,13 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         <Toggles />
       </header>
       {mode === 'guess' && (
-        <Puzzle image={image} small={small} onToggle={() => setSmall(!small)} />
+        <Puzzle
+          image={image}
+          // The next one is being opened.
+          loading={busy && result !== undefined}
+          small={small}
+          onToggle={() => setSmall(!small)}
+        />
       )}
       <section className="guess">
         <GuessMap
@@ -242,6 +250,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
           // Reading the names would be cheating.
           namesAllowed={mode === 'guess' || result !== undefined}
           onGuess={result || timeUp ? undefined : setGuess}
+          recentered={recentered}
         />
         <footer>
           <div role="status">
@@ -271,15 +280,23 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
             )}
           </div>
           {result ? (
-            <button
-              type="button"
-              ref={mainButton}
-              className="primary"
-              onClick={isLast ? finish : nextRound}
-              disabled={busy}
-            >
-              {isLast ? 'See results' : 'Next round'}
-            </button>
+            <div className="actions">
+              <button
+                type="button"
+                onClick={() => setRecentered(recentered + 1)}
+              >
+                Recenter
+              </button>
+              <button
+                type="button"
+                ref={mainButton}
+                className="primary"
+                onClick={isLast ? finish : nextRound}
+                disabled={busy}
+              >
+                {isLast ? 'See results' : 'Next round'}
+              </button>
+            </div>
           ) : startedAt === undefined && error ? (
             <button type="button" onClick={begin} disabled={busy}>
               Retry
@@ -297,18 +314,15 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
           )}
         </footer>
       </section>
-      <dialog ref={quitDialog} aria-labelledby="quit-title">
-        <h2 id="quit-title">Leave this game?</h2>
-        <p>Your score will be lost.{timed && ' The clock keeps running.'}</p>
-        <form method="dialog">
-          <button type="submit" className="primary">
-            Keep playing
-          </button>
-          <button type="button" onClick={onExit}>
-            Leave game
-          </button>
-        </form>
-      </dialog>
+      <ConfirmDialog
+        ref={quitDialog}
+        title="Leave this game?"
+        cancel="Keep playing"
+        confirm="Leave game"
+        onConfirm={onExit}
+      >
+        Your score will be lost.{timed && ' The clock keeps running.'}
+      </ConfirmDialog>
     </main>
   )
 }

@@ -7,8 +7,10 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { Loading } from './Loading.tsx'
 import { CATEGORY_LABELS } from './labels.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
@@ -137,18 +139,15 @@ function LeaveButton({ onLeave }: { onLeave: () => void }) {
       <button type="button" onClick={() => dialog.current?.showModal()}>
         Menu
       </button>
-      <dialog ref={dialog} aria-labelledby="leave-title">
-        <h2 id="leave-title">Leave this lesson?</h2>
-        <p>You cannot come back to where you are in it.</p>
-        <form method="dialog">
-          <button type="submit" className="primary">
-            Keep learning
-          </button>
-          <button type="button" onClick={onLeave}>
-            Leave lesson
-          </button>
-        </form>
-      </dialog>
+      <ConfirmDialog
+        ref={dialog}
+        title="Leave this lesson?"
+        cancel="Keep learning"
+        confirm="Leave lesson"
+        onConfirm={onLeave}
+      >
+        You cannot come back to where you are in it.
+      </ConfirmDialog>
     </>
   )
 }
@@ -161,13 +160,15 @@ interface TourProps {
 
 function Tour({ places, onQuiz, onExit }: TourProps) {
   const [index, setIndex] = useState(0)
-  const [flight, setFlight] = useState(0)
+  const [recentered, setRecentered] = useState(0)
   const place = places[index] as RevealedPlace
   const next = places[index + 1]
 
   useEffect(() => {
     // So that the next one is there at once.
-    if (next) new Image().src = placeImageUrl(next.id, 'full')
+    if (!next) return
+    new Image().src = placeImageUrl(next.id, 'full')
+    fetchPreview(next.article).catch(() => {})
   }, [next])
 
   function goTo(other: number) {
@@ -198,10 +199,11 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
           widthKm={place.widthKm}
           namesAllowed
           onGuess={undefined}
-          flight={flight}
+          globe
+          recentered={recentered}
         />
         <footer>
-          <button type="button" onClick={() => setFlight(flight + 1)}>
+          <button type="button" onClick={() => setRecentered(recentered + 1)}>
             Recenter
           </button>
           <div className="actions">
@@ -233,6 +235,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
 function Article({ place }: { place: RevealedPlace }) {
   const [preview, setPreview] = useState<Preview>()
   const [failed, setFailed] = useState(false)
+  const [imageShown, setImageShown] = useState(false)
 
   useEffect(() => {
     let current = true
@@ -252,7 +255,10 @@ function Article({ place }: { place: RevealedPlace }) {
           className="zoom-in"
           src={placeImageUrl(place.id, 'full')}
           alt={`Satellite view of ${place.name}`}
+          onLoad={() => setImageShown(true)}
+          onError={() => setImageShown(true)}
         />
+        {!imageShown && <Loading over="parent" />}
         <ShortImageryCredit />
       </div>
       <div className="lesson-text">
@@ -279,10 +285,10 @@ function Article({ place }: { place: RevealedPlace }) {
               From Wikipedia, CC BY-SA 4.0
             </small>
           </div>
+        ) : failed ? (
+          <p>Could not load the text from Wikipedia.</p>
         ) : (
-          <p>
-            {failed ? 'Could not load the text from Wikipedia.' : 'Loading…'}
-          </p>
+          <Loading />
         )}
       </div>
     </article>

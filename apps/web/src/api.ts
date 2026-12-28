@@ -128,8 +128,18 @@ export interface Preview {
   imageUrl: string | undefined
 }
 
+const previews = new Map<string, Promise<Preview>>()
+
 /** The start of a Wikipedia article. Only for places already revealed. */
-export async function fetchPreview(article: string): Promise<Preview> {
+export function fetchPreview(article: string): Promise<Preview> {
+  const preview = previews.get(article) ?? downloadPreview(article)
+  previews.set(article, preview)
+  // So that it can be tried again.
+  preview.catch(() => previews.delete(article))
+  return preview
+}
+
+async function downloadPreview(article: string): Promise<Preview> {
   const response = await fetch(
     `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article)}`,
   )

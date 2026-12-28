@@ -7,8 +7,8 @@ import {
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
-import { fetchProgress } from './api.ts'
 import { ButtonIcon } from './ButtonIcon.tsx'
+import { progressData, reload } from './data.ts'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { describeOptions } from './labels.ts'
 import { useCountUp } from './motion.ts'
@@ -42,7 +42,7 @@ export function Summary({
 
   useEffect(() => {
     // Only an extra: without it, the results are still there.
-    fetchProgress().then(
+    reload(progressData).then(
       ({ achievements }) =>
         setEarned(achievements.filter((a) => a.earned?.gameId === gameId)),
       () => {},

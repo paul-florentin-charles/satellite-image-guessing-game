@@ -276,6 +276,70 @@ button:disabled {
   gap: 6px;
 }
 
+.loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 140px;
+  color: var(--muted);
+  /* Fast loads never show it. */
+  animation: fade-in 0.25s 0.25s backwards;
+}
+
+.over-parent,
+.over-screen {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  min-height: 0;
+  background: rgb(5 9 18 / 60%);
+  color: #fff;
+  pointer-events: none;
+}
+
+.over-screen {
+  position: fixed;
+  z-index: 2;
+  background: light-dark(rgb(255 255 255 / 94%), rgb(20 24 31 / 94%));
+  color: inherit;
+}
+
+.map-failed {
+  position: absolute;
+  inset: 40% 24px auto;
+  margin: 0;
+  text-align: center;
+}
+
+/* A globe, and the satellite that turns around it. */
+.orbit {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+}
+
+.orbit::before {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #2563eb 70%);
+  content: "";
+}
+
+.orbit::after {
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #facc15;
+  content: "";
+}
+
 .puzzle {
   position: relative;
   overflow: hidden;
@@ -942,6 +1006,10 @@ dialog form,
 
 /* Only for those who did not ask their system for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation: orbit 1.6s linear infinite;
+  }
+
   .zoom-in {
     animation: zoom-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
@@ -996,6 +1064,18 @@ dialog form,
   border: 4px solid transparent;
   pointer-events: none;
   content: "";
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @keyframes zoom-in {

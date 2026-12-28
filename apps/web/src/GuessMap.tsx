@@ -18,6 +18,7 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
+import { Loading } from './Loading.tsx'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
 
@@ -147,11 +148,10 @@ interface Props {
   widthKm: number | undefined
   namesAllowed: boolean
   onGuess: ((guess: Coordinates) => void) | undefined
-  /**
-   * To learn instead of guess: flies over a globe to each new answer. Another
-   * number flies back to the same one.
-   */
-  flight?: number
+  /** Another number shows the answer again, after moving the map. */
+  recentered?: number
+  /** To learn instead of guess: flies over a globe to each new answer. */
+  globe?: boolean
   /** Next to the pin of the answer. */
   answerLabel?: string
 }
@@ -166,13 +166,14 @@ export function GuessMap({
   widthKm = 100,
   namesAllowed,
   onGuess,
-  flight,
+  recentered = 0,
+  globe = false,
   answerLabel,
 }: Props) {
-  const globe = flight !== undefined
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [globeReady, setGlobeReady] = useState(false)
   const flownTo = useRef<Coordinates>(undefined)
   const [satellite, setSatellite] = useState(globe)
@@ -195,6 +196,8 @@ export function GuessMap({
     const credits = container.current.querySelector('.maplibregl-ctrl-attrib')
     credits?.classList.add('maplibregl-compact')
     credits?.classList.remove('maplibregl-compact-show')
+    // Without the style there is no map at all; other errors are single tiles.
+    instance.on('error', () => setFailed(true))
     instance.on('style.load', () => {
       if (globe) instance.setProjection({ type: 'globe' })
       instance.addSource('satellite', {
@@ -278,8 +281,9 @@ export function GuessMap({
     }
   }, [map, styleReady, globe])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: recentering does it again
   useEffect(() => {
-    if (!map || !globeReady || flight === undefined || !answer) return
+    if (!map || !globeReady || !answer) return
     const recentering = flownTo.current === answer
     flownTo.current = answer
     // The image shows more than a small place.
@@ -294,7 +298,7 @@ export function GuessMap({
       bearing: 0,
       pitch: 0,
     })
-  }, [map, globeReady, flight, answer, shape, widthKm])
+  }, [map, globeReady, recentered, answer, shape, widthKm])
 
   useEffect(() => {
     if (!map || !onGuess) return
@@ -348,6 +352,7 @@ export function GuessMap({
     }
   }, [map, guess, answer, shape, widthKm, answerLabel])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: recentering does it again
   useEffect(() => {
     if (!map || !answer || globe) return
     const bounds = new LngLatBounds()
@@ -366,8 +371,10 @@ export function GuessMap({
       // The default flight takes over a second on long distances.
       linear: true,
       duration: 350,
+      bearing: 0,
+      pitch: 0,
     })
-  }, [map, guess, answer, shape, thumbnailShown, globe])
+  }, [map, guess, answer, shape, thumbnailShown, globe, recentered])
 
   useEffect(() => {
     if (!map || !styleReady) return
@@ -414,6 +421,14 @@ export function GuessMap({
   return (
     <div className={globe ? 'map globe' : 'map'}>
       <div className="map-canvas" ref={container} />
+      {failed && !styleReady ? (
+        <p className="map-failed" role="alert">
+          The map could not be loaded. Check your connection, then reload the
+          page.
+        </p>
+      ) : (
+        !(globe ? globeReady : styleReady) && <Loading over="parent" />
+      )}
       <div className="map-switch">
         {satelliteAllowed && (
           <button

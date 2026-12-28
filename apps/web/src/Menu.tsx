@@ -13,6 +13,7 @@ import { AccountMenu } from './AccountMenu.tsx'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
+import { historyData, prefetch, progressData } from './data.ts'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import {
@@ -193,6 +194,8 @@ export function Menu({
         <button
           type="button"
           className="with-symbol games-button"
+          onPointerEnter={() => prefetch(historyData)}
+          onFocus={() => prefetch(historyData)}
           onClick={onShowHistory}
         >
           <ButtonIcon name="history" />
@@ -201,6 +204,8 @@ export function Menu({
         <button
           type="button"
           className="with-symbol progress-button"
+          onPointerEnter={() => prefetch(progressData)}
+          onFocus={() => prefetch(progressData)}
           onClick={onShowProgress}
         >
           <ButtonIcon name="progress" />
