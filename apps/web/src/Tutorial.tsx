@@ -75,7 +75,8 @@ export function Tutorial({
     image: (
       <>
         <strong>This is somewhere on Earth, seen from space.</strong> The red
-        cross marks the exact spot to find.
+        cross marks the exact spot to find. Click the image to shrink it and
+        give the map more room, and again to enlarge it.
       </>
     ),
     'image-guess': (
