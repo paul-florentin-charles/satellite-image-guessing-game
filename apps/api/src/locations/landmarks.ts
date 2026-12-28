@@ -77,7 +77,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-bikini-atoll-marshall-islands',
-    'Bikini Atoll, Marshall Islands',
+    'Bikini Atoll (1946–1958), Marshall Islands',
     11.6,
     165.38,
     50,
@@ -91,7 +91,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-los-alamos-united-states',
-    'Los Alamos, United States',
+    'Los Alamos (1943–1945), United States',
     35.881,
     -106.3,
     16,
@@ -110,7 +110,7 @@ export const landmarks = places('landmark', [
     30.099,
     25,
   ],
-  ['landmark-peenemunde-germany', 'Peenemünde, Germany', 54.143, 13.79, 20],
+  ['landmark-peenemunde-germany', 'Peenemünde (1937–1945), Germany', 54.143, 13.79, 20],
   [
     'landmark-scapa-flow-united-kingdom',
     'Scapa Flow, United Kingdom',
@@ -175,7 +175,7 @@ export const landmarks = places('landmark', [
   ['landmark-aboukir-bay-egypt', 'Aboukir Bay (1798), Egypt', 31.33, 30.15, 35],
   [
     'landmark-longwood-house-saint-helena',
-    'Longwood House, Saint Helena',
+    'Longwood House (1815–1821), Saint Helena',
     -15.95,
     -5.683,
     20,
@@ -334,7 +334,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-valley-forge-united-states',
-    'Valley Forge (1777), United States',
+    'Valley Forge (1777–1778), United States',
     40.1,
     -75.45,
     14,
@@ -393,7 +393,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-robben-island-south-africa',
-    'Robben Island, South Africa',
+    'Robben Island (1961–1991), South Africa',
     -33.807,
     18.366,
     14,
@@ -423,7 +423,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-panmunjom-north-korea-and-south-korea',
-    'Panmunjom (1953), North Korea and South Korea',
+    'Panmunjom (1951–1953), North Korea and South Korea',
     37.956,
     126.677,
     14,
@@ -431,7 +431,7 @@ export const landmarks = places('landmark', [
   ['landmark-sekigahara-japan', 'Sekigahara (1600), Japan', 35.37, 136.463, 14],
   [
     'landmark-bridge-on-the-river-kwai-thailand',
-    'Bridge on the River Kwai (1943), Thailand',
+    'Bridge on the River Kwai (1942–1943), Thailand',
     14.041,
     99.503,
     14,
@@ -462,7 +462,7 @@ export const landmarks = places('landmark', [
     116.213,
     12,
   ],
-  ['landmark-yanan-china', "Yan'an, China", 36.59, 109.49, 16],
+  ['landmark-yanan-china', "Yan'an (1935–1947), China", 36.59, 109.49, 16],
   ['landmark-xanadu-china', 'Xanadu, China', 42.36, 116.185, 14],
   ['landmark-karakorum-mongolia', 'Karakorum, Mongolia', 47.197, 102.84, 16],
   [
@@ -474,7 +474,7 @@ export const landmarks = places('landmark', [
   ],
   [
     'landmark-port-arthur-australia',
-    'Port Arthur, Australia',
+    'Port Arthur (1833–1877), Australia',
     -43.147,
     147.851,
     16,
