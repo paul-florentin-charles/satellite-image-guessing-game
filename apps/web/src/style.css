@@ -116,10 +116,51 @@ button:disabled {
   left: 16px;
 }
 
-.account button {
-  max-width: 40vw;
+.account-button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--guess);
+  color: #fff;
+  font-weight: 700;
+}
+
+.account-name {
+  max-width: 32vw;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.account-menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.account-menu button {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+}
+
+.account-menu button:hover {
+  background: light-dark(#f3f4f6, #323a48);
 }
 
 .play {
@@ -712,6 +753,26 @@ dialog form,
   border-color: currentColor;
   background: light-dark(#f0fdf4, #10271a);
   color: light-dark(#166534, #4ade80);
+}
+
+/* Quieter than the others: only the icon has a colour. */
+.games-button,
+.progress-button,
+.leaderboards-button {
+  border-color: var(--line);
+  border-radius: 20px;
+}
+
+.games-button .icon {
+  stroke: light-dark(#0f766e, #2dd4bf);
+}
+
+.progress-button .icon {
+  stroke: light-dark(#7c3aed, #a78bfa);
+}
+
+.leaderboards-button .icon {
+  stroke: light-dark(#b45309, #fbbf24);
 }
 
 /* Struck through: a gap on both sides keeps the bar readable on the icon. */

@@ -8,6 +8,7 @@ import {
 import { useEffect, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { fetchProgress } from './api.ts'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { describeOptions } from './labels.ts'
 import { useCountUp } from './motion.ts'
@@ -73,8 +74,10 @@ export function Summary({
         </button>
         <button
           type="button"
+          className="with-symbol learn-button"
           onClick={() => onLearn(results.map((r) => r.answer.id))}
         >
+          <ButtonIcon name="book" />
           Learn about these places
         </button>
         <button

@@ -14,6 +14,7 @@ import {
   fetchPlaces,
   preloadImage,
   signIn,
+  signOut,
 } from './api.ts'
 import { Game } from './Game.tsx'
 import { History } from './History.tsx'
@@ -61,6 +62,12 @@ export function App() {
   }, [])
 
   const backToMenu = () => setScreen('menu')
+
+  /** Signed out, or the account no longer exists. */
+  function becomeGuest() {
+    setMe({ canSignIn: me?.canSignIn ?? false })
+    backToMenu()
+  }
 
   /** Leaves whatever is open. */
   function closeAll() {
@@ -165,10 +172,7 @@ export function App() {
       <Profile
         me={me}
         onChanged={setMe}
-        onLeft={() => {
-          setMe({ canSignIn: me.canSignIn })
-          backToMenu()
-        }}
+        onLeft={becomeGuest}
         onBack={backToMenu}
       />
     )
@@ -186,6 +190,12 @@ export function App() {
       me={me}
       onMeChanged={setMe}
       onShowProfile={() => setScreen('profile')}
+      onSignOut={() => {
+        setError(undefined)
+        signOut().then(becomeGuest, () =>
+          setError('You are still signed in. Please try again.'),
+        )
+      }}
       onSignIn={() => signIn().catch(() => setError(SIGN_IN_FAILED))}
       loading={loading}
       error={error}

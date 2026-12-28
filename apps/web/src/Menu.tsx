@@ -9,6 +9,8 @@ import {
   type Me,
   ROUNDS_PER_GAME,
 } from '@game/core'
+import { AccountMenu } from './AccountMenu.tsx'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
@@ -21,28 +23,6 @@ import {
 } from './labels.ts'
 import { hasSeenTutorial } from './memory.ts'
 import { Toggles } from './Toggles.tsx'
-
-// From Tabler Icons (icons/LICENSE-tabler).
-const HELP = [
-  'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
-  'M12 17l0 .01',
-  'M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4',
-]
-const BOOK = [
-  'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0',
-  'M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0',
-  'M3 6l0 13',
-  'M12 6l0 13',
-  'M21 6l0 13',
-]
-
-const ButtonIcon = ({ paths }: { paths: string[] }) => (
-  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-    {paths.map((d) => (
-      <path key={d} d={d} />
-    ))}
-  </svg>
-)
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
   guess: {
@@ -78,6 +58,7 @@ interface Props {
   onMeChanged: (me: Me) => void
   onShowProfile: () => void
   onSignIn: () => void
+  onSignOut: () => void
   loading: boolean
   error: string | undefined
 }
@@ -95,6 +76,7 @@ export function Menu({
   onMeChanged,
   onShowProfile,
   onSignIn,
+  onSignOut,
   loading,
   error,
 }: Props) {
@@ -106,15 +88,19 @@ export function Menu({
       {me && (me.name !== undefined || me.canSignIn) && (
         <div className="account">
           {me.name !== undefined ? (
-            <button type="button" onClick={onShowProfile} title="Your profile">
-              {me.nickname ?? me.name}
-            </button>
+            <AccountMenu
+              name={me.nickname ?? me.name}
+              onShowProfile={onShowProfile}
+              onSignOut={onSignOut}
+            />
           ) : (
             <button
               type="button"
+              className="with-symbol account-button"
               onClick={onSignIn}
               title="Keeps your games, on every device"
             >
+              <ButtonIcon name="user" />
               Sign in with Google
             </button>
           )}
@@ -146,7 +132,7 @@ export function Menu({
           onClick={onTutorial}
           disabled={loading}
         >
-          <ButtonIcon paths={HELP} />
+          <ButtonIcon name="help" />
           {hasSeenTutorial() ? 'How to play' : 'New here? See how to play'}
         </button>
         <button
@@ -156,7 +142,7 @@ export function Menu({
           disabled={loading}
           title="Discover places of the chosen category and difficulty"
         >
-          <ButtonIcon paths={BOOK} />
+          <ButtonIcon name="book" />
           Learn places
         </button>
       </div>
@@ -204,13 +190,28 @@ export function Menu({
         {COMBO_HELP[mode]}
       </small>
       <div className="actions">
-        <button type="button" onClick={onShowHistory}>
+        <button
+          type="button"
+          className="with-symbol games-button"
+          onClick={onShowHistory}
+        >
+          <ButtonIcon name="history" />
           Your games
         </button>
-        <button type="button" onClick={onShowProgress}>
+        <button
+          type="button"
+          className="with-symbol progress-button"
+          onClick={onShowProgress}
+        >
+          <ButtonIcon name="progress" />
           Your progress
         </button>
-        <button type="button" onClick={onShowLeaderboards}>
+        <button
+          type="button"
+          className="with-symbol leaderboards-button"
+          onClick={onShowLeaderboards}
+        >
+          <ButtonIcon name="trophy" />
           Leaderboards
         </button>
       </div>
