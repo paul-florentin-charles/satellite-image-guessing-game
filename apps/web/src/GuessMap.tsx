@@ -39,17 +39,20 @@ const THUMBNAILS = {
 /** The same green as the answer's pin. */
 const SHAPE_COLOR = '#15803d'
 
+/** On the imagery: white would outshine it. */
+const BORDER_COLOR = '#e8e2d0'
+
 /**
  * The style draws thin grey borders, which disappear on the imagery. There,
- * lines are bright, with a dark edge from the "-edge" layers below them.
+ * lines are off-white, with a soft dark edge from the "-edge" layers below them.
  */
 const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
-  ['boundary_2', 'line-color', '#fff'],
-  ['boundary_2', 'line-opacity', 1],
+  ['boundary_2', 'line-color', BORDER_COLOR],
+  ['boundary_2', 'line-opacity', 0.75],
   ['boundary_2', 'line-width', lineWidth(0)],
-  ['boundary_disputed', 'line-color', '#fff'],
+  ['boundary_disputed', 'line-color', BORDER_COLOR],
   ['boundary_disputed', 'line-width', lineWidth(0)],
-  ['boundary_3', 'line-color', 'rgb(255 255 255 / 75%)'],
+  ['boundary_3', 'line-color', 'rgb(232 226 208 / 55%)'],
   ['shape-fill', 'fill-color', '#4ade80'],
   ['shape-fill', 'fill-opacity', 0.2],
   ['shape-line', 'line-color', '#4ade80'],
@@ -65,11 +68,11 @@ function lineWidth(extra: number): ExpressionSpecification {
     ['linear'],
     ['zoom'],
     1,
-    1.2 + extra,
+    1 + extra,
     5,
-    2 + extra,
+    1.6 + extra,
     12,
-    3.5 + extra,
+    3 + extra,
   ]
 }
 
@@ -269,8 +272,8 @@ export function GuessMap({
             layout: { ...borders.layout, visibility: 'none' },
             paint: {
               'line-color': '#000',
-              'line-opacity': 0.55,
-              'line-width': lineWidth(2.5),
+              'line-opacity': 0.4,
+              'line-width': lineWidth(2),
             },
           },
           layers[firstLabel]?.id,
