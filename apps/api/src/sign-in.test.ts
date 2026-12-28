@@ -211,12 +211,11 @@ test('ranks the best timed game of each player, per difficulty', async () => {
   await ada.change({ listed: true })
   const grace = await rival('Grace', 10_000)
   await grace.change({ listed: true })
-  await (await rival('Slow', 25_000, { timed: false })).change({ listed: true })
   await (await rival('Finder', 7000, { mode: 'find' })).change({ listed: true })
   const lakes = await rival('Lakes', 25_000, { category: 'lake' })
   await lakes.change({ listed: true })
-  const easy = await rival('Easy', 25_000, { difficulty: 'easy' })
-  await easy.change({ listed: true })
+  const hard = await rival('Hard', 25_000, { difficulty: 'hard' })
+  await hard.change({ listed: true })
   const entries = await grace.leaderboard()
   expect(listing(entries)).toEqual(['1 Ada 12000', '2 Grace 10000'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
@@ -224,8 +223,8 @@ test('ranks the best timed game of each player, per difficulty', async () => {
     listing(await grace.leaderboard('mode=find&difficulty=medium&period=week')),
   ).toEqual(['1 Finder 7000'])
   expect(
-    listing(await grace.leaderboard('mode=guess&difficulty=easy&period=week')),
-  ).toEqual(['1 Easy 25000'])
+    listing(await grace.leaderboard('mode=guess&difficulty=hard&period=week')),
+  ).toEqual(['1 Hard 25000'])
   // Points of older scorings do not compare.
   await db.update(gameTable).set({ scoring: 'distance-time-1' })
   expect(await grace.leaderboard()).toEqual([])

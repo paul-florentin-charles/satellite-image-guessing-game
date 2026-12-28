@@ -12,6 +12,8 @@ import {
   type GameStart,
   type GuessRequest,
   hasSatelliteView,
+  isTimed,
+  LEADERBOARD_DIFFICULTIES,
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
@@ -47,7 +49,12 @@ import {
 import { bestGames } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
 import { imagePath } from './images.ts'
-import { findLocation, type Location, prompt } from './locations/index.ts'
+import {
+  findLocation,
+  type Location,
+  nameToFind,
+  prompt,
+} from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
 import { lockImage } from './lock-image.ts'
 import {
@@ -97,7 +104,6 @@ const startSchema = {
       mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
-      timed: { type: 'boolean' },
     },
   },
 }
@@ -140,11 +146,15 @@ const leaderboardSchema = {
     required: ['mode', 'difficulty', 'period'],
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
-      difficulty: { type: 'string', enum: DIFFICULTIES },
+      difficulty: { type: 'string', enum: LEADERBOARD_DIFFICULTIES },
       period: { type: 'string', enum: LEADERBOARD_PERIODS },
     },
   },
 }
+
+/** Which stretch of a river the image shows only matters with an image. */
+const answerName = (place: Location, mode: GameMode) =>
+  mode === 'find' ? nameToFind(place) : place.name
 
 /** Without invisible characters, which could imitate another name. */
 const cleanName = (name: string) =>
@@ -192,10 +202,10 @@ export function createApp({
     async (request, reply): Promise<GameStart> => {
       const {
         mode = 'guess',
-        timed = true,
         category,
         difficulty = DEFAULT_DIFFICULTY,
       } = request.body
+      const timed = isTimed(difficulty)
       const { playerId, cookies } = await auth.findOrCreatePlayer(
         request.headers,
       )
@@ -312,7 +322,7 @@ export function createApp({
       const tooLate = game.timed && elapsed > ROUND_SECONDS + GRACE_SECONDS
       const guess = tooLate ? undefined : request.body.guess
 
-      const { id, lat, lon, name, category, article, widthKm } = location
+      const { id, lat, lon, category, article, widthKm } = location
       // Without a shape, only the exact point is perfect.
       const shape = game.mode === 'find' ? getShape(id) : undefined
       const measured =
@@ -348,7 +358,7 @@ export function createApp({
           id,
           lat,
           lon,
-          name,
+          name: answerName(location, game.mode),
           category,
           article,
           widthKm,
@@ -468,10 +478,9 @@ export function createApp({
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
       rounds: game.rounds.map((round, i) => {
-        const { name, article } = placeOf(round) ?? {
-          name: round.placeId,
-          article: round.placeId,
-        }
+        const place = placeOf(round)
+        const name = place ? answerName(place, game.mode) : round.placeId
+        const article = place?.article ?? round.placeId
         const multiplier = comboMultiplier(
           game.rounds.slice(0, i).map((r) => r.distanceMeters),
           game.mode,

@@ -6,6 +6,8 @@ import {
   type Difficulty,
   type GameMode,
   type GameOptions,
+  isTimed,
+  ROUND_SECONDS,
   type Scoring,
 } from '@game/core'
 
@@ -40,18 +42,16 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 /** What each level consists of. */
 export const DIFFICULTY_HELP: Record<GameMode, Record<Difficulty, string>> = {
   guess: {
-    easy: 'The best known places. The map has a satellite view to compare with.',
-    medium: 'Well known places. The map has a satellite view to compare with.',
-    hard: 'Less known places. The map has a satellite view to compare with.',
-    'very-hard': 'Places few people know. No satellite view on the map.',
+    easy: 'The best known places. No timer.',
+    medium: `Well known places, ${ROUND_SECONDS} seconds per round.`,
+    hard: `Less known places, ${ROUND_SECONDS} seconds per round.`,
+    'very-hard': `Places few people know, ${ROUND_SECONDS} seconds per round. No satellite view on the map.`,
   },
   find: {
-    easy: 'The best known places, with their country. The map has a satellite view.',
-    medium:
-      'Well known places, with their country. The map has a satellite view.',
-    hard: 'Less known places, without their country. The map has a satellite view.',
-    'very-hard':
-      'Places few people know, without their country. No satellite view on the map.',
+    easy: 'The best known places, with their country. No timer.',
+    medium: `Well known places, with their country. ${ROUND_SECONDS} seconds per round.`,
+    hard: `Less known places, without their country. ${ROUND_SECONDS} seconds per round.`,
+    'very-hard': `Places few people know, without their country. ${ROUND_SECONDS} seconds per round, and no satellite view on the map.`,
   },
 }
 
@@ -59,12 +59,11 @@ export const DIFFICULTY_HELP: Record<GameMode, Record<Difficulty, string>> = {
 export const describeOptions = ({
   category,
   difficulty = DEFAULT_DIFFICULTY,
-  timed,
 }: GameOptions) =>
   [
     category ? CATEGORY_LABELS[category] : 'Mix of everything',
     DIFFICULTY_LABELS[difficulty],
-    ...(timed === false ? ['No timer'] : []),
+    ...(isTimed(difficulty) ? [] : ['No timer']),
   ].join(' · ')
 
 /** Only the first is still played. */

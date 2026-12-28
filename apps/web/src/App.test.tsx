@@ -2,6 +2,7 @@
 import {
   type Coordinates,
   IMAGERY,
+  isTimed,
   type LeaderboardEntry,
   type Me,
   type PlayedGame,
@@ -82,7 +83,7 @@ beforeEach(() => {
   vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
     mode: options.mode ?? 'guess',
-    timed: options.timed ?? true,
+    timed: isTimed(options.difficulty ?? 'medium'),
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
   }))
@@ -154,16 +155,16 @@ test('the closed options tell what is not as usual', async () => {
   expect(summary.closest('details')?.open).toBe(false)
   await user.click(summary)
   screen.getByText(/^Well known places/)
-  for (const label of ['Lakes', 'Very hard', 'No timer']) {
+  for (const label of ['Lakes', 'Very hard']) {
     await user.click(screen.getByLabelText(label))
   }
-  screen.getByText('Options · Very hard · Lakes · No timer')
+  screen.getByText('Options · Very hard · Lakes')
   screen.getByText(/No satellite view/)
   // Still there after a game.
   await click('Play')
   await click('Menu')
   await click('Leave game')
-  await screen.findByText('Options · Very hard · Lakes · No timer')
+  await screen.findByText('Options · Very hard · Lakes')
 })
 
 test('stays on the menu until the first image is ready', async () => {
@@ -311,12 +312,11 @@ test('a failed guess can be sent again', async () => {
 
 test('without a timer there is no clock or speed bonus', async () => {
   render(<App />)
-  await user.click(screen.getByLabelText('No timer'))
+  await user.click(screen.getByLabelText('Easy'))
   await click('Play')
   await screen.findByText('Round 1 / 2')
   expect(api.createGame).toHaveBeenCalledWith({
-    difficulty: 'medium',
-    timed: false,
+    difficulty: 'easy',
   })
   expect(screen.queryByRole('timer')).toBeNull()
   await playRound()

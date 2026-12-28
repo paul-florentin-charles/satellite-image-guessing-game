@@ -1,13 +1,12 @@
 import {
   DEFAULT_DIFFICULTY,
-  DIFFICULTIES,
   type Difficulty,
   GAME_MODES,
   type GameMode,
+  LEADERBOARD_DIFFICULTIES,
   type LeaderboardEntry,
   type LeaderboardPeriod,
   type Me,
-  ROUND_SECONDS,
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import { fetchLeaderboard } from './api.ts'
@@ -57,7 +56,9 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         />
         <Choice
           title="Difficulty"
-          choices={DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const)}
+          choices={LEADERBOARD_DIFFICULTIES.map(
+            (d) => [d, DIFFICULTY_LABELS[d]] as const,
+          )}
           selected={difficulty}
           onSelect={setDifficulty}
         />
@@ -79,8 +80,8 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         entries && <Entries entries={entries} />
       )}
       <small>
-        The best game of each player. Only games with a mix of everything and{' '}
-        {ROUND_SECONDS} seconds per round count. Weeks start on Monday, UTC.
+        The best game of each player. Only games with a mix of everything count.
+        Weeks start on Monday, UTC.
       </small>
       {me?.name !== undefined ? (
         me.listed ? null : (

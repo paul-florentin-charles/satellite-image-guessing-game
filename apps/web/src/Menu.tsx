@@ -5,8 +5,8 @@ import {
   GAME_MODES,
   type GameMode,
   type GameOptions,
+  isTimed,
   type Me,
-  ROUND_SECONDS,
   ROUNDS_PER_GAME,
 } from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
@@ -36,11 +36,9 @@ const MODES: Record<GameMode, { label: string; help: string }> = {
 const summary = ({
   category,
   difficulty = DEFAULT_DIFFICULTY,
-  timed,
 }: GameOptions) => [
   DIFFICULTY_LABELS[difficulty],
   ...(category ? [CATEGORY_LABELS[category]] : []),
-  ...(timed === false ? ['No timer'] : []),
 ]
 
 interface Props {
@@ -138,34 +136,23 @@ export function Menu({
             selected={options.category}
             onSelect={(category) => onChange({ ...options, category })}
           />
-          <div className="choices">
-            <Choice
-              title="Difficulty"
-              choices={DIFFICULTIES.map(
-                (d) => [d, DIFFICULTY_LABELS[d]] as const,
-              )}
-              selected={difficulty}
-              onSelect={(next) => onChange({ ...options, difficulty: next })}
-              help={DIFFICULTY_HELP[mode][difficulty]}
-            />
-            <Choice
-              title="Timer"
-              choices={[
-                [true, `${ROUND_SECONDS} seconds per round`],
-                [false, 'No timer'],
-              ]}
-              selected={options.timed ?? true}
-              onSelect={(timed) => onChange({ ...options, timed })}
-            />
-          </div>
+          <Choice
+            title="Difficulty"
+            choices={DIFFICULTIES.map(
+              (d) => [d, DIFFICULTY_LABELS[d]] as const,
+            )}
+            selected={difficulty}
+            onSelect={(next) => onChange({ ...options, difficulty: next })}
+            help={DIFFICULTY_HELP[mode][difficulty]}
+          />
           <small>
-            Each difficulty has its leaderboard, for games with a mix of
-            everything and the timer.
+            Each difficulty from medium up has its leaderboard, for games with a
+            mix of everything.
           </small>
         </div>
       </details>
       <small>
-        Close{(options.timed ?? true) && ' and quick'} guesses earn the most.{' '}
+        Close{isTimed(difficulty) && ' and quick'} guesses earn the most.{' '}
         {COMBO_HELP[mode]}
       </small>
       <div className="actions">

@@ -18,7 +18,7 @@
 
 **Consequences:**
 
-- Estimates can be some km off. Rivers have a 5 km margin, because the lines are simplified and large rivers are wide. Any stretch of a river or part of the Amazon rainforest counts, so names are shown without "at ..." or "near ...", and a game never asks for the same one twice.
+- Estimates can be some km off. Rivers have a 5 km margin, because the lines are simplified and large rivers are wide. Any stretch of a river or part of the Amazon rainforest counts, so names are shown without "at ..." or "near ...", also in the answer, and a game never asks for the same one twice.
 - OpenStreetMap's licence (ODbL) allows paid use, with the credit already in the menu. The elevation data also needs a credit, which is there too. It also asks that changed versions of its data stay open, which `shapes.json` does by being in the public repo. If the repo becomes private, publish the outlines from OpenStreetMap separately.
 - `guess` still measures to the centre of the image, because that is the point it asks for.
 - Easy and medium games give the name with its countries. When the name in the list has none, as for seas and rivers, they come from `apps/api/src/locations/countries.ts`, at most the main ones. Hard and very hard games leave them out. A test checks that no two places then share a name.

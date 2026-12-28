@@ -44,6 +44,12 @@ export const DEFAULT_DIFFICULTY: Difficulty = 'medium'
 export const hasSatelliteView = (difficulty: Difficulty) =>
   difficulty !== 'very-hard'
 
+/** Whether each round has a countdown of ROUND_SECONDS. */
+export const isTimed = (difficulty: Difficulty) => difficulty !== 'easy'
+
+/** Easy games are for learning, without competition. */
+export const LEADERBOARD_DIFFICULTIES = DIFFICULTIES.filter(isTimed)
+
 export interface GameOptions {
   /** Leave out to guess places from images. */
   mode?: GameMode
@@ -51,8 +57,6 @@ export interface GameOptions {
   category?: Category
   /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
-  /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */
-  timed?: boolean
 }
 
 /** Sent before the guesses: must never contain anything identifying a place. */

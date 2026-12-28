@@ -187,7 +187,9 @@ test('running out of time without a pin scores 0', async () => {
 })
 
 test('without a timer, slow guesses can still score everything', async () => {
-  const { clock, game, post } = await startGame(undefined, { timed: false })
+  const { clock, game, post } = await startGame(undefined, {
+    difficulty: 'easy',
+  })
   expect(game.timed).toBe(false)
   await post('0/start')
   clock.now += 600_000
@@ -227,7 +229,10 @@ test('finding a place reveals nothing but its name', async () => {
 })
 
 test('anywhere on the place to find is perfect', async () => {
-  const { post } = await startGame(undefined, { mode: 'find', timed: false })
+  const { post } = await startGame(undefined, {
+    mode: 'find',
+    difficulty: 'easy',
+  })
   await post('0/start')
   const inside = { lat: 12.9, lon: 67.891 }
   expect((await post('0/guess', { guess: inside })).json()).toMatchObject({
@@ -302,6 +307,17 @@ test.each([
     payload: { guess: { lat: 0, lon: 0 } },
   })
   expect(guess.body).toContain('Hamersley Range, Australia')
+})
+
+test('the answer to a named river is not a stretch of it either', async () => {
+  const player = browser(createApp({ db }))
+  await player.playGame({ mode: 'find', category: 'river' })
+  await player.playGame({ category: 'river' })
+  const [guess, find] = (await player.history()).map((g) =>
+    g.rounds.map((r) => r.answer.name),
+  )
+  for (const name of find ?? []) expect(name).not.toContain(' at ')
+  for (const name of guess ?? []) expect(name).toContain(' at ')
 })
 
 test('rejects unknown games and options', async () => {
@@ -415,7 +431,7 @@ test('a guest keeps a history of finished games, which nobody else sees', async 
   const app = createApp({ db })
   const player = browser(app)
   expect(await player.history()).toEqual([])
-  await player.playGame({ category: 'lake', timed: false })
+  await player.playGame({ category: 'lake', difficulty: 'easy' })
   await player.playGame({ mode: 'find', difficulty: 'easy' })
   // Left halfway.
   await player.playGame({}, 2)
@@ -455,7 +471,7 @@ test('progress counts finished games of this player only', async () => {
 })
 
 test('good guesses raise the points round after round', async () => {
-  const { post } = await startGame(undefined, { timed: false })
+  const { post } = await startGame(undefined, { difficulty: 'easy' })
   const scores = []
   for (const round of [0, 1, 2]) {
     await post(`${round}/start`)

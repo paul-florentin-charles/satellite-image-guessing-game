@@ -13,7 +13,7 @@ This mixes three scorings that players could choose between for a day: classic (
 
 When time runs out, the pin on the map is sent; with no pin the round scores 0. The server refuses guesses more than 5 seconds late.
 
-Games can also be played with no timer: then accuracy alone gives up to 5,000 points.
+Easy games have no timer: accuracy alone gives up to 5,000 points. Until 2026-12-28, the timer was a choice for every game.
 
 Distances use the WGS84 ellipsoid (`geographiclib-geodesic`). Difficulty decides which places can come up; it does not change the scoring.
 
