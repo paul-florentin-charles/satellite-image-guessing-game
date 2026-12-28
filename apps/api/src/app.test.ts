@@ -268,12 +268,15 @@ test('any stretch of a river to find counts, so none is named', async () => {
     method: 'POST',
     url: `/api/games/${game.gameId}/rounds/0/start`,
   })
-  expect(start.json()).toEqual({ placeName: 'Nile' })
+  expect(start.json()).toEqual({
+    placeName: 'Nile, Egypt, Sudan, Ethiopia, Uganda and others',
+  })
 })
 
 test.each([
   ['very-hard', 'Hamersley Range'],
-  ['hard', 'Hamersley Range, Australia'],
+  ['hard', 'Hamersley Range'],
+  ['medium', 'Hamersley Range, Australia'],
   [undefined, 'Hamersley Range, Australia'],
 ] as const)('a %s game asks for %s', async (difficulty, placeName) => {
   const range = { ...place('m'), name: 'Hamersley Range, Australia' }

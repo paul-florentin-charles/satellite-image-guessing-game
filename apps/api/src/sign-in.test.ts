@@ -88,7 +88,9 @@ function browser() {
   const games = async () =>
     (await call('GET', '/api/history')).json<PastGame[]>().map((g) => g.id)
   const change = (changes: object) => call('PATCH', '/api/me', changes)
-  const leaderboard = async (query = 'mode=guess&period=week') =>
+  const leaderboard = async (
+    query = 'mode=guess&difficulty=medium&period=week',
+  ) =>
     (await call('GET', `/api/leaderboard?${query}`)).json<LeaderboardEntry[]>()
   return { call, play, signIn, me, games, change, leaderboard }
 }
@@ -191,7 +193,7 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   // For guests too, without anything else about the player.
   const response = await browser().call(
     'GET',
-    '/api/leaderboard?mode=guess&period=all',
+    '/api/leaderboard?mode=guess&difficulty=medium&period=all',
   )
   expect(listing(response.json())).toEqual(['1 Ada 9000'])
   expect(response.body).not.toMatch(/example\.com|Id/)
@@ -199,7 +201,7 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   expect(await ada.leaderboard()).toEqual([])
 })
 
-test('ranks the best timed and mixed game of each player', async () => {
+test('ranks the best timed game of each player, per difficulty', async () => {
   const ada = await rival('Ada', 9000)
   const second = await ada.play()
   await db
@@ -218,9 +220,12 @@ test('ranks the best timed and mixed game of each player', async () => {
   const entries = await grace.leaderboard()
   expect(listing(entries)).toEqual(['1 Ada 12000', '2 Grace 10000'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
-  expect(listing(await grace.leaderboard('mode=find&period=week'))).toEqual([
-    '1 Finder 7000',
-  ])
+  expect(
+    listing(await grace.leaderboard('mode=find&difficulty=medium&period=week')),
+  ).toEqual(['1 Finder 7000'])
+  expect(
+    listing(await grace.leaderboard('mode=guess&difficulty=easy&period=week')),
+  ).toEqual(['1 Easy 25000'])
   // Points of older scorings do not compare.
   await db.update(gameTable).set({ scoring: 'distance-time-1' })
   expect(await grace.leaderboard()).toEqual([])
@@ -233,7 +238,9 @@ test('a new week starts on Monday, but all time stays', async () => {
   expect((await ada.leaderboard()).length).toBe(1)
   clock = Date.UTC(2027, 0, 11)
   expect(await ada.leaderboard()).toEqual([])
-  expect((await ada.leaderboard('mode=guess&period=all')).length).toBe(1)
+  expect(
+    (await ada.leaderboard('mode=guess&difficulty=medium&period=all')).length,
+  ).toBe(1)
 })
 
 test('players below the top still see their own rank', async () => {
@@ -251,6 +258,7 @@ test('players below the top still see their own rank', async () => {
     Array.from({ length: 25 }, (_, i) => ({
       playerId: `other-${i}`,
       mode: 'guess' as const,
+      difficulty: 'medium' as const,
       timed: true,
       mapOnly: false,
       scoring: SCORING_VERSIONS.mixed,

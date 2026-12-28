@@ -21,6 +21,7 @@ export interface PlayedGame {
   difficulty?: Difficulty
   timed: boolean
   scoring: Scoring
+  /** Without the satellite view, which used to be a choice. */
   mapOnly: boolean
   /** ISO date and time. */
   finishedAt: string
@@ -253,7 +254,7 @@ const RULES: Rule[] = [
   {
     id: 'map-only-15000',
     name: 'Old school',
-    description: 'Score 15,000 points from images with the map only',
+    description: 'Score 15,000 points from images, without the satellite view',
     goal: 15_000,
     count: (games) =>
       bestMain(games.filter((g) => g.mapOnly && g.mode === 'guess')),

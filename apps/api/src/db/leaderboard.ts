@@ -1,4 +1,4 @@
-import { type GameMode, SCORING_VERSIONS } from '@game/core'
+import { type Difficulty, type GameMode, SCORING_VERSIONS } from '@game/core'
 import {
   and,
   asc,
@@ -16,6 +16,7 @@ import { game, user } from './schema.ts'
 
 interface Request {
   mode: GameMode
+  difficulty: Difficulty
   /** Leave out for all time. */
   since?: Date | undefined
   /** Always included, whatever their rank. */
@@ -25,12 +26,12 @@ interface Request {
 
 /**
  * The best game of each player who agreed to be listed, among those with a
- * timer and all categories and difficulties mixed. Of equal scores, the first
- * one made ranks higher.
+ * timer and all categories mixed. Of equal scores, the first one made ranks
+ * higher.
  */
 export async function bestGames(
   db: Database,
-  { mode, since, playerId, length }: Request,
+  { mode, difficulty, since, playerId, length }: Request,
 ) {
   const best = db
     .selectDistinctOn([game.playerId], {
@@ -50,8 +51,8 @@ export async function bestGames(
         eq(game.mode, mode),
         eq(game.timed, true),
         // The same for everyone: easy places would give the best scores.
+        eq(game.difficulty, difficulty),
         isNull(game.category),
-        isNull(game.difficulty),
         eq(game.scoring, SCORING_VERSIONS.mixed),
         isNotNull(game.finishedAt),
         since && gte(game.finishedAt, since),

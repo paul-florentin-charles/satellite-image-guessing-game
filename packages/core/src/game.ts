@@ -38,17 +38,21 @@ export const DIFFICULTIES = ['easy', 'medium', 'hard', 'very-hard'] as const
 
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
+export const DEFAULT_DIFFICULTY: Difficulty = 'medium'
+
+/** Whether the map to guess on can also show satellite images. */
+export const hasSatelliteView = (difficulty: Difficulty) =>
+  difficulty !== 'very-hard'
+
 export interface GameOptions {
   /** Leave out to guess places from images. */
   mode?: GameMode
   /** Leave out to mix all categories. */
   category?: Category
-  /** Leave out to mix all difficulties. */
+  /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
   /** Leave out or set to true for a countdown of ROUND_SECONDS per round. */
   timed?: boolean
-  /** Set to true to play without the satellite view of the map. */
-  mapOnly?: boolean
 }
 
 /** Sent before the guesses: must never contain anything identifying a place. */

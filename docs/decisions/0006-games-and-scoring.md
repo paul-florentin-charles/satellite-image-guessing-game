@@ -2,7 +2,7 @@
 
 2026-12-27, accepted; one scoring instead of three since 2026-12-28
 
-**Decision:** a game is `ROUNDS_PER_GAME` (5) different places, optionally limited to a category and a difficulty. By default a round lasts `ROUND_SECONDS` (60) and gives up to 5,000 points:
+**Decision:** a game is `ROUNDS_PER_GAME` (5) different places, of one difficulty (decision 8), optionally limited to a category. By default a round lasts `ROUND_SECONDS` (60) and gives up to 5,000 points:
 
 - accuracy: up to 4,000. Half is `e^(-distance / 1500 km)`, for being roughly right, and half `e^(-distance / 250 km)`, for being close
 - time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor

@@ -2,6 +2,7 @@ import {
   type Category,
   COMBO_METERS,
   COMBO_MULTIPLIERS,
+  DEFAULT_DIFFICULTY,
   type Difficulty,
   type GameMode,
   type GameOptions,
@@ -36,18 +37,34 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   'very-hard': 'Very hard',
 }
 
+/** What each level consists of. */
+export const DIFFICULTY_HELP: Record<GameMode, Record<Difficulty, string>> = {
+  guess: {
+    easy: 'The best known places. The map has a satellite view to compare with.',
+    medium: 'Well known places. The map has a satellite view to compare with.',
+    hard: 'Less known places. The map has a satellite view to compare with.',
+    'very-hard': 'Places few people know. No satellite view on the map.',
+  },
+  find: {
+    easy: 'The best known places, with their country. The map has a satellite view.',
+    medium:
+      'Well known places, with their country. The map has a satellite view.',
+    hard: 'Less known places, without their country. The map has a satellite view.',
+    'very-hard':
+      'Places few people know, without their country. No satellite view on the map.',
+  },
+}
+
 /** What a game was started with, without its mode. */
 export const describeOptions = ({
   category,
-  difficulty,
+  difficulty = DEFAULT_DIFFICULTY,
   timed,
-  mapOnly,
 }: GameOptions) =>
   [
     category ? CATEGORY_LABELS[category] : 'Mix of everything',
-    difficulty ? DIFFICULTY_LABELS[difficulty] : 'Mixed difficulty',
+    DIFFICULTY_LABELS[difficulty],
     ...(timed === false ? ['No timer'] : []),
-    ...(mapOnly ? ['Map only'] : []),
   ].join(' · ')
 
 /** Only the first is still played. */

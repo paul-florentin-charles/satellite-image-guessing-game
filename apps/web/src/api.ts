@@ -1,5 +1,6 @@
 import type {
   Coordinates,
+  Difficulty,
   GameMode,
   GameOptions,
   GameStart,
@@ -91,9 +92,11 @@ export async function saveProfile(changes: ProfileChanges): Promise<Me> {
 /** The best first. The player's own entry is always there, if any. */
 export async function fetchLeaderboard(
   mode: GameMode,
+  difficulty: Difficulty,
   period: LeaderboardPeriod,
 ): Promise<LeaderboardEntry[]> {
-  const response = await fetch(`/api/leaderboard?mode=${mode}&period=${period}`)
+  const query = new URLSearchParams({ mode, difficulty, period })
+  const response = await fetch(`/api/leaderboard?${query}`)
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response.json()
 }

@@ -5,6 +5,7 @@ import {
   type GameMode,
   shapeLength,
 } from '@game/core'
+import { COUNTRIES } from './countries.ts'
 import fameData from './fame.json' with { type: 'json' }
 import { shapes } from './shapes.ts'
 
@@ -137,10 +138,22 @@ export function nameToFind({ category, name }: Location): string {
   return name
 }
 
-/**
- * For very hard games, where the country would help too much. What tells
- * places apart stays: "Isabela, Galápagos".
- */
+const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
+  easy: true,
+  medium: true,
+  hard: false,
+  'very-hard': false,
+}
+
+/** What the player reads. In harder games, the country would help too much. */
+export function prompt(place: Location, difficulty: Difficulty): string {
+  const name = nameToFind(place)
+  if (!COUNTRY_SHOWN[difficulty]) return withoutCountry(name)
+  const countries = COUNTRIES[name]
+  return countries ? `${name}, ${countries}` : name
+}
+
+/** What tells places apart stays: "Isabela, Galápagos". */
 export const withoutCountry = (name: string): string =>
   // The last part, or a list such as "Venezuela, Guyana and Brazil".
   name.replace(/, [^,]*(, [^,]* and [^,]*)?$/, '')

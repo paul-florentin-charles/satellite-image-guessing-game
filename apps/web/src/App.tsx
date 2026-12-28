@@ -1,4 +1,9 @@
-import type { GameOptions, GameStart, Me } from '@game/core'
+import {
+  DEFAULT_DIFFICULTY,
+  type GameOptions,
+  type GameStart,
+  type Me,
+} from '@game/core'
 import { useEffect, useState } from 'react'
 import { createGame, fetchMe, preloadImage, signIn } from './api.ts'
 import { Game } from './Game.tsx'
@@ -16,7 +21,9 @@ const signInFailed = () =>
   new URLSearchParams(window.location.search).get('sign-in') === 'failed'
 
 export function App() {
-  const [options, setOptions] = useState<GameOptions>({})
+  const [options, setOptions] = useState<GameOptions>({
+    difficulty: DEFAULT_DIFFICULTY,
+  })
   const [screen, setScreen] = useState<
     'menu' | 'history' | 'progress' | 'leaderboards' | 'profile'
   >('menu')

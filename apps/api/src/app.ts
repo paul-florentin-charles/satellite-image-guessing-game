@@ -2,13 +2,16 @@ import { readFile } from 'node:fs/promises'
 import {
   CATEGORIES,
   comboMultiplier,
+  DEFAULT_DIFFICULTY,
   DIFFICULTIES,
+  type Difficulty,
   distanceMeters,
   GAME_MODES,
   type GameMode,
   type GameOptions,
   type GameStart,
   type GuessRequest,
+  hasSatelliteView,
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
@@ -44,12 +47,7 @@ import {
 import { bestGames } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
 import { imagePath } from './images.ts'
-import {
-  findLocation,
-  type Location,
-  nameToFind,
-  withoutCountry,
-} from './locations/index.ts'
+import { findLocation, type Location, prompt } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
 import { lockImage } from './lock-image.ts'
 import {
@@ -100,7 +98,6 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
       timed: { type: 'boolean' },
-      mapOnly: { type: 'boolean' },
     },
   },
 }
@@ -140,9 +137,10 @@ const profileSchema = {
 const leaderboardSchema = {
   querystring: {
     type: 'object',
-    required: ['mode', 'period'],
+    required: ['mode', 'difficulty', 'period'],
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
+      difficulty: { type: 'string', enum: DIFFICULTIES },
       period: { type: 'string', enum: LEADERBOARD_PERIODS },
     },
   },
@@ -195,9 +193,8 @@ export function createApp({
       const {
         mode = 'guess',
         timed = true,
-        mapOnly = false,
         category,
-        difficulty,
+        difficulty = DEFAULT_DIFFICULTY,
       } = request.body
       const { playerId, cookies } = await auth.findOrCreatePlayer(
         request.headers,
@@ -206,7 +203,7 @@ export function createApp({
       const locations = pickLocations({
         mode,
         ...(category && { category }),
-        ...(difficulty && { difficulty }),
+        difficulty,
         seen: await seenPlaces(db, playerId, mode),
       })
       const gameId = await createGame(db, {
@@ -215,7 +212,7 @@ export function createApp({
         category,
         difficulty,
         timed,
-        mapOnly,
+        mapOnly: !hasSatelliteView(difficulty),
         scoring: SCORING_VERSIONS.mixed,
         startedAt: new Date(now()),
         placeIds: locations.map((l) => l.id),
@@ -284,13 +281,12 @@ export function createApp({
       await startRound(db, gameId, round, new Date(now()))
       const current = game.rounds[round]
       const place = placeOf(current)
-      const name = place && nameToFind(place)
       const start: RoundStart =
         game.mode === 'find'
           ? {
-              ...(name && {
-                placeName:
-                  game.difficulty === 'very-hard' ? withoutCountry(name) : name,
+              ...(place && {
+                // Games always have one, but not those saved before 2026-12-28.
+                placeName: prompt(place, game.difficulty ?? DEFAULT_DIFFICULTY),
               }),
             }
           : { ...(current?.imageKey && { imageKey: current.imageKey }) }
@@ -428,14 +424,21 @@ export function createApp({
     return reply.redirect(location ?? '/?sign-in=failed')
   })
 
-  app.get<{ Querystring: { mode: GameMode; period: LeaderboardPeriod } }>(
+  app.get<{
+    Querystring: {
+      mode: GameMode
+      difficulty: Difficulty
+      period: LeaderboardPeriod
+    }
+  }>(
     '/api/leaderboard',
     { schema: leaderboardSchema },
     async (request): Promise<LeaderboardEntry[]> => {
-      const { mode, period } = request.query
+      const { mode, difficulty, period } = request.query
       const { playerId } = await auth.findPlayer(request.headers)
       const games = await bestGames(db, {
         mode,
+        difficulty,
         since: period === 'week' ? startOfWeek(now()) : undefined,
         playerId,
         length: LEADERBOARD_LENGTH,
@@ -462,7 +465,6 @@ export function createApp({
       ...(game.difficulty && { difficulty: game.difficulty }),
       timed: game.timed,
       scoring: scoringOf(game.scoring),
-      mapOnly: game.mapOnly,
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
       rounds: game.rounds.map((round, i) => {

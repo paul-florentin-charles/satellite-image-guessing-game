@@ -7,7 +7,8 @@ import {
   type Shape,
 } from '@game/core'
 import { expect, test } from 'vitest'
-import { locations, nameToFind, withoutCountry } from './index.ts'
+import { COUNTRIES } from './countries.ts'
+import { locations, nameToFind, prompt, withoutCountry } from './index.ts'
 import { fame, places } from './location.ts'
 import { shapes } from './shapes.ts'
 
@@ -71,10 +72,36 @@ test('only the country is left out', () => {
   )
 })
 
-test('very hard names are clear without their country', () => {
+/** Nothing to add to these. */
+const COUNTRY_ITSELF = [
+  'Singapore',
+  'Iceland',
+  'Madagascar',
+  'Cuba',
+  'Sri Lanka',
+  'Ireland',
+  'Cyprus',
+  'Jamaica',
+  'Malta',
+  'Taiwan',
+  'Mauritius',
+  'Barbados',
+  'Rock of Gibraltar',
+]
+
+test('easy and medium names have their countries', () => {
+  const names = new Set(locations.map(nameToFind))
+  expect(Object.keys(COUNTRIES).filter((name) => !names.has(name))).toEqual([])
+  const without = locations.filter((l) => !prompt(l, 'medium').includes(','))
+  expect(without.map(nameToFind).sort()).toEqual([...COUNTRY_ITSELF].sort())
+  // Not twice.
+  for (const name of Object.keys(COUNTRIES)) expect(name).not.toContain(',')
+})
+
+test('hard and very hard names are clear without their country', () => {
   const bare = (l: (typeof locations)[number]) => withoutCountry(nameToFind(l))
   for (const place of locations) {
-    if (place.difficulty.find !== 'very-hard') continue
+    if (!['hard', 'very-hard'].includes(place.difficulty.find)) continue
     const others = locations.filter(
       (l) => bare(l) === bare(place) && nameToFind(l) !== nameToFind(place),
     )

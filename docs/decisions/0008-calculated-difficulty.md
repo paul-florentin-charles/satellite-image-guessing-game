@@ -14,6 +14,17 @@ Each category is then ranked: the easiest 30% are easy, the next 30% medium, the
 - from 300, never very hard; from 700, never harder than medium
 - below 200, never easy; below 50, at least hard
 
+A game has one level, medium unless chosen otherwise:
+
+| Level     | Places               | Country, when finding a name | Satellite view of the map |
+| --------- | -------------------- | ---------------------------- | ------------------------- |
+| Easy      | the best known       | yes                          | yes                       |
+| Medium    | well known           | yes                          | yes                       |
+| Hard      | less known           | no                           | yes                       |
+| Very hard | few people know them | no                           | no                        |
+
+A mix of all levels was the default until 2026-12-28. It went away when the levels got their own rules.
+
 **Why:** hand-set levels were guesses. Wikipedia is free, open and covers every place, unlike search engine data. Counting languages balances the bias of English readers. With three equal levels, "hard" still held Barcelona and Venice: the two hardest levels are smaller, and need many lesser known places in every category. The limits were added when Porto and Bordeaux came out as very hard, being among the least known of the famous cities chosen first. Ranking within a category guarantees enough places for every choice in the menu.
 
 **Consequences:** levels are mostly relative, so an easy forest can be harder than a medium city, and adding a place can move others across a limit. The formula does not know how recognisable the image itself is. Deltas use their river's fame, as few have a well-read article of their own. Stretches of a river also use the whole river's.

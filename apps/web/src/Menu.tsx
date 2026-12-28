@@ -1,5 +1,6 @@
 import {
   CATEGORIES,
+  DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   GAME_MODES,
   type GameMode,
@@ -12,7 +13,12 @@ import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
-import { CATEGORY_LABELS, COMBO_HELP, DIFFICULTY_LABELS } from './labels.ts'
+import {
+  CATEGORY_LABELS,
+  COMBO_HELP,
+  DIFFICULTY_HELP,
+  DIFFICULTY_LABELS,
+} from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
@@ -26,12 +32,15 @@ const MODES: Record<GameMode, { label: string; help: string }> = {
   },
 }
 
-/** What is not as usual, to see it without opening the options. */
-const changed = ({ category, difficulty, timed, mapOnly }: GameOptions) => [
+/** The level and what is not as usual, to see without opening the options. */
+const summary = ({
+  category,
+  difficulty = DEFAULT_DIFFICULTY,
+  timed,
+}: GameOptions) => [
+  DIFFICULTY_LABELS[difficulty],
   ...(category ? [CATEGORY_LABELS[category]] : []),
-  ...(difficulty ? [DIFFICULTY_LABELS[difficulty]] : []),
   ...(timed === false ? ['No timer'] : []),
-  ...(mapOnly ? ['Map only'] : []),
 ]
 
 interface Props {
@@ -65,6 +74,7 @@ export function Menu({
   error,
 }: Props) {
   const mode = options.mode ?? 'guess'
+  const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
   return (
     <main className="menu home">
       <Toggles />
@@ -106,7 +116,7 @@ export function Menu({
       </button>
       {error && <p role="alert">{error}</p>}
       <details className="options">
-        <summary>{['Options', ...changed(options)].join(' · ')}</summary>
+        <summary>{['Options', ...summary(options)].join(' · ')}</summary>
         <div>
           <Choice
             title="Category"
@@ -131,12 +141,12 @@ export function Menu({
           <div className="choices">
             <Choice
               title="Difficulty"
-              choices={[
-                [undefined, 'Mixed'],
-                ...DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const),
-              ]}
-              selected={options.difficulty}
-              onSelect={(difficulty) => onChange({ ...options, difficulty })}
+              choices={DIFFICULTIES.map(
+                (d) => [d, DIFFICULTY_LABELS[d]] as const,
+              )}
+              selected={difficulty}
+              onSelect={(next) => onChange({ ...options, difficulty: next })}
+              help={DIFFICULTY_HELP[mode][difficulty]}
             />
             <Choice
               title="Timer"
@@ -147,19 +157,10 @@ export function Menu({
               selected={options.timed ?? true}
               onSelect={(timed) => onChange({ ...options, timed })}
             />
-            <Choice
-              title="Guess map"
-              choices={[
-                [false, 'Map and satellite view'],
-                [true, 'Map only'],
-              ]}
-              selected={options.mapOnly ?? false}
-              onSelect={(mapOnly) => onChange({ ...options, mapOnly })}
-            />
           </div>
           <small>
-            Leaderboards count games with a mix of everything, mixed difficulty
-            and the timer.
+            Each difficulty has its leaderboard, for games with a mix of
+            everything and the timer.
           </small>
         </div>
       </details>

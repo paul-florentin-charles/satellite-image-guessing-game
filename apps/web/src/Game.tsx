@@ -1,9 +1,11 @@
 import {
   type Coordinates,
   comboMultiplier,
+  DEFAULT_DIFFICULTY,
   formatDistance,
   type GameOptions,
   type GameStart,
+  hasSatelliteView,
   maxScore,
   ROUND_SECONDS,
   type RoundResult,
@@ -239,7 +241,9 @@ export function Game({ game, options, onPlayAgain, onExit }: Props) {
       <section className="guess">
         <GuessMap
           round={round}
-          satelliteAllowed={!options.mapOnly}
+          satelliteAllowed={hasSatelliteView(
+            options.difficulty ?? DEFAULT_DIFFICULTY,
+          )}
           thumbnailShown={small}
           guess={guess}
           answer={result && (result.nearest ?? result.answer)}

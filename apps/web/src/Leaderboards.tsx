@@ -1,4 +1,7 @@
 import {
+  DEFAULT_DIFFICULTY,
+  DIFFICULTIES,
+  type Difficulty,
   GAME_MODES,
   type GameMode,
   type LeaderboardEntry,
@@ -10,7 +13,7 @@ import { useEffect, useState } from 'react'
 import { fetchLeaderboard } from './api.ts'
 import { Choice } from './Choice.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
-import { MODE_LABELS } from './labels.ts'
+import { DIFFICULTY_LABELS, MODE_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -23,6 +26,7 @@ interface Props {
 /** The best scores of all players who agreed to be shown. */
 export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   const [mode, setMode] = useState<GameMode>('guess')
+  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY)
   const [period, setPeriod] = useState<LeaderboardPeriod>('week')
   const [entries, setEntries] = useState<LeaderboardEntry[]>()
   const [failed, setFailed] = useState(false)
@@ -31,14 +35,14 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   useEffect(() => {
     let current = true
     setFailed(false)
-    fetchLeaderboard(mode, period).then(
+    fetchLeaderboard(mode, difficulty, period).then(
       (loaded) => current && setEntries(loaded),
       () => current && setFailed(true),
     )
     return () => {
       current = false
     }
-  }, [mode, period, me])
+  }, [mode, difficulty, period, me])
 
   return (
     <main className="menu">
@@ -50,6 +54,12 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
           choices={GAME_MODES.map((m) => [m, MODE_LABELS[m]] as const)}
           selected={mode}
           onSelect={setMode}
+        />
+        <Choice
+          title="Difficulty"
+          choices={DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]] as const)}
+          selected={difficulty}
+          onSelect={setDifficulty}
         />
         <Choice
           title="Period"
@@ -69,9 +79,8 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         entries && <Entries entries={entries} />
       )}
       <small>
-        The best game of each player. Only games with a mix of everything, mixed
-        difficulty and {ROUND_SECONDS} seconds per round count. Weeks start on
-        Monday, UTC.
+        The best game of each player. Only games with a mix of everything and{' '}
+        {ROUND_SECONDS} seconds per round count. Weeks start on Monday, UTC.
       </small>
       {me?.name !== undefined ? (
         me.listed ? null : (

@@ -37,7 +37,7 @@ The server decides every score and achievement. The browser only displays them.
 - The guest account is created with the first game, not on the first visit. The session cookie lasts a year and is renewed by playing. Without it, a guest's history cannot be recovered.
 - Points are saved with each round, so the history shows what the player saw at the time. `game.scoring` tells which system gave them.
 - Place ids are written in the place lists and never change, so a rename keeps the history.
-- "Map only" is saved as the browser reports it, so it is not proof.
+- "Map only" used to be a choice. Since 2026-12-28 it is saved for very hard games, whose map has no satellite view. The browser enforces that, so it is not proof.
 - PGlite allows one process at a time on its folder, `apps/api/data`. Going online needs a real Postgres and a small change in `db/database.ts`.
 - Guests who never come back stay in the database. Clean them up before going online.
 
@@ -59,7 +59,7 @@ The server decides every score and achievement. The browser only displays them.
 
 ## How step 4 works
 
-- One leaderboard per mode, for this week (from Monday, UTC) and all time: the best timed game of each player, in the current scoring only. Only games with all categories and difficulties mixed count, because easy places would otherwise give the best scores. To review together with the difficulty system and the menu options, which should become simpler.
+- One leaderboard per mode and difficulty, for this week (from Monday, UTC) and all time: the best timed game of each player, in the current scoring only. Only games with all categories mixed count, because easy categories would otherwise give the best scores.
 - Nobody is listed before agreeing to it: `user.listed` is empty until the player answers, and guests cannot. The question names exactly what everyone will see: the nickname, or without one the name from Google.
 - `/api/leaderboard` is open to everyone, so it sends names and scores, but no ids.
 - It reads all games each time. Add an index or a summary when that becomes slow.

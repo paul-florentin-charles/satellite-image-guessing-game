@@ -150,18 +150,20 @@ test('starts a game with the chosen category and difficulty', async () => {
 
 test('the closed options tell what is not as usual', async () => {
   render(<App />)
-  const summary = screen.getByText('Options')
+  const summary = screen.getByText('Options · Medium')
   expect(summary.closest('details')?.open).toBe(false)
   await user.click(summary)
-  for (const label of ['Lakes', 'Hard', 'No timer', 'Map only']) {
+  screen.getByText(/^Well known places/)
+  for (const label of ['Lakes', 'Very hard', 'No timer']) {
     await user.click(screen.getByLabelText(label))
   }
-  screen.getByText('Options · Lakes · Hard · No timer · Map only')
+  screen.getByText('Options · Very hard · Lakes · No timer')
+  screen.getByText(/No satellite view/)
   // Still there after a game.
   await click('Play')
   await click('Menu')
   await click('Leave game')
-  await screen.findByText('Options · Lakes · Hard · No timer · Map only')
+  await screen.findByText('Options · Very hard · Lakes · No timer')
 })
 
 test('stays on the menu until the first image is ready', async () => {
@@ -312,7 +314,10 @@ test('without a timer there is no clock or speed bonus', async () => {
   await user.click(screen.getByLabelText('No timer'))
   await click('Play')
   await screen.findByText('Round 1 / 2')
-  expect(api.createGame).toHaveBeenCalledWith({ timed: false })
+  expect(api.createGame).toHaveBeenCalledWith({
+    difficulty: 'medium',
+    timed: false,
+  })
   expect(screen.queryByRole('timer')).toBeNull()
   await playRound()
   await screen.findByText('Place 1')
@@ -320,9 +325,9 @@ test('without a timer there is no clock or speed bonus', async () => {
 })
 
 test.each([
-  ['Map and satellite view', 'true'],
-  ['Map only', 'false'],
-])('the guess map can be set to "%s"', async (label, allowed) => {
+  ['Hard', 'true'],
+  ['Very hard', 'false'],
+])('satellite view in "%s" games: %s', async (label, allowed) => {
   render(<App />)
   await user.click(screen.getByLabelText(label))
   await click('Play')
@@ -420,7 +425,10 @@ test('finds named places on a map without names', async () => {
   await user.click(screen.getByLabelText('Find the place from its name'))
   await click('Play')
   await screen.findByText('Round 1 / 2')
-  expect(api.createGame).toHaveBeenCalledWith({ mode: 'find' })
+  expect(api.createGame).toHaveBeenCalledWith({
+    difficulty: 'medium',
+    mode: 'find',
+  })
   await screen.findByText('Place 1, Country')
   expect(screen.queryByRole('img')).toBeNull()
   expect(button('map').dataset.names).toBe('false')
@@ -501,12 +509,17 @@ test('shows a leaderboard per mode and period', async () => {
   await screen.findByText('1. Grace')
   screen.getByText('21,000')
   screen.getByText('31. Ada (you)')
-  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('guess', 'week')
+  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
+    'guess',
+    'medium',
+    'week',
+  )
   vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
   await user.click(screen.getByRole('radio', { name: 'From names' }))
+  await user.click(screen.getByRole('radio', { name: 'Hard' }))
   await user.click(screen.getByRole('radio', { name: 'All time' }))
   await screen.findByText('No scores yet.')
-  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('find', 'all')
+  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('find', 'hard', 'all')
 })
 
 test('guests can read the leaderboards, and learn how to join', async () => {
