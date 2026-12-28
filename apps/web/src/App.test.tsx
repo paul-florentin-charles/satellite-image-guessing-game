@@ -710,6 +710,8 @@ test('a lesson shows each place, then asks where they were', async () => {
 
   // The next lesson brings others.
   await click('Menu')
+  screen.getByText('Leave this lesson?')
+  await click('Leave lesson')
   await click('Learn places')
   expect(api.fetchLesson).toHaveBeenLastCalledWith({
     difficulty: 'medium',

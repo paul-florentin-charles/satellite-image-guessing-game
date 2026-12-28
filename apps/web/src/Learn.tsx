@@ -4,7 +4,7 @@ import {
   nearestInShape,
   type RevealedPlace,
 } from '@game/core'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { GuessMap } from './GuessMap.tsx'
@@ -129,6 +129,30 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
   )
 }
 
+/** Asks first: a lesson cannot be opened again where it was left. */
+function LeaveButton({ onLeave }: { onLeave: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <button type="button" onClick={() => dialog.current?.showModal()}>
+        Menu
+      </button>
+      <dialog ref={dialog} aria-labelledby="leave-title">
+        <h2 id="leave-title">Leave this lesson?</h2>
+        <p>You cannot come back to where you are in it.</p>
+        <form method="dialog">
+          <button type="submit" className="primary">
+            Keep learning
+          </button>
+          <button type="button" onClick={onLeave}>
+            Leave lesson
+          </button>
+        </form>
+      </dialog>
+    </>
+  )
+}
+
 interface TourProps {
   places: RevealedPlace[]
   onQuiz: () => void
@@ -154,9 +178,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
   return (
     <main className="game learn">
       <header>
-        <button type="button" onClick={onExit}>
-          Menu
-        </button>
+        <LeaveButton onLeave={onExit} />
         <div>
           Place {index + 1} / {places.length}
           <small className="played-options">Learning</small>
@@ -319,9 +341,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
   return (
     <main className="game find">
       <header>
-        <button type="button" onClick={onExit}>
-          Menu
-        </button>
+        <LeaveButton onLeave={onExit} />
         <div>
           Question {asked + 1} / {places.length}
           <small className="played-options">Learning</small>
