@@ -564,6 +564,7 @@ const played: PlayedGame = {
   rounds: [
     {
       placeId: 'a',
+      widthKm: 100,
       category: 'sea',
       distanceMeters: 2_000_000,
       seconds: 7,
@@ -604,7 +605,7 @@ test('a game shows what each round counts for', async () => {
     multiplier: round === 0 ? 1 : 1.1,
   }))
   render(<App />)
-  screen.getByText(/within 5 km of the target raises/)
+  screen.getByText(/within 5 km of the target, or 10% of the width/)
   await click('Play')
   await screen.findByText('×1')
   await click('map')

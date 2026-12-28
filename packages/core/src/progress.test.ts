@@ -10,6 +10,7 @@ import {
 let made = 0
 const round = (values: Partial<PlayedRound> = {}): PlayedRound => ({
   placeId: `place-${++made}`,
+  widthKm: 20,
   category: 'lake',
   distanceMeters: 500_000,
   seconds: 20,

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import {
   CATEGORIES,
+  type ComboRound,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
@@ -196,6 +197,11 @@ export function createApp({
   const placeOf = (round: Round | undefined) =>
     round && findPlace(round.placeId)
 
+  const comboRound = (round: Round): ComboRound => ({
+    distanceMeters: round.distanceMeters,
+    widthKm: placeOf(round)?.widthKm,
+  })
+
   app.post<{ Body: GameOptions }>(
     '/api/games',
     { schema: startSchema },
@@ -338,7 +344,7 @@ export function createApp({
         mode: game.mode,
         distanceMeters: meters,
         seconds: game.timed ? seconds : undefined,
-        previous: game.rounds.slice(0, round).map((r) => r.distanceMeters),
+        previous: game.rounds.slice(0, round).map(comboRound),
       })
       const { multiplier: _, ...points } = score
       const saved = await saveGuess(db, game, round, {
@@ -482,7 +488,7 @@ export function createApp({
         const name = place ? answerName(place, game.mode) : round.placeId
         const article = place?.article ?? round.placeId
         const multiplier = comboMultiplier(
-          game.rounds.slice(0, i).map((r) => r.distanceMeters),
+          game.rounds.slice(0, i).map(comboRound),
           game.mode,
           scoringOf(game.scoring),
         )
@@ -519,6 +525,7 @@ export function createApp({
           if (!place) return []
           return {
             placeId: place.id,
+            widthKm: place.widthKm,
             category: place.category,
             distanceMeters: round.distanceMeters,
             seconds: secondsOf(round, game.timed),

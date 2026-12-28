@@ -1,7 +1,8 @@
 import {
   type Category,
-  COMBO_METERS,
+  COMBO_KM,
   COMBO_MULTIPLIERS,
+  COMBO_WIDTH_PART,
   DEFAULT_DIFFICULTY,
   type Difficulty,
   type GameMode,
@@ -70,6 +71,7 @@ export const describeOptions = ({
 /** Only the first is still played. */
 export const SCORING_LABELS: Record<Scoring, string> = {
   mixed: 'Current scoring',
+  'mixed-near': 'Stricter combo scoring',
   'mixed-wide': 'Easier combo scoring',
   'mixed-low': 'First mixed scoring',
   classic: 'Classic scoring',
@@ -82,7 +84,7 @@ const comboHelp = (goodGuess: string) =>
 
 export const COMBO_HELP: Record<GameMode, string> = {
   guess: comboHelp(
-    `Every guess within ${COMBO_METERS.guess / 1000} km of the target`,
+    `Every guess within ${COMBO_KM} km of the target, or ${COMBO_WIDTH_PART * 100}% of the width of a large image,`,
   ),
   find: comboHelp('Every click on the place itself'),
 }

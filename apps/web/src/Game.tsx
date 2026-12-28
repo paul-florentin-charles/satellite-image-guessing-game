@@ -67,7 +67,10 @@ export function Game({ game, options, onPlayAgain, onExit }: Props) {
   const result = results[round]
   /** What this round counts for. */
   const multiplier = comboMultiplier(
-    results.slice(0, round).map((r) => r.distanceMeters),
+    results.slice(0, round).map(({ distanceMeters, answer }) => ({
+      distanceMeters,
+      widthKm: answer.widthKm,
+    })),
     mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)

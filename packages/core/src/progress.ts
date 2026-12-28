@@ -31,6 +31,8 @@ export interface PlayedGame {
 
 export interface PlayedRound {
   placeId: string
+  /** Ground width of its image. */
+  widthKm: number
   /** Of the place, also in a mixed game. */
   category: Category
   /** Null when time ran out before a guess was made. */
@@ -76,7 +78,9 @@ const withScoring = (games: PlayedGame[], scoring: Scoring) =>
 const bestMain = (games: PlayedGame[]) =>
   bestScore(
     games.filter((g) =>
-      ['mixed', 'mixed-wide', 'mixed-low', 'classic'].includes(g.scoring),
+      ['mixed', 'mixed-near', 'mixed-wide', 'mixed-low', 'classic'].includes(
+        g.scoring,
+      ),
     ),
   )
 
@@ -87,13 +91,7 @@ const longestCombo = (games: PlayedGame[]) =>
     ...games
       .filter((g) => hasCombos(g.scoring))
       .flatMap(({ mode, scoring, rounds }) =>
-        rounds.map((_, i) =>
-          comboLength(
-            rounds.slice(0, i).map((r) => r.distanceMeters),
-            mode,
-            scoring,
-          ),
-        ),
+        rounds.map((_, i) => comboLength(rounds.slice(0, i), mode, scoring)),
       ),
   )
 
