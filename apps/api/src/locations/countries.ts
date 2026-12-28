@@ -1,6 +1,6 @@
 /**
  * For places whose name does not end with their countries, by the name to find.
- * At most the main four or five. Places that are a country are left out.
+ * All of them, or the main ones "and others" when more than six. Places that are a country are left out.
  */
 export const COUNTRIES: Record<string, string | undefined> = {
   // Around the sea.
@@ -94,23 +94,23 @@ export const COUNTRIES: Record<string, string | undefined> = {
   'Greenland Sea': 'Greenland, Iceland and Norway',
   // Along the river.
   'Amazon River': 'Brazil, Peru and Colombia',
-  Nile: 'Egypt, Sudan, Ethiopia, Uganda and others',
+  Nile: 'Egypt, Sudan, South Sudan, Ethiopia and others',
   'Mississippi River': 'United States',
   'Colorado River': 'United States and Mexico',
   Yangtze: 'China',
   'Yellow River': 'China',
-  Rhine: 'Switzerland, Germany, France, Netherlands and others',
-  Danube: 'Germany, Austria, Hungary, Romania and others',
+  Rhine: 'Switzerland, Liechtenstein, Austria, Germany, France and Netherlands',
+  Danube: 'Germany, Austria, Hungary, Serbia, Romania and others',
   Seine: 'France',
   Loire: 'France',
   Volga: 'Russia',
   Ganges: 'India and Bangladesh',
   'Brahmaputra River': 'China, India and Bangladesh',
   'Indus River': 'China, India and Pakistan',
-  Mekong: 'China, Laos, Cambodia, Vietnam and others',
+  Mekong: 'China, Laos, Thailand, Cambodia, Vietnam and others',
   'Congo River': 'DR Congo, Republic of the Congo and Angola',
-  'Niger River': 'Guinea, Mali, Niger, Nigeria and others',
-  Zambezi: 'Zambia, Angola, Zimbabwe, Mozambique and others',
+  'Niger River': 'Guinea, Mali, Niger, Benin and Nigeria',
+  Zambezi: 'Zambia, Angola, Namibia, Botswana, Zimbabwe and Mozambique',
   'Paraná River': 'Brazil, Paraguay and Argentina',
   'Rio Grande': 'United States and Mexico',
   'St. Lawrence River': 'Canada and United States',
@@ -143,9 +143,9 @@ export const COUNTRIES: Record<string, string | undefined> = {
   Don: 'Russia',
   Dniester: 'Ukraine and Moldova',
   'Limpopo River': 'South Africa, Botswana, Zimbabwe and Mozambique',
-  Sava: 'Slovenia, Croatia, Serbia and others',
-  Tisza: 'Ukraine, Hungary, Serbia and others',
-  Drava: 'Austria, Slovenia, Croatia and others',
+  Sava: 'Slovenia, Croatia, Bosnia and Herzegovina, and Serbia',
+  Tisza: 'Ukraine, Romania, Slovakia, Hungary and Serbia',
+  Drava: 'Italy, Austria, Slovenia, Croatia and Hungary',
   Oder: 'Czech Republic, Poland and Germany',
   Garonne: 'Spain and France',
   Ebro: 'Spain',
@@ -171,11 +171,12 @@ export const COUNTRIES: Record<string, string | undefined> = {
   'Caspian Sea': 'Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan',
   Alps: 'France, Switzerland, Italy, Austria and others',
   'Caucasus Mountains': 'Russia, Georgia and Azerbaijan',
+  Ireland: 'Republic of Ireland and United Kingdom',
   'Puerto Rico': 'United States',
   'Kerguelen Islands': 'France',
   'South Georgia': 'United Kingdom',
   'São Tomé': 'São Tomé and Príncipe',
-  'Italian Peninsula': 'Italy',
+  'Italian Peninsula': 'Italy, San Marino and Vatican City',
   'Korean Peninsula': 'North Korea and South Korea',
   Crimea: 'Ukraine',
   'Arabian Peninsula':

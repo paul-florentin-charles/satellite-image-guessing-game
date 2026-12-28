@@ -1,18 +1,24 @@
 import { places } from './location.ts'
 
 export const mountains = places('mountain', [
-  ['mountain-himalayas-nepal', 'Himalayas, Nepal', 28.6, 84, 900],
+  [
+    'mountain-himalayas-nepal',
+    'Himalayas, Nepal, India, China, Bhutan and Pakistan',
+    28.6,
+    84,
+    900,
+  ],
   ['mountain-alps', 'Alps', 46.4, 9.5, 800],
   [
     'mountain-andes-bolivia-and-chile',
-    'Andes, Bolivia and Chile',
+    'Andes, Peru, Bolivia, Chile, Argentina and others',
     -20,
     -67.5,
     1200,
   ],
   [
     'mountain-pyrenees-france-and-spain',
-    'Pyrenees, France and Spain',
+    'Pyrenees, France, Spain and Andorra',
     42.65,
     0.65,
     500,
@@ -27,7 +33,7 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-atlas-mountains-morocco',
-    'Atlas Mountains, Morocco',
+    'Atlas Mountains, Morocco, Algeria and Tunisia',
     31.8,
     -6,
     800,
@@ -35,7 +41,7 @@ export const mountains = places('mountain', [
   ['mountain-apennines-italy', 'Apennines, Italy', 42.5, 13.5, 700],
   [
     'mountain-scandinavian-mountains-norway-and-sweden',
-    'Scandinavian Mountains, Norway and Sweden',
+    'Scandinavian Mountains, Norway, Sweden and Finland',
     65.5,
     14.5,
     1000,
@@ -49,14 +55,14 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-dinaric-alps-western-balkans',
-    'Dinaric Alps, Western Balkans',
+    'Dinaric Alps, Croatia, Bosnia and Herzegovina, Serbia, Montenegro and others',
     43.6,
     17.8,
     600,
   ],
   [
     'mountain-cascade-range-united-states',
-    'Cascade Range, United States',
+    'Cascade Range, United States and Canada',
     46.5,
     -121.5,
     500,
@@ -77,7 +83,7 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-karakoram-pakistan-and-china',
-    'Karakoram, Pakistan and China',
+    'Karakoram, Pakistan, China and India',
     35.8,
     76,
     250,
@@ -100,7 +106,7 @@ export const mountains = places('mountain', [
   ['mountain-dolomites-italy', 'Dolomites, Italy', 46.41, 11.85, 80],
   [
     'mountain-tian-shan-china-and-kyrgyzstan',
-    'Tian Shan, China and Kyrgyzstan',
+    'Tian Shan, China, Kyrgyzstan and Kazakhstan',
     42.1,
     80,
     500,
@@ -135,7 +141,7 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-appalachian-mountains-united-states',
-    'Appalachian Mountains, United States',
+    'Appalachian Mountains, United States and Canada',
     40.7,
     -77.5,
     250,
@@ -143,14 +149,14 @@ export const mountains = places('mountain', [
   ['mountain-ural-mountains-russia', 'Ural Mountains, Russia', 62, 59.5, 600],
   [
     'mountain-altai-mountains-central-asia',
-    'Altai Mountains, Central Asia',
+    'Altai Mountains, Mongolia, Russia, China and Kazakhstan',
     49.8,
     86.6,
     300,
   ],
   [
     'mountain-drakensberg-south-africa-and-lesotho',
-    'Drakensberg, South Africa and Lesotho',
+    'Drakensberg, South Africa, Lesotho and Eswatini',
     -29.2,
     29.4,
     200,
@@ -171,7 +177,7 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-hindu-kush-pakistan-and-afghanistan',
-    'Hindu Kush, Pakistan and Afghanistan',
+    'Hindu Kush, Afghanistan, Pakistan and Tajikistan',
     36.25,
     71.84,
     300,
@@ -193,7 +199,7 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-brooks-range-united-states',
-    'Brooks Range, United States',
+    'Brooks Range, United States and Canada',
     68.2,
     -152,
     500,
@@ -210,15 +216,15 @@ export const mountains = places('mountain', [
   ['mountain-sierra-nevada-spain', 'Sierra Nevada, Spain', 37.07, -3.2, 100],
   [
     'mountain-balkan-mountains-bulgaria',
-    'Balkan Mountains, Bulgaria',
+    'Balkan Mountains, Bulgaria and Serbia',
     42.75,
     24.9,
     300,
   ],
-  ['mountain-pindus-greece', 'Pindus, Greece', 39.8, 21.1, 250],
+  ['mountain-pindus-greece', 'Pindus, Greece and Albania', 39.8, 21.1, 250],
   [
     'mountain-pamir-mountains-tajikistan',
-    'Pamir Mountains, Tajikistan',
+    'Pamir Mountains, Tajikistan, China, Kyrgyzstan and Afghanistan',
     38.5,
     73,
     400,
@@ -246,12 +252,18 @@ export const mountains = places('mountain', [
   ],
   [
     'mountain-ethiopian-highlands-ethiopia',
-    'Ethiopian Highlands, Ethiopia',
+    'Ethiopian Highlands, Ethiopia and Eritrea',
     11,
     39,
     500,
   ],
-  ['mountain-tibesti-mountains-chad', 'Tibesti Mountains, Chad', 20.8, 18, 400],
+  [
+    'mountain-tibesti-mountains-chad',
+    'Tibesti Mountains, Chad and Libya',
+    20.8,
+    18,
+    400,
+  ],
   ['mountain-alborz-iran', 'Alborz, Iran', 36.1, 51.8, 400],
   [
     'mountain-flinders-ranges-australia',
@@ -333,7 +345,7 @@ export const mountains = places('mountain', [
   ['mountain-air-mountains-niger', 'Aïr Mountains, Niger', 18.2, 8.6, 400],
   [
     'mountain-sudetes-czech-republic-and-poland',
-    'Sudetes, Czech Republic and Poland',
+    'Sudetes, Czech Republic, Poland and Germany',
     50.6,
     16,
     300,

@@ -33,7 +33,7 @@ export const forests = places('forest', [
   ],
   [
     'forest-congo-rainforest-dr-congo',
-    'Congo Rainforest, DR Congo',
+    'Congo Rainforest, DR Congo, Republic of the Congo, Gabon, Cameroon and others',
     1,
     20,
     600,
@@ -121,7 +121,7 @@ export const forests = places('forest', [
   ],
   [
     'forest-valdivian-rainforest-chile',
-    'Valdivian Rainforest, Chile',
+    'Valdivian Rainforest, Chile and Argentina',
     -39.9,
     -72,
     150,

@@ -81,6 +81,11 @@ test('only the country is left out', () => {
   expect(withoutCountry('Mount Roraima, Venezuela, Guyana and Brazil')).toBe(
     'Mount Roraima',
   )
+  expect(
+    withoutCountry(
+      'Dinaric Alps, Croatia, Bosnia and Herzegovina, Serbia and others',
+    ),
+  ).toBe('Dinaric Alps')
 })
 
 /** Nothing to add to these. */
@@ -90,7 +95,6 @@ const COUNTRY_ITSELF = [
   'Madagascar',
   'Cuba',
   'Sri Lanka',
-  'Ireland',
   'Cyprus',
   'Jamaica',
   'Malta',

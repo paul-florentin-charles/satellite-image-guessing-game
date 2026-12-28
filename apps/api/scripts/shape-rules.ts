@@ -941,10 +941,7 @@ export const RULES: Record<string, Rule> = {
     region: 'ANDES',
     box: [-80, -57, -60, -39],
   },
-  'mountain-andes-bolivia-and-chile': {
-    region: 'ANDES',
-    box: [-80, -27, -60, -14],
-  },
+  'mountain-andes-bolivia-and-chile': { region: 'ANDES' },
   'mountain-rocky-mountains-colorado-united-states': {
     region: 'ROCKY MOUNTAINS',
     box: [-108.3, 36.9, -104.6, 41],
@@ -953,10 +950,7 @@ export const RULES: Record<string, Rule> = {
     region: 'ROCKY MOUNTAINS',
     box: [-140, 49, -100, 70],
   },
-  'mountain-atlas-mountains-morocco': {
-    region: 'ATLAS MOUNTAINS',
-    box: [-12, 28, -1.7, 36],
-  },
+  'mountain-atlas-mountains-morocco': { region: 'ATLAS MOUNTAINS' },
   // Natural Earth adds the ranges next to these two.
   'mountain-karakoram-pakistan-and-china': {
     outline: [

@@ -15,7 +15,13 @@ export const lakes = places('lake', [
     -87,
     550,
   ],
-  ['lake-lake-victoria-east-africa', 'Lake Victoria, East Africa', -1, 33, 420],
+  [
+    'lake-lake-victoria-east-africa',
+    'Lake Victoria, Tanzania, Uganda and Kenya',
+    -1,
+    33,
+    420,
+  ],
   ['lake-caspian-sea', 'Caspian Sea', 41.8, 50.6, 1200],
   ['lake-lake-baikal-russia', 'Lake Baikal, Russia', 53.5, 108, 700],
   [
@@ -27,7 +33,7 @@ export const lakes = places('lake', [
   ],
   [
     'lake-dead-sea-jordan-and-israel',
-    'Dead Sea, Jordan and Israel',
+    'Dead Sea, Jordan, Israel and Palestine',
     31.5,
     35.48,
     90,
@@ -76,12 +82,18 @@ export const lakes = places('lake', [
   ],
   [
     'lake-lake-tanganyika-east-africa',
-    'Lake Tanganyika, East Africa',
+    'Lake Tanganyika, Tanzania, DR Congo, Burundi and Zambia',
     -6.2,
     29.6,
     700,
   ],
-  ['lake-lake-malawi-east-africa', 'Lake Malawi, East Africa', -12, 34.5, 620],
+  [
+    'lake-lake-malawi-east-africa',
+    'Lake Malawi, Malawi, Mozambique and Tanzania',
+    -12,
+    34.5,
+    620,
+  ],
   ['lake-lake-garda-italy', 'Lake Garda, Italy', 45.65, 10.68, 60],
   ['lake-lake-como-italy', 'Lake Como, Italy', 46.01, 9.26, 55],
   [
@@ -107,7 +119,7 @@ export const lakes = places('lake', [
   ],
   [
     'lake-lake-chad-central-africa',
-    'Lake Chad, Central Africa',
+    'Lake Chad, Chad, Cameroon, Niger and Nigeria',
     13.1,
     14.5,
     250,

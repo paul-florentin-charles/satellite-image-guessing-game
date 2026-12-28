@@ -216,7 +216,7 @@ export const peaks = places('peak', [
   ],
   [
     'peak-khan-tengri-kazakhstan-and-kyrgyzstan',
-    'Khan Tengri, Kazakhstan and Kyrgyzstan',
+    'Khan Tengri, Kazakhstan, Kyrgyzstan and China',
     42.211,
     80.175,
     40,

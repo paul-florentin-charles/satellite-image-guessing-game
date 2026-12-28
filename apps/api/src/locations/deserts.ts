@@ -3,7 +3,7 @@ import { places } from './location.ts'
 export const deserts = places('desert', [
   [
     'desert-sahara-grand-erg-oriental-algeria',
-    'Sahara, Grand Erg Oriental, Algeria',
+    'Sahara, Grand Erg Oriental, Algeria and Tunisia',
     30.5,
     7,
     700,
@@ -15,7 +15,13 @@ export const deserts = places('desert', [
     -11.402,
     80,
   ],
-  ['desert-namib-desert-namibia', 'Namib Desert, Namibia', -24.75, 15.3, 200],
+  [
+    'desert-namib-desert-namibia',
+    'Namib Desert, Namibia and Angola',
+    -24.75,
+    15.3,
+    200,
+  ],
   ['desert-atacama-desert-chile', 'Atacama Desert, Chile', -23.8, -69, 450],
   [
     'desert-death-valley-united-states',
@@ -33,7 +39,7 @@ export const deserts = places('desert', [
   ],
   [
     'desert-rub-al-khali-arabian-peninsula',
-    "Rub' al Khali, Arabian Peninsula",
+    "Rub' al Khali, Saudi Arabia, Yemen, Oman and United Arab Emirates",
     20,
     51,
     900,
@@ -71,7 +77,7 @@ export const deserts = places('desert', [
   ],
   [
     'desert-kalahari-desert-southern-africa',
-    'Kalahari Desert, Southern Africa',
+    'Kalahari Desert, Botswana, Namibia and South Africa',
     -25.5,
     20.8,
     400,
@@ -174,19 +180,25 @@ export const deserts = places('desert', [
   ],
   ['desert-siwa-oasis-egypt', 'Siwa Oasis, Egypt', 29.2, 25.52, 80],
   ['desert-eastern-desert-egypt', 'Eastern Desert, Egypt', 26.5, 33.3, 300],
-  ['desert-nubian-desert-sudan', 'Nubian Desert, Sudan', 20.5, 33.5, 500],
+  [
+    'desert-nubian-desert-sudan',
+    'Nubian Desert, Sudan and Egypt',
+    20.5,
+    33.5,
+    500,
+  ],
   [
     'desert-libyan-desert-libya-and-egypt',
-    'Libyan Desert, Libya and Egypt',
+    'Libyan Desert, Libya, Egypt, Sudan and Chad',
     24,
     25,
     900,
   ],
   ['desert-erg-chebbi-morocco', 'Erg Chebbi, Morocco', 31.15, -3.98, 40],
-  ['desert-tenere-niger', 'Ténéré, Niger', 17.6, 11, 500],
+  ['desert-tenere-niger', 'Ténéré, Niger and Chad', 17.6, 11, 500],
   [
     'desert-danakil-desert-ethiopia',
-    'Danakil Desert, Ethiopia',
+    'Danakil Desert, Ethiopia, Eritrea and Djibouti',
     13.8,
     40.5,
     200,
@@ -194,7 +206,7 @@ export const deserts = places('desert', [
   ['desert-karoo-south-africa', 'Karoo, South Africa', -32.5, 22, 500],
   [
     'desert-syrian-desert-syria-jordan-and-iraq',
-    'Syrian Desert, Syria, Jordan and Iraq',
+    'Syrian Desert, Syria, Jordan, Iraq and Saudi Arabia',
     33,
     38.5,
     600,

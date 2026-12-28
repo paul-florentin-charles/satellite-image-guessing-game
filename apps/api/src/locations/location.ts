@@ -199,4 +199,4 @@ export function prompt(place: Location, difficulty: Difficulty): string {
 /** What tells places apart stays: "Isabela, Galápagos". */
 export const withoutCountry = (name: string): string =>
   // The last part, or a list such as "Venezuela, Guyana and Brazil".
-  name.replace(/, [^,]*(, [^,]* and [^,]*)?$/, '')
+  name.replace(/, [^,]*((, [^,]*)*, [^,]* and [^,]*)?$/, '')

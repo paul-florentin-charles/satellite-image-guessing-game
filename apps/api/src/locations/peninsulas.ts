@@ -4,7 +4,7 @@ export const peninsulas = places('peninsula', [
   ['peninsula-italian-peninsula', 'Italian Peninsula', 41.8, 13.8, 1200],
   [
     'peninsula-iberian-peninsula-spain-and-portugal',
-    'Iberian Peninsula, Spain and Portugal',
+    'Iberian Peninsula, Spain, Portugal and Andorra',
     40.2,
     -4,
     1200,
@@ -21,10 +21,16 @@ export const peninsulas = places('peninsula', [
   ['peninsula-crimea', 'Crimea', 45.3, 34.3, 350],
   ['peninsula-arabian-peninsula', 'Arabian Peninsula', 22.5, 47, 2600],
   ['peninsula-kamchatka-russia', 'Kamchatka, Russia', 56, 159.5, 1300],
-  ['peninsula-jutland-denmark', 'Jutland, Denmark', 56, 9.2, 420],
+  ['peninsula-jutland-denmark', 'Jutland, Denmark and Germany', 56, 9.2, 420],
   ['peninsula-brittany-france', 'Brittany, France', 48.2, -3.2, 300],
   ['peninsula-peloponnese-greece', 'Peloponnese, Greece', 37.5, 22.3, 270],
-  ['peninsula-yucatan-mexico', 'Yucatán, Mexico', 20, -89.2, 560],
+  [
+    'peninsula-yucatan-mexico',
+    'Yucatán, Mexico, Guatemala and Belize',
+    20,
+    -89.2,
+    560,
+  ],
   ['peninsula-sinai-egypt', 'Sinai, Egypt', 29.3, 33.8, 420],
   [
     'peninsula-cornwall-united-kingdom',
@@ -42,7 +48,7 @@ export const peninsulas = places('peninsula', [
   ],
   [
     'peninsula-istria-croatia-and-slovenia',
-    'Istria, Croatia and Slovenia',
+    'Istria, Croatia, Slovenia and Italy',
     45.2,
     13.9,
     130,
@@ -84,7 +90,7 @@ export const peninsulas = places('peninsula', [
   ],
   [
     'peninsula-musandam-peninsula-oman',
-    'Musandam Peninsula, Oman',
+    'Musandam Peninsula, Oman and United Arab Emirates',
     26.1,
     56.3,
     120,

@@ -276,7 +276,7 @@ test('any stretch of a river to find counts, so none is named', async () => {
     url: `/api/games/${game.gameId}/rounds/0/start`,
   })
   expect(start.json()).toEqual({
-    placeName: 'Nile, Egypt, Sudan, Ethiopia, Uganda and others',
+    placeName: 'Nile, Egypt, Sudan, South Sudan, Ethiopia and others',
   })
 })
 
