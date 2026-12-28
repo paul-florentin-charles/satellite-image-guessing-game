@@ -240,13 +240,31 @@ button:disabled {
   list-style: none;
 }
 
-.challenge-scores li {
+.score-box {
   display: grid;
   gap: 2px;
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   text-align: center;
+}
+
+.score-box[aria-pressed="true"] {
+  border-color: var(--guess);
+  background: light-dark(#eff6ff, #1e3a6b);
+}
+
+.level-help {
+  display: grid;
+}
+
+.level-help small {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.level-help .shown {
+  visibility: visible;
 }
 
 /* Apart from what is safe to press. */

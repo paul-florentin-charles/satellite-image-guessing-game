@@ -1017,3 +1017,19 @@ test('leaving a challenge between two games needs a confirmation', async () => {
   await click('Leave challenge')
   await screen.findByRole('button', { name: 'Play' })
 })
+
+test('describes each level of a challenge, by pointing at it or pressing it', async () => {
+  render(<App />)
+  await click('Challenge')
+  await click('Next')
+  const isShown = (text: RegExp) =>
+    screen.getByText(text).classList.contains('shown')
+  expect(isShown(/The best known places/)).toBe(true)
+  await user.hover(screen.getByRole('button', { name: /^Hard/ }))
+  expect(isShown(/Less known places/)).toBe(true)
+  expect(isShown(/The best known places/)).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: /^Extreme/ }))
+  expect(isShown(/The map has no borders/)).toBe(true)
+  // Neither starts the challenge.
+  expect(api.createChallenge).not.toHaveBeenCalled()
+})

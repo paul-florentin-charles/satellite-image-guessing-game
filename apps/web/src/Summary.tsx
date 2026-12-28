@@ -110,7 +110,7 @@ export function Summary({
           <ol className="challenge-scores">
             {challenge.scores.map((score, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: the games never change places
-              <li key={i}>
+              <li key={i} className="score-box">
                 <small>{t.difficulties[levelOf(i)]}</small>
                 <strong>{formatNumber(score)}</strong>
               </li>
