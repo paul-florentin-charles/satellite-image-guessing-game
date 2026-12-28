@@ -505,7 +505,7 @@ button:disabled {
 }
 
 /* The score, after the sum it comes from. */
-.game footer [role="status"] strong:last-child {
+.score-sum {
   white-space: nowrap;
 }
 

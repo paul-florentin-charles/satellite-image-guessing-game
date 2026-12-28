@@ -270,7 +270,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
                 {timed &&
                   result.distanceMeters !== null &&
                   `${result.accuracyPoints.toLocaleString('en')} accuracy + ${result.timeBonus.toLocaleString('en')} speed = `}
-                <strong>
+                <strong className="score-sum">
                   {result.score.toLocaleString('en')} /{' '}
                   {maxScore(result).toLocaleString('en')}
                 </strong>
