@@ -107,33 +107,9 @@ button:disabled {
   gap: 8px;
 }
 
-/* The list of languages, invisible, covers the icon. */
-.language-button {
-  position: relative;
-  border: 1px solid light-dark(#9ca3af, #5b6576);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
-.language-button:has(:focus-visible) {
-  outline: 2px solid var(--guess);
-  outline-offset: 2px;
-}
-
-.language-button select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.language-button option {
-  background: var(--surface);
-}
-
 .menu .toggles {
   position: absolute;
+  z-index: 2;
   top: 8px;
   right: 16px;
 }
@@ -169,27 +145,47 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
-.account-menu {
+.drop-down {
+  position: relative;
+}
+
+.drop-down-list {
   position: absolute;
   z-index: 1;
   top: calc(100% + 6px);
   left: 0;
+  display: grid;
+  gap: 2px;
   min-width: 100%;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--surface);
+  background: light-dark(#f3f4f6, var(--surface));
   box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
 }
 
-.account-menu > button {
-  width: 100%;
-  padding: 8px 12px;
-  border: 0;
+.toggles .drop-down-list {
+  right: 0;
+  left: auto;
 }
 
-.account-menu > button:hover {
-  background: light-dark(#f3f4f6, #323a48);
+.drop-down-list > button {
+  width: 100%;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+
+.drop-down-list > button:hover {
+  background: light-dark(#e5e7eb, #323a48);
+}
+
+.drop-down-list > button[aria-current="true"] {
+  background: light-dark(#dbeafe, #1e3a6b);
+  color: light-dark(#1d4ed8, #bfdbfe);
+  font-weight: 600;
 }
 
 .play {

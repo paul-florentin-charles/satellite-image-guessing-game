@@ -42,6 +42,15 @@ const PATHS = {
     'M18 15l3 -3',
   ],
   down: ['M6 9l6 6l6 -6'],
+  info: ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'],
+  language: [
+    'M9 6.371c0 4.418 -2.239 6.629 -5 6.629',
+    'M4 6.371h7',
+    'M5 9c0 2.144 2.252 3.908 6 4',
+    'M12 20l4 -9l4 9',
+    'M19.1 18h-6.2',
+    'M6.694 3l.793 .582',
+  ],
 }
 
 export const ButtonIcon = ({ name }: { name: keyof typeof PATHS }) => (

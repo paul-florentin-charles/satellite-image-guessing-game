@@ -862,12 +862,13 @@ test('the tutorial leads through both games, then into a real one', async () => 
 
 test('the language can be changed, and is remembered', async () => {
   render(<App />)
-  const user = userEvent.setup()
-  await user.selectOptions(screen.getByLabelText('Language'), 'Français')
+  await click('Language')
+  await click('Français')
   expect(screen.getByRole('button', { name: 'Jouer' })).toBeTruthy()
   expect(screen.queryByText('Play')).toBeNull()
   expect(document.documentElement.lang).toBe('fr')
   expect(localStorage.getItem('language')).toBe('fr')
-  await user.selectOptions(screen.getByLabelText('Langue'), 'English')
+  await click('Langue')
+  await click('English')
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
 })
