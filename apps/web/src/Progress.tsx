@@ -2,7 +2,6 @@ import {
   formatDistance,
   GAME_MODES,
   type GameMode,
-  ROUND_SECONDS,
   type Statistics as StatisticsData,
 } from '@game/core'
 import { useState } from 'react'
@@ -11,7 +10,7 @@ import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { progressData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
-import { CATEGORY_LABELS, MODE_LABELS, SCORING_LABELS } from './labels.ts'
+import { CATEGORY_LABELS, MODE_LABELS } from './labels.ts'
 import { Toggles } from './Toggles.tsx'
 
 const points = (value: number | null) =>
@@ -61,29 +60,12 @@ function Statistics({ data }: { data: StatisticsData }) {
     <>
       <dl className="figures">
         <Figure label="Games" value={data.games.toLocaleString('en')} />
+        <Figure label="Best score" value={points(data.bestScore)} />
         <Figure
           label="Average time"
           value={`${data.averageSeconds.toFixed(1)} s`}
         />
       </dl>
-      <table>
-        <thead>
-          <tr>
-            <th>Best scores</th>
-            <th>{ROUND_SECONDS} seconds</th>
-            <th>No timer</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.best.map(({ scoring, timed, untimed }) => (
-            <tr key={scoring}>
-              <td>{SCORING_LABELS[scoring]}</td>
-              <td>{points(timed)}</td>
-              <td>{points(untimed)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
       <table>
         <thead>
           <tr>
@@ -115,10 +97,7 @@ function Statistics({ data }: { data: StatisticsData }) {
           </tr>
         </tfoot>
       </table>
-      <small>
-        Average scores leave out what guesses in a row add, and count older
-        games in the current scoring.
-      </small>
+      <small>Average scores leave out what guesses in a row add.</small>
     </>
   )
 }

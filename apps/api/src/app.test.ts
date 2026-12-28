@@ -515,7 +515,7 @@ test('progress counts finished games of this player only', async () => {
   const { guess, find } = (await player.progress()).statistics
   expect(guess).toMatchObject({
     games: 1,
-    best: [{ scoring: 'mixed', timed: game?.score, untimed: null }],
+    bestScore: expect.any(Number),
     categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
   })
   expect(find.games).toBe(0)

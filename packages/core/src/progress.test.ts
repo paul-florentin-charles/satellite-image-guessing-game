@@ -44,7 +44,7 @@ test('a new player has earned nothing', () => {
     averageScore: 0,
     averageMeters: null,
     averageSeconds: 0,
-    best: [],
+    bestScore: null,
     categories: [],
   })
 })
@@ -162,7 +162,7 @@ test('the combo achievement needs a round played at the full multiplier', () => 
   )
 })
 
-test('statistics keep modes, scorings and timers apart', () => {
+test('statistics keep modes apart, and the best score to the current scoring', () => {
   const games = [
     game({
       score: 9000,
@@ -173,7 +173,7 @@ test('statistics keep modes, scorings and timers apart', () => {
       ],
     }),
     game({ score: 12_000, timed: false, rounds: [] }),
-    game({ score: 7000, scoring: 'combo', rounds: [] }),
+    game({ score: 27_000, scoring: 'combo', rounds: [] }),
     game({ mode: 'find', score: 20_000 }),
   ]
   expect(statistics(games, 'guess')).toEqual({
@@ -182,10 +182,7 @@ test('statistics keep modes, scorings and timers apart', () => {
     averageScore: 9500 / 3,
     averageMeters: 0,
     averageSeconds: 35,
-    best: [
-      { scoring: 'mixed', timed: 9000, untimed: 12_000 },
-      { scoring: 'combo', timed: 7000, untimed: null },
-    ],
+    bestScore: 12_000,
     categories: [
       { category: 'city', rounds: 1, averageScore: 4500, averageMeters: 0 },
       { category: 'lake', rounds: 2, averageScore: 2500, averageMeters: 0 },

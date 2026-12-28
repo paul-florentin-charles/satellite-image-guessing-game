@@ -8,7 +8,6 @@ import {
   COMBO_MULTIPLIERS,
   comboLength,
   hasCombos,
-  SCORINGS,
   type Scoring,
   scoreGuess,
 } from './scoring.ts'
@@ -316,8 +315,8 @@ interface RoundStatistics {
 
 export interface Statistics extends RoundStatistics {
   games: number
-  /** Only for scorings played. Without a timer, all points are for accuracy. */
-  best: { scoring: Scoring; timed: number | null; untimed: number | null }[]
+  /** In the current scoring only: the others gave other points. */
+  bestScore: number | null
   averageSeconds: number
   /** Only categories played, in menu order. */
   categories: ({ category: Category } & RoundStatistics)[]
@@ -351,22 +350,11 @@ export function statistics(all: PlayedGame[], mode: GameMode): Statistics {
   const rounds = games.flatMap(({ timed, rounds }) =>
     rounds.map((r) => ({ ...r, timed })),
   )
-  const best = (played: PlayedGame[], timed: boolean) => {
-    const matching = played.filter((g) => g.timed === timed)
-    return matching.length > 0 ? bestScore(matching) : null
-  }
+  const current = withScoring(games, 'mixed')
   return {
     ...roundStatistics(rounds),
     games: games.length,
-    best: SCORINGS.flatMap((scoring) => {
-      const played = withScoring(games, scoring)
-      if (played.length === 0) return []
-      return {
-        scoring,
-        timed: best(played, true),
-        untimed: best(played, false),
-      }
-    }),
+    bestScore: current.length > 0 ? bestScore(current) : null,
     averageSeconds: average(rounds.map((r) => r.seconds)) ?? 0,
     categories: CATEGORIES.flatMap((category) => {
       const own = rounds.filter((r) => r.category === category)
