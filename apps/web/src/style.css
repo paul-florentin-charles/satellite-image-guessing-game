@@ -863,6 +863,13 @@ dialog form,
     border-color 0.15s;
 }
 
+/* Stands for many of the others. */
+.menu .broad {
+  border-color: var(--accent);
+  background: light-dark(#eff6ff, #1e3a6b);
+  font-weight: 600;
+}
+
 .chip:hover,
 .menu .mode:hover {
   border-color: var(--accent);

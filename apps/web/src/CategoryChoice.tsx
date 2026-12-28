@@ -28,6 +28,7 @@ export function CategoryChoice({ selected, onSelect }: Props) {
       label={categoryLabel(category)}
       icon={<CategoryIcon name={category ?? 'mix'} />}
       checked={selected === category}
+      broad={!category}
       onSelect={() => onSelect(category)}
     />
   )
@@ -49,6 +50,7 @@ export function CategoryChoice({ selected, onSelect }: Props) {
             label={t.playDialog.all}
             icon={<CategoryIcon name="group" />}
             checked={selected === group}
+            broad
             onSelect={() => onSelect(group)}
           />
           {categories.map(chip)}

@@ -6,13 +6,16 @@ interface ChipProps {
   label: string
   icon?: ReactNode
   checked: boolean
+  /** Stands for many choices, so it stands out from them. */
+  broad?: boolean
   onSelect: () => void
 }
 
 /** A radio button that looks like a chip. */
-export function Chip({ name, label, icon, checked, onSelect }: ChipProps) {
+export function Chip(props: ChipProps) {
+  const { name, label, icon, checked, broad, onSelect } = props
   return (
-    <label className="chip">
+    <label className={broad ? 'chip broad' : 'chip'}>
       <input type="radio" name={name} checked={checked} onChange={onSelect} />
       {icon}
       {label}
