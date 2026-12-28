@@ -5,6 +5,7 @@ import {
   nearestInShape,
   type Scenario as ScenarioData,
   type ScenarioStop,
+  type Source,
   shortestPath,
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -12,7 +13,7 @@ import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
-import { formatDistance, language, t } from './language.ts'
+import { formatDistance, t } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -28,6 +29,10 @@ interface Answer {
   /** Undefined when the place had to be shown. */
   foundAt: number | undefined
   nearest: Coordinates
+  distanceMeters: number
+}
+
+interface Miss extends Coordinates {
   distanceMeters: number
 }
 
@@ -49,13 +54,6 @@ function legTo(stop: ScenarioStop, previous: ScenarioStop | undefined) {
     )
 }
 
-const articleOf = ({ id, name, article }: ScenarioStop) => ({
-  id,
-  name,
-  article,
-  articleLanguage: 'en' as const,
-})
-
 /** Tells a story from place to place. The player finds each on the map. */
 export function Scenario({ scenario, onExit }: Props) {
   const { stops, view } = scenario
@@ -63,8 +61,8 @@ export function Scenario({ scenario, onExit }: Props) {
   const [answers, setAnswers] = useState<Answer[]>([])
   const [index, setIndex] = useState(0)
   const [guess, setGuess] = useState<Coordinates>()
-  /** Distances of the wrong guesses at this stop. */
-  const [misses, setMisses] = useState<number[]>([])
+  /** Wrong guesses at this stop, which stay on the map. */
+  const [misses, setMisses] = useState<Miss[]>([])
   const [recentered, setRecentered] = useState(0)
   const article = useRef<HTMLElement>(null)
 
@@ -80,10 +78,20 @@ export function Scenario({ scenario, onExit }: Props) {
         .flatMap((reached, i) => legTo(reached, stops[i - 1])),
     [stops, answers.length],
   )
-  /** The current one has its own pin. */
   const visited = useMemo(
-    () => stops.slice(0, stage === 'ending' ? stops.length : index),
-    [stops, stage, index],
+    () =>
+      stops
+        .slice(0, answers.length)
+        .map((s) => ({ ...s, imageUrl: placeImageUrl(s.id, 'thumbnail') })),
+    [stops, answers.length],
+  )
+  const missed = useMemo(
+    () =>
+      misses[0] && {
+        ...misses[0],
+        label: t.away(formatDistance(misses[0].distanceMeters)),
+      },
+    [misses],
   )
 
   useEffect(() => {
@@ -103,7 +111,7 @@ export function Scenario({ scenario, onExit }: Props) {
     const found = distanceMeters <= FOUND_METERS
     playSound(distanceMeters === 0 ? 'bullseye' : found ? 'near' : 'far')
     if (!found && misses.length + 1 < ATTEMPTS_PER_STOP) {
-      setMisses([...misses, distanceMeters])
+      setMisses([...misses, { ...guess, distanceMeters }])
       setGuess(undefined)
       return
     }
@@ -137,10 +145,8 @@ export function Scenario({ scenario, onExit }: Props) {
       return (
         <div className="lesson-text appear">
           <h2>{scenario.title}</h2>
-          {scenario.language !== language && (
-            <p className="scenario-note">{t.scenario.inEnglish}</p>
-          )}
           <Paragraphs texts={scenario.intro} />
+          <Sources sources={scenario.introSources} />
         </div>
       )
     }
@@ -149,6 +155,7 @@ export function Scenario({ scenario, onExit }: Props) {
         <div className="lesson-text appear">
           <h2>{t.scenario.found(foundCount, stops.length)}</h2>
           <Paragraphs texts={scenario.ending} />
+          <Sources sources={scenario.endingSources} />
           <ol className="scenario-stops">
             {stops.map((s, i) => {
               const given = answers[i]
@@ -166,7 +173,7 @@ export function Scenario({ scenario, onExit }: Props) {
                       {i + 1}. {s.title}
                     </strong>
                     <br />
-                    <PlaceName answer={articleOf(s)} />
+                    <PlaceName answer={s} />
                   </span>
                   <small>{given && describe(given)}</small>
                 </li>
@@ -188,10 +195,11 @@ export function Scenario({ scenario, onExit }: Props) {
               <Paragraphs texts={stop.outcome} />
               <aside className="scenario-place">
                 <h3>
-                  <PlaceName answer={articleOf(stop)} />
+                  <PlaceName answer={stop} />
                 </h3>
                 <p>{stop.place}</p>
               </aside>
+              <Sources sources={stop.sources} />
             </>
           ) : (
             <Paragraphs texts={stop.story} />
@@ -215,7 +223,7 @@ export function Scenario({ scenario, onExit }: Props) {
     }
     return lastMiss === undefined
       ? stop.quest
-      : `**${t.away(formatDistance(lastMiss))}.** ${t.scenario.tryAgain} ${stop.hint}`
+      : `**${t.away(formatDistance(lastMiss.distanceMeters))}.** ${t.scenario.tryAgain} ${stop.hint}`
   }
 
   return (
@@ -248,7 +256,6 @@ export function Scenario({ scenario, onExit }: Props) {
           thumbnailShown={false}
           guess={guess}
           answer={stage === 'stops' ? answer?.nearest : undefined}
-          answerLabel={stop.name.replace(/,.*/, '')}
           shape={stage === 'stops' && answer ? stop.shape : undefined}
           widthKm={stop.widthKm}
           namesAllowed={!guessing}
@@ -257,6 +264,8 @@ export function Scenario({ scenario, onExit }: Props) {
           view={view}
           route={route}
           visited={visited}
+          arrived={stage === 'stops' && !!answer}
+          missed={missed}
         />
         <footer className="coach">
           <div
@@ -315,6 +324,21 @@ export function Scenario({ scenario, onExit }: Props) {
 
 const Paragraphs = ({ texts }: { texts: string[] }) =>
   texts.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+
+/** Other sites, so that anyone can check. */
+const Sources = ({ sources }: { sources: Source[] }) => (
+  <small className="scenario-sources">
+    {t.scenario.sources}{' '}
+    {sources.map(({ label, url }, i) => (
+      <span key={label}>
+        {i > 0 && ' · '}
+        <a className="source-link" href={url} target="_blank" rel="noreferrer">
+          {label}
+        </a>
+      </span>
+    ))}
+  </small>
+)
 
 /** The place from above: a clue before it is found. */
 function StopImage({

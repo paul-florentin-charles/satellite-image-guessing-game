@@ -1556,7 +1556,7 @@ dialog form,
 }
 
 .scenarios small,
-.scenario-note {
+.scenario-sources {
   color: var(--muted);
 }
 
@@ -1591,8 +1591,83 @@ dialog form,
   gap: 12px;
 }
 
+.scenario-sources {
+  display: block;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.source-link {
+  color: inherit;
+}
+
+.map-pin.missed {
+  width: 20px;
+  height: 25px;
+}
+
+.map-pin.missed::before {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 50% 0;
+  background: #6b7280;
+  transform: rotate(45deg);
+}
+
+.map-pin.missed span {
+  background: #4b5563;
+}
+
+/* Only tells, so the mouse goes through it. */
+.stop-popup {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stop-popup .maplibregl-popup-content {
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--surface);
+  color: light-dark(#111827, #f3f4f6);
+  font: inherit;
+}
+
+.stop-popup .maplibregl-popup-tip {
+  display: none;
+}
+
+.stop-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stop-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+}
+
+.stop-card div {
+  display: grid;
+}
+
+.stop-card small {
+  color: var(--muted);
+}
+
+.stop-card p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .stop-pin {
   box-sizing: border-box;
+  padding: 0;
+  cursor: help;
   width: 22px;
   height: 22px;
   border: 2px solid #fff;
@@ -1603,6 +1678,35 @@ dialog form,
   font-weight: 700;
   line-height: 18px;
   text-align: center;
+}
+
+.stop-pin:hover,
+.stop-pin:focus-visible {
+  z-index: 2;
+  background: #92400e;
+}
+
+.stop-pin.current {
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  background: var(--answer);
+  font-size: 14px;
+  line-height: 26px;
+}
+
+.stop-pin.current span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--answer);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 /* Space around the globe. */

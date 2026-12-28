@@ -1,56 +1,58 @@
 // Writes src/scenarios/shapes.json: the outlines of the islands in scenarios,
-// from Natural Earth. The other stops are discs.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import type { Position } from '@game/core'
+// from OpenStreetMap (ODbL). The other stops are discs.
+import { writeFile } from 'node:fs/promises'
+import type { Position, Shape } from '@game/core'
 import * as turf from '@turf/turf'
-import { odyssey } from '../src/scenarios/odyssey.ts'
+import { scenarioIslands } from '../src/scenarios/index.ts'
 
-const SOURCE =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
-const cacheDir = new URL('../map-data/', import.meta.url)
+/** Simplified by the server, in degrees. */
+const DETAIL = '0.0008'
 
-async function loadLand(name: string) {
-  const file = new URL(`${name}.geojson`, cacheDir)
-  let text = await readFile(file, 'utf8').catch(() => undefined)
-  if (!text) {
-    const response = await fetch(`${SOURCE}/${name}.geojson`)
-    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`)
-    text = await response.text()
-    await mkdir(cacheDir, { recursive: true })
-    await writeFile(file, text)
-  }
-  const { features } = JSON.parse(text) as {
-    features: {
-      geometry: { type: string; coordinates: unknown } | null
-    }[]
-  }
-  return features.flatMap(({ geometry }) =>
-    geometry
-      ? ((geometry.type === 'Polygon'
-          ? [geometry.coordinates]
-          : geometry.coordinates) as Position[][][])
-      : [],
+const url = new URL('https://nominatim.openstreetmap.org/lookup')
+url.search = new URLSearchParams({
+  osm_ids: scenarioIslands.map(({ island }) => island).join(),
+  format: 'jsonv2',
+  polygon_geojson: '1',
+  polygon_threshold: DETAIL,
+}).toString()
+const response = await fetch(url, {
+  headers: { 'user-agent': 'outline-lookup-script/1.0' },
+})
+if (!response.ok) throw new Error(`OpenStreetMap: HTTP ${response.status}`)
+const found: {
+  osm_type: string
+  osm_id: number
+  geojson: { type: string; coordinates: unknown }
+}[] = await response.json()
+
+const lines = scenarioIslands.map(({ id, island }) => {
+  const match = found.find(
+    (f) => `${f.osm_type.charAt(0).toUpperCase()}${f.osm_id}` === island,
   )
-}
-
-const land = (
-  await Promise.all(['ne_10m_land', 'ne_10m_minor_islands'].map(loadLand))
-).flat()
-
-const lines = [odyssey]
-  .flatMap((scenario) => scenario.stops)
-  .filter((stop) => 'island' in stop)
-  .map(({ id, lat, lon }) => {
-    const island = land.find((polygon) =>
-      turf.booleanPointInPolygon([lon, lat], turf.polygon(polygon)),
+  if (!match?.geojson.type.endsWith('Polygon')) {
+    throw new Error(`${id}: ${island} has no outline`)
+  }
+  const { type, coordinates } = match.geojson
+  const all = (
+    type === 'Polygon' ? [coordinates] : coordinates
+  ) as Position[][][]
+  const areas = all.map((polygon) => turf.area(turf.polygon(polygon)))
+  const polygons = all
+    // Rocks around it.
+    .filter((_, i) => (areas[i] ?? 0) > Math.max(...areas) / 1000)
+    .map((polygon) =>
+      polygon.map((ring) =>
+        ring.map(
+          ([lon, lat]): Position => [
+            Number(lon.toFixed(4)),
+            Number(lat.toFixed(4)),
+          ],
+        ),
+      ),
     )
-    if (!island) throw new Error(`${id}: no island there`)
-    const polygon = island.map((ring) =>
-      ring.map(([x, y]) => [Number(x.toFixed(4)), Number(y.toFixed(4))]),
-    )
-    const shape = { type: 'area', polygons: [polygon] }
-    return `${JSON.stringify(id)}:${JSON.stringify(shape)}`
-  })
+  const shape: Shape = { type: 'area', polygons }
+  return `${JSON.stringify(id)}:${JSON.stringify(shape)}`
+})
 await writeFile(
   new URL('../src/scenarios/shapes.json', import.meta.url),
   `{\n${lines.join(',\n')}\n}\n`,

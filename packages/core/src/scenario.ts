@@ -10,6 +10,12 @@ export interface ScenarioSummary {
   stopCount: number
 }
 
+/** Where a part of the story can be read. */
+export interface Source {
+  label: string
+  url: string
+}
+
 /** One place of the story, which the player has to find. */
 export interface ScenarioStop extends Coordinates {
   id: string
@@ -17,6 +23,8 @@ export interface ScenarioStop extends Coordinates {
   name: string
   /** Title of its Wikipedia article. */
   article: string
+  /** The player's, or English when there is no article in it. */
+  articleLanguage: Language
   /** Ground width of its image. */
   widthKm: number
   shape: Shape
@@ -24,6 +32,8 @@ export interface ScenarioStop extends Coordinates {
   title: string
   /** The part of the book, for instance. */
   source: string
+  /** What happened there, in a sentence, to look back at it. */
+  summary: string
   /** What leads there, in paragraphs. */
   story: string[]
   /** What to find, with a first clue. */
@@ -34,6 +44,8 @@ export interface ScenarioStop extends Coordinates {
   outcome: string[]
   /** Why it is thought to be there, and how sure that is. */
   place: string
+  /** Of the story and of its place. */
+  sources: Source[]
   /** From the previous stop, around the land in between. */
   route: Position[]
 }
@@ -42,10 +54,10 @@ export interface ScenarioStop extends Coordinates {
 export interface Scenario {
   id: string
   title: string
-  /** Of its texts, which may not be the player's. */
-  language: Language
   intro: string[]
+  introSources: Source[]
   ending: string[]
+  endingSources: Source[]
   /** The part of the world where it happens. */
   view: [west: number, south: number, east: number, north: number]
   stops: ScenarioStop[]

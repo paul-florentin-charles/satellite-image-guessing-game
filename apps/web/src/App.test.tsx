@@ -849,12 +849,15 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     id: title,
     name: `${title} today, Greece`,
     article: title,
+    articleLanguage: 'en' as const,
     lat,
     lon: 2,
     widthKm: 20,
     shape: { type: 'line' as const, lines: [[[2, lat]]] as never, marginKm: 5 },
     title,
     source: 'Book 1',
+    summary: `${title} in short`,
+    sources: [{ label: `Source of ${title}`, url: 'https://example.org' }],
     story: [`Story of ${title}`],
     quest: `Find ${title}`,
     hint: `Hint for ${title}`,
@@ -868,9 +871,10 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   vi.mocked(api.fetchScenario).mockResolvedValue({
     id: 'tale',
     title: 'A tale',
-    language: 'en',
     intro: ['Once upon a time'],
+    introSources: [],
     ending: ['Ever after'],
+    endingSources: [],
     view: [0, 0, 10, 10],
     // Clicking the map means latitude 1, longitude 2.
     stops: [stop('Near', 1), stop('Far', 40)],
@@ -886,6 +890,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('map')
   await click('Check')
   screen.getByText('End of Near')
+  screen.getByText('Source of Near')
   await click('Continue the journey')
   await click('map')
   await click('Check')

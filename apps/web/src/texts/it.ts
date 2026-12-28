@@ -276,7 +276,7 @@ export const it: Texts = {
     choose: 'Quale storia?',
     help: 'Segui una storia di luogo in luogo e trova ciascuno sulla mappa',
     stops: (n) => `${n} luoghi da trovare`,
-    inEnglish: 'Per ora questa storia è disponibile solo in inglese.',
+    sources: 'Fonti (in inglese):',
     howItWorks:
       'Leggi la storia, poi trova ogni luogo sulla mappa. Hai **due tentativi**, con un indizio dopo il primo.',
     begin: 'Inizia il viaggio',

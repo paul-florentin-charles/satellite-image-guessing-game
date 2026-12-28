@@ -8,17 +8,14 @@ import { type Coordinates, IMAGERY, satelliteImageUrl } from '@game/core'
 import { loadEnv } from '../src/env.ts'
 import { type ImageSize, imagePath, imagesDir } from '../src/images.ts'
 import { locations } from '../src/locations/index.ts'
-import { scenarioTexts } from '../src/scenarios/index.ts'
+import { scenarioStops } from '../src/scenarios/index.ts'
 
 interface Pictured extends Coordinates {
   id: string
   widthKm: number
 }
 
-const places: Pictured[] = [
-  ...locations,
-  ...scenarioTexts.flatMap((s) => s.stops),
-]
+const places: Pictured[] = [...locations, ...scenarioStops]
 
 /** The imagery's own detail: more pixels than this would add nothing. */
 const METERS_PER_PX = 10

@@ -23,6 +23,7 @@ import { Loading } from './Loading.tsx'
 import { language, t } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
+import { addStopPin, type VisitedStop } from './stop-pin.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
@@ -191,7 +192,7 @@ function imageBounds({ lat, lon }: Coordinates, widthKm: number) {
   )
 }
 
-function createPin(kind: 'guess' | 'answer', label: string) {
+function createPin(kind: 'guess' | 'answer' | 'missed', label: string) {
   const pin = document.createElement('div')
   pin.className = `map-pin ${kind}`
   const text = document.createElement('span')
@@ -252,8 +253,12 @@ interface Props {
   view?: [west: number, south: number, east: number, north: number]
   /** A line to follow, drawn on from where it ended before. */
   route?: Coordinates[]
-  /** Numbered along the route. */
-  visited?: (Coordinates & { title: string })[]
+  /** Numbered along the route. With them, there is no other pin of the answer. */
+  visited?: VisitedStop[]
+  /** The last one visited is that of this round. */
+  arrived?: boolean
+  /** An earlier guess that was wrong. */
+  missed?: (Coordinates & { label: string }) | undefined
 }
 
 export function GuessMap({
@@ -273,6 +278,8 @@ export function GuessMap({
   view,
   route,
   visited,
+  arrived = false,
+  missed,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
@@ -281,6 +288,7 @@ export function GuessMap({
   const [globeReady, setGlobeReady] = useState(false)
   /** How many points of the route are on the map. */
   const routeDrawn = useRef(0)
+  const viewShown = useRef(false)
   const flownTo = useRef<Coordinates>(undefined)
   const [satellite, setSatellite] = useState(globe)
   /** Borders and labels, in both views. */
@@ -446,6 +454,7 @@ export function GuessMap({
     return () => {
       setStyleReady(false)
       routeDrawn.current = 0
+      viewShown.current = false
       instance.remove()
     }
   }, [globe])
@@ -453,6 +462,8 @@ export function GuessMap({
   // biome-ignore lint/correctness/useExhaustiveDependencies: each new round goes back to the world view
   useEffect(() => {
     if (!map || globe) return
+    // Shows the answer instead, below.
+    if (view && answer) return
     map.stop()
     if (!view) {
       map.jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
@@ -462,10 +473,11 @@ export function GuessMap({
     map.fitBounds(view, {
       // The buttons cover the right side.
       padding: { top: 20, right: 90, bottom: 20, left: 20 },
-      duration: 0,
+      duration: viewShown.current ? RECENTER_MS : 0,
       bearing: 0,
       pitch: 0,
     })
+    viewShown.current = true
   }, [map, round, globe, recentered])
 
   // The first flight waits for the globe to be drawn, but not forever.
@@ -530,7 +542,7 @@ export function GuessMap({
   useEffect(() => {
     // A guess on the place needs no second pin.
     if (!map || !answer) return
-    if (guess && isSamePoint(guess, answer)) return
+    if (visited || (guess && isSamePoint(guess, answer))) return
     const path = guess ? shortestPath(guess, answer) : [answer]
     // The path's end, not the answer itself: past the antimeridian it lies
     // on the next copy of the world, where the line leads.
@@ -549,11 +561,36 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer, shape, widthKm, answerLabel])
+  }, [map, guess, answer, shape, widthKm, answerLabel, visited])
+
+  useEffect(() => {
+    if (!map || !missed) return
+    const marker = new Marker({
+      element: createPin('missed', missed.label),
+      anchor: 'bottom',
+    })
+      .setLngLat([missed.lon, missed.lat])
+      .addTo(map)
+    return () => {
+      marker.remove()
+    }
+  }, [map, missed])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: recentering does it again
   useEffect(() => {
     if (!map || !answer || globe) return
+    const recentering = flownTo.current === answer
+    flownTo.current = answer
+    if (view && shape && recentering) {
+      map.fitBounds(shapeBounds(shape, answer.lon), {
+        padding: 60,
+        maxZoom: 10,
+        duration: RECENTER_MS,
+        bearing: 0,
+        pitch: 0,
+      })
+      return
+    }
     const bounds = new LngLatBounds()
     const path = guess ? shortestPath(guess, answer) : [answer]
     for (const { lat, lon } of path) bounds.extend([lon, lat])
@@ -610,17 +647,13 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !visited) return
-    const markers = visited.map(({ lat, lon, title }, i) => {
-      const element = document.createElement('div')
-      element.className = 'stop-pin'
-      element.textContent = String(i + 1)
-      element.title = title
-      return new Marker({ element }).setLngLat([lon, lat]).addTo(map)
-    })
+    const removals = visited.map((stop, i) =>
+      addStopPin(map, stop, i + 1, arrived && i === visited.length - 1),
+    )
     return () => {
-      for (const marker of markers) marker.remove()
+      for (const remove of removals) remove()
     }
-  }, [map, visited])
+  }, [map, visited, arrived])
 
   useEffect(() => {
     if (!map || !styleReady) return

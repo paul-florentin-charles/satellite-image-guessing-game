@@ -32,7 +32,7 @@ Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api
 
 A **Challenge** is up to five games in a row about one group of categories, from easy to extreme. Each takes a number of points to go on to the next: 800, 700, 600, then 500. Only challenges count for the leaderboards.
 
-**Scenarios** tell a story from place to place, and ask you to find each one, with a hint after a miss. The first follows Odysseus from Troy to Ithaca, in English only for now. They give no points.
+**Scenarios** tell a story from place to place, and ask you to find each one, with a hint after a miss. The first follows Odysseus from Troy to Ithaca, with links to the sources. They give no points.
 
 A perfect game gives 1,000 points, and good guesses in a row are worth more and more. The harder the level, the less known the places. From hard up, names come without their country; from very hard up, the map has no satellite view; and in extreme, it has no borders either.
 

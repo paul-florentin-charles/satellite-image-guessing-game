@@ -17,7 +17,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - `packages/core`: pure game logic and the types shared by API and web. No I/O, no Node or browser APIs.
 - `apps/api`: Fastify server. The curated places are in `src/locations/`, one file per category. Only `src/db/` queries the database, which is PGlite: Postgres inside the API, saved in the gitignored `apps/api/data`. Stop the API before opening that folder with anything else. Google sign-in needs keys in `apps/api/.env`, see `.env.example`.
-- `apps/api/src/scenarios`: stories told from place to place, one file each, separate from the curated places. After adding a stop: `npm run images`, and `npm run scenario-shapes` if it is an `island`. See `docs/decisions/0015-scenarios.md`.
+- `apps/api/src/scenarios`: stories told from place to place, separate from the curated places. Every text is in all languages, and every stop links to sources that you have read. After adding a stop: `npm run images`, and `npm run scenario-shapes` if it is an `island`. See `docs/decisions/0015-scenarios.md`.
 - `apps/web`: Vite, React and MapLibre.
 - `docs/decisions`: why things are the way they are. Read the relevant note before changing an architectural choice, and add one when making a new choice.
 

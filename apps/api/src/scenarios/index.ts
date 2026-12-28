@@ -1,48 +1,100 @@
-import type { Scenario, ScenarioSummary, Shape } from '@game/core'
+import type {
+  Coordinates,
+  Language,
+  Scenario,
+  ScenarioStop,
+  ScenarioSummary,
+  Shape,
+} from '@game/core'
 import { odyssey } from './odyssey.ts'
-import type { ScenarioText } from './scenario.ts'
+import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import shapesData from './shapes.json' with { type: 'json' }
+import { sourceIn } from './sources.ts'
 
 /** Written by: npm run scenario-shapes */
 const outlines = shapesData as unknown as Record<string, Shape | undefined>
 
-export const scenarioTexts: ScenarioText[] = [odyssey]
+const scenarios: ScenarioData[] = [odyssey]
 
-const withShapes = ({
-  summary: _,
-  stops,
-  ...scenario
-}: ScenarioText): Scenario => ({
-  ...scenario,
-  stops: stops.map((text) => {
-    if ('radiusKm' in text) {
-      const { radiusKm: marginKm, ...stop } = text
-      const lines: [number, number][][] = [[[stop.lon, stop.lat]]]
-      return { ...stop, shape: { type: 'line', lines, marginKm } }
-    }
-    const { island: __, ...stop } = text
-    const shape = outlines[stop.id]
-    if (!shape) throw new Error(`${stop.id} has no outline`)
-    return { ...stop, shape }
-  }),
-})
+export interface PicturedStop extends Coordinates {
+  id: string
+  widthKm: number
+}
 
-const scenarios = new Map(scenarioTexts.map((s) => [s.id, withShapes(s)]))
+/** Of all scenarios, for their images. */
+export const scenarioStops: PicturedStop[] = scenarios.flatMap((scenario) =>
+  Object.entries(scenario.stops).map(([key, stop]) => ({
+    id: stopId(scenario.id, key),
+    lat: stop.lat,
+    lon: stop.lon,
+    widthKm: stop.widthKm,
+  })),
+)
 
-export const findScenario = (id: string) => scenarios.get(id)
+/** To look up their outlines. */
+export const scenarioIslands = scenarios.flatMap((scenario) =>
+  Object.entries(scenario.stops).flatMap(([key, stop]) =>
+    'island' in stop
+      ? [{ id: stopId(scenario.id, key), island: stop.island }]
+      : [],
+  ),
+)
 
-export const scenarioSummaries: ScenarioSummary[] = scenarioTexts.map(
-  ({ id, title, summary, stops }) => ({
+const stopIds = new Set(scenarioStops.map((stop) => stop.id))
+
+export const isStop = (id: string) => stopIds.has(id)
+
+function shapeOf(id: string, stop: StopData): Shape {
+  if ('radiusKm' in stop) {
+    const lines: [number, number][][] = [[[stop.lon, stop.lat]]]
+    return { type: 'line', lines, marginKm: stop.radiusKm }
+  }
+  const shape = outlines[id]
+  if (!shape) throw new Error(`${id} has no outline`)
+  return shape
+}
+
+export function findScenario(
+  id: string,
+  language: Language,
+): Scenario | undefined {
+  const scenario = scenarios.find((s) => s.id === id)
+  if (!scenario) return
+  const { title, intro, ending, stops } = scenario.texts[language]
+  return {
     id,
     title,
-    summary,
-    stopCount: stops.length,
-  }),
-)
+    intro,
+    introSources: scenario.introSources.map((s) => sourceIn(s, language)),
+    ending,
+    endingSources: scenario.endingSources.map((s) => sourceIn(s, language)),
+    view: scenario.view,
+    stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {
+      const texts = stops[key]
+      if (!texts) return []
+      const { lat, lon, widthKm, articles, route } = stop
+      const article = articles[language]
+      const placed: ScenarioStop = {
+        ...texts,
+        id: stopId(id, key),
+        lat,
+        lon,
+        widthKm,
+        shape: shapeOf(stopId(id, key), stop),
+        article: article ?? articles.en,
+        articleLanguage: article ? language : 'en',
+        sources: stop.sources.map((s) => sourceIn(s, language)),
+        route,
+      }
+      return [placed]
+    }),
+  }
+}
 
-const stops = new Map(
-  scenarioTexts.flatMap((s) => s.stops).map((stop) => [stop.id, stop]),
-)
-
-/** For its image. */
-export const findStop = (id: string) => stops.get(id)
+export const scenarioSummaries = (language: Language): ScenarioSummary[] =>
+  scenarios.map(({ id, stops, texts }) => ({
+    id,
+    title: texts[language].title,
+    summary: texts[language].summary,
+    stopCount: Object.keys(stops).length,
+  }))
