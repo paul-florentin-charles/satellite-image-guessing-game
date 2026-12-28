@@ -591,7 +591,7 @@ test('a game shows what each round counts for', async () => {
     multiplier: round === 0 ? 1 : 1.1,
   }))
   render(<App />)
-  screen.getByText(/A miss starts over/)
+  screen.getByText(/within 5 km of the target raises/)
   await click('Play')
   await screen.findByText('×1')
   await click('map')

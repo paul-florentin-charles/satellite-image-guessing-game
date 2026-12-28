@@ -153,6 +153,12 @@ test('the combo achievement needs a round played at the full multiplier', () => 
   expect(combo([near(), near(), near(), near(), round()])?.earned).toBeDefined()
   const far = () => round({ distanceMeters: 5_000_000 })
   expect(combo([near(), near(), far(), near(), near()])?.count).toBe(2)
+  // Kept from when guesses within 1,000 km were good enough.
+  const wide = Array.from({ length: 5 }, () => round())
+  expect(combo(wide)?.count).toBe(0)
+  expect(earned([game({ rounds: wide, scoring: 'mixed-wide' })])).toContain(
+    'combo-full',
+  )
 })
 
 test('statistics keep modes, scorings and timers apart', () => {

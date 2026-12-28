@@ -53,10 +53,19 @@ export const describeOptions = ({
 /** Only the first is still played. */
 export const SCORING_LABELS: Record<Scoring, string> = {
   mixed: 'Current scoring',
+  'mixed-wide': 'Easier combo scoring',
   'mixed-low': 'First mixed scoring',
   classic: 'Classic scoring',
   precision: 'Precision scoring',
   combo: 'Combo scoring',
 }
 
-export const COMBO_HELP = `Every guess within ${(COMBO_METERS / 1000).toLocaleString('en')} km raises the points of the next round, from ×${COMBO_MULTIPLIERS[0]} to ×${COMBO_MULTIPLIERS.at(-1)}. A miss starts over.`
+const comboHelp = (goodGuess: string) =>
+  `${goodGuess} raises the points of the next round, from ×${COMBO_MULTIPLIERS[0]} to ×${COMBO_MULTIPLIERS.at(-1)}. Any other starts over.`
+
+export const COMBO_HELP: Record<GameMode, string> = {
+  guess: comboHelp(
+    `Every guess within ${COMBO_METERS.guess / 1000} km of the target`,
+  ),
+  find: comboHelp('Every click on the place itself'),
+}

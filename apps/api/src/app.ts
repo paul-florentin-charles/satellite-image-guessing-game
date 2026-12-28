@@ -329,6 +329,7 @@ export function createApp({
             })
       const meters = measured?.distanceMeters ?? null
       const score = scoreRound(scoringOf(game.scoring), {
+        mode: game.mode,
         distanceMeters: meters,
         seconds: game.timed ? seconds : undefined,
         previous: game.rounds.slice(0, round).map((r) => r.distanceMeters),
@@ -471,6 +472,7 @@ export function createApp({
         }
         const multiplier = comboMultiplier(
           game.rounds.slice(0, i).map((r) => r.distanceMeters),
+          game.mode,
           scoringOf(game.scoring),
         )
         return {

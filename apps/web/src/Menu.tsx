@@ -165,7 +165,7 @@ export function Menu({
       </details>
       <small>
         Close{(options.timed ?? true) && ' and quick'} guesses earn the most.{' '}
-        {COMBO_HELP}
+        {COMBO_HELP[mode]}
       </small>
       <div className="actions">
         <button type="button" onClick={onShowHistory}>

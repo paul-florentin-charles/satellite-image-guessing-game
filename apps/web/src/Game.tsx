@@ -66,6 +66,7 @@ export function Game({ game, options, onPlayAgain, onExit }: Props) {
   /** What this round counts for. */
   const multiplier = comboMultiplier(
     results.slice(0, round).map((r) => r.distanceMeters),
+    mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const isLast = round === rounds - 1
@@ -205,7 +206,7 @@ export function Game({ game, options, onPlayAgain, onExit }: Props) {
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
-        <strong className="combo" title={COMBO_HELP}>
+        <strong className="combo" title={COMBO_HELP[mode]}>
           ×{multiplier}
         </strong>
         {placeName && (

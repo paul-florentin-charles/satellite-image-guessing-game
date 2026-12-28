@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest'
-import { ROUNDS_PER_GAME } from './game.ts'
+import { type GameMode, ROUNDS_PER_GAME } from './game.ts'
 import {
-  COMBO_METERS,
   comboMultiplier,
   MAX_ROUND_SCORE,
   maxGameScore,
@@ -15,11 +14,16 @@ import {
 } from './scoring.ts'
 
 /** The points of each round of a game with these distances. */
-function play(scoring: Scoring, distances: (number | null)[], seconds = 5) {
+function play(
+  scoring: Scoring,
+  distances: (number | null)[],
+  mode: GameMode = 'guess',
+) {
   return distances.map((distanceMeters, i) =>
     scoreRound(scoring, {
+      mode,
       distanceMeters,
-      seconds,
+      seconds: 5,
       previous: distances.slice(0, i),
     }),
   )
@@ -30,7 +34,9 @@ const total = (rounds: { score: number }[]) =>
 test.each(SCORINGS)('a perfect %s game gives the maximum', (scoring) => {
   const rounds = play(scoring, Array(ROUNDS_PER_GAME).fill(0))
   expect(total(rounds)).toBe(maxGameScore(ROUNDS_PER_GAME, scoring))
-  expect(total(rounds)).toBe(scoring === 'mixed' ? 30_000 : 25_000)
+  expect(total(rounds)).toBe(
+    scoring === 'mixed' || scoring === 'mixed-wide' ? 30_000 : 25_000,
+  )
   for (const round of rounds) expect(round.score).toBe(maxScore(round))
 })
 
@@ -63,20 +69,22 @@ test('mixed is halfway between classic and precision', () => {
 })
 
 test.each([
-  ['mixed', [1, 1.1, 1.2, 1.3, 1.4]],
-  ['mixed-low', [0.6, 0.8, 1, 1.2, 1.4]],
-  ['combo', [0.6, 0.8, 1, 1.2, 1.4]],
+  ['mixed', 'guess', 5000, [1, 1.1, 1.2, 1.3, 1.4]],
+  ['mixed', 'find', 0, [1, 1.1, 1.2, 1.3, 1.4]],
+  ['mixed-wide', 'find', 1_000_000, [1, 1.1, 1.2, 1.3, 1.4]],
+  ['mixed-low', 'guess', 1_000_000, [0.6, 0.8, 1, 1.2, 1.4]],
+  ['combo', 'guess', 1_000_000, [0.6, 0.8, 1, 1.2, 1.4]],
 ] as const)(
-  '%s grows with good guesses and starts over after a bad one',
-  (scoring, [a, b, c, d, e]) => {
-    const far = COMBO_METERS + 1
+  '%s in %s mode grows with guesses within %i m, and starts over after others',
+  (scoring, mode, limit, [a, b, c, d, e]) => {
+    const far = limit + 1
     const multipliers = (distances: (number | null)[]) =>
-      play(scoring, distances).map((r) => r.multiplier)
-    expect(multipliers([0, COMBO_METERS, 0, 0, 0])).toEqual([a, b, c, d, e])
+      play(scoring, distances, mode).map((r) => r.multiplier)
+    expect(multipliers([0, limit, 0, 0, 0])).toEqual([a, b, c, d, e])
     expect(multipliers([0, 0, far, 0, 0])).toEqual([a, b, c, a, b])
     expect(multipliers([0, null, 0, 0, 0])).toEqual([a, b, a, b, c])
     // It stops growing, should games ever get longer.
-    expect(comboMultiplier(Array(20).fill(0), scoring)).toBe(e)
+    expect(comboMultiplier(Array(20).fill(0), mode, scoring)).toBe(e)
   },
 )
 

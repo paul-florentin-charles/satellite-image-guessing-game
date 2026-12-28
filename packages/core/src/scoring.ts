@@ -1,14 +1,18 @@
+import type { GameMode } from './game.ts'
+
 /**
  * New games are mixed: half the accuracy is for being roughly right, half for
  * being close, and good guesses in a row raise the points. The others are what
  * it replaced, for the games saved with them:
- * mixed-low: the same, but starting below the full points.
+ * mixed-wide: the same, but any guess within 1,000 km was good.
+ * mixed-low: like mixed-wide, but starting below the full points.
  * classic: only the first half.
  * precision: only the second half.
  * combo: classic, with the points that rise.
  */
 export const SCORINGS = [
   'mixed',
+  'mixed-wide',
   'mixed-low',
   'classic',
   'precision',
@@ -22,7 +26,8 @@ export type Scoring = (typeof SCORINGS)[number]
  * a new version, and keep the old one in SCORING_OF.
  */
 export const SCORING_VERSIONS: Record<Scoring, string> = {
-  mixed: 'mixed-2',
+  mixed: 'mixed-3',
+  'mixed-wide': 'mixed-2',
   'mixed-low': 'mixed-1',
   classic: 'distance-time-1',
   precision: 'precision-1',
@@ -30,7 +35,8 @@ export const SCORING_VERSIONS: Record<Scoring, string> = {
 }
 
 const SCORING_OF: Record<string, Scoring | undefined> = {
-  'mixed-2': 'mixed',
+  'mixed-3': 'mixed',
+  'mixed-2': 'mixed-wide',
   'mixed-1': 'mixed-low',
   'distance-time-1': 'classic',
   'precision-1': 'precision',
@@ -52,6 +58,7 @@ export const ROUND_SECONDS = 60
 /** Accuracy falls to about 37% at each distance. Several are averaged. */
 const FALLOFFS: Record<Scoring, number[]> = {
   mixed: [1_500_000, 250_000],
+  'mixed-wide': [1_500_000, 250_000],
   'mixed-low': [1_500_000, 250_000],
   classic: [1_500_000],
   precision: [250_000],
@@ -59,13 +66,22 @@ const FALLOFFS: Record<Scoring, number[]> = {
 }
 const FULL_BONUS_SECONDS = 10
 
-/** What a combo needs from every guess. */
-export const COMBO_METERS = 1_000_000
+/**
+ * What a combo needs from every guess: a click on the place itself, or right
+ * next to the centre of the image.
+ */
+export const COMBO_METERS: Record<GameMode, number> = { guess: 5000, find: 0 }
+const WIDE_COMBO_METERS = 1_000_000
+
+const comboMeters = (mode: GameMode, scoring: Scoring) =>
+  scoring === 'mixed' ? COMBO_METERS[mode] : WIDE_COMBO_METERS
+
 /** By number of good guesses just before. */
 export const COMBO_MULTIPLIERS = [1, 1.1, 1.2, 1.3, 1.4]
 const LOW_MULTIPLIERS = [0.6, 0.8, 1, 1.2, 1.4]
 const MULTIPLIERS: Record<Scoring, number[] | undefined> = {
   mixed: COMBO_MULTIPLIERS,
+  'mixed-wide': COMBO_MULTIPLIERS,
   'mixed-low': LOW_MULTIPLIERS,
   classic: undefined,
   precision: undefined,
@@ -112,8 +128,13 @@ export function scoreGuess(
 type Distance = number | null
 
 /** How many of the latest guesses, without a break, were good. */
-export function comboLength(distances: Distance[]): number {
-  const last = distances.findLastIndex((d) => d === null || d > COMBO_METERS)
+export function comboLength(
+  distances: Distance[],
+  mode: GameMode,
+  scoring: Scoring = 'mixed',
+): number {
+  const limit = comboMeters(mode, scoring)
+  const last = distances.findLastIndex((d) => d === null || d > limit)
   return distances.length - 1 - last
 }
 
@@ -126,13 +147,16 @@ export const hasCombos = (scoring: Scoring) =>
  */
 export function comboMultiplier(
   previous: Distance[],
+  mode: GameMode,
   scoring: Scoring = 'mixed',
 ): number | undefined {
   const multipliers = MULTIPLIERS[scoring]
-  return multipliers?.[Math.min(comboLength(previous), multipliers.length - 1)]
+  const length = comboLength(previous, mode, scoring)
+  return multipliers?.[Math.min(length, multipliers.length - 1)]
 }
 
 interface RoundToScore {
+  mode: GameMode
   distanceMeters: Distance
   /** Leave out in games with no timer. */
   seconds?: number | undefined
@@ -142,9 +166,9 @@ interface RoundToScore {
 
 export function scoreRound(
   scoring: Scoring,
-  { distanceMeters, seconds, previous }: RoundToScore,
+  { mode, distanceMeters, seconds, previous }: RoundToScore,
 ): RoundScore {
-  const multiplier = comboMultiplier(previous, scoring)
+  const multiplier = comboMultiplier(previous, mode, scoring)
   const points =
     distanceMeters === null
       ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
@@ -160,6 +184,6 @@ export const maxScore = ({ multiplier = 1 }: Pick<RoundScore, 'multiplier'>) =>
 export const maxGameScore = (rounds: number, scoring: Scoring = 'mixed') =>
   Array.from({ length: rounds }, (_, round) =>
     maxScore({
-      multiplier: comboMultiplier(Array(round).fill(0), scoring) ?? 1,
+      multiplier: comboMultiplier(Array(round).fill(0), 'find', scoring) ?? 1,
     }),
   ).reduce((sum, score) => sum + score, 0)

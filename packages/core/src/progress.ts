@@ -74,7 +74,9 @@ const withScoring = (games: PlayedGame[], scoring: Scoring) =>
 /** Of games in the current scoring, or in what came before it. */
 const bestMain = (games: PlayedGame[]) =>
   bestScore(
-    games.filter((g) => ['mixed', 'mixed-low', 'classic'].includes(g.scoring)),
+    games.filter((g) =>
+      ['mixed', 'mixed-wide', 'mixed-low', 'classic'].includes(g.scoring),
+    ),
   )
 
 /** The longest combo built up before a round, so one that paid off. */
@@ -83,9 +85,13 @@ const longestCombo = (games: PlayedGame[]) =>
     0,
     ...games
       .filter((g) => hasCombos(g.scoring))
-      .flatMap(({ rounds }) =>
+      .flatMap(({ mode, scoring, rounds }) =>
         rounds.map((_, i) =>
-          comboLength(rounds.slice(0, i).map((r) => r.distanceMeters)),
+          comboLength(
+            rounds.slice(0, i).map((r) => r.distanceMeters),
+            mode,
+            scoring,
+          ),
         ),
       ),
   )
