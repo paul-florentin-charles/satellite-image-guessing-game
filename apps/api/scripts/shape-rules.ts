@@ -76,6 +76,15 @@ const AMAZON: Rule = {
 
 /** By place id. The rest follows the defaults of its category. */
 export const RULES: Record<string, Rule> = {
+  'city-punta-arenas-chile': { radiusKm: 5 },
+  'city-gao-mali': { radiusKm: 4 },
+  'city-lulea-sweden': { radiusKm: 6 },
+  'city-suva-fiji': { radiusKm: 5 },
+  'city-iquitos-peru': { radiusKm: 7 },
+  'city-agadez-niger': { radiusKm: 4 },
+  'city-tromso-norway': { radiusKm: 6 },
+  'city-oulu-finland': { radiusKm: 8 },
+  'city-hotan-china': { radiusKm: 6 },
   'city-norilsk-russia': { radiusKm: 8 },
   'mountain-espinhaco-mountains-brazil': {
     along: [
@@ -1780,6 +1789,28 @@ export const RANGES_AS_DRAWN = [
  * left out: officially those are only their centres.
  */
 export const CITY_LIMITS: Record<string, number[]> = {
+  'city-magadan-russia': [7619051],
+  'city-petropavlovsk-kamchatsky-russia': [4139922],
+  'city-yakutsk-russia': [5325621],
+  'city-ulan-ude-russia': [1979944],
+  'city-chita-russia': [1846012],
+  'city-lubumbashi-dr-congo': [5399777],
+  'city-aktau-kazakhstan': [2512086],
+  'city-karaganda-kazakhstan': [3577787],
+  'city-osh-kyrgyzstan': [8496351],
+  'city-khujand-tajikistan': [15520796],
+  'city-semey-kazakhstan': [17351528],
+  'city-invercargill-new-zealand': [1656388],
+  'city-noumea-new-caledonia': [377752],
+  'city-banjarmasin-indonesia': [12354003],
+  'city-kupang-indonesia': [11226931],
+  'city-pakse-laos': [5831745],
+  'city-zahedan-iran': [7068962],
+  'city-encarnacion-paraguay': [9884784],
+  'city-thunder-bay-canada': [7596931],
+  'city-yellowknife-canada': [9476822],
+  'city-whitehorse-canada': [9561268],
+  'city-duluth-united-states': [136669],
   'city-anchorage-united-states': [2605259],
   'city-ulaanbaatar-mongolia': [4479697],
   'city-windhoek-namibia': [8650326],

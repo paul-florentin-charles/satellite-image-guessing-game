@@ -16,6 +16,12 @@ import type { Fame } from '../src/locations/location.ts'
  * article is well read: few are.
  */
 const ARTICLES: Record<string, string> = {
+  'city-encarnacion-paraguay': 'Encarnación, Paraguay',
+  'city-cuenca-ecuador': 'Cuenca, Ecuador',
+  'city-chita-russia': 'Chita, Zabaykalsky Krai',
+  'city-santarem-brazil': 'Santarém, Pará',
+  'city-duluth-united-states': 'Duluth, Minnesota',
+  'city-darwin-australia': 'Darwin, Northern Territory',
   'desert-painted-desert-united-states': 'Painted Desert (Arizona)',
   'forest-paimpont-forest-france': 'Paimpont forest',
   'monument-my-son-vietnam': 'Mỹ Sơn Sanctuary',

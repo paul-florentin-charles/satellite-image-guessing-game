@@ -35,25 +35,35 @@ export interface Fame {
 
 export const fame: Record<string, Fame | undefined> = fameData
 
+const SIZE_WEIGHT = 0.15
+
 /**
- * Higher is easier. Twice the readers, or twice the languages, counts as
- * much as being four times as large.
+ * Higher is easier. Mostly how well known the place is: being ten times as
+ * large counts for less than having twice the readers, or languages.
  */
 function easiness(id: string, sizeKm: number): number {
   const { dailyReaders = 0, languages = 0 } = fame[id] ?? {}
   return (
     Math.log2(dailyReaders + 1) +
     Math.log2(languages + 1) +
-    Math.log2(sizeKm) / 2
+    Math.log2(sizeKm) * SIZE_WEIGHT
   )
 }
 
-/** The part of each category that is this hard, or easier. */
-const UP_TO: [Difficulty, number][] = [
-  ['easy', 0.3],
-  ['medium', 0.6],
-  ['hard', 0.8],
-  ['very-hard', 1],
+/**
+ * A place gets the first level that it fits: in the easiest part of its
+ * category, and known well enough whatever its category, by daily readers.
+ * Or it is so well known that nothing harder would do.
+ */
+const LEVELS: {
+  level: Difficulty
+  part: number
+  atLeast: number
+  alwaysFrom: number
+}[] = [
+  { level: 'easy', part: 0.3, atLeast: 200, alwaysFrom: Infinity },
+  { level: 'medium', part: 0.6, atLeast: 50, alwaysFrom: 700 },
+  { level: 'hard', part: 0.8, atLeast: 0, alwaysFrom: 300 },
 ]
 
 /** The difficulty of each id, from how much easier than others it is. */
@@ -61,8 +71,13 @@ function rank(easiness: Map<string, number>): Map<string, Difficulty> {
   const sorted = [...easiness].sort(([, a], [, b]) => b - a)
   return new Map(
     sorted.map(([id], index) => {
-      const level = UP_TO.find(([, part]) => index / sorted.length < part)
-      return [id, level?.[0] ?? 'very-hard']
+      const readers = fame[id]?.dailyReaders ?? 0
+      const fit = LEVELS.find(
+        ({ part, atLeast, alwaysFrom }) =>
+          readers >= alwaysFrom ||
+          (index / sorted.length < part && readers >= atLeast),
+      )
+      return [id, fit?.level ?? 'very-hard']
     }),
   )
 }

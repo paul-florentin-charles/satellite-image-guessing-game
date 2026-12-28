@@ -36,14 +36,28 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
 })
 
 test('famous places and wide images are easier', () => {
-  const [porto, paris, wide] = places('city', [
-    ['city-porto-portugal', 'Porto, Portugal', 0, 0, 16],
-    ['city-paris-france', 'Paris, France', 0, 0, 12],
-    ['city-bordeaux-france', 'Bordeaux, France', 0, 0, 1000],
-  ])
-  expect(paris?.difficulty.guess).toBe('easy')
-  expect(wide?.difficulty.guess).toBe('medium')
-  expect(porto?.difficulty.guess).toBe('hard')
+  // About as well known as each other.
+  const levels = (sfaxKm: number, otherKm: number) =>
+    places('city', [
+      ['city-sfax-tunisia', 'Sfax', 0, 0, sfaxKm],
+      ['city-aktau-kazakhstan', 'Other', 0, 0, otherKm],
+      ['city-paris-france', 'Paris, France', 0, 0, 12],
+    ]).map((l) => l.difficulty.guess)
+  expect(levels(10, 5000)).toEqual(['hard', 'medium', 'easy'])
+  expect(levels(5000, 10)).toEqual(['medium', 'hard', 'easy'])
+})
+
+test('how well known a place is limits its difficulty', () => {
+  for (const { id, name, difficulty } of locations) {
+    const readers = fame[id]?.dailyReaders ?? 0
+    for (const level of Object.values(difficulty)) {
+      const order = DIFFICULTIES.indexOf(level)
+      if (readers >= 700) expect(order, name).toBeLessThanOrEqual(1)
+      if (readers >= 300) expect(order, name).toBeLessThanOrEqual(2)
+      if (readers < 200) expect(order, name).toBeGreaterThanOrEqual(1)
+      if (readers < 50) expect(order, name).toBeGreaterThanOrEqual(2)
+    }
+  }
 })
 
 test('only the country is left out', () => {
