@@ -114,7 +114,7 @@ export const ca: Texts = {
     mode: 'Joc',
     difficulty: 'Dificultat',
     all: 'Totes',
-    info: 'Com funciona',
+    info: 'Bonus',
     mixHelp: 'L’única amb classificacions',
     modes: {
       guess: {

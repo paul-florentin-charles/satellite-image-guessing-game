@@ -127,7 +127,7 @@ export const en = {
     difficulty: 'Difficulty',
     /** Categories of a group. */
     all: 'All',
-    info: 'How it works',
+    info: 'Bonus',
     mixHelp: 'The only one with leaderboards',
     modes: {
       guess: {

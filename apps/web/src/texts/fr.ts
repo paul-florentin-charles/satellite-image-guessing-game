@@ -114,7 +114,7 @@ export const fr: Texts = {
     mode: 'Jeu',
     difficulty: 'Difficulté',
     all: 'Toutes',
-    info: 'Comment ça marche',
+    info: 'Bonus',
     mixHelp: 'La seule avec des classements',
     modes: {
       guess: {

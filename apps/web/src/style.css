@@ -203,6 +203,7 @@ button:disabled {
 
 /* The "i" lies over a corner of the card. */
 .mode-card {
+  position: relative;
   display: grid;
 }
 
@@ -228,20 +229,22 @@ button:disabled {
   color: var(--accent);
 }
 
-/* Under both cards, so that they stay in sight, and over all the rest. */
+/* Under the "i", over its card. */
 .info-text {
   position: absolute;
   box-sizing: border-box;
-  min-height: 118px;
   z-index: 2;
-  top: calc(100% + 8px);
-  right: 0;
-  left: 0;
+  top: 42px;
+  /* Down to the edge of the card, or further. */
+  min-height: calc(100% - 50px);
+  right: 8px;
+  left: 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 12px 16px;
   background: light-dark(#f3f4f6, #2b3341);
   box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+  font-size: 0.9rem;
   text-align: left;
 }
 
@@ -254,11 +257,11 @@ button:disabled {
   position: relative;
   display: grid;
   gap: 8px;
-  align-content: center;
+  align-content: start;
   justify-items: center;
   border: 2px solid var(--line);
   border-radius: 12px;
-  padding: 24px 36px;
+  padding: 20px 36px;
   text-align: center;
   transition:
     background-color 0.15s,
@@ -267,12 +270,6 @@ button:disabled {
 
 .mode strong {
   font-size: 1.1rem;
-}
-
-.mode-combo {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
 }
 
 .listing {
@@ -1538,15 +1535,12 @@ dialog form,
   }
 
   .modes {
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .menu .mode {
-    padding: 28px 10px 16px;
-  }
-
-  .mode strong {
-    font-size: 1rem;
+    padding: 14px 32px;
   }
 }
 

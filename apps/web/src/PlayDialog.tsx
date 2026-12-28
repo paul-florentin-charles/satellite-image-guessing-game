@@ -104,17 +104,22 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
                       name="Game"
                       checked={mode === m}
                       onChange={() => onChange({ ...options, mode: m })}
-                      aria-describedby={`mode-${m}-help`}
+                      aria-labelledby={`mode-${m}`}
+                      aria-describedby={`mode-${m}-rules mode-${m}-combo`}
                     />
                     <ButtonIcon name={MODE_ICONS[m]} />
-                    <strong>{t.playDialog.modes[m].label}</strong>
+                    <strong id={`mode-${m}`}>
+                      {t.playDialog.modes[m].label}
+                    </strong>
+                    <span id={`mode-${m}-rules`}>
+                      {t.playDialog.modes[m].help(ROUNDS_PER_GAME)}
+                    </span>
                   </label>
                   <InfoTip
-                    id={`mode-${m}-help`}
+                    id={`mode-${m}-combo`}
                     label={`${t.playDialog.info}: ${t.playDialog.modes[m].label}`}
                   >
-                    {t.playDialog.modes[m].help(ROUNDS_PER_GAME)}
-                    <small className="mode-combo">{comboHelp(m)}</small>
+                    {comboHelp(m)}
                   </InfoTip>
                 </div>
               ))}

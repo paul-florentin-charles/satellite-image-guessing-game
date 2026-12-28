@@ -887,12 +887,14 @@ test('a game can mix the categories of one group', async () => {
   )
 })
 
-test('explains each game only when asked', async () => {
+test('explains the bonus of each game only when asked', async () => {
   render(<App />)
   await click('Play')
   await click('Next')
-  const help = screen.getByText(/A click anywhere on the place is perfect/)
-  const info = 'How it works: Find the place from its name'
+  const help = screen.getByText(/Every click on the place itself raises/)
+  // The rules are always there.
+  screen.getByText(/A click anywhere on the place is perfect/)
+  const info = 'Bonus: Find the place from its name'
   expect(help.closest('[hidden]')).toBeTruthy()
   await click(info)
   expect(help.closest('[hidden]')).toBeNull()
