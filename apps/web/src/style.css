@@ -762,6 +762,22 @@ dialog form,
   margin: 0;
 }
 
+.categories {
+  display: grid;
+  gap: 18px;
+}
+
+.category-mix {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.menu .category-group legend {
+  color: inherit;
+  font-weight: 600;
+}
+
 /* Radio buttons that look like chips. */
 .menu .chip {
   position: relative;

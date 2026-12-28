@@ -13,27 +13,33 @@ export const GAME_MODES = ['guess', 'find'] as const
 export type GameMode = (typeof GAME_MODES)[number]
 
 /**
- * In menu order. Each needs at least ROUNDS_PER_GAME places per difficulty
- * of each mode, which a test in apps/api checks.
+ * In menu order. Each category needs at least ROUNDS_PER_GAME places per
+ * difficulty of each mode, which a test in apps/api checks.
  */
-export const CATEGORIES = [
-  'city',
-  'monument',
-  'landmark',
-  'sea',
-  'lake',
-  'river',
-  'mountain',
-  'peak',
-  'volcano',
-  'island',
-  'peninsula',
-  'delta',
-  'desert',
-  'forest',
-] as const
+export const CATEGORY_GROUPS = {
+  geophysical: [
+    'sea',
+    'lake',
+    'river',
+    'delta',
+    'mountain',
+    'peak',
+    'volcano',
+    'island',
+    'peninsula',
+    'desert',
+    'forest',
+  ],
+  administrative: ['city'],
+  geohistorical: ['monument', 'landmark'],
+} as const
 
-export type Category = (typeof CATEGORIES)[number]
+export type CategoryGroup = keyof typeof CATEGORY_GROUPS
+
+export type Category = (typeof CATEGORY_GROUPS)[CategoryGroup][number]
+
+export const CATEGORIES: readonly Category[] =
+  Object.values(CATEGORY_GROUPS).flat()
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard', 'very-hard'] as const
 
@@ -44,6 +50,14 @@ export const DEFAULT_DIFFICULTY: Difficulty = 'medium'
 /** Whether the map to guess on can also show satellite images. */
 export const hasSatelliteView = (difficulty: Difficulty) =>
   difficulty !== 'very-hard'
+
+/** Whether the place to find is named with its country. */
+export const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
+  easy: true,
+  medium: true,
+  hard: false,
+  'very-hard': false,
+}
 
 /** Whether each round has a countdown of ROUND_SECONDS. */
 export const isTimed = (difficulty: Difficulty) => difficulty !== 'easy'

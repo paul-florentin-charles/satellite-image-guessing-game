@@ -1,5 +1,6 @@
 import {
   type Category,
+  COUNTRY_SHOWN,
   type Coordinates,
   type Difficulty,
   type GameMode,
@@ -179,13 +180,6 @@ export function nameToFind({ category, name }: Location): string {
   if (category === 'river') return name.replace(/ at .*/, '')
   if (category === 'forest') return name.replace(/ (near|in) .*/, '')
   return name
-}
-
-const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
-  easy: true,
-  medium: true,
-  hard: false,
-  'very-hard': false,
 }
 
 /** What the player reads. In harder games, the country would help too much. */

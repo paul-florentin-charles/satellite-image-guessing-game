@@ -1,12 +1,15 @@
 import {
   type Category,
+  type CategoryGroup,
   COMBO_KM,
   COMBO_MULTIPLIERS,
   COMBO_WIDTH_PART,
+  COUNTRY_SHOWN,
   DEFAULT_DIFFICULTY,
   type Difficulty,
   type GameMode,
   type GameOptions,
+  hasSatelliteView,
   isTimed,
   ROUND_SECONDS,
   type Scoring,
@@ -29,6 +32,12 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   forest: 'Forests',
 }
 
+export const GROUP_LABELS: Record<CategoryGroup, string> = {
+  geophysical: 'Geophysical',
+  administrative: 'Administrative',
+  geohistorical: 'Geohistorical',
+}
+
 export const MODE_LABELS: Record<GameMode, string> = {
   guess: 'From images',
   find: 'From names',
@@ -41,12 +50,24 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   'very-hard': 'Very hard',
 }
 
-/** What each level consists of. */
-export const DIFFICULTY_HELP: Record<Difficulty, string> = {
-  easy: 'The best known places. Names come with their country. No timer.',
-  medium: `Well known places. Names come with their country. ${ROUND_SECONDS} seconds per round.`,
-  hard: `Less known places. Names come without their country. ${ROUND_SECONDS} seconds per round.`,
-  'very-hard': `Places few people know. Names come without their country, and the map has no satellite view. ${ROUND_SECONDS} seconds per round.`,
+const KNOWN_PLACES: Record<Difficulty, string> = {
+  easy: 'The best known places.',
+  medium: 'Well known places.',
+  hard: 'Less known places.',
+  'very-hard': 'Places few people know.',
+}
+
+/** What a level consists of, in one mode or in both. */
+export function difficultyHelp(difficulty: Difficulty, mode?: GameMode) {
+  const country = COUNTRY_SHOWN[difficulty] ? 'with' : 'without'
+  return [
+    KNOWN_PLACES[difficulty],
+    ...(mode === 'guess' ? [] : [`Names come ${country} their country.`]),
+    ...(hasSatelliteView(difficulty) ? [] : ['The map has no satellite view.']),
+    isTimed(difficulty)
+      ? `${ROUND_SECONDS} seconds per round.`
+      : 'No timer and no leaderboard.',
+  ].join(' ')
 }
 
 /** What a game was started with, without its mode. */

@@ -1,8 +1,28 @@
 import type { ReactNode } from 'react'
 
+interface ChipProps {
+  /** Shared by the choices that exclude each other. */
+  name: string
+  label: string
+  icon?: ReactNode
+  checked: boolean
+  onSelect: () => void
+}
+
+/** A radio button that looks like a chip. */
+export function Chip({ name, label, icon, checked, onSelect }: ChipProps) {
+  return (
+    <label className="chip">
+      <input type="radio" name={name} checked={checked} onChange={onSelect} />
+      {icon}
+      {label}
+    </label>
+  )
+}
+
 interface ChoiceProps<T> {
   title: string
-  choices: (readonly [value: T, label: string, icon?: ReactNode])[]
+  choices: (readonly [value: T, label: string])[]
   selected: T
   onSelect: (value: T) => void
   /** What the selected one means. */
@@ -20,17 +40,14 @@ export function Choice<T>({
   return (
     <fieldset>
       <legend>{title}</legend>
-      {choices.map(([value, label, icon]) => (
-        <label key={label} className="chip">
-          <input
-            type="radio"
-            name={title}
-            checked={selected === value}
-            onChange={() => onSelect(value)}
-          />
-          {icon}
-          {label}
-        </label>
+      {choices.map(([value, label]) => (
+        <Chip
+          key={label}
+          name={title}
+          label={label}
+          checked={selected === value}
+          onSelect={() => onSelect(value)}
+        />
       ))}
       {help && <small className="choice-help">{help}</small>}
     </fieldset>

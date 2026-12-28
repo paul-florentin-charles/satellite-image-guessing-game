@@ -184,8 +184,8 @@ test('statistics keep modes apart, and the best score to the current scoring', (
     averageSeconds: 35,
     bestScore: 12_000,
     categories: [
-      { category: 'city', rounds: 1, averageScore: 4500, averageMeters: 0 },
       { category: 'lake', rounds: 2, averageScore: 2500, averageMeters: 0 },
+      { category: 'city', rounds: 1, averageScore: 4500, averageMeters: 0 },
     ],
   })
 })

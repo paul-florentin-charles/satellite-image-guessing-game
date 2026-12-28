@@ -1,5 +1,4 @@
 import {
-  CATEGORIES,
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   GAME_MODES,
@@ -9,14 +8,13 @@ import {
 } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
-import { CategoryIcon } from './CategoryIcon.tsx'
+import { CategoryChoice } from './CategoryChoice.tsx'
 import { Choice } from './Choice.tsx'
 import {
   CATEGORY_LABELS,
   COMBO_HELP,
-  DIFFICULTY_HELP,
   DIFFICULTY_LABELS,
-  describeOptions,
+  difficultyHelp,
 } from './labels.ts'
 
 const MODES: Record<
@@ -42,7 +40,7 @@ interface Props {
   onClose: () => void
 }
 
-/** Asks which places, then which game. */
+/** Asks which places, then which game and how hard. */
 export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState<'places' | 'game'>('places')
@@ -79,7 +77,7 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
           <small>
             {step === 'places'
               ? 'Step 1 of 2'
-              : `Step 2 of 2 · ${describeOptions(options)}`}
+              : `Step 2 of 2 · ${options.category ? CATEGORY_LABELS[options.category] : 'Mix of everything'}`}
           </small>
         </header>
         {step === 'places' ? (
@@ -90,39 +88,9 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
               setStep('game')
             }}
           >
-            <Choice
-              title="Category"
-              choices={[
-                [
-                  undefined,
-                  'Mix of everything',
-                  <CategoryIcon key="mix" name="mix" />,
-                ],
-                ...CATEGORIES.map(
-                  (c) =>
-                    [
-                      c,
-                      CATEGORY_LABELS[c],
-                      <CategoryIcon key={c} name={c} />,
-                    ] as const,
-                ),
-              ]}
+            <CategoryChoice
               selected={options.category}
               onSelect={(category) => onChange({ ...options, category })}
-              help={
-                difficulty === 'easy'
-                  ? undefined
-                  : 'Only a mix of everything counts for the leaderboards.'
-              }
-            />
-            <Choice
-              title="Difficulty"
-              choices={DIFFICULTIES.map(
-                (d) => [d, DIFFICULTY_LABELS[d]] as const,
-              )}
-              selected={difficulty}
-              onSelect={(next) => onChange({ ...options, difficulty: next })}
-              help={DIFFICULTY_HELP[difficulty]}
             />
             <div className="actions">
               <button type="button" onClick={onClose}>
@@ -161,6 +129,15 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
                 </label>
               ))}
             </div>
+            <Choice
+              title="Difficulty"
+              choices={DIFFICULTIES.map(
+                (d) => [d, DIFFICULTY_LABELS[d]] as const,
+              )}
+              selected={difficulty}
+              onSelect={(next) => onChange({ ...options, difficulty: next })}
+              help={difficultyHelp(difficulty, mode)}
+            />
             <div className="actions">
               <button type="button" onClick={() => setStep('places')}>
                 Back

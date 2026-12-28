@@ -116,18 +116,22 @@ const button = (name: string) =>
   screen.getByRole<HTMLButtonElement>('button', { name })
 const image = () => screen.getByRole<HTMLImageElement>('img')
 
-/** Through both steps, from wherever it is. */
-async function startGame(mode = 'Guess the place from an image') {
-  if (!screen.queryByRole('button', { name: 'Next' })) await click('Play')
-  await click('Next')
-  await user.click(screen.getByLabelText(mode))
-  await click('Start')
+const choose = (label: string) => user.click(screen.getByLabelText(label))
+
+interface Choices {
+  category?: string
+  mode?: string
+  difficulty?: string
 }
 
-/** Chooses difficulties and categories, by their labels. */
-async function choose(...labels: string[]) {
+/** Through both steps, with labels for what to change. */
+async function startGame({ category, mode, difficulty }: Choices = {}) {
   await click('Play')
-  for (const label of labels) await user.click(screen.getByLabelText(label))
+  if (category) await choose(category)
+  await click('Next')
+  if (mode) await choose(mode)
+  if (difficulty) await choose(difficulty)
+  await click('Start')
 }
 
 async function openGame() {
@@ -157,8 +161,7 @@ async function playRound() {
 
 test('starts a game with the chosen category and difficulty', async () => {
   render(<App />)
-  await choose('Volcanoes', 'Hard')
-  await startGame()
+  await startGame({ category: 'Volcanoes', difficulty: 'Hard' })
   expect(api.createGame).toHaveBeenCalledWith({
     mode: 'guess',
     category: 'volcano',
@@ -169,22 +172,29 @@ test('starts a game with the chosen category and difficulty', async () => {
 test('the choices come with an explanation, and are kept', async () => {
   render(<App />)
   expect(screen.queryByLabelText('Medium')).toBeNull()
-  await choose()
-  screen.getByText(/^Well known places/)
+  await click('Play')
+  screen.getByRole('group', { name: 'Geophysical' })
+  await choose('Cities')
   await click('Next')
-  screen.getByText('Step 2 of 2 · Mix of everything · Medium')
+  screen.getByText('Step 2 of 2 · Cities')
   screen.getByText(/within 5 km of the target, or 10% of the width/)
-  await click('Back')
-  await user.click(screen.getByLabelText('Very hard'))
+  // Names only matter when looking for them.
+  screen.getByText('Well known places. 60 seconds per round.')
+  await choose('Find the place from its name')
+  screen.getByText(/^Well known places. Names come with their country/)
+  await choose('Very hard')
   screen.getByText(/no satellite view/)
-  await startGame('Find the place from its name')
+  await click('Start')
   // Still there after a game.
   await click('Menu')
   await click('Leave game')
   await click('Play')
+  expect(screen.getByLabelText<HTMLInputElement>('Cities').checked).toBe(true)
+  await click('Next')
   expect(screen.getByLabelText<HTMLInputElement>('Very hard').checked).toBe(
     true,
   )
+  await click('Back')
   await click('Cancel')
   expect(screen.queryByLabelText('Medium')).toBeNull()
 })
@@ -365,8 +375,7 @@ test('a failed guess can be sent again', async () => {
 
 test('without a timer there is no clock or speed bonus', async () => {
   render(<App />)
-  await choose('Easy')
-  await startGame()
+  await startGame({ difficulty: 'Easy' })
   await screen.findByText('Round 1 / 2')
   expect(api.createGame).toHaveBeenCalledWith({
     mode: 'guess',
@@ -383,8 +392,7 @@ test.each([
   ['Very hard', 'false'],
 ])('satellite view in "%s" games: %s', async (label, allowed) => {
   render(<App />)
-  await choose(label)
-  await startGame()
+  await startGame({ difficulty: label })
   await screen.findByText('Round 1 / 2')
   expect(button('map').dataset.satellite).toBe(allowed)
 })
@@ -476,7 +484,7 @@ test('finds named places on a map without names', async () => {
     }
   })
   render(<App />)
-  await startGame('Find the place from its name')
+  await startGame({ mode: 'Find the place from its name' })
   await screen.findByText('Round 1 / 2')
   expect(api.createGame).toHaveBeenCalledWith({
     difficulty: 'medium',

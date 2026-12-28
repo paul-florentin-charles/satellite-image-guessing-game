@@ -14,7 +14,7 @@ import {
 } from '@game/core'
 import { type ReactNode, useState } from 'react'
 import { GuessMap } from './GuessMap.tsx'
-import { COMBO_HELP, DIFFICULTY_HELP, DIFFICULTY_LABELS } from './labels.ts'
+import { COMBO_HELP, DIFFICULTY_LABELS, difficultyHelp } from './labels.ts'
 import { Puzzle } from './Puzzle.tsx'
 import { placeImageUrl } from './places.ts'
 import { playSound } from './sounds.ts'
@@ -219,7 +219,7 @@ function Ending({
         {DIFFICULTIES.map((level) => (
           <div key={level}>
             <dt>{DIFFICULTY_LABELS[level]}</dt>
-            <dd>{DIFFICULTY_HELP[level]}</dd>
+            <dd>{difficultyHelp(level)}</dd>
           </div>
         ))}
       </dl>
