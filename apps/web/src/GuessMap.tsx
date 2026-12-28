@@ -53,6 +53,7 @@ const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
   ['boundary_disputed', 'line-color', BORDER_COLOR],
   ['boundary_disputed', 'line-width', lineWidth(0)],
   ['boundary_3', 'line-color', BORDER_COLOR],
+  ['boundary_3', 'line-opacity', 0.65],
   ['shape-fill', 'fill-color', '#4ade80'],
   ['shape-fill', 'fill-opacity', 0.2],
   ['shape-line', 'line-color', '#4ade80'],
@@ -64,8 +65,8 @@ const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
 /** The style starts them at zoom 5, too late to see where a region is. */
 const REGION_BORDERS_ZOOM = 2
 const REGION_BORDERS_ON_MAP: [property: string, value: unknown][] = [
-  ['line-color', '#6a5a9a'],
-  ['line-opacity', ['interpolate', ['linear'], ['zoom'], 2, 0.6, 4, 1]],
+  ['line-color', '#7a6ca6'],
+  ['line-opacity', ['interpolate', ['linear'], ['zoom'], 2, 0.45, 4, 0.8]],
   ['line-dasharray', [2.5, 1.5]],
   ['line-width', regionLineWidth(0)],
 ]
@@ -83,11 +84,11 @@ function regionLineWidth(extra: number): ExpressionSpecification {
     ['linear'],
     ['zoom'],
     2,
-    width(0.8, 0.5),
+    width(0.7, 0.5),
     4,
-    width(1.4, 0.7),
+    width(1.15, 0.6),
     12,
-    width(2.8, 1.5),
+    width(2.3, 1.3),
   ]
 }
 
@@ -117,7 +118,7 @@ const EDGES: {
     id: 'boundary_3',
     edge: 'region-edge',
     width: regionLineWidth(1.5),
-    opacity: 0.35,
+    opacity: 0.22,
   },
   {
     id: 'boundary_2',
