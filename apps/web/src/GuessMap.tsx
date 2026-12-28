@@ -52,7 +52,7 @@ const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
   ['boundary_2', 'line-width', lineWidth(0)],
   ['boundary_disputed', 'line-color', BORDER_COLOR],
   ['boundary_disputed', 'line-width', lineWidth(0)],
-  ['boundary_3', 'line-color', 'rgb(232 226 208 / 55%)'],
+  ['boundary_3', 'line-color', BORDER_COLOR],
   ['shape-fill', 'fill-color', '#4ade80'],
   ['shape-fill', 'fill-opacity', 0.2],
   ['shape-line', 'line-color', '#4ade80'],
@@ -60,6 +60,36 @@ const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
   // Dark dashes would disappear on the imagery, white ones on the map.
   ['path', 'line-color', '#fff'],
 ]
+
+/** The style starts them at zoom 5, too late to see where a region is. */
+const REGION_BORDERS_ZOOM = 2
+const REGION_BORDERS_ON_MAP: [property: string, value: unknown][] = [
+  ['line-color', '#6a5a9a'],
+  ['line-opacity', ['interpolate', ['linear'], ['zoom'], 2, 0.6, 4, 1]],
+  ['line-dasharray', [2.5, 1.5]],
+  ['line-width', regionLineWidth(0)],
+]
+
+/** Of borders inside countries. Those of districts stay thinner. */
+function regionLineWidth(extra: number): ExpressionSpecification {
+  const width = (region: number, district: number): ExpressionSpecification => [
+    'case',
+    ['<=', ['get', 'admin_level'], 4],
+    region + extra,
+    district + extra,
+  ]
+  return [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    2,
+    width(0.8, 0.5),
+    4,
+    width(1.4, 0.7),
+    12,
+    width(2.8, 1.5),
+  ]
+}
 
 /** Of borders on the imagery, thicker when closer. */
 function lineWidth(extra: number): ExpressionSpecification {
@@ -75,6 +105,27 @@ function lineWidth(extra: number): ExpressionSpecification {
     3 + extra,
   ]
 }
+
+/** Dark layers below the borders on the imagery. */
+const EDGES: {
+  id: string
+  edge: string
+  width: ExpressionSpecification
+  opacity: number
+}[] = [
+  {
+    id: 'boundary_3',
+    edge: 'region-edge',
+    width: regionLineWidth(1.5),
+    opacity: 0.35,
+  },
+  {
+    id: 'boundary_2',
+    edge: 'boundary-edge',
+    width: lineWidth(2),
+    opacity: 0.4,
+  },
+]
 
 /** The longest: MapLibre skips flights for those who want less motion. */
 const FLIGHT_MS = 4500
@@ -263,21 +314,33 @@ export function GuessMap({
         },
         layers[firstLabel]?.id,
       )
-      const borders = layers.find((l) => l.id === 'boundary_2')
-      if (borders?.type === 'line') {
+      for (const { id, edge, width, opacity } of EDGES) {
+        const borders = layers.find((l) => l.id === id)
+        if (borders?.type !== 'line') continue
         instance.addLayer(
           {
             ...borders,
-            id: 'boundary-edge',
+            id: edge,
+            ...(id === 'boundary_3' && { minzoom: REGION_BORDERS_ZOOM }),
             layout: { ...borders.layout, visibility: 'none' },
             paint: {
               'line-color': '#000',
-              'line-opacity': 0.4,
-              'line-width': lineWidth(2),
+              'line-opacity': opacity,
+              'line-width': width,
             },
           },
           layers[firstLabel]?.id,
         )
+      }
+      if (instance.getLayer('boundary_3')) {
+        instance.setLayerZoomRange('boundary_3', REGION_BORDERS_ZOOM, 24)
+        for (const [property, value] of REGION_BORDERS_ON_MAP) {
+          instance.setPaintProperty(
+            'boundary_3',
+            property as never,
+            value as never,
+          )
+        }
       }
       instance.addSource('shape', {
         type: 'geojson',
@@ -493,12 +556,15 @@ export function GuessMap({
   }, [map, styleReady, satellite])
 
   useEffect(() => {
-    if (!map || !styleReady || !map.getLayer('boundary-edge')) return
-    map.setLayoutProperty(
-      'boundary-edge',
-      'visibility',
-      satellite && labels ? 'visible' : 'none',
-    )
+    if (!map || !styleReady) return
+    for (const { edge } of EDGES) {
+      if (!map.getLayer(edge)) continue
+      map.setLayoutProperty(
+        edge,
+        'visibility',
+        satellite && labels ? 'visible' : 'none',
+      )
+    }
   }, [map, styleReady, satellite, labels])
 
   useEffect(() => {

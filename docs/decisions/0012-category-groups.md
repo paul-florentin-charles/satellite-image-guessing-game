@@ -22,3 +22,5 @@ Groups only sort the menu. A game still has one category, or all. The first step
 - An image of an island state may show its main island only: whole archipelagos would be nothing but sea.
 - No image may cross the 180° meridian: the image server refuses it. The pins of Fiji, New Zealand and Chukotka are moved for that. The 2025 imagery also has a white hole near 26.5° N, 89.3° E, visible in the image of Bhutan.
 - Countries are named without a hint at any level: there is no country to add.
+- The map style only draws region borders from zoom 5. `GuessMap.tsx` draws them from zoom 2, in stronger dashes, because a region cannot be found without them. The tiles lack a few: the Algarve has none, and those between England, Scotland and Wales only appear closer.
+- Outlines of countries and regions keep up to 3,000 points, so that they follow the borders on the map.

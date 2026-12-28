@@ -2,7 +2,12 @@
 // game mode where the player looks for it on the map. See decision 10.
 // With a category, as in "npm run shapes -- city", keeps all other shapes.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { nearestInShape, type Position, type Shape } from '@game/core'
+import {
+  nearestInShape,
+  type Position,
+  type Shape,
+  shapePoints,
+} from '@game/core'
 import * as turf from '@turf/turf'
 import { type Location, locations, nameToFind } from '../src/locations/index.ts'
 import { mountainsIn } from './relief.ts'
@@ -349,7 +354,18 @@ const REGION_KINDS: Partial<Record<Location['category'], string>> = {
   delta: 'Delta',
 }
 
-/** Several names a region's level: its districts have it in common. */
+/** Without the borders between them. */
+function merged(polygons: Polygon[]): Polygon[] {
+  if (polygons.length < 2) return polygons
+  const union = turf.union(
+    turf.featureCollection(polygons.map((p) => turf.polygon(p))),
+  )
+  if (!union) throw new Error('nothing to merge')
+  const { type, coordinates } = union.geometry
+  return (type === 'Polygon' ? [coordinates] : coordinates) as Polygon[]
+}
+
+/** Some regions are only there as districts that name the same region. */
 function within(borders: Bordered[], name: string, country?: string): Shape {
   const wanted = BORDER_NAMES[name] ?? name
   const own = borders.filter(
@@ -357,7 +373,7 @@ function within(borders: Bordered[], name: string, country?: string): Shape {
   )
   const found = own.filter((b) => b.names.includes(wanted))
   if (found.length === 0) throw new Error(`no borders for "${wanted}"`)
-  return asArea(found.flatMap((b) => b.polygons))
+  return asArea(merged(found.flatMap((b) => b.polygons)))
 }
 
 function build(pin: Location): Shape {
@@ -371,7 +387,7 @@ function build(pin: Location): Shape {
     const extra = regionBorders
       .filter((b) => b.names.some((name) => parts?.includes(name)))
       .flatMap((b) => b.polygons)
-    const polygons = [...shape.polygons, ...extra]
+    const polygons = merged([...shape.polygons, ...extra])
     if (!box) return asArea(polygons)
     return asArea(
       clip(polygons, turf.bboxPolygon(box).geometry.coordinates as Polygon),
@@ -435,16 +451,25 @@ function build(pin: Location): Shape {
   return applyRule(pin, { radiusKm: radius(pin.widthKm) })
 }
 
+/** About 50 kB. Only the longest borders lose detail. */
+const MAX_BORDER_POINTS = 3000
+
+/** As much detail as fits. */
+function simplifyBorders(shape: Shape): Shape {
+  for (let tolerance = 0.001; ; tolerance *= 1.5) {
+    const simple = simplify(shape, tolerance)
+    if (shapePoints(simple).length <= MAX_BORDER_POINTS) return simple
+  }
+}
+
 /** Drops detail too small to matter for the size of the shape. */
-function simplify(shape: Shape): Shape {
+function simplify(shape: Shape, detail?: number): Shape {
   const rings = shape.type === 'area' ? shape.polygons.flat() : shape.lines
   const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(
     turf.multiPoint(rings.flat()),
   )
-  const tolerance = Math.min(
-    0.04,
-    Math.max(0.0005, 0.0015 * Math.hypot(east - west, north - south)),
-  )
+  const tolerance =
+    detail ?? Math.max(0.0005, 0.0015 * Math.hypot(east - west, north - south))
   const round = (line: Position[]): Position[] =>
     line.map(([lon, lat]) => [Number(lon.toFixed(4)), Number(lat.toFixed(4))])
   if (shape.type === 'line') {
@@ -501,7 +526,9 @@ for (const place of locations) {
     ) {
       rough = asArea(await mountainsIn(rough.polygons))
     }
-    const shape = simplify(rough)
+    const shape = ['country', 'region'].includes(place.category)
+      ? simplifyBorders(rough)
+      : simplify(rough)
     const { distanceMeters } = nearestInShape(place, shape)
     if (distanceMeters > 5000) {
       console.warn(
