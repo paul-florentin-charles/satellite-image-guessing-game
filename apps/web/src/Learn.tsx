@@ -226,6 +226,7 @@ function Article({ place }: { place: RevealedPlace }) {
     <article className="lesson">
       <div className="lesson-image">
         <img
+          className="zoom-in"
           src={placeImageUrl(place.id, 'full')}
           alt={`Satellite view of ${place.name}`}
         />
@@ -241,7 +242,7 @@ function Article({ place }: { place: RevealedPlace }) {
           {place.widthKm.toLocaleString('en')} km wide
         </p>
         {preview ? (
-          <div>
+          <div className="appear">
             {preview.description && (
               <p>
                 <strong>{preview.description}</strong>

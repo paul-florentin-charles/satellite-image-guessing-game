@@ -20,7 +20,15 @@ export function Puzzle({ image, small, onToggle }: Props) {
         aria-label={small ? 'Enlarge image' : 'Shrink image'}
         onClick={onToggle}
       >
-        {image && <img src={image} alt="Satellite view of a mystery place" />}
+        {image && (
+          <img
+            // Another image zooms in again.
+            key={image}
+            className="zoom-in"
+            src={image}
+            alt="Satellite view of a mystery place"
+          />
+        )}
         <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
           <path d={CROSS} className="target-edge" />
           <path d={CROSS} />

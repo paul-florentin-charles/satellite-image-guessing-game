@@ -149,7 +149,9 @@ export function Tutorial({
           Menu
         </button>
         <span>How to play</span>
-        <strong className="combo">×{multiplier}</strong>
+        <strong key={multiplier} className="combo">
+          ×{multiplier}
+        </strong>
         {named && (
           <h2 className="prompt">
             Find <strong>{place.name}</strong>
@@ -178,7 +180,8 @@ export function Tutorial({
           onGuess={guessing ? setGuess : undefined}
         />
         <footer className="coach">
-          <div key={step} role="status">
+          {/* Appears again for each step. */}
+          <div key={step} role="status" className="appear">
             <small className="coach-step">
               Step {index + 1} of {STEPS.length}
             </small>

@@ -16,3 +16,4 @@
 - The browser remembers up to 500 learned places, to bring new ones first. Lessons do not count as seen in the games.
 - The quiz is measured in the browser: there is nothing to gain by cheating.
 - The text comes from Wikipedia while reading, as for the previews. Without it, the lesson still works.
+- Animations are off for people whose system asks for less motion.

@@ -19,6 +19,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
 import mapThumbnail from './map-thumbnail.png'
+import { animate } from './motion.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
@@ -38,7 +39,8 @@ const SHAPE_COLOR = '#15803d'
 
 /** The longest: MapLibre skips flights for those who want less motion. */
 const FLIGHT_MS = 4500
-const GLOBE_WAIT_MS = 4000
+const GLOBE_WAIT_MS = 2000
+const PATH_MS = 450
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
@@ -372,9 +374,17 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !styleReady) return
-    map
-      .getSource<GeoJSONSource>('path')
-      ?.setData(lineData(guess && answer ? shortestPath(guess, answer) : []))
+    const source = map.getSource<GeoJSONSource>('path')
+    const path = guess && answer ? shortestPath(guess, answer) : []
+    if (path.length === 0) {
+      source?.setData(lineData([]))
+      return
+    }
+    // Draws the line from the guess to the answer.
+    return animate(PATH_MS, (progress) => {
+      const drawn = Math.max(2, Math.ceil(path.length * progress))
+      source?.setData(lineData(path.slice(0, drawn)))
+    })
   }, [map, styleReady, guess, answer])
 
   useEffect(() => {

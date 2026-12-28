@@ -10,6 +10,7 @@ import { AchievementList } from './AchievementList.tsx'
 import { fetchProgress } from './api.ts'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { describeOptions } from './labels.ts'
+import { useCountUp } from './motion.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -48,13 +49,14 @@ export function Summary({
   }, [gameId])
 
   const total = results.reduce((sum, r) => sum + r.score, 0)
+  const shownTotal = useCountUp(total, 1200, 0)
   const max = maxGameScore(results.length)
 
   return (
     <main className="menu">
       <Toggles />
       <h1>
-        {total.toLocaleString('en')} / {max.toLocaleString('en')} points
+        {shownTotal.toLocaleString('en')} / {max.toLocaleString('en')} points
       </h1>
       <small>{describeOptions(options)}</small>
       <ResultsTable mode={mode} timed={timed} results={results} />

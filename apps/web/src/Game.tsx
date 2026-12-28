@@ -20,6 +20,7 @@ import {
 } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { COMBO_HELP, describeOptions } from './labels.ts'
+import { useCountUp } from './motion.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Puzzle } from './Puzzle.tsx'
 import { Summary } from './Summary.tsx'
@@ -72,6 +73,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
     mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
+  const shownTotal = useCountUp(total)
   const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
@@ -210,7 +212,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
-        <strong className="combo" title={COMBO_HELP[mode]}>
+        <strong key={multiplier} className="combo" title={COMBO_HELP[mode]}>
           ×{multiplier}
         </strong>
         {placeName && (
@@ -218,7 +220,9 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
             Find <strong>{placeName}</strong>
           </h2>
         )}
-        <strong className="total">{total.toLocaleString('en')} points</strong>
+        <strong className="total">
+          {shownTotal.toLocaleString('en')} points
+        </strong>
         <Toggles />
       </header>
       {mode === 'guess' && (
