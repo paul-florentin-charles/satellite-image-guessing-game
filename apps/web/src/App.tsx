@@ -4,6 +4,7 @@ import {
   type GameStart,
   type Me,
   type RevealedPlace,
+  TUTORIAL_PLACES,
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import {
@@ -19,10 +20,11 @@ import { History } from './History.tsx'
 import { Leaderboards } from './Leaderboards.tsx'
 import { Learn } from './Learn.tsx'
 import { Menu } from './Menu.tsx'
-import { learnedPlaces, rememberLearned } from './memory.ts'
+import { learnedPlaces, rememberLearned, rememberTutorial } from './memory.ts'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
 import { playSound } from './sounds.ts'
+import { Tutorial } from './Tutorial.tsx'
 
 const SIGN_IN_FAILED = 'You were not signed in. Please try again.'
 
@@ -44,6 +46,8 @@ export function App() {
     /** Those of a game, rather than new ones. */
     fromGame: boolean
   }>()
+  const [tutorial, setTutorial] =
+    useState<Record<keyof typeof TUTORIAL_PLACES, RevealedPlace>>()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(() =>
     signInFailed() ? SIGN_IN_FAILED : undefined,
@@ -62,6 +66,7 @@ export function App() {
   function closeAll() {
     setGame(undefined)
     setLesson(undefined)
+    setTutorial(undefined)
   }
 
   /** Opens something once it is loaded. */
@@ -103,6 +108,18 @@ export function App() {
       setLesson({ places, fromGame: true })
     })
 
+  const startTutorial = () =>
+    open(async () => {
+      const [guess, find] = await fetchPlaces([
+        TUTORIAL_PLACES.guess,
+        TUTORIAL_PLACES.find,
+      ])
+      if (!guess || !find) throw new Error('The tutorial has no places')
+      rememberTutorial()
+      closeAll()
+      setTutorial({ guess, find })
+    })
+
   if (game) {
     return (
       <Game
@@ -123,6 +140,17 @@ export function App() {
         places={lesson.places}
         onMore={lesson.fromGame ? undefined : learn}
         loading={loading}
+        onExit={closeAll}
+      />
+    )
+  }
+  if (tutorial) {
+    return (
+      <Tutorial
+        imagePlace={tutorial.guess}
+        namedPlace={tutorial.find}
+        onPlay={play}
+        onLearn={learn}
         onExit={closeAll}
       />
     )
@@ -151,6 +179,7 @@ export function App() {
       onChange={setOptions}
       onPlay={play}
       onLearn={learn}
+      onTutorial={startTutorial}
       onShowHistory={() => setScreen('history')}
       onShowProgress={() => setScreen('progress')}
       onShowLeaderboards={() => setScreen('leaderboards')}

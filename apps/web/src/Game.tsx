@@ -19,9 +19,9 @@ import {
   startRound,
 } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
-import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { COMBO_HELP, describeOptions } from './labels.ts'
 import { PlaceName } from './PlaceName.tsx'
+import { Puzzle } from './Puzzle.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
@@ -35,9 +35,6 @@ function resultSound(result: RoundResult) {
   if (share >= 0.8) return 'bullseye'
   return share >= 0.3 ? 'near' : 'far'
 }
-
-/** Four arms around a dot, which marks the exact point. */
-const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
 
 interface Props {
   game: GameStart
@@ -225,23 +222,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         <Toggles />
       </header>
       {mode === 'guess' && (
-        <section className="puzzle">
-          <button
-            type="button"
-            className="puzzle-toggle"
-            aria-label={small ? 'Enlarge image' : 'Shrink image'}
-            onClick={() => setSmall(!small)}
-          >
-            {image && (
-              <img src={image} alt="Satellite view of a mystery place" />
-            )}
-            <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">
-              <path d={CROSS} className="target-edge" />
-              <path d={CROSS} />
-            </svg>
-          </button>
-          <ShortImageryCredit />
-        </section>
+        <Puzzle image={image} small={small} onToggle={() => setSmall(!small)} />
       )}
       <section className="guess">
         <GuessMap

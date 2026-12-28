@@ -1,10 +1,11 @@
-# 11. Lessons, outside the games
+# 11. Lessons and a tutorial, outside the games
 
 2026-12-28, accepted
 
-**Decision:** lessons, which save nothing on the server and give no points.
+**Decision:** two ways to learn, which save nothing on the server and give no points.
 
 - **Learn places:** five places of the chosen category and difficulty. For each, a globe flies to the place, next to its image and the summary of its Wikipedia article. Then a quiz asks where each one was, on a map without names, and the missed ones can be learned again. Within 100 km of the place counts as known. The results of a game also lead to a lesson about its five places.
+- **How to play:** two guided rounds, one per game mode, always with the same easy places (`TUTORIAL_PLACES` in `packages/core/src/game.ts`).
 
 `POST /api/lessons` and `GET /api/places` send places with their name, position and shape. `/api/places/:placeId/thumbnail` and `/full` send their images, also for the lists of results.
 

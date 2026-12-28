@@ -1,6 +1,12 @@
 /** What this browser remembers. Nothing here matters for scores. */
+const TUTORIAL_KEY = 'tutorial-seen'
 const LEARNED_KEY = 'learned-places'
 const LEARNED_LENGTH = 500
+
+export const hasSeenTutorial = () =>
+  localStorage.getItem(TUTORIAL_KEY) === 'true'
+
+export const rememberTutorial = () => localStorage.setItem(TUTORIAL_KEY, 'true')
 
 /** The latest last, so that lessons bring new places first. */
 export const learnedPlaces = (): string[] =>

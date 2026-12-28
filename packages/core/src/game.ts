@@ -92,6 +92,12 @@ export interface GuessRequest {
   guess?: Coordinates
 }
 
+/** Easy to recognise, one per mode. */
+export const TUTORIAL_PLACES: Record<GameMode, string> = {
+  guess: 'peninsula-italian-peninsula',
+  find: 'island-madagascar',
+}
+
 /** All about a place that is no secret, or no longer. */
 export interface RevealedPlace extends Coordinates {
   id: string

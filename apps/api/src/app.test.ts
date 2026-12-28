@@ -9,6 +9,7 @@ import {
   type Progress,
   type RevealedPlace,
   ROUNDS_PER_GAME,
+  TUTORIAL_PLACES,
 } from '@game/core'
 import { eq, sql } from 'drizzle-orm'
 import { expect, test } from 'vitest'
@@ -363,6 +364,12 @@ test('a lesson tells all about its places, new ones first', async () => {
     url: `/api/places?ids=${ids.join(',')},unknown`,
   })
   expect(again.json()).toEqual(first)
+})
+
+test('the places of the tutorial exist', () => {
+  for (const id of Object.values(TUTORIAL_PLACES)) {
+    expect(locations.some((l) => l.id === id)).toBe(true)
+  }
 })
 
 test('rejects unknown games and options', async () => {

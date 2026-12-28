@@ -19,6 +19,7 @@ import {
   DIFFICULTY_HELP,
   DIFFICULTY_LABELS,
 } from './labels.ts'
+import { hasSeenTutorial } from './memory.ts'
 import { Toggles } from './Toggles.tsx'
 
 const MODES: Record<GameMode, { label: string; help: string }> = {
@@ -46,6 +47,7 @@ interface Props {
   onChange: (options: GameOptions) => void
   onPlay: () => void
   onLearn: () => void
+  onTutorial: () => void
   onShowHistory: () => void
   onShowProgress: () => void
   onShowLeaderboards: () => void
@@ -63,6 +65,7 @@ export function Menu({
   onChange,
   onPlay,
   onLearn,
+  onTutorial,
   onShowHistory,
   onShowProgress,
   onShowLeaderboards,
@@ -115,6 +118,9 @@ export function Menu({
         {loading ? 'Loading…' : 'Play'}
       </button>
       <div className="actions">
+        <button type="button" onClick={onTutorial} disabled={loading}>
+          {hasSeenTutorial() ? 'How to play' : 'New here? See how to play'}
+        </button>
         <button
           type="button"
           onClick={onLearn}

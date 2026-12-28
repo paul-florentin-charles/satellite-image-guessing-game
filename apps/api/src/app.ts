@@ -547,7 +547,7 @@ export function createApp({
       }).map(reveal),
   )
 
-  // To look again at the places of a finished game.
+  // To look again at the places of a finished game, and for the tutorial.
   app.get<{ Querystring: { ids: string } }>(
     '/api/places',
     { schema: placesSchema },
