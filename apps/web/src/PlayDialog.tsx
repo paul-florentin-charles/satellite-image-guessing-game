@@ -136,7 +136,7 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
               )}
               selected={difficulty}
               onSelect={(next) => onChange({ ...options, difficulty: next })}
-              help={difficultyHelp(difficulty, mode)}
+              help={difficultyHelp(difficulty, { ...options, mode })}
             />
             <div className="actions">
               <button type="button" onClick={() => setStep('places')}>

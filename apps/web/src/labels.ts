@@ -16,6 +16,8 @@ import {
 } from '@game/core'
 
 export const CATEGORY_LABELS: Record<Category, string> = {
+  country: 'Countries',
+  region: 'States and regions',
   city: 'Cities',
   monument: 'Famous monuments',
   landmark: 'Historical landmarks',
@@ -58,11 +60,16 @@ const KNOWN_PLACES: Record<Difficulty, string> = {
 }
 
 /** What a level consists of, in one mode or in both. */
-export function difficultyHelp(difficulty: Difficulty, mode?: GameMode) {
+export function difficultyHelp(
+  difficulty: Difficulty,
+  { mode, category }: Pick<GameOptions, 'mode' | 'category'> = {},
+) {
   const country = COUNTRY_SHOWN[difficulty] ? 'with' : 'without'
   return [
     KNOWN_PLACES[difficulty],
-    ...(mode === 'guess' ? [] : [`Names come ${country} their country.`]),
+    ...(mode === 'guess' || category === 'country'
+      ? []
+      : [`Names come ${country} their country.`]),
     ...(hasSatelliteView(difficulty) ? [] : ['The map has no satellite view.']),
     isTimed(difficulty)
       ? `${ROUND_SECONDS} seconds per round.`

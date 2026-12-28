@@ -16,6 +16,22 @@ import type { Fame } from '../src/locations/location.ts'
  * article is well read: few are.
  */
 const ARTICLES: Record<string, string> = {
+  'country-georgia': 'Georgia (country)',
+  'country-micronesia': 'Federated States of Micronesia',
+  'country-dr-congo': 'Democratic Republic of the Congo',
+  'region-victoria-australia': 'Victoria (state)',
+  'region-galicia-spain': 'Galicia (Spain)',
+  'region-basque-country-spain': 'Basque Country (autonomous community)',
+  'region-lapland-finland': 'Lapland (Finland)',
+  'region-canterbury-new-zealand': 'Canterbury Region',
+  'region-acre-brazil': 'Acre (state)',
+  'region-chihuahua-mexico': 'Chihuahua (state)',
+  'region-tyrol-austria': 'Tyrol (federal state)',
+  'region-limpopo-south-africa': 'Limpopo',
+  'region-santa-cruz-province-argentina': 'Santa Cruz Province, Argentina',
+  'region-loreto-department-peru': 'Department of Loreto',
+  'region-chukotka-russia': 'Chukotka Autonomous Okrug',
+  'region-nakhchivan-azerbaijan': 'Nakhchivan Autonomous Republic',
   // The event rather than the town of today.
   'landmark-dunkirk-france': 'Dunkirk evacuation',
   'landmark-arnhem-netherlands': 'Battle of Arnhem',

@@ -68,16 +68,26 @@ const LEVELS: {
   { level: 'hard', part: 0.8, atLeast: 0, alwaysFrom: 300 },
 ]
 
+/**
+ * Everyone reads about every country, even about the ones few could place. So
+ * only the order counts, without limits in daily readers.
+ */
+const RANKED_ONLY: Category[] = ['country']
+
 /** The difficulty of each id, from how much easier than others it is. */
-function rank(easiness: Map<string, number>): Map<string, Difficulty> {
+function rank(
+  easiness: Map<string, number>,
+  category: Category,
+): Map<string, Difficulty> {
   const sorted = [...easiness].sort(([, a], [, b]) => b - a)
   return new Map(
     sorted.map(([id], index) => {
       const readers = fame[id]?.dailyReaders ?? 0
-      const fit = LEVELS.find(
-        ({ part, atLeast, alwaysFrom }) =>
-          readers >= alwaysFrom ||
-          (index / sorted.length < part && readers >= atLeast),
+      const fit = LEVELS.find(({ part, atLeast, alwaysFrom }) =>
+        RANKED_ONLY.includes(category)
+          ? index / sorted.length < part
+          : readers >= alwaysFrom ||
+            (index / sorted.length < part && readers >= atLeast),
       )
       return [id, fit?.level ?? 'very-hard']
     }),
@@ -153,9 +163,11 @@ type Row = [
 export function places(category: Category, rows: Row[]): Location[] {
   const guess = rank(
     new Map(rows.map(([id, , , , widthKm]) => [id, easiness(id, widthKm)])),
+    category,
   )
   const find = rank(
     new Map(rows.map(([id]) => [id, easiness(id, placeKm(id))])),
+    category,
   )
   return rows.map(([id, name, lat, lon, widthKm, ownArticle]) => ({
     id,

@@ -12,6 +12,11 @@ const PATHS: Record<Category | 'mix', string[]> = {
     'M11.5 3a17 17 0 0 0 0 18',
     'M12.5 3a17 17 0 0 1 0 18',
   ],
+  country: [
+    'M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z',
+    'M5 21v-7',
+  ],
+  region: ['M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13', 'M9 4v13', 'M15 7v13'],
   city: [
     'M3 21l18 0',
     'M5 21v-14l8 -4v18',

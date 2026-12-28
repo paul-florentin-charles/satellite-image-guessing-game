@@ -674,6 +674,981 @@
     "dailyReaders": 37,
     "languages": 51
   },
+  "country-afghanistan": {
+    "article": "Afghanistan",
+    "dailyReaders": 5244,
+    "languages": 287
+  },
+  "country-albania": {
+    "article": "Albania",
+    "dailyReaders": 4439,
+    "languages": 322
+  },
+  "country-algeria": {
+    "article": "Algeria",
+    "dailyReaders": 3749,
+    "languages": 308
+  },
+  "country-andorra": {
+    "article": "Andorra",
+    "dailyReaders": 3177,
+    "languages": 285
+  },
+  "country-angola": {
+    "article": "Angola",
+    "dailyReaders": 2428,
+    "languages": 272
+  },
+  "country-antigua-and-barbuda": {
+    "article": "Antigua and Barbuda",
+    "dailyReaders": 1371,
+    "languages": 235
+  },
+  "country-argentina": {
+    "article": "Argentina",
+    "dailyReaders": 4996,
+    "languages": 299
+  },
+  "country-armenia": {
+    "article": "Armenia",
+    "dailyReaders": 4793,
+    "languages": 289
+  },
+  "country-australia": {
+    "article": "Australia",
+    "dailyReaders": 9027,
+    "languages": 322
+  },
+  "country-austria": {
+    "article": "Austria",
+    "dailyReaders": 4296,
+    "languages": 298
+  },
+  "country-azerbaijan": {
+    "article": "Azerbaijan",
+    "dailyReaders": 4490,
+    "languages": 296
+  },
+  "country-bahrain": {
+    "article": "Bahrain",
+    "dailyReaders": 2581,
+    "languages": 256
+  },
+  "country-bangladesh": {
+    "article": "Bangladesh",
+    "dailyReaders": 6392,
+    "languages": 284
+  },
+  "country-barbados": {
+    "article": "Barbados",
+    "dailyReaders": 2460,
+    "languages": 240
+  },
+  "country-belarus": {
+    "article": "Belarus",
+    "dailyReaders": 3845,
+    "languages": 290
+  },
+  "country-belgium": {
+    "article": "Belgium",
+    "dailyReaders": 4103,
+    "languages": 307
+  },
+  "country-belize": {
+    "article": "Belize",
+    "dailyReaders": 2922,
+    "languages": 249
+  },
+  "country-benin": {
+    "article": "Benin",
+    "dailyReaders": 2041,
+    "languages": 262
+  },
+  "country-bhutan": {
+    "article": "Bhutan",
+    "dailyReaders": 3299,
+    "languages": 261
+  },
+  "country-bolivia": {
+    "article": "Bolivia",
+    "dailyReaders": 2467,
+    "languages": 270
+  },
+  "country-bosnia-and-herzegovina": {
+    "article": "Bosnia and Herzegovina",
+    "dailyReaders": 3766,
+    "languages": 280
+  },
+  "country-botswana": {
+    "article": "Botswana",
+    "dailyReaders": 2036,
+    "languages": 271
+  },
+  "country-brazil": {
+    "article": "Brazil",
+    "dailyReaders": 6699,
+    "languages": 305
+  },
+  "country-brunei": {
+    "article": "Brunei",
+    "dailyReaders": 3234,
+    "languages": 262
+  },
+  "country-bulgaria": {
+    "article": "Bulgaria",
+    "dailyReaders": 3490,
+    "languages": 296
+  },
+  "country-burkina-faso": {
+    "article": "Burkina Faso",
+    "dailyReaders": 3875,
+    "languages": 265
+  },
+  "country-burundi": {
+    "article": "Burundi",
+    "dailyReaders": 1817,
+    "languages": 258
+  },
+  "country-cambodia": {
+    "article": "Cambodia",
+    "dailyReaders": 3607,
+    "languages": 269
+  },
+  "country-cameroon": {
+    "article": "Cameroon",
+    "dailyReaders": 2054,
+    "languages": 263
+  },
+  "country-canada": {
+    "article": "Canada",
+    "dailyReaders": 9288,
+    "languages": 315
+  },
+  "country-cape-verde": {
+    "article": "Cape Verde",
+    "dailyReaders": 3500,
+    "languages": 251
+  },
+  "country-central-african-republic": {
+    "article": "Central African Republic",
+    "dailyReaders": 1823,
+    "languages": 253
+  },
+  "country-chad": {
+    "article": "Chad",
+    "dailyReaders": 1827,
+    "languages": 267
+  },
+  "country-chile": {
+    "article": "Chile",
+    "dailyReaders": 3186,
+    "languages": 311
+  },
+  "country-china": {
+    "article": "China",
+    "dailyReaders": 11687,
+    "languages": 320
+  },
+  "country-colombia": {
+    "article": "Colombia",
+    "dailyReaders": 3742,
+    "languages": 299
+  },
+  "country-comoros": {
+    "article": "Comoros",
+    "dailyReaders": 1451,
+    "languages": 243
+  },
+  "country-costa-rica": {
+    "article": "Costa Rica",
+    "dailyReaders": 2440,
+    "languages": 248
+  },
+  "country-croatia": {
+    "article": "Croatia",
+    "dailyReaders": 3550,
+    "languages": 296
+  },
+  "country-cuba": {
+    "article": "Cuba",
+    "dailyReaders": 3914,
+    "languages": 271
+  },
+  "country-cyprus": {
+    "article": "Cyprus",
+    "dailyReaders": 4655,
+    "languages": 268
+  },
+  "country-czech-republic": {
+    "article": "Czech Republic",
+    "dailyReaders": 5253,
+    "languages": 288
+  },
+  "country-denmark": {
+    "article": "Denmark",
+    "dailyReaders": 3913,
+    "languages": 297
+  },
+  "country-djibouti": {
+    "article": "Djibouti",
+    "dailyReaders": 1959,
+    "languages": 253
+  },
+  "country-dominica": {
+    "article": "Dominica",
+    "dailyReaders": 1765,
+    "languages": 228
+  },
+  "country-dominican-republic": {
+    "article": "Dominican Republic",
+    "dailyReaders": 3704,
+    "languages": 236
+  },
+  "country-dr-congo": {
+    "article": "Democratic Republic of the Congo",
+    "dailyReaders": 4426,
+    "languages": 277
+  },
+  "country-ecuador": {
+    "article": "Ecuador",
+    "dailyReaders": 2211,
+    "languages": 260
+  },
+  "country-egypt": {
+    "article": "Egypt",
+    "dailyReaders": 6650,
+    "languages": 311
+  },
+  "country-el-salvador": {
+    "article": "El Salvador",
+    "dailyReaders": 3900,
+    "languages": 240
+  },
+  "country-equatorial-guinea": {
+    "article": "Equatorial Guinea",
+    "dailyReaders": 2270,
+    "languages": 245
+  },
+  "country-eritrea": {
+    "article": "Eritrea",
+    "dailyReaders": 3425,
+    "languages": 264
+  },
+  "country-estonia": {
+    "article": "Estonia",
+    "dailyReaders": 3267,
+    "languages": 293
+  },
+  "country-eswatini": {
+    "article": "Eswatini",
+    "dailyReaders": 2901,
+    "languages": 245
+  },
+  "country-ethiopia": {
+    "article": "Ethiopia",
+    "dailyReaders": 4296,
+    "languages": 289
+  },
+  "country-fiji": {
+    "article": "Fiji",
+    "dailyReaders": 3231,
+    "languages": 234
+  },
+  "country-finland": {
+    "article": "Finland",
+    "dailyReaders": 4509,
+    "languages": 322
+  },
+  "country-france": {
+    "article": "France",
+    "dailyReaders": 7846,
+    "languages": 338
+  },
+  "country-gabon": {
+    "article": "Gabon",
+    "dailyReaders": 1626,
+    "languages": 253
+  },
+  "country-georgia": {
+    "article": "Georgia (country)",
+    "dailyReaders": 5310,
+    "languages": 280
+  },
+  "country-germany": {
+    "article": "Germany",
+    "dailyReaders": 8479,
+    "languages": 314
+  },
+  "country-ghana": {
+    "article": "Ghana",
+    "dailyReaders": 3284,
+    "languages": 272
+  },
+  "country-greece": {
+    "article": "Greece",
+    "dailyReaders": 3967,
+    "languages": 298
+  },
+  "country-grenada": {
+    "article": "Grenada",
+    "dailyReaders": 2036,
+    "languages": 217
+  },
+  "country-guatemala": {
+    "article": "Guatemala",
+    "dailyReaders": 2529,
+    "languages": 243
+  },
+  "country-guinea": {
+    "article": "Guinea",
+    "dailyReaders": 1626,
+    "languages": 253
+  },
+  "country-guinea-bissau": {
+    "article": "Guinea-Bissau",
+    "dailyReaders": 1277,
+    "languages": 253
+  },
+  "country-guyana": {
+    "article": "Guyana",
+    "dailyReaders": 4457,
+    "languages": 244
+  },
+  "country-haiti": {
+    "article": "Haiti",
+    "dailyReaders": 3915,
+    "languages": 239
+  },
+  "country-honduras": {
+    "article": "Honduras",
+    "dailyReaders": 1912,
+    "languages": 246
+  },
+  "country-hungary": {
+    "article": "Hungary",
+    "dailyReaders": 3657,
+    "languages": 287
+  },
+  "country-iceland": {
+    "article": "Iceland",
+    "dailyReaders": 3784,
+    "languages": 283
+  },
+  "country-india": {
+    "article": "India",
+    "dailyReaders": 13094,
+    "languages": 312
+  },
+  "country-indonesia": {
+    "article": "Indonesia",
+    "dailyReaders": 7241,
+    "languages": 295
+  },
+  "country-iran": {
+    "article": "Iran",
+    "dailyReaders": 6574,
+    "languages": 298
+  },
+  "country-iraq": {
+    "article": "Iraq",
+    "dailyReaders": 3268,
+    "languages": 276
+  },
+  "country-israel": {
+    "article": "Israel",
+    "dailyReaders": 10684,
+    "languages": 294
+  },
+  "country-italy": {
+    "article": "Italy",
+    "dailyReaders": 5909,
+    "languages": 322
+  },
+  "country-ivory-coast": {
+    "article": "Ivory Coast",
+    "dailyReaders": 2185,
+    "languages": 264
+  },
+  "country-jamaica": {
+    "article": "Jamaica",
+    "dailyReaders": 2967,
+    "languages": 245
+  },
+  "country-japan": {
+    "article": "Japan",
+    "dailyReaders": 9455,
+    "languages": 332
+  },
+  "country-jordan": {
+    "article": "Jordan",
+    "dailyReaders": 3268,
+    "languages": 261
+  },
+  "country-kazakhstan": {
+    "article": "Kazakhstan",
+    "dailyReaders": 5786,
+    "languages": 285
+  },
+  "country-kenya": {
+    "article": "Kenya",
+    "dailyReaders": 2929,
+    "languages": 278
+  },
+  "country-kiribati": {
+    "article": "Kiribati",
+    "dailyReaders": 2793,
+    "languages": 220
+  },
+  "country-kuwait": {
+    "article": "Kuwait",
+    "dailyReaders": 2374,
+    "languages": 253
+  },
+  "country-kyrgyzstan": {
+    "article": "Kyrgyzstan",
+    "dailyReaders": 3953,
+    "languages": 265
+  },
+  "country-laos": {
+    "article": "Laos",
+    "dailyReaders": 2919,
+    "languages": 268
+  },
+  "country-latvia": {
+    "article": "Latvia",
+    "dailyReaders": 3434,
+    "languages": 277
+  },
+  "country-lebanon": {
+    "article": "Lebanon",
+    "dailyReaders": 3752,
+    "languages": 263
+  },
+  "country-lesotho": {
+    "article": "Lesotho",
+    "dailyReaders": 1978,
+    "languages": 243
+  },
+  "country-liberia": {
+    "article": "Liberia",
+    "dailyReaders": 2915,
+    "languages": 253
+  },
+  "country-libya": {
+    "article": "Libya",
+    "dailyReaders": 2865,
+    "languages": 265
+  },
+  "country-liechtenstein": {
+    "article": "Liechtenstein",
+    "dailyReaders": 4195,
+    "languages": 267
+  },
+  "country-lithuania": {
+    "article": "Lithuania",
+    "dailyReaders": 3768,
+    "languages": 288
+  },
+  "country-luxembourg": {
+    "article": "Luxembourg",
+    "dailyReaders": 3674,
+    "languages": 277
+  },
+  "country-madagascar": {
+    "article": "Madagascar",
+    "dailyReaders": 3283,
+    "languages": 266
+  },
+  "country-malawi": {
+    "article": "Malawi",
+    "dailyReaders": 1598,
+    "languages": 247
+  },
+  "country-malaysia": {
+    "article": "Malaysia",
+    "dailyReaders": 5551,
+    "languages": 280
+  },
+  "country-maldives": {
+    "article": "Maldives",
+    "dailyReaders": 3912,
+    "languages": 240
+  },
+  "country-mali": {
+    "article": "Mali",
+    "dailyReaders": 2087,
+    "languages": 260
+  },
+  "country-malta": {
+    "article": "Malta",
+    "dailyReaders": 4554,
+    "languages": 275
+  },
+  "country-marshall-islands": {
+    "article": "Marshall Islands",
+    "dailyReaders": 1754,
+    "languages": 202
+  },
+  "country-mauritania": {
+    "article": "Mauritania",
+    "dailyReaders": 2859,
+    "languages": 257
+  },
+  "country-mauritius": {
+    "article": "Mauritius",
+    "dailyReaders": 5697,
+    "languages": 241
+  },
+  "country-mexico": {
+    "article": "Mexico",
+    "dailyReaders": 6806,
+    "languages": 323
+  },
+  "country-micronesia": {
+    "article": "Federated States of Micronesia",
+    "dailyReaders": 1141,
+    "languages": 199
+  },
+  "country-moldova": {
+    "article": "Moldova",
+    "dailyReaders": 3052,
+    "languages": 273
+  },
+  "country-monaco": {
+    "article": "Monaco",
+    "dailyReaders": 4429,
+    "languages": 267
+  },
+  "country-mongolia": {
+    "article": "Mongolia",
+    "dailyReaders": 4102,
+    "languages": 264
+  },
+  "country-montenegro": {
+    "article": "Montenegro",
+    "dailyReaders": 3578,
+    "languages": 264
+  },
+  "country-morocco": {
+    "article": "Morocco",
+    "dailyReaders": 4393,
+    "languages": 280
+  },
+  "country-mozambique": {
+    "article": "Mozambique",
+    "dailyReaders": 2239,
+    "languages": 255
+  },
+  "country-myanmar": {
+    "article": "Myanmar",
+    "dailyReaders": 5089,
+    "languages": 261
+  },
+  "country-namibia": {
+    "article": "Namibia",
+    "dailyReaders": 2752,
+    "languages": 267
+  },
+  "country-nauru": {
+    "article": "Nauru",
+    "dailyReaders": 2670,
+    "languages": 225
+  },
+  "country-nepal": {
+    "article": "Nepal",
+    "dailyReaders": 3574,
+    "languages": 261
+  },
+  "country-netherlands": {
+    "article": "Netherlands",
+    "dailyReaders": 5957,
+    "languages": 301
+  },
+  "country-new-zealand": {
+    "article": "New Zealand",
+    "dailyReaders": 6769,
+    "languages": 286
+  },
+  "country-nicaragua": {
+    "article": "Nicaragua",
+    "dailyReaders": 2227,
+    "languages": 246
+  },
+  "country-niger": {
+    "article": "Niger",
+    "dailyReaders": 2027,
+    "languages": 255
+  },
+  "country-nigeria": {
+    "article": "Nigeria",
+    "dailyReaders": 4705,
+    "languages": 286
+  },
+  "country-north-korea": {
+    "article": "North Korea",
+    "dailyReaders": 6535,
+    "languages": 269
+  },
+  "country-north-macedonia": {
+    "article": "North Macedonia",
+    "dailyReaders": 3205,
+    "languages": 270
+  },
+  "country-norway": {
+    "article": "Norway",
+    "dailyReaders": 4387,
+    "languages": 312
+  },
+  "country-oman": {
+    "article": "Oman",
+    "dailyReaders": 2821,
+    "languages": 247
+  },
+  "country-pakistan": {
+    "article": "Pakistan",
+    "dailyReaders": 6499,
+    "languages": 282
+  },
+  "country-palau": {
+    "article": "Palau",
+    "dailyReaders": 2132,
+    "languages": 223
+  },
+  "country-palestine": {
+    "article": "Palestine",
+    "dailyReaders": 4561,
+    "languages": 194
+  },
+  "country-panama": {
+    "article": "Panama",
+    "dailyReaders": 1907,
+    "languages": 249
+  },
+  "country-papua-new-guinea": {
+    "article": "Papua New Guinea",
+    "dailyReaders": 3709,
+    "languages": 240
+  },
+  "country-paraguay": {
+    "article": "Paraguay",
+    "dailyReaders": 1827,
+    "languages": 261
+  },
+  "country-peru": {
+    "article": "Peru",
+    "dailyReaders": 2909,
+    "languages": 273
+  },
+  "country-philippines": {
+    "article": "Philippines",
+    "dailyReaders": 7364,
+    "languages": 274
+  },
+  "country-poland": {
+    "article": "Poland",
+    "dailyReaders": 6057,
+    "languages": 309
+  },
+  "country-portugal": {
+    "article": "Portugal",
+    "dailyReaders": 4225,
+    "languages": 301
+  },
+  "country-qatar": {
+    "article": "Qatar",
+    "dailyReaders": 3003,
+    "languages": 256
+  },
+  "country-republic-of-ireland": {
+    "article": "Republic of Ireland",
+    "dailyReaders": 3413,
+    "languages": 281
+  },
+  "country-republic-of-the-congo": {
+    "article": "Republic of the Congo",
+    "dailyReaders": 1537,
+    "languages": 254
+  },
+  "country-romania": {
+    "article": "Romania",
+    "dailyReaders": 4221,
+    "languages": 282
+  },
+  "country-russia": {
+    "article": "Russia",
+    "dailyReaders": 9984,
+    "languages": 327
+  },
+  "country-rwanda": {
+    "article": "Rwanda",
+    "dailyReaders": 2731,
+    "languages": 256
+  },
+  "country-saint-kitts-and-nevis": {
+    "article": "Saint Kitts and Nevis",
+    "dailyReaders": 1684,
+    "languages": 204
+  },
+  "country-saint-lucia": {
+    "article": "Saint Lucia",
+    "dailyReaders": 2062,
+    "languages": 208
+  },
+  "country-saint-vincent-and-the-grenadines": {
+    "article": "Saint Vincent and the Grenadines",
+    "dailyReaders": 1305,
+    "languages": 201
+  },
+  "country-samoa": {
+    "article": "Samoa",
+    "dailyReaders": 2023,
+    "languages": 220
+  },
+  "country-san-marino": {
+    "article": "San Marino",
+    "dailyReaders": 2472,
+    "languages": 268
+  },
+  "country-sao-tome-and-principe": {
+    "article": "São Tomé and Príncipe",
+    "dailyReaders": 1513,
+    "languages": 235
+  },
+  "country-saudi-arabia": {
+    "article": "Saudi Arabia",
+    "dailyReaders": 4968,
+    "languages": 282
+  },
+  "country-senegal": {
+    "article": "Senegal",
+    "dailyReaders": 2437,
+    "languages": 262
+  },
+  "country-serbia": {
+    "article": "Serbia",
+    "dailyReaders": 4843,
+    "languages": 283
+  },
+  "country-seychelles": {
+    "article": "Seychelles",
+    "dailyReaders": 3383,
+    "languages": 235
+  },
+  "country-sierra-leone": {
+    "article": "Sierra Leone",
+    "dailyReaders": 2186,
+    "languages": 249
+  },
+  "country-singapore": {
+    "article": "Singapore",
+    "dailyReaders": 8924,
+    "languages": 271
+  },
+  "country-slovakia": {
+    "article": "Slovakia",
+    "dailyReaders": 3131,
+    "languages": 277
+  },
+  "country-slovenia": {
+    "article": "Slovenia",
+    "dailyReaders": 3270,
+    "languages": 276
+  },
+  "country-solomon-islands": {
+    "article": "Solomon Islands",
+    "dailyReaders": 1632,
+    "languages": 207
+  },
+  "country-somalia": {
+    "article": "Somalia",
+    "dailyReaders": 3142,
+    "languages": 262
+  },
+  "country-south-africa": {
+    "article": "South Africa",
+    "dailyReaders": 6314,
+    "languages": 300
+  },
+  "country-south-korea": {
+    "article": "South Korea",
+    "dailyReaders": 5239,
+    "languages": 283
+  },
+  "country-south-sudan": {
+    "article": "South Sudan",
+    "dailyReaders": 2318,
+    "languages": 237
+  },
+  "country-spain": {
+    "article": "Spain",
+    "dailyReaders": 6644,
+    "languages": 312
+  },
+  "country-sri-lanka": {
+    "article": "Sri Lanka",
+    "dailyReaders": 5349,
+    "languages": 251
+  },
+  "country-sudan": {
+    "article": "Sudan",
+    "dailyReaders": 2731,
+    "languages": 272
+  },
+  "country-suriname": {
+    "article": "Suriname",
+    "dailyReaders": 3024,
+    "languages": 244
+  },
+  "country-sweden": {
+    "article": "Sweden",
+    "dailyReaders": 4695,
+    "languages": 294
+  },
+  "country-switzerland": {
+    "article": "Switzerland",
+    "dailyReaders": 5240,
+    "languages": 305
+  },
+  "country-syria": {
+    "article": "Syria",
+    "dailyReaders": 3899,
+    "languages": 269
+  },
+  "country-tajikistan": {
+    "article": "Tajikistan",
+    "dailyReaders": 2615,
+    "languages": 257
+  },
+  "country-tanzania": {
+    "article": "Tanzania",
+    "dailyReaders": 3752,
+    "languages": 271
+  },
+  "country-thailand": {
+    "article": "Thailand",
+    "dailyReaders": 5013,
+    "languages": 285
+  },
+  "country-the-bahamas": {
+    "article": "The Bahamas",
+    "dailyReaders": 3146,
+    "languages": 239
+  },
+  "country-the-gambia": {
+    "article": "The Gambia",
+    "dailyReaders": 2007,
+    "languages": 254
+  },
+  "country-timor-leste": {
+    "article": "Timor-Leste",
+    "dailyReaders": 2737,
+    "languages": 245
+  },
+  "country-togo": {
+    "article": "Togo",
+    "dailyReaders": 1316,
+    "languages": 255
+  },
+  "country-tonga": {
+    "article": "Tonga",
+    "dailyReaders": 1945,
+    "languages": 219
+  },
+  "country-trinidad-and-tobago": {
+    "article": "Trinidad and Tobago",
+    "dailyReaders": 2565,
+    "languages": 220
+  },
+  "country-tunisia": {
+    "article": "Tunisia",
+    "dailyReaders": 2543,
+    "languages": 272
+  },
+  "country-turkey": {
+    "article": "Turkey",
+    "dailyReaders": 7552,
+    "languages": 347
+  },
+  "country-turkmenistan": {
+    "article": "Turkmenistan",
+    "dailyReaders": 3319,
+    "languages": 251
+  },
+  "country-tuvalu": {
+    "article": "Tuvalu",
+    "dailyReaders": 1819,
+    "languages": 222
+  },
+  "country-uganda": {
+    "article": "Uganda",
+    "dailyReaders": 2558,
+    "languages": 262
+  },
+  "country-ukraine": {
+    "article": "Ukraine",
+    "dailyReaders": 5434,
+    "languages": 311
+  },
+  "country-united-arab-emirates": {
+    "article": "United Arab Emirates",
+    "dailyReaders": 5676,
+    "languages": 259
+  },
+  "country-united-kingdom": {
+    "article": "United Kingdom",
+    "dailyReaders": 14469,
+    "languages": 317
+  },
+  "country-united-states": {
+    "article": "United States",
+    "dailyReaders": 30290,
+    "languages": 332
+  },
+  "country-uruguay": {
+    "article": "Uruguay",
+    "dailyReaders": 2493,
+    "languages": 266
+  },
+  "country-uzbekistan": {
+    "article": "Uzbekistan",
+    "dailyReaders": 4495,
+    "languages": 257
+  },
+  "country-vanuatu": {
+    "article": "Vanuatu",
+    "dailyReaders": 2550,
+    "languages": 226
+  },
+  "country-vatican-city": {
+    "article": "Vatican City",
+    "dailyReaders": 3164,
+    "languages": 276
+  },
+  "country-venezuela": {
+    "article": "Venezuela",
+    "dailyReaders": 3025,
+    "languages": 278
+  },
+  "country-vietnam": {
+    "article": "Vietnam",
+    "dailyReaders": 5908,
+    "languages": 307
+  },
+  "country-yemen": {
+    "article": "Yemen",
+    "dailyReaders": 2979,
+    "languages": 258
+  },
+  "country-zambia": {
+    "article": "Zambia",
+    "dailyReaders": 1899,
+    "languages": 260
+  },
+  "country-zimbabwe": {
+    "article": "Zimbabwe",
+    "dailyReaders": 3191,
+    "languages": 263
+  },
   "delta-betsiboka-delta-madagascar": {
     "article": "Betsiboka River",
     "dailyReaders": 5,
@@ -4658,6 +5633,706 @@
     "article": "Yucatán",
     "dailyReaders": 373,
     "languages": 99
+  },
+  "region-aceh-indonesia": {
+    "article": "Aceh",
+    "dailyReaders": 450,
+    "languages": 107
+  },
+  "region-acre-brazil": {
+    "article": "Acre (state)",
+    "dailyReaders": 183,
+    "languages": 106
+  },
+  "region-adjara-georgia": {
+    "article": "Adjara",
+    "dailyReaders": 263,
+    "languages": 96
+  },
+  "region-alaska-united-states": {
+    "article": "Alaska",
+    "dailyReaders": 4503,
+    "languages": 223
+  },
+  "region-alberta-canada": {
+    "article": "Alberta",
+    "dailyReaders": 1422,
+    "languages": 149
+  },
+  "region-algarve-portugal": {
+    "article": "Algarve",
+    "dailyReaders": 322,
+    "languages": 64
+  },
+  "region-andalusia-spain": {
+    "article": "Andalusia",
+    "dailyReaders": 1502,
+    "languages": 150
+  },
+  "region-apulia-italy": {
+    "article": "Apulia",
+    "dailyReaders": 705,
+    "languages": 134
+  },
+  "region-aragon-spain": {
+    "article": "Aragon",
+    "dailyReaders": 537,
+    "languages": 133
+  },
+  "region-assam-india": {
+    "article": "Assam",
+    "dailyReaders": 1180,
+    "languages": 137
+  },
+  "region-aysen-region-chile": {
+    "article": "Aysén Region",
+    "dailyReaders": 64,
+    "languages": 66
+  },
+  "region-bahia-brazil": {
+    "article": "Bahia",
+    "dailyReaders": 420,
+    "languages": 110
+  },
+  "region-baja-california-sur-mexico": {
+    "article": "Baja California Sur",
+    "dailyReaders": 344,
+    "languages": 98
+  },
+  "region-balochistan-pakistan": {
+    "article": "Balochistan",
+    "dailyReaders": 348,
+    "languages": 81
+  },
+  "region-basilicata-italy": {
+    "article": "Basilicata",
+    "dailyReaders": 386,
+    "languages": 121
+  },
+  "region-basque-country-spain": {
+    "article": "Basque Country (autonomous community)",
+    "dailyReaders": 1114,
+    "languages": 133
+  },
+  "region-bavaria-germany": {
+    "article": "Bavaria",
+    "dailyReaders": 2070,
+    "languages": 177
+  },
+  "region-borno-state-nigeria": {
+    "article": "Borno State",
+    "dailyReaders": 141,
+    "languages": 68
+  },
+  "region-british-columbia-canada": {
+    "article": "British Columbia",
+    "dailyReaders": 1983,
+    "languages": 149
+  },
+  "region-brittany-france": {
+    "article": "Brittany",
+    "dailyReaders": 1228,
+    "languages": 108
+  },
+  "region-cabinda-province-angola": {
+    "article": "Cabinda Province",
+    "dailyReaders": 270,
+    "languages": 77
+  },
+  "region-calabria-italy": {
+    "article": "Calabria",
+    "dailyReaders": 1030,
+    "languages": 135
+  },
+  "region-california-united-states": {
+    "article": "California",
+    "dailyReaders": 6467,
+    "languages": 235
+  },
+  "region-canterbury-new-zealand": {
+    "article": "Canterbury Region",
+    "dailyReaders": 120,
+    "languages": 47
+  },
+  "region-carinthia-austria": {
+    "article": "Carinthia",
+    "dailyReaders": 275,
+    "languages": 112
+  },
+  "region-castile-and-leon-spain": {
+    "article": "Castile and León",
+    "dailyReaders": 393,
+    "languages": 125
+  },
+  "region-catalonia-spain": {
+    "article": "Catalonia",
+    "dailyReaders": 1652,
+    "languages": 182
+  },
+  "region-centre-val-de-loire-france": {
+    "article": "Centre-Val de Loire",
+    "dailyReaders": 157,
+    "languages": 113
+  },
+  "region-chechnya-russia": {
+    "article": "Chechnya",
+    "dailyReaders": 2034,
+    "languages": 149
+  },
+  "region-chiapas-mexico": {
+    "article": "Chiapas",
+    "dailyReaders": 441,
+    "languages": 101
+  },
+  "region-chihuahua-mexico": {
+    "article": "Chihuahua (state)",
+    "dailyReaders": 466,
+    "languages": 101
+  },
+  "region-choco-department-colombia": {
+    "article": "Chocó Department",
+    "dailyReaders": 84,
+    "languages": 64
+  },
+  "region-chukotka-russia": {
+    "article": "Chukotka Autonomous Okrug",
+    "dailyReaders": 608,
+    "languages": 106
+  },
+  "region-colorado-united-states": {
+    "article": "Colorado",
+    "dailyReaders": 2373,
+    "languages": 203
+  },
+  "region-dagestan-russia": {
+    "article": "Dagestan",
+    "dailyReaders": 2099,
+    "languages": 146
+  },
+  "region-england-united-kingdom": {
+    "article": "England",
+    "dailyReaders": 5429,
+    "languages": 257
+  },
+  "region-extremadura-spain": {
+    "article": "Extremadura",
+    "dailyReaders": 471,
+    "languages": 117
+  },
+  "region-fars-province-iran": {
+    "article": "Fars province",
+    "dailyReaders": 176,
+    "languages": 92
+  },
+  "region-flanders-belgium": {
+    "article": "Flanders",
+    "dailyReaders": 855,
+    "languages": 94
+  },
+  "region-florida-united-states": {
+    "article": "Florida",
+    "dailyReaders": 4496,
+    "languages": 214
+  },
+  "region-friesland-netherlands": {
+    "article": "Friesland",
+    "dailyReaders": 468,
+    "languages": 113
+  },
+  "region-galicia-spain": {
+    "article": "Galicia (Spain)",
+    "dailyReaders": 1272,
+    "languages": 145
+  },
+  "region-gansu-china": {
+    "article": "Gansu",
+    "dailyReaders": 471,
+    "languages": 116
+  },
+  "region-grand-est-france": {
+    "article": "Grand Est",
+    "dailyReaders": 308,
+    "languages": 96
+  },
+  "region-graubunden-switzerland": {
+    "article": "Grisons",
+    "dailyReaders": 244,
+    "languages": 104
+  },
+  "region-guangdong-china": {
+    "article": "Guangdong",
+    "dailyReaders": 1367,
+    "languages": 119
+  },
+  "region-gujarat-india": {
+    "article": "Gujarat",
+    "dailyReaders": 1622,
+    "languages": 141
+  },
+  "region-heilongjiang-china": {
+    "article": "Heilongjiang",
+    "dailyReaders": 470,
+    "languages": 110
+  },
+  "region-inner-mongolia-china": {
+    "article": "Inner Mongolia",
+    "dailyReaders": 846,
+    "languages": 119
+  },
+  "region-jujuy-province-argentina": {
+    "article": "Jujuy Province",
+    "dailyReaders": 95,
+    "languages": 86
+  },
+  "region-kaliningrad-oblast-russia": {
+    "article": "Kaliningrad Oblast",
+    "dailyReaders": 1305,
+    "languages": 129
+  },
+  "region-kamchatka-krai-russia": {
+    "article": "Kamchatka Krai",
+    "dailyReaders": 302,
+    "languages": 110
+  },
+  "region-karakalpakstan-uzbekistan": {
+    "article": "Karakalpakstan",
+    "dailyReaders": 312,
+    "languages": 97
+  },
+  "region-kerala-india": {
+    "article": "Kerala",
+    "dailyReaders": 3039,
+    "languages": 139
+  },
+  "region-khovsgol-province-mongolia": {
+    "article": "Khövsgöl Province",
+    "dailyReaders": 59,
+    "languages": 52
+  },
+  "region-kwazulu-natal-south-africa": {
+    "article": "KwaZulu-Natal",
+    "dailyReaders": 565,
+    "languages": 90
+  },
+  "region-la-guajira-department-colombia": {
+    "article": "La Guajira Department",
+    "dailyReaders": 41,
+    "languages": 61
+  },
+  "region-lapland-finland": {
+    "article": "Lapland (Finland)",
+    "dailyReaders": 1030,
+    "languages": 77
+  },
+  "region-limpopo-south-africa": {
+    "article": "Limpopo",
+    "dailyReaders": 229,
+    "languages": 84
+  },
+  "region-lombardy-italy": {
+    "article": "Lombardy",
+    "dailyReaders": 922,
+    "languages": 135
+  },
+  "region-loreto-department-peru": {
+    "article": "Department of Loreto",
+    "dailyReaders": 40,
+    "languages": 57
+  },
+  "region-louisiana-united-states": {
+    "article": "Louisiana",
+    "dailyReaders": 2297,
+    "languages": 199
+  },
+  "region-lower-saxony-germany": {
+    "article": "Lower Saxony",
+    "dailyReaders": 790,
+    "languages": 147
+  },
+  "region-maine-united-states": {
+    "article": "Maine",
+    "dailyReaders": 1968,
+    "languages": 194
+  },
+  "region-mangystau-region-kazakhstan": {
+    "article": "Mangystau Region",
+    "dailyReaders": 68,
+    "languages": 71
+  },
+  "region-mendoza-province-argentina": {
+    "article": "Mendoza Province",
+    "dailyReaders": 103,
+    "languages": 86
+  },
+  "region-michigan-united-states": {
+    "article": "Michigan",
+    "dailyReaders": 2757,
+    "languages": 199
+  },
+  "region-minas-gerais-brazil": {
+    "article": "Minas Gerais",
+    "dailyReaders": 484,
+    "languages": 109
+  },
+  "region-misiones-province-argentina": {
+    "article": "Misiones Province",
+    "dailyReaders": 108,
+    "languages": 81
+  },
+  "region-molise-italy": {
+    "article": "Molise",
+    "dailyReaders": 232,
+    "languages": 116
+  },
+  "region-montana-united-states": {
+    "article": "Montana",
+    "dailyReaders": 2250,
+    "languages": 195
+  },
+  "region-nagaland-india": {
+    "article": "Nagaland",
+    "dailyReaders": 810,
+    "languages": 123
+  },
+  "region-nagano-prefecture-japan": {
+    "article": "Nagano Prefecture",
+    "dailyReaders": 205,
+    "languages": 90
+  },
+  "region-nakhchivan-azerbaijan": {
+    "article": "Nakhchivan Autonomous Republic",
+    "dailyReaders": 472,
+    "languages": 94
+  },
+  "region-nevada-united-states": {
+    "article": "Nevada",
+    "dailyReaders": 1737,
+    "languages": 203
+  },
+  "region-new-brunswick-canada": {
+    "article": "New Brunswick",
+    "dailyReaders": 1210,
+    "languages": 127
+  },
+  "region-new-south-wales-australia": {
+    "article": "New South Wales",
+    "dailyReaders": 1447,
+    "languages": 146
+  },
+  "region-normandy-france": {
+    "article": "Normandy",
+    "dailyReaders": 861,
+    "languages": 88
+  },
+  "region-northern-cape-south-africa": {
+    "article": "Northern Cape",
+    "dailyReaders": 244,
+    "languages": 82
+  },
+  "region-northern-ireland-united-kingdom": {
+    "article": "Northern Ireland",
+    "dailyReaders": 2757,
+    "languages": 191
+  },
+  "region-northern-territory-australia": {
+    "article": "Northern Territory",
+    "dailyReaders": 774,
+    "languages": 123
+  },
+  "region-nouvelle-aquitaine-france": {
+    "article": "Nouvelle-Aquitaine",
+    "dailyReaders": 325,
+    "languages": 98
+  },
+  "region-nunavut-canada": {
+    "article": "Nunavut",
+    "dailyReaders": 2078,
+    "languages": 134
+  },
+  "region-oaxaca-mexico": {
+    "article": "Oaxaca",
+    "dailyReaders": 842,
+    "languages": 117
+  },
+  "region-occitanie-france": {
+    "article": "Occitania (administrative region)",
+    "dailyReaders": 365,
+    "languages": 93
+  },
+  "region-okinawa-prefecture-japan": {
+    "article": "Okinawa Prefecture",
+    "dailyReaders": 1030,
+    "languages": 97
+  },
+  "region-ontario-canada": {
+    "article": "Ontario",
+    "dailyReaders": 2137,
+    "languages": 161
+  },
+  "region-otago-new-zealand": {
+    "article": "Otago",
+    "dailyReaders": 178,
+    "languages": 50
+  },
+  "region-para-brazil": {
+    "article": "Pará",
+    "dailyReaders": 211,
+    "languages": 106
+  },
+  "region-piedmont-italy": {
+    "article": "Piedmont",
+    "dailyReaders": 762,
+    "languages": 134
+  },
+  "region-podlaskie-voivodeship-poland": {
+    "article": "Podlaskie Voivodeship",
+    "dailyReaders": 117,
+    "languages": 94
+  },
+  "region-qinghai-china": {
+    "article": "Qinghai",
+    "dailyReaders": 422,
+    "languages": 108
+  },
+  "region-quebec-canada": {
+    "article": "Quebec",
+    "dailyReaders": 2576,
+    "languages": 173
+  },
+  "region-queensland-australia": {
+    "article": "Queensland",
+    "dailyReaders": 1300,
+    "languages": 145
+  },
+  "region-quintana-roo-mexico": {
+    "article": "Quintana Roo",
+    "dailyReaders": 372,
+    "languages": 93
+  },
+  "region-rajasthan-india": {
+    "article": "Rajasthan",
+    "dailyReaders": 1482,
+    "languages": 129
+  },
+  "region-rio-grande-do-sul-brazil": {
+    "article": "Rio Grande do Sul",
+    "dailyReaders": 401,
+    "languages": 104
+  },
+  "region-rondonia-brazil": {
+    "article": "Rondônia",
+    "dailyReaders": 124,
+    "languages": 100
+  },
+  "region-roraima-brazil": {
+    "article": "Roraima",
+    "dailyReaders": 142,
+    "languages": 99
+  },
+  "region-saarland-germany": {
+    "article": "Saarland",
+    "dailyReaders": 554,
+    "languages": 148
+  },
+  "region-sabah-malaysia": {
+    "article": "Sabah",
+    "dailyReaders": 525,
+    "languages": 92
+  },
+  "region-santa-cruz-province-argentina": {
+    "article": "Santa Cruz Province, Argentina",
+    "dailyReaders": 83,
+    "languages": 85
+  },
+  "region-sarawak-malaysia": {
+    "article": "Sarawak",
+    "dailyReaders": 636,
+    "languages": 92
+  },
+  "region-saskatchewan-canada": {
+    "article": "Saskatchewan",
+    "dailyReaders": 1374,
+    "languages": 135
+  },
+  "region-saxony-germany": {
+    "article": "Saxony",
+    "dailyReaders": 809,
+    "languages": 153
+  },
+  "region-scotland-united-kingdom": {
+    "article": "Scotland",
+    "dailyReaders": 3856,
+    "languages": 227
+  },
+  "region-sichuan-china": {
+    "article": "Sichuan",
+    "dailyReaders": 906,
+    "languages": 117
+  },
+  "region-sindh-pakistan": {
+    "article": "Sindh",
+    "dailyReaders": 734,
+    "languages": 103
+  },
+  "region-sistan-and-baluchestan-province-iran": {
+    "article": "Sistan and Baluchestan province",
+    "dailyReaders": 131,
+    "languages": 85
+  },
+  "region-skane-county-sweden": {
+    "article": "Skåne County",
+    "dailyReaders": 135,
+    "languages": 81
+  },
+  "region-somali-region-ethiopia": {
+    "article": "Somali Region",
+    "dailyReaders": 171,
+    "languages": 57
+  },
+  "region-sonora-mexico": {
+    "article": "Sonora",
+    "dailyReaders": 431,
+    "languages": 101
+  },
+  "region-south-dakota-united-states": {
+    "article": "South Dakota",
+    "dailyReaders": 1228,
+    "languages": 192
+  },
+  "region-syunik-province-armenia": {
+    "article": "Syunik Province",
+    "dailyReaders": 64,
+    "languages": 73
+  },
+  "region-tamil-nadu-india": {
+    "article": "Tamil Nadu",
+    "dailyReaders": 2130,
+    "languages": 141
+  },
+  "region-tatarstan-russia": {
+    "article": "Tatarstan",
+    "dailyReaders": 991,
+    "languages": 146
+  },
+  "region-texas-united-states": {
+    "article": "Texas",
+    "dailyReaders": 4901,
+    "languages": 215
+  },
+  "region-thuringia-germany": {
+    "article": "Thuringia",
+    "dailyReaders": 824,
+    "languages": 148
+  },
+  "region-tibet-china": {
+    "article": "Tibet",
+    "dailyReaders": 2521,
+    "languages": 150
+  },
+  "region-ticino-switzerland": {
+    "article": "Ticino",
+    "dailyReaders": 268,
+    "languages": 98
+  },
+  "region-tigray-region-ethiopia": {
+    "article": "Tigray Region",
+    "dailyReaders": 307,
+    "languages": 64
+  },
+  "region-tocantins-brazil": {
+    "article": "Tocantins",
+    "dailyReaders": 84,
+    "languages": 101
+  },
+  "region-tuscany-italy": {
+    "article": "Tuscany",
+    "dailyReaders": 869,
+    "languages": 139
+  },
+  "region-tuva-russia": {
+    "article": "Tuva",
+    "dailyReaders": 739,
+    "languages": 127
+  },
+  "region-tyrol-austria": {
+    "article": "Tyrol (state)",
+    "dailyReaders": 248,
+    "languages": 109
+  },
+  "region-umbria-italy": {
+    "article": "Umbria",
+    "dailyReaders": 376,
+    "languages": 121
+  },
+  "region-utah-united-states": {
+    "article": "Utah",
+    "dailyReaders": 2244,
+    "languages": 200
+  },
+  "region-valais-switzerland": {
+    "article": "Valais",
+    "dailyReaders": 213,
+    "languages": 98
+  },
+  "region-veneto-italy": {
+    "article": "Veneto",
+    "dailyReaders": 634,
+    "languages": 129
+  },
+  "region-victoria-australia": {
+    "article": "Victoria (state)",
+    "dailyReaders": 852,
+    "languages": 131
+  },
+  "region-wales-united-kingdom": {
+    "article": "Wales",
+    "dailyReaders": 3023,
+    "languages": 216
+  },
+  "region-wallonia-belgium": {
+    "article": "Wallonia",
+    "dailyReaders": 546,
+    "languages": 102
+  },
+  "region-warmian-masurian-voivodeship-poland": {
+    "article": "Warmian–Masurian Voivodeship",
+    "dailyReaders": 82,
+    "languages": 91
+  },
+  "region-western-australia-australia": {
+    "article": "Western Australia",
+    "dailyReaders": 1004,
+    "languages": 132
+  },
+  "region-western-cape-south-africa": {
+    "article": "Western Cape",
+    "dailyReaders": 461,
+    "languages": 86
+  },
+  "region-xinjiang-china": {
+    "article": "Xinjiang",
+    "dailyReaders": 1768,
+    "languages": 141
+  },
+  "region-yakutia-russia": {
+    "article": "Sakha Republic",
+    "dailyReaders": 1400,
+    "languages": 136
+  },
+  "region-yunnan-china": {
+    "article": "Yunnan",
+    "dailyReaders": 887,
+    "languages": 119
+  },
+  "region-zakarpattia-oblast-ukraine": {
+    "article": "Zakarpattia Oblast",
+    "dailyReaders": 235,
+    "languages": 96
+  },
+  "region-zeeland-netherlands": {
+    "article": "Zeeland",
+    "dailyReaders": 353,
+    "languages": 105
   },
   "river-amazon-river-at-santarem-brazil": {
     "article": "Amazon River",

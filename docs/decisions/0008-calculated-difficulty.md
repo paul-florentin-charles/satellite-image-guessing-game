@@ -14,6 +14,8 @@ Each category is then ranked: the easiest 30% are easy, the next 30% medium, the
 - from 300, never very hard; from 700, never harder than medium
 - below 200, never easy; below 50, at least hard
 
+Countries have no such limits, only the ranking: even the least known have over a thousand daily readers, and all would be easy or medium.
+
 A game has one level, medium unless chosen otherwise:
 
 | Level     | Places               | Country, when finding a name | Satellite view of the map | Timer and leaderboard |

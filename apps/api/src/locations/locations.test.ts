@@ -54,7 +54,9 @@ test('famous places and wide images are easier', () => {
 })
 
 test('how well known a place is limits its difficulty', () => {
-  for (const { id, name, difficulty } of locations) {
+  for (const { id, name, category, difficulty } of locations) {
+    // All of them are well read: only their order counts.
+    if (category === 'country') continue
     const readers = fame[id]?.dailyReaders ?? 0
     if (PLAIN_IMAGES.has(id)) {
       expect(['hard', 'very-hard'], name).toContain(difficulty.guess)
@@ -107,7 +109,9 @@ const COUNTRY_ITSELF = [
 test('easy and medium names have their countries', () => {
   const names = new Set(locations.map(nameToFind))
   expect(Object.keys(COUNTRIES).filter((name) => !names.has(name))).toEqual([])
-  const without = locations.filter((l) => !prompt(l, 'medium').includes(','))
+  const without = locations.filter(
+    (l) => l.category !== 'country' && !prompt(l, 'medium').includes(','),
+  )
   expect(without.map(nameToFind).sort()).toEqual([...COUNTRY_ITSELF].sort())
   // Not twice.
   for (const name of Object.keys(COUNTRIES)) expect(name).not.toContain(',')

@@ -7,6 +7,8 @@ import * as turf from '@turf/turf'
 import { type Location, locations, nameToFind } from '../src/locations/index.ts'
 import { mountainsIn } from './relief.ts'
 import {
+  BORDER_CHANGES,
+  BORDER_NAMES,
   CITY_LIMITS,
   DEFAULT_RADIUS,
   RANGES_AS_DRAWN,
@@ -35,6 +37,14 @@ interface Feature {
   geometry: { type: string; coordinates: unknown }
 }
 
+/** A country, or part of one. */
+interface Bordered {
+  /** The sovereign state of a region. */
+  country: string
+  names: string[]
+  polygons: Polygon[]
+}
+
 interface Area {
   name: string
   kind: string
@@ -42,7 +52,7 @@ interface Area {
   bbox: number[]
 }
 
-async function load(name: string): Promise<Feature[]> {
+async function loadRaw(name: string) {
   const file = new URL(`${name}.geojson`, cacheDir)
   let text = await readFile(file, 'utf8').catch(() => undefined)
   if (!text) {
@@ -51,21 +61,40 @@ async function load(name: string): Promise<Feature[]> {
     text = await response.text()
     await writeFile(file, text)
   }
-  return JSON.parse(text)
-    .features.filter((f: { geometry: unknown }) => f.geometry)
-    .map(
-      ({
-        properties: p,
-        geometry,
-      }: {
-        properties: Record<string, never>
-        geometry: never
-      }) => ({
-        name: p.NAME ?? p.name ?? '',
-        kind: p.FEATURECLA ?? p.featurecla ?? '',
-        geometry,
-      }),
-    )
+  return JSON.parse(text).features.filter(
+    (f: { geometry: unknown }) => f.geometry,
+  )
+}
+
+const load = async (name: string): Promise<Feature[]> =>
+  (await loadRaw(name)).map(
+    ({
+      properties: p,
+      geometry,
+    }: {
+      properties: Record<string, never>
+      geometry: never
+    }) => ({
+      name: p.NAME ?? p.name ?? '',
+      kind: p.FEATURECLA ?? p.featurecla ?? '',
+      geometry,
+    }),
+  )
+
+async function loadBorders(name: string): Promise<Bordered[]> {
+  type Raw = {
+    properties: Record<string, string>
+    geometry: Feature['geometry']
+  }
+  return (await loadRaw(name)).map(({ properties: p, geometry }: Raw) => ({
+    country: p.admin ?? '',
+    names: [p.NAME_EN, p.name, p.name_en, p.region, p.geonunit].map(
+      (n) => n ?? '',
+    ),
+    polygons: (geometry.type === 'Polygon'
+      ? [geometry.coordinates]
+      : geometry.coordinates) as Polygon[],
+  }))
 }
 
 const loadAreas = async (...names: string[]): Promise<Area[]> =>
@@ -82,7 +111,21 @@ const loadAreas = async (...names: string[]): Promise<Area[]> =>
     }))
   })
 
+const only = process.argv[2]
+/** These files are large. */
+const bordersFor = (categories: Location['category'][], name: string) =>
+  !only || categories.some((c) => c === only) ? loadBorders(name) : []
+
 await mkdir(cacheDir, { recursive: true })
+// Borders as the United Nations see them.
+const nationBorders = await bordersFor(
+  ['country'],
+  'ne_10m_admin_0_countries_iso',
+)
+const regionBorders = await bordersFor(
+  ['country', 'region'],
+  'ne_10m_admin_1_states_provinces',
+)
 const [regions, seas, lakes, land, urban, riverLines] = await Promise.all([
   loadAreas('ne_10m_geography_regions_polys'),
   loadAreas('ne_10m_geography_marine_polys'),
@@ -306,10 +349,38 @@ const REGION_KINDS: Partial<Record<Location['category'], string>> = {
   delta: 'Delta',
 }
 
+/** Several names a region's level: its districts have it in common. */
+function within(borders: Bordered[], name: string, country?: string): Shape {
+  const wanted = BORDER_NAMES[name] ?? name
+  const own = borders.filter(
+    (b) => !country || [country, BORDER_NAMES[country]].includes(b.country),
+  )
+  const found = own.filter((b) => b.names.includes(wanted))
+  if (found.length === 0) throw new Error(`no borders for "${wanted}"`)
+  return asArea(found.flatMap((b) => b.polygons))
+}
+
 function build(pin: Location): Shape {
   const rule = RULES[pin.id]
   if (rule) return applyRule(pin, rule)
   if (pin.category === 'river') return river(pin)
+  if (pin.category === 'country') {
+    const { box, parts } = BORDER_CHANGES[pin.name] ?? {}
+    const shape = within(nationBorders, pin.name)
+    if (shape.type !== 'area') return shape
+    const extra = regionBorders
+      .filter((b) => b.names.some((name) => parts?.includes(name)))
+      .flatMap((b) => b.polygons)
+    const polygons = [...shape.polygons, ...extra]
+    if (!box) return asArea(polygons)
+    return asArea(
+      clip(polygons, turf.bboxPolygon(box).geometry.coordinates as Polygon),
+    )
+  }
+  if (pin.category === 'region') {
+    const [name = '', country] = pin.name.split(', ')
+    return within(regionBorders, name, country)
+  }
   if (pin.category === 'island') return applyRule(pin, { island: true })
   if (pin.category === 'sea') return applyRule(pin, { sea: pin.name })
   if (pin.category === 'lake') {
@@ -370,9 +441,9 @@ function simplify(shape: Shape): Shape {
   const [west = 0, south = 0, east = 0, north = 0] = turf.bbox(
     turf.multiPoint(rings.flat()),
   )
-  const tolerance = Math.max(
-    0.0005,
-    0.0015 * Math.hypot(east - west, north - south),
+  const tolerance = Math.min(
+    0.04,
+    Math.max(0.0005, 0.0015 * Math.hypot(east - west, north - south)),
   )
   const round = (line: Position[]): Position[] =>
     line.map(([lon, lat]) => [Number(lon.toFixed(4)), Number(lat.toFixed(4))])
@@ -407,7 +478,6 @@ function simplify(shape: Shape): Shape {
   return asArea(polygons)
 }
 
-const only = process.argv[2]
 const known: Record<string, Shape> = only
   ? JSON.parse(await readFile(outputFile, 'utf8'))
   : {}

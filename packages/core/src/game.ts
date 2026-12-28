@@ -30,7 +30,7 @@ export const CATEGORY_GROUPS = {
     'desert',
     'forest',
   ],
-  administrative: ['city'],
+  administrative: ['country', 'region', 'city'],
   geohistorical: ['monument', 'landmark'],
 } as const
 

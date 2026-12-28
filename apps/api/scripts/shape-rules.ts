@@ -75,6 +75,83 @@ const AMAZON: Rule = {
 }
 
 /** By place id. The rest follows the defaults of its category. */
+/** To match how the United Nations see them. */
+export const BORDER_CHANGES: Record<
+  string,
+  {
+    box?: [west: number, south: number, east: number, north: number]
+    /** Regions to add. */
+    parts?: string[]
+  }
+> = {
+  // Without Western Sahara.
+  Morocco: { box: [-14, 27.667, -0.9, 36] },
+  Ukraine: { parts: ['Crimea', 'Sevastopol'] },
+}
+
+/** Names in Natural Earth, where they differ. By name, without the country. */
+export const BORDER_NAMES: Record<string, string> = {
+  China: "People's Republic of China",
+  'United States': 'United States of America',
+  'DR Congo': 'Democratic Republic of the Congo',
+  'Timor-Leste': 'East Timor',
+  Micronesia: 'Federated States of Micronesia',
+  'Republic of Ireland': 'Ireland',
+  Quebec: 'Québec',
+  Bavaria: 'Bayern',
+  Saxony: 'Sachsen',
+  'Lower Saxony': 'Niedersachsen',
+  Thuringia: 'Thüringen',
+  Brittany: 'Bretagne',
+  Normandy: 'Normandie',
+  Tuscany: 'Toscana',
+  Lombardy: 'Lombardia',
+  Piedmont: 'Piemonte',
+  Catalonia: 'Cataluña',
+  Andalusia: 'Andalucía',
+  'Basque Country': 'País Vasco',
+  Aragon: 'Aragón',
+  'Castile and León': 'Castilla y León',
+  Tyrol: 'Tirol',
+  Carinthia: 'Kärnten',
+  'Podlaskie Voivodeship': 'Podlachian',
+  'Warmian–Masurian Voivodeship': 'Warmian-Masurian',
+  Flanders: 'Flemish',
+  Wallonia: 'Walloon',
+  'Skåne County': 'Skåne',
+  Algarve: 'Faro',
+  Yakutia: 'Sakha (Yakutia)',
+  Chukotka: 'Chukchi Autonomous Okrug',
+  'Kaliningrad Oblast': 'Kaliningrad',
+  'Kamchatka Krai': 'Kamchatka',
+  'Zakarpattia Oblast': 'Transcarpathia',
+  Tibet: 'Xizang',
+  'Inner Mongolia': 'Inner Mongol',
+  Balochistan: 'Baluchistan',
+  Sindh: 'Sind',
+  'Okinawa Prefecture': 'Okinawa',
+  'Nagano Prefecture': 'Nagano',
+  'Mendoza Province': 'Mendoza',
+  'Santa Cruz Province': 'Santa Cruz',
+  'Misiones Province': 'Misiones',
+  'Jujuy Province': 'Jujuy',
+  'Aysén Region': 'Aisén del General Carlos Ibáñez del Campo',
+  'La Guajira Department': 'La Guajira',
+  'Chocó Department': 'Chocó',
+  'Loreto Department': 'Loreto',
+  'Fars Province': 'Fars',
+  'Sistan and Baluchestan Province': 'Sistan and Baluchestan',
+  'Borno State': 'Borno',
+  'Tigray Region': 'Tigray',
+  'Somali Region': 'Somali',
+  'Khövsgöl Province': 'Hövsgöl',
+  'Mangystau Region': 'Mangghystau',
+  Adjara: 'Ajaria',
+  'Syunik Province': 'Syunik',
+  'Cabinda Province': 'Cabinda',
+  Nakhchivan: 'Naxçıvan Autonomous Republic',
+}
+
 export const RULES: Record<string, Rule> = {
   // Cities without official limits, traced around the houses on the imagery.
   'city-tacna-peru': {

@@ -1,0 +1,24 @@
+# 12. Three groups of categories, with countries and regions
+
+2026-12-28, accepted
+
+**Decision:** the menu shows the categories in three groups, defined in `CATEGORY_GROUPS` in `packages/core/src/game.ts`:
+
+- geophysical: seas, lakes, rivers, deltas, mountain ranges, peaks, volcanoes, islands, peninsulas, deserts, forests
+- administrative: countries, states and regions, cities
+- geohistorical: monuments, historical landmarks
+
+Groups only sort the menu. A game still has one category, or all. The first step of the play popup asks for the category alone, the second for the game and the difficulty.
+
+**Countries** are the 193 members and 2 observers of the United Nations. **States and regions** are a choice of first divisions of a country (states, provinces, regions). Their borders come from Natural Earth: its version for ISO country codes, which is close to how the United Nations see borders, and its states and provinces. `BORDER_CHANGES` in `apps/api/scripts/shape-rules.ts` corrects it: Crimea belongs to Ukraine, and Western Sahara is not part of Morocco.
+
+**Why:** one list of 16 categories was too long to scan. The choice of countries follows a public list, rather than an opinion of ours.
+
+**Consequences:**
+
+- Taiwan, Kosovo and Western Sahara are not in the list of countries. Taiwan is still an island to find. A click in Kosovo counts for Serbia, as in the source, although the map draws a border there. Kashmir belongs to nobody in the source, so a click there is near India or Pakistan, not on them.
+- Outlying parts with an ISO code of their own, such as Greenland or French Guiana, do not count for their country.
+- Some countries are also an island in the game, such as Iceland. A game never asks for both. The country of Ireland is called "Republic of Ireland", because the island is larger.
+- An image of an island state may show its main island only: whole archipelagos would be nothing but sea.
+- No image may cross the 180° meridian: the image server refuses it. The pins of Fiji, New Zealand and Chukotka are moved for that. The 2025 imagery also has a white hole near 26.5° N, 89.3° E, visible in the image of Bhutan.
+- Countries are named without a hint at any level: there is no country to add.
