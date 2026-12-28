@@ -164,24 +164,9 @@ button:disabled {
 }
 
 .play {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 40px 12px 56px;
+  padding: 12px 56px;
   border-radius: 28px;
   font-size: 1.25rem;
-}
-
-.play-panel {
-  display: grid;
-  justify-items: center;
-  gap: 20px;
-  max-width: 820px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
 .modes {
@@ -934,10 +919,6 @@ dialog form,
   stroke: light-dark(#b45309, #fbbf24);
 }
 
-.play .icon {
-  stroke: currentColor;
-}
-
 .icon-down {
   transition: transform 0.2s;
 }
@@ -1053,10 +1034,42 @@ dialog form,
   text-align: center;
 }
 
-/* Stays in place when the games to choose from open. */
 .menu.home {
   align-content: start;
   padding-top: max(64px, 14vh);
+}
+
+.play-dialog {
+  max-width: min(820px, 100vw - 24px);
+  max-height: calc(100vh - 24px);
+  box-sizing: border-box;
+  border-radius: 16px;
+  /* So that a click on it is always outside of its content. */
+  padding: 0;
+}
+
+.play-step,
+.play-form {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.play-step {
+  padding: 24px;
+}
+
+.play-header {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.play-step .play-title {
+  margin: 0;
+  outline: 0;
+  color: light-dark(#111827, #f3f4f6);
 }
 
 /* The place on the left, a globe to fly over on the right. */
@@ -1115,8 +1128,8 @@ dialog form,
     height: 22vh;
   }
 
-  .play-panel {
-    padding: 12px;
+  .play-step {
+    padding: 16px 12px;
   }
 
   .modes {
@@ -1149,7 +1162,7 @@ dialog form,
   }
 
   .appear,
-  .play-panel,
+  .play-dialog,
   .menu tbody tr,
   .new-achievements {
     animation: appear 0.4s ease-out backwards;

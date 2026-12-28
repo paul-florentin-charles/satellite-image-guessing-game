@@ -11,7 +11,7 @@ import { historyData, prefetch, progressData } from './data.ts'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { hasSeenTutorial } from './memory.ts'
-import { PlayPanel } from './PlayPanel.tsx'
+import { PlayDialog } from './PlayDialog.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -85,20 +85,21 @@ export function Menu({
       <button
         type="button"
         className="primary play"
-        aria-expanded={open}
-        aria-controls="play-panel"
-        onClick={() => setOpen(!open)}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
         disabled={loading}
       >
         {loading ? 'Loading…' : 'Play'}
-        <ButtonIcon name="down" />
       </button>
       {open && (
-        <PlayPanel
+        <PlayDialog
           options={options}
           onChange={onChange}
-          onPlay={onPlay}
-          loading={loading}
+          onPlay={(mode) => {
+            setOpen(false)
+            onPlay(mode)
+          }}
+          onClose={() => setOpen(false)}
         />
       )}
       <div className="actions">

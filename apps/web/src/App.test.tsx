@@ -116,9 +116,10 @@ const button = (name: string) =>
   screen.getByRole<HTMLButtonElement>('button', { name })
 const image = () => screen.getByRole<HTMLImageElement>('img')
 
-/** The first choice opens the second one, which starts the game. */
+/** Through both steps, from wherever it is. */
 async function startGame(mode = 'Guess the place from an image') {
-  if (!screen.queryByRole('button', { name: mode })) await click('Play')
+  if (!screen.queryByRole('button', { name: 'Next' })) await click('Play')
+  await click('Next')
   await click(mode)
 }
 
@@ -169,7 +170,10 @@ test('the choices come with an explanation, and are kept', async () => {
   expect(screen.queryByLabelText('Medium')).toBeNull()
   await choose()
   screen.getByText(/^Well known places/)
+  await click('Next')
+  screen.getByText('Step 2 of 2 · Mix of everything · Medium')
   screen.getByText(/within 5 km of the target, or 10% of the width/)
+  await click('Back')
   await user.click(screen.getByLabelText('Very hard'))
   screen.getByText(/no satellite view/)
   await startGame('Find the place from its name')
@@ -180,8 +184,7 @@ test('the choices come with an explanation, and are kept', async () => {
   expect(screen.getByLabelText<HTMLInputElement>('Very hard').checked).toBe(
     true,
   )
-  // And closed again by the same button.
-  await click('Play')
+  await click('Cancel')
   expect(screen.queryByLabelText('Medium')).toBeNull()
 })
 
