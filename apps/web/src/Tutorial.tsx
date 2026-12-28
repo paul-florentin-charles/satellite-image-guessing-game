@@ -74,7 +74,7 @@ export function Tutorial({
   const texts: Record<(typeof STEPS)[number], ReactNode> = {
     image: (
       <>
-        <strong>This is somewhere on Earth, seen from space.</strong> The red
+        <strong>This is somewhere on Earth, seen from space.</strong> The pink
         cross marks the exact spot to find. Click the image to shrink it and
         give the map more room, and again to enlarge it.
       </>
@@ -82,7 +82,7 @@ export function Tutorial({
     'image-guess': (
       <>
         <strong>Do you see the boot?</strong> Drag the map to move it, scroll to
-        zoom, and click where the red cross is. You can click again to change
+        zoom, and click where the pink cross is. You can click again to change
         your mind. Then press Guess.
       </>
     ),
