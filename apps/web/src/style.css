@@ -1550,6 +1550,61 @@ dialog form,
   margin-left: auto;
 }
 
+.scenarios {
+  display: grid;
+  gap: 16px;
+}
+
+.scenarios small,
+.scenario-note {
+  color: var(--muted);
+}
+
+.scenario .lesson-text {
+  max-width: 68ch;
+}
+
+/* The real place, apart from the story. */
+.scenario-place {
+  margin-top: 16px;
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 14px;
+}
+
+.scenario-place h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.scenario-stops {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scenario-stop {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.stop-pin {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #b45309;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
 /* Space around the globe. */
 .globe .map-canvas {
   background: radial-gradient(circle, #16294d, #050912 75%);

@@ -1,0 +1,58 @@
+import type { Coordinates } from './geo.ts'
+import type { Language } from './language.ts'
+import type { Position, Shape } from './shape.ts'
+
+/** For the player to choose from. */
+export interface ScenarioSummary {
+  id: string
+  title: string
+  summary: string
+  stopCount: number
+}
+
+/** One place of the story, which the player has to find. */
+export interface ScenarioStop extends Coordinates {
+  id: string
+  /** As it is called today. */
+  name: string
+  /** Title of its Wikipedia article. */
+  article: string
+  /** Ground width of its image. */
+  widthKm: number
+  shape: Shape
+  /** As it is called in the story. */
+  title: string
+  /** The part of the book, for instance. */
+  source: string
+  /** What leads there, in paragraphs. */
+  story: string[]
+  /** What to find, with a first clue. */
+  quest: string
+  /** After a miss. */
+  hint: string
+  /** What happened there, once found. */
+  outcome: string[]
+  /** Why it is thought to be there, and how sure that is. */
+  place: string
+  /** From the previous stop, around the land in between. */
+  route: Position[]
+}
+
+/** A story told from place to place. It has no secrets and gives no points. */
+export interface Scenario {
+  id: string
+  title: string
+  /** Of its texts, which may not be the player's. */
+  language: Language
+  intro: string[]
+  ending: string[]
+  /** The part of the world where it happens. */
+  view: [west: number, south: number, east: number, north: number]
+  stops: ScenarioStop[]
+}
+
+/** Close enough to go on with the story: many of its places are vague. */
+export const FOUND_METERS = 60_000
+
+/** Then the place is shown. */
+export const ATTEMPTS_PER_STOP = 2

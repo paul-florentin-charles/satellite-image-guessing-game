@@ -1,0 +1,96 @@
+import type { ScenarioSummary } from '@game/core'
+import { useEffect, useRef, useState } from 'react'
+import { fetchScenarios } from './api.ts'
+import { Loading } from './Loading.tsx'
+import { t } from './language.ts'
+
+interface Props {
+  onStart: (scenarioId: string) => void
+  onClose: () => void
+}
+
+/** Asks which story to follow. */
+export function ScenarioDialog({ onStart, onClose }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [scenarios, setScenarios] = useState<ScenarioSummary[]>()
+  const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<string>()
+  const chosen = selected ?? scenarios?.[0]?.id
+
+  useEffect(() => {
+    // Opening an open dialog is an error, and effects can run twice.
+    if (!dialog.current?.open) dialog.current?.showModal()
+    fetchScenarios().then(setScenarios, () => setFailed(true))
+  }, [])
+
+  // So that Enter starts.
+  useEffect(() => {
+    if (scenarios) {
+      dialog.current?.querySelector<HTMLInputElement>(':checked')?.focus()
+    }
+  }, [scenarios])
+
+  return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the Escape key already closes it
+    <dialog
+      ref={dialog}
+      className="play-dialog"
+      aria-labelledby="scenario-title"
+      onClose={onClose}
+      onClick={(event) => {
+        // The dialog itself is only hit around its content.
+        if (event.target === dialog.current) onClose()
+      }}
+    >
+      <div className="play-step">
+        <header className="play-header">
+          <h2 id="scenario-title" className="play-title">
+            {t.scenario.choose}
+          </h2>
+          <small>{t.scenario.help}</small>
+        </header>
+        <form
+          className="play-form"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (chosen) onStart(chosen)
+          }}
+        >
+          {failed ? (
+            <p role="alert">{t.errors.other}</p>
+          ) : scenarios ? (
+            <div
+              className="scenarios"
+              role="radiogroup"
+              aria-labelledby="scenario-title"
+            >
+              {scenarios.map(({ id, title, summary, stopCount }) => (
+                <label key={id} className="mode">
+                  <input
+                    type="radio"
+                    name="Scenario"
+                    checked={chosen === id}
+                    onChange={() => setSelected(id)}
+                  />
+                  <strong>{title}</strong>
+                  <span>{summary}</span>
+                  <small>{t.scenario.stops(stopCount)}</small>
+                </label>
+              ))}
+            </div>
+          ) : (
+            <Loading />
+          )}
+          <div className="actions">
+            <button type="button" onClick={onClose}>
+              {t.cancel}
+            </button>
+            <button type="submit" className="primary" disabled={!chosen}>
+              {t.playDialog.start}
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  )
+}

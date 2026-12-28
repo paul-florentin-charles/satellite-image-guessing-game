@@ -13,6 +13,7 @@ import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { t } from './language.ts'
 import { hasSeenTutorial } from './memory.ts'
 import { ChallengeDialog, GameDialog } from './PlayDialog.tsx'
+import { ScenarioDialog } from './ScenarioDialog.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
   challengeOptions: ChallengeOptions
   onChallengeChange: (options: ChallengeOptions) => void
   onChallenge: () => void
+  onScenario: (scenarioId: string) => void
   onLearn: () => void
   onTutorial: () => void
   onShowHistory: () => void
@@ -44,6 +46,7 @@ export function Menu({
   challengeOptions,
   onChallengeChange,
   onChallenge,
+  onScenario,
   onLearn,
   onTutorial,
   onShowHistory,
@@ -57,7 +60,7 @@ export function Menu({
   loading,
   error,
 }: Props) {
-  const [open, setOpen] = useState<'game' | 'challenge'>()
+  const [open, setOpen] = useState<'game' | 'challenge' | 'scenario'>()
   return (
     <main className="menu home">
       <Toggles withLanguage />
@@ -111,6 +114,17 @@ export function Menu({
           <ButtonIcon name="target" />
           {t.challenge.name}
         </button>
+        <button
+          type="button"
+          className="with-symbol play scenario-button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen('scenario')}
+          disabled={loading}
+          title={t.scenario.help}
+        >
+          <ButtonIcon name="route" />
+          {t.scenario.menu}
+        </button>
       </div>
       {open === 'game' && (
         <GameDialog
@@ -130,6 +144,15 @@ export function Menu({
           onPlay={() => {
             setOpen(undefined)
             onChallenge()
+          }}
+          onClose={() => setOpen(undefined)}
+        />
+      )}
+      {open === 'scenario' && (
+        <ScenarioDialog
+          onStart={(id) => {
+            setOpen(undefined)
+            onScenario(id)
           }}
           onClose={() => setOpen(undefined)}
         />

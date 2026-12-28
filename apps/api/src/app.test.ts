@@ -722,3 +722,14 @@ test.each(
     }
   }
 })
+
+test('scenarios tell their whole story, with images', async () => {
+  const { app } = await startGame()
+  const get = (url: string) => app.inject({ url })
+  const [first] = (await get('/api/scenarios')).json()
+  const scenario = (await get(`/api/scenarios/${first.id}`)).json()
+  expect(scenario.stops).toHaveLength(first.stopCount)
+  const { id } = scenario.stops[0]
+  expect((await get(`/api/places/${id}/full`)).statusCode).toBe(200)
+  expect((await get('/api/scenarios/none')).statusCode).toBe(404)
+})

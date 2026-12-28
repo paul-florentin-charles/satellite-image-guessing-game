@@ -15,6 +15,8 @@ import type {
   RevealedPlace,
   RoundResult,
   RoundStart,
+  Scenario,
+  ScenarioSummary,
 } from '@game/core'
 import { language } from './language.ts'
 import { type Article, articleUrl } from './places.ts'
@@ -123,6 +125,12 @@ export async function fetchLesson(
 export async function fetchPlaces(ids: string[]): Promise<RevealedPlace[]> {
   return get(`/api/places?${new URLSearchParams({ ids: ids.join(',') })}`)
 }
+
+export const fetchScenarios = (): Promise<ScenarioSummary[]> =>
+  get('/api/scenarios')
+
+export const fetchScenario = (id: string): Promise<Scenario> =>
+  get(`/api/scenarios/${encodeURIComponent(id)}`)
 
 export async function deleteAccount() {
   await send('DELETE', '/api/me')

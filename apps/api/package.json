@@ -9,6 +9,7 @@
     "images": "node scripts/render-images.ts",
     "fame": "node scripts/fetch-fame.ts",
     "shapes": "node scripts/build-shapes.ts",
+    "scenario-shapes": "node scripts/build-scenario-shapes.ts",
     "titles": "node scripts/fetch-titles.ts",
     "migration": "drizzle-kit generate",
     "typecheck": "tsc"

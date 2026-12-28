@@ -134,6 +134,7 @@ const FLIGHT_MS = 4500
 const RECENTER_MS = 1200
 const GLOBE_WAIT_MS = 2000
 const PATH_MS = 450
+const ROUTE_MS = 1600
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
@@ -247,6 +248,12 @@ interface Props {
   globe?: boolean
   /** Next to the pin of the answer. */
   answerLabel?: string
+  /** Shown at the start of each round, instead of the world. */
+  view?: [west: number, south: number, east: number, north: number]
+  /** A line to follow, drawn on from where it ended before. */
+  route?: Coordinates[]
+  /** Numbered along the route. */
+  visited?: (Coordinates & { title: string })[]
 }
 
 export function GuessMap({
@@ -263,12 +270,17 @@ export function GuessMap({
   recentered = 0,
   globe = false,
   answerLabel,
+  view,
+  route,
+  visited,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [globeReady, setGlobeReady] = useState(false)
+  /** How many points of the route are on the map. */
+  const routeDrawn = useRef(0)
   const flownTo = useRef<Coordinates>(undefined)
   const [satellite, setSatellite] = useState(globe)
   /** Borders and labels, in both views. */
@@ -397,6 +409,21 @@ export function GuessMap({
           'line-opacity': 0.8,
         },
       })
+      instance.addSource('route', { type: 'geojson', data: lineData([]) })
+      instance.addLayer({
+        id: 'route-edge',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#fff', 'line-width': 6, 'line-opacity': 0.8 },
+      })
+      instance.addLayer({
+        id: 'route',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#b45309', 'line-width': 3 },
+      })
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
       instance.addLayer({
         id: 'path',
@@ -418,14 +445,28 @@ export function GuessMap({
     setMap(instance)
     return () => {
       setStyleReady(false)
+      routeDrawn.current = 0
       instance.remove()
     }
   }, [globe])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: each new round goes back to the world view
   useEffect(() => {
-    if (!globe) map?.stop().jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
-  }, [map, round, globe])
+    if (!map || globe) return
+    map.stop()
+    if (!view) {
+      map.jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
+      return
+    }
+    map.resize()
+    map.fitBounds(view, {
+      // The buttons cover the right side.
+      padding: { top: 20, right: 90, bottom: 20, left: 20 },
+      duration: 0,
+      bearing: 0,
+      pitch: 0,
+    })
+  }, [map, round, globe, recentered])
 
   // The first flight waits for the globe to be drawn, but not forever.
   useEffect(() => {
@@ -525,14 +566,15 @@ export function GuessMap({
     map.resize()
     map.fitBounds(bounds, {
       padding: { top: 90, right: 90, bottom: 90, left },
-      maxZoom: guess ? 12 : 4,
+      // With a route, keeps part of it in sight.
+      maxZoom: view ? 7 : guess ? 12 : 4,
       // The default flight takes over a second on long distances.
       linear: true,
       duration: 350,
       bearing: 0,
       pitch: 0,
     })
-  }, [map, guess, answer, shape, thumbnailShown, globe, recentered])
+  }, [map, guess, answer, shape, thumbnailShown, globe, recentered, view])
 
   useEffect(() => {
     if (!map || !styleReady) return
@@ -553,6 +595,32 @@ export function GuessMap({
       source?.setData(lineData(path.slice(0, drawn)))
     })
   }, [map, styleReady, guess, answer])
+
+  useEffect(() => {
+    if (!map || !styleReady || !route) return
+    const source = map.getSource<GeoJSONSource>('route')
+    const from = Math.min(routeDrawn.current, route.length)
+    return animate(ROUTE_MS, (progress) => {
+      const drawn = Math.ceil(from + (route.length - from) * progress)
+      routeDrawn.current = drawn
+      // A line needs two points.
+      source?.setData(lineData(drawn > 1 ? route.slice(0, drawn) : []))
+    })
+  }, [map, styleReady, route])
+
+  useEffect(() => {
+    if (!map || !visited) return
+    const markers = visited.map(({ lat, lon, title }, i) => {
+      const element = document.createElement('div')
+      element.className = 'stop-pin'
+      element.textContent = String(i + 1)
+      element.title = title
+      return new Marker({ element }).setLngLat([lon, lat]).addTo(map)
+    })
+    return () => {
+      for (const marker of markers) marker.remove()
+    }
+  }, [map, visited])
 
   useEffect(() => {
     if (!map || !styleReady) return

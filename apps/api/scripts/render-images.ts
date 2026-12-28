@@ -1,13 +1,24 @@
-// Downloads one image per location from the imagery set in use, and its
+// Downloads one image per place, also of the scenarios, from the imagery set in use, and its
 // thumbnail for the lists of results. Existing images are kept; use --force after changing a location's coordinates or
 // width.
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { IMAGERY, satelliteImageUrl } from '@game/core'
+import { type Coordinates, IMAGERY, satelliteImageUrl } from '@game/core'
 import { loadEnv } from '../src/env.ts'
 import { type ImageSize, imagePath, imagesDir } from '../src/images.ts'
-import { type Location, locations } from '../src/locations/index.ts'
+import { locations } from '../src/locations/index.ts'
+import { scenarioTexts } from '../src/scenarios/index.ts'
+
+interface Pictured extends Coordinates {
+  id: string
+  widthKm: number
+}
+
+const places: Pictured[] = [
+  ...locations,
+  ...scenarioTexts.flatMap((s) => s.stops),
+]
 
 /** The imagery's own detail: more pixels than this would add nothing. */
 const METERS_PER_PX = 10
@@ -17,7 +28,7 @@ const MAX_SIZE_PX = 2048
 const THUMBNAIL_PX = 144
 const ATTEMPTS = 3
 
-function imageUrl(location: Location, size: ImageSize): string {
+function imageUrl(location: Pictured, size: ImageSize): string {
   if (size === 'thumbnail') return satelliteImageUrl(location, THUMBNAIL_PX)
   const pixels = Math.min(
     MAX_SIZE_PX,
@@ -29,7 +40,7 @@ function imageUrl(location: Location, size: ImageSize): string {
   return satelliteImageUrl(location, pixels)
 }
 
-async function render(location: Location, size: ImageSize) {
+async function render(location: Pictured, size: ImageSize) {
   const response = await fetch(imageUrl(location, size), {
     signal: AbortSignal.timeout(60_000),
   })
@@ -50,11 +61,11 @@ loadEnv()
 await mkdir(join(imagesDir(), 'thumbnails'), { recursive: true })
 
 const SIZES: ImageSize[] = ['full', 'thumbnail']
-const queue = locations
+const queue = places
   .flatMap((location) => SIZES.map((size) => ({ location, size, attempt: 1 })))
   .filter((i) => force || !existsSync(imagePath(i.location.id, i.size)))
 console.log(
-  `${IMAGERY.id}: ${queue.length} of ${locations.length * SIZES.length} images to render`,
+  `${IMAGERY.id}: ${queue.length} of ${places.length * SIZES.length} images to render`,
 )
 
 // Few at a time, to be polite to a free public service.

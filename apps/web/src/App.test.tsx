@@ -844,6 +844,64 @@ test('a game can be followed by a lesson about its places', async () => {
   expect(screen.queryByText(/more places/)).toBeNull()
 })
 
+test('a scenario gives a hint after a miss, then shows the place', async () => {
+  const stop = (title: string, lat: number) => ({
+    id: title,
+    name: `${title} today, Greece`,
+    article: title,
+    lat,
+    lon: 2,
+    widthKm: 20,
+    shape: { type: 'line' as const, lines: [[[2, lat]]] as never, marginKm: 5 },
+    title,
+    source: 'Book 1',
+    story: [`Story of ${title}`],
+    quest: `Find ${title}`,
+    hint: `Hint for ${title}`,
+    outcome: [`End of ${title}`],
+    place: 'Nobody is sure',
+    route: [],
+  })
+  vi.mocked(api.fetchScenarios).mockResolvedValue([
+    { id: 'tale', title: 'A tale', summary: 'Short', stopCount: 2 },
+  ])
+  vi.mocked(api.fetchScenario).mockResolvedValue({
+    id: 'tale',
+    title: 'A tale',
+    language: 'en',
+    intro: ['Once upon a time'],
+    ending: ['Ever after'],
+    view: [0, 0, 10, 10],
+    // Clicking the map means latitude 1, longitude 2.
+    stops: [stop('Near', 1), stop('Far', 40)],
+  })
+  render(<App />)
+  await click('Scenarios')
+  await screen.findByText('A tale')
+  await click('Start')
+  await screen.findByText('Once upon a time')
+  await click('Begin the journey')
+  screen.getByText('Find Near')
+  expect(button('map').dataset.names).toBe('false')
+  await click('map')
+  await click('Check')
+  screen.getByText('End of Near')
+  await click('Continue the journey')
+  await click('map')
+  await click('Check')
+  screen.getByText(/Hint for Far/)
+  expect(screen.queryByText('End of Far')).toBeNull()
+  await click('map')
+  await click('Check')
+  screen.getByText('End of Far')
+  await click('End of the journey')
+  screen.getByText('You found 1 of 2 places')
+  screen.getByText('First try')
+  screen.getByText('Shown')
+  await click('Back to menu')
+  screen.getByText('Scenarios')
+})
+
 test('the tutorial leads through both games, then into a real one', async () => {
   localStorage.removeItem('tutorial-seen')
   vi.mocked(api.fetchPlaces).mockResolvedValue([

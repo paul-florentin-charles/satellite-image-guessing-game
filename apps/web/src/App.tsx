@@ -5,6 +5,7 @@ import {
   type GameStart,
   type Me,
   type RevealedPlace,
+  type Scenario,
   TUTORIAL_PLACES,
 } from '@game/core'
 import { useEffect, useState } from 'react'
@@ -14,6 +15,7 @@ import {
   fetchLesson,
   fetchMe,
   fetchPlaces,
+  fetchScenario,
   preloadImage,
   signIn,
   signOut,
@@ -59,6 +61,7 @@ export function App() {
   }>()
   const [tutorial, setTutorial] =
     useState<Record<keyof typeof TUTORIAL_PLACES, RevealedPlace>>()
+  const [scenario, setScenario] = useState<Scenario>()
   const [mapScreens, setMapScreens] =
     useState<Awaited<ReturnType<typeof loadMapScreens>>>()
   const [loading, setLoading] = useState(false)
@@ -90,6 +93,7 @@ export function App() {
     setChallenge(undefined)
     setLesson(undefined)
     setTutorial(undefined)
+    setScenario(undefined)
   }
 
   /** Opens something once all it needs is loaded. */
@@ -150,6 +154,12 @@ export function App() {
       return () => setTutorial({ guess, find })
     })
 
+  const startScenario = (id: string) =>
+    open(async () => {
+      const loaded = await fetchScenario(id)
+      return () => setScenario(loaded)
+    })
+
   function changeMe(changed: Me) {
     setMe(changed)
     // The leaderboards may have a new name, or one less.
@@ -204,6 +214,9 @@ export function App() {
         />
       )
     }
+    if (mapScreens && scenario) {
+      return <mapScreens.Scenario scenario={scenario} onExit={closeAll} />
+    }
     if (screen === 'history') return <History onBack={backToMenu} />
     if (screen === 'progress') return <Progress onBack={backToMenu} />
     if (screen === 'leaderboards') {
@@ -227,6 +240,7 @@ export function App() {
         challengeOptions={challengeOptions}
         onChallengeChange={setChallengeOptions}
         onChallenge={playChallenge}
+        onScenario={startScenario}
         onLearn={learn}
         onTutorial={startTutorial}
         onShowHistory={() => setScreen('history')}

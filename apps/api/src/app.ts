@@ -74,6 +74,7 @@ import {
   pickChallenge,
   pickLocations as pickRandomLocations,
 } from './pick-locations.ts'
+import { findScenario, findStop, scenarioSummaries } from './scenarios/index.ts'
 
 const HISTORY_LENGTH = 50
 const LEADERBOARD_LENGTH = 20
@@ -595,7 +596,7 @@ export function createApp({
     async (request, reply) => {
       const { placeId, size } = request.params
       // Also keeps other files of the server out of reach.
-      const place = findPlace(placeId)
+      const place = findPlace(placeId) ?? findStop(placeId)
       const image =
         place && (await readImage(place.id, size).catch(() => undefined))
       if (!image) return reply.code(404).send({ error: 'Image not found' })
@@ -631,6 +632,16 @@ export function createApp({
         difficulty: DEFAULT_DIFFICULTY,
         ...request.body,
       }).map((place) => reveal(place, languageOf(request))),
+  )
+
+  // Stories hide nothing either, and never lead to a game.
+  app.get('/api/scenarios', () => scenarioSummaries)
+
+  app.get<{ Params: { scenarioId: string } }>(
+    '/api/scenarios/:scenarioId',
+    (request, reply) =>
+      findScenario(request.params.scenarioId) ??
+      reply.code(404).send({ error: 'Scenario not found' }),
   )
 
   // To look again at the places of a finished game, and for the tutorial.

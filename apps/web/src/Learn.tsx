@@ -3,12 +3,12 @@ import {
   nearestInShape,
   type RevealedPlace,
 } from '@game/core'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
-import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, t } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
@@ -125,27 +125,6 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
   )
 }
 
-/** Asks first: a lesson cannot be opened again where it was left. */
-function LeaveButton({ onLeave }: { onLeave: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  return (
-    <>
-      <button type="button" onClick={() => dialog.current?.showModal()}>
-        {t.menu}
-      </button>
-      <ConfirmDialog
-        ref={dialog}
-        title={t.learn.leave}
-        cancel={t.learn.keepLearning}
-        confirm={t.learn.leaveNow}
-        onConfirm={onLeave}
-      >
-        {t.learn.leaveHelp}
-      </ConfirmDialog>
-    </>
-  )
-}
-
 interface TourProps {
   places: RevealedPlace[]
   onQuiz: () => void
@@ -173,7 +152,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
   return (
     <main className="game learn">
       <header>
-        <LeaveButton onLeave={onExit} />
+        <LeaveButton texts={t.learn} onLeave={onExit} />
         <div>
           {t.learn.place(index + 1, places.length)}
           <small className="played-options">{t.learn.learning}</small>
@@ -339,7 +318,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
   return (
     <main className="game find">
       <header>
-        <LeaveButton onLeave={onExit} />
+        <LeaveButton texts={t.learn} onLeave={onExit} />
         <div>
           {t.learn.question(asked + 1, places.length)}
           <small className="played-options">{t.learn.learning}</small>

@@ -8,6 +8,7 @@
     "images": "npm run images -w @game/api --",
     "fame": "npm run fame -w @game/api --",
     "shapes": "npm run shapes -w @game/api --",
+    "scenario-shapes": "npm run scenario-shapes -w @game/api --",
     "titles": "npm run titles -w @game/api --",
     "migration": "npm run migration -w @game/api --",
     "typecheck": "npm run typecheck --workspaces",
