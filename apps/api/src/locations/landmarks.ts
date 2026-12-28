@@ -110,7 +110,13 @@ export const landmarks = places('landmark', [
     30.099,
     25,
   ],
-  ['landmark-peenemunde-germany', 'Peenemünde (1937–1945), Germany', 54.143, 13.79, 20],
+  [
+    'landmark-peenemunde-germany',
+    'Peenemünde (1937–1945), Germany',
+    54.143,
+    13.79,
+    20,
+  ],
   [
     'landmark-scapa-flow-united-kingdom',
     'Scapa Flow, United Kingdom',

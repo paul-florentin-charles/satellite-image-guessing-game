@@ -45,6 +45,7 @@ interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
   onPlay: () => void
+  onLearn: () => void
   onShowHistory: () => void
   onShowProgress: () => void
   onShowLeaderboards: () => void
@@ -61,6 +62,7 @@ export function Menu({
   options,
   onChange,
   onPlay,
+  onLearn,
   onShowHistory,
   onShowProgress,
   onShowLeaderboards,
@@ -112,6 +114,16 @@ export function Menu({
       >
         {loading ? 'Loading…' : 'Play'}
       </button>
+      <div className="actions">
+        <button
+          type="button"
+          onClick={onLearn}
+          disabled={loading}
+          title="Discover places of the chosen category and difficulty"
+        >
+          Learn places
+        </button>
+      </div>
       {error && <p role="alert">{error}</p>}
       <details className="options">
         <summary>{['Options', ...summary(options)].join(' · ')}</summary>

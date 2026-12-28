@@ -7,6 +7,7 @@ import {
   type Me,
   type PlayedGame,
   progress,
+  type RevealedPlace,
   type RoundResult,
 } from '@game/core'
 import {
@@ -659,4 +660,76 @@ test('asks before leaving a game', async () => {
   screen.getByText('Round 1 / 2')
   await click('Leave game')
   await screen.findByRole('button', { name: 'Play' })
+})
+
+/** The map of the tests always guesses latitude 1, longitude 2. */
+const revealed = (id: string, lat: number): RevealedPlace => ({
+  id,
+  name: `${id}, Country`,
+  article: id,
+  category: 'city',
+  lat,
+  lon: 2,
+  widthKm: 10,
+  shape: { type: 'line', lines: [[[2, lat]]], marginKm: 5 },
+})
+
+test('a lesson shows each place, then asks where they were', async () => {
+  vi.mocked(api.fetchPreview).mockImplementation(async (article) => ({
+    text: `About ${article}.`,
+    description: 'A town',
+    imageUrl: undefined,
+  }))
+  vi.mocked(api.fetchLesson).mockResolvedValue([
+    revealed('Near', 1),
+    revealed('Far', 40),
+  ])
+  localStorage.removeItem('learned-places')
+  render(<App />)
+  await click('Learn places')
+  await screen.findByText('About Near.')
+  await click('Next place')
+  await screen.findByText('About Far.')
+  await click('Test yourself')
+  await screen.findByText('Question 1 / 2')
+  expect(button('map').dataset.names).toBe('false')
+  await click('map')
+  await click('Check')
+  screen.getByText('Right on it!')
+  await click('Next question')
+  await click('map')
+  await click('Check')
+  await click('See how I did')
+  screen.getByText('You know 1 of 2 places')
+  // Only the missed one comes back.
+  await click('Learn the missed one again')
+  await screen.findByText('About Far.')
+  screen.getByText('Place 1 / 1')
+
+  // The next lesson brings others.
+  await click('Menu')
+  await click('Learn places')
+  expect(api.fetchLesson).toHaveBeenLastCalledWith({
+    difficulty: 'medium',
+    seen: ['Near', 'Far'],
+  })
+})
+
+test('a game can be followed by a lesson about its places', async () => {
+  vi.mocked(api.fetchPreview).mockRejectedValue(new Error('offline'))
+  vi.mocked(api.fetchPlaces).mockResolvedValue([revealed('Near', 1)])
+  await openGame()
+  await playRound()
+  await click('Next round')
+  await playRound()
+  await click('See results')
+  await click('Learn about these places')
+  expect(api.fetchPlaces).toHaveBeenCalledWith(['place-1', 'place-2'])
+  // The place is still there to see without its text.
+  await screen.findByText('Could not load the text from Wikipedia.')
+  await click('Test yourself')
+  await click('map')
+  await click('Check')
+  await click('See how I did')
+  expect(screen.queryByText(/more places/)).toBeNull()
 })

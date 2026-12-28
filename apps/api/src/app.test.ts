@@ -7,6 +7,7 @@ import {
   type GameStart,
   type PastGame,
   type Progress,
+  type RevealedPlace,
   ROUNDS_PER_GAME,
 } from '@game/core'
 import { eq, sql } from 'drizzle-orm'
@@ -335,6 +336,33 @@ test('images of places can be asked by their id, and nothing else', async () => 
   expect(await status('/api/places/unknown/full')).toBe(404)
   expect(await status('/api/places/..%2F..%2F.env/full')).toBe(404)
   expect(asked).toEqual([['city-porto-portugal', 'thumbnail']])
+})
+
+test('a lesson tells all about its places, new ones first', async () => {
+  const app = createApp({ db })
+  const lesson = async (seen: string[]) =>
+    (
+      await app.inject({
+        method: 'POST',
+        url: '/api/lessons',
+        payload: { category: 'river', difficulty: 'hard', seen },
+      })
+    ).json<RevealedPlace[]>()
+  const first = await lesson([])
+  expect(first.length).toBe(ROUNDS_PER_GAME)
+  for (const { name, shape, category } of first) {
+    expect(name).toMatch(/, /)
+    expect(name).not.toContain(' at ')
+    expect(shape).toBeDefined()
+    expect(category).toBe('river')
+  }
+  const ids = first.map((p) => p.id)
+  for (const { id } of await lesson(ids)) expect(ids).not.toContain(id)
+
+  const again = await app.inject({
+    url: `/api/places?ids=${ids.join(',')},unknown`,
+  })
+  expect(again.json()).toEqual(first)
 })
 
 test('rejects unknown games and options', async () => {

@@ -4,6 +4,7 @@ import {
   IMAGERY,
   type Position,
   type Shape,
+  shapeLength,
   shapePoints,
   shortestPath,
 } from '@game/core'
@@ -34,6 +35,10 @@ const THUMBNAILS = {
 
 /** The same green as the answer's pin. */
 const SHAPE_COLOR = '#15803d'
+
+/** The longest: MapLibre skips flights for those who want less motion. */
+const FLIGHT_MS = 4500
+const GLOBE_WAIT_MS = 4000
 
 const WORLD = { center: [0, 20] as [number, number], zoom: 1 }
 
@@ -139,6 +144,13 @@ interface Props {
   widthKm: number | undefined
   namesAllowed: boolean
   onGuess: ((guess: Coordinates) => void) | undefined
+  /**
+   * To learn instead of guess: flies over a globe to the answer, or back out
+   * to see where in the world it is.
+   */
+  flight?: 'place' | 'world'
+  /** Next to the pin of the answer. */
+  answerLabel?: string
 }
 
 export function GuessMap({
@@ -148,14 +160,18 @@ export function GuessMap({
   guess,
   answer,
   shape,
-  widthKm,
+  widthKm = 100,
   namesAllowed,
   onGuess,
+  flight,
+  answerLabel,
 }: Props) {
+  const globe = flight !== undefined
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
-  const [satellite, setSatellite] = useState(false)
+  const [globeReady, setGlobeReady] = useState(false)
+  const [satellite, setSatellite] = useState(globe)
   /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
@@ -176,6 +192,7 @@ export function GuessMap({
     credits?.classList.add('maplibregl-compact')
     credits?.classList.remove('maplibregl-compact-show')
     instance.on('style.load', () => {
+      if (globe) instance.setProjection({ type: 'globe' })
       instance.addSource('satellite', {
         type: 'raster',
         tiles: [IMAGERY.tilesUrl],
@@ -238,12 +255,42 @@ export function GuessMap({
       setStyleReady(false)
       instance.remove()
     }
-  }, [])
+  }, [globe])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: each new round goes back to the world view
   useEffect(() => {
-    map?.stop().jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
-  }, [map, round])
+    if (!globe) map?.stop().jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
+  }, [map, round, globe])
+
+  // The first flight waits for the globe to be drawn, but not forever.
+  useEffect(() => {
+    if (!map || !styleReady || !globe) return
+    const ready = () => setGlobeReady(true)
+    const timeout = setTimeout(ready, GLOBE_WAIT_MS)
+    const subscription = map.on('idle', ready)
+    return () => {
+      clearTimeout(timeout)
+      subscription.unsubscribe()
+    }
+  }, [map, styleReady, globe])
+
+  useEffect(() => {
+    if (!map || !globeReady || !flight || !answer) return
+    if (flight === 'world') {
+      map.flyTo({
+        center: [answer.lon, answer.lat],
+        zoom: WORLD.zoom,
+        duration: FLIGHT_MS / 2,
+      })
+      return
+    }
+    // The image shows more than a small place.
+    const bounds =
+      shape && shapeLength(shape) > widthKm * 1000
+        ? shapeBounds(shape, answer.lon)
+        : imageBounds(answer, widthKm)
+    map.fitBounds(bounds, { padding: 60, duration: FLIGHT_MS })
+  }, [map, globeReady, flight, answer, shape, widthKm])
 
   useEffect(() => {
     if (!map || !onGuess) return
@@ -283,7 +330,7 @@ export function GuessMap({
     const end = path.at(-1) ?? answer
     const pin = createPin(
       'answer',
-      shape && guess ? 'Closest point' : 'Correct place',
+      answerLabel ?? (shape && guess ? 'Closest point' : 'Correct place'),
     )
     zoomOnDoubleClick(map, pin, end.lon, answer, shape, widthKm)
     const marker = new Marker({
@@ -295,10 +342,10 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer, shape, widthKm])
+  }, [map, guess, answer, shape, widthKm, answerLabel])
 
   useEffect(() => {
-    if (!map || !answer) return
+    if (!map || !answer || globe) return
     const bounds = new LngLatBounds()
     const path = guess ? shortestPath(guess, answer) : [answer]
     for (const { lat, lon } of path) bounds.extend([lon, lat])
@@ -316,7 +363,7 @@ export function GuessMap({
       linear: true,
       duration: 350,
     })
-  }, [map, guess, answer, shape, thumbnailShown])
+  }, [map, guess, answer, shape, thumbnailShown, globe])
 
   useEffect(() => {
     if (!map || !styleReady) return
@@ -353,7 +400,7 @@ export function GuessMap({
   const overlayLabel = `${labels ? 'Hide' : 'Show'} ${namesAllowed ? 'place names and ' : ''}borders`
 
   return (
-    <div className="map">
+    <div className={globe ? 'map globe' : 'map'}>
       <div className="map-canvas" ref={container} />
       <div className="map-switch">
         {satelliteAllowed && (

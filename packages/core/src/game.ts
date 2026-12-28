@@ -60,6 +60,12 @@ export interface GameOptions {
   difficulty?: Difficulty
 }
 
+/** Places to learn about, picked like those of a game. */
+export interface LessonRequest extends GameOptions {
+  /** Ids of places already learned, the latest last. */
+  seen?: string[]
+}
+
 /** Sent before the guesses: must never contain anything identifying a place. */
 export interface GameStart {
   gameId: string

@@ -6,10 +6,12 @@ import type {
   GameStart,
   LeaderboardEntry,
   LeaderboardPeriod,
+  LessonRequest,
   Me,
   PastGame,
   ProfileChanges,
   Progress,
+  RevealedPlace,
   RoundResult,
   RoundStart,
 } from '@game/core'
@@ -101,12 +103,28 @@ export async function fetchLeaderboard(
   return response.json()
 }
 
+export async function fetchLesson(
+  request: LessonRequest,
+): Promise<RevealedPlace[]> {
+  return (await post('/api/lessons', request)).json()
+}
+
+export async function fetchPlaces(ids: string[]): Promise<RevealedPlace[]> {
+  const response = await fetch(
+    `/api/places?${new URLSearchParams({ ids: ids.join(',') })}`,
+  )
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.json()
+}
+
 export async function deleteAccount() {
   await send('DELETE', '/api/me')
 }
 
 export interface Preview {
   text: string
+  /** A few words, such as "Capital of France". */
+  description?: string | undefined
   imageUrl: string | undefined
 }
 
@@ -116,8 +134,8 @@ export async function fetchPreview(article: string): Promise<Preview> {
     `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article)}`,
   )
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  const { extract, thumbnail } = await response.json()
-  return { text: extract, imageUrl: thumbnail?.source }
+  const { extract, description, thumbnail } = await response.json()
+  return { text: extract, description, imageUrl: thumbnail?.source }
 }
 
 /** The encrypted images of this game, by address. */

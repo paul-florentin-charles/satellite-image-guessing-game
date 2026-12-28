@@ -44,10 +44,11 @@ interface Props {
   /** What the player chose. The server never confirms it. */
   options: GameOptions
   onPlayAgain: () => Promise<void>
+  onLearn: (ids: string[]) => void
   onExit: () => void
 }
 
-export function Game({ game, options, onPlayAgain, onExit }: Props) {
+export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
@@ -189,6 +190,7 @@ export function Game({ game, options, onPlayAgain, onExit }: Props) {
         timed={timed}
         results={results}
         onPlayAgain={onPlayAgain}
+        onLearn={onLearn}
         onExit={onExit}
       />
     )

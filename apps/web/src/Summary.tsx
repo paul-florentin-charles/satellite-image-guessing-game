@@ -20,6 +20,8 @@ interface Props {
   timed: boolean
   results: RoundResult[]
   onPlayAgain: () => Promise<void>
+  /** To look again at the places of the game. */
+  onLearn: (ids: string[]) => void
   onExit: () => void
 }
 
@@ -30,6 +32,7 @@ export function Summary({
   timed,
   results,
   onPlayAgain,
+  onLearn,
   onExit,
 }: Props) {
   const [loading, setLoading] = useState(false)
@@ -65,6 +68,12 @@ export function Summary({
       <div className="actions">
         <button type="button" onClick={onExit}>
           Menu
+        </button>
+        <button
+          type="button"
+          onClick={() => onLearn(results.map((r) => r.answer.id))}
+        >
+          Learn about these places
         </button>
         <button
           type="button"

@@ -3,13 +3,23 @@ import {
   type GameOptions,
   type GameStart,
   type Me,
+  type RevealedPlace,
 } from '@game/core'
 import { useEffect, useState } from 'react'
-import { createGame, fetchMe, preloadImage, signIn } from './api.ts'
+import {
+  createGame,
+  fetchLesson,
+  fetchMe,
+  fetchPlaces,
+  preloadImage,
+  signIn,
+} from './api.ts'
 import { Game } from './Game.tsx'
 import { History } from './History.tsx'
 import { Leaderboards } from './Leaderboards.tsx'
+import { Learn } from './Learn.tsx'
 import { Menu } from './Menu.tsx'
+import { learnedPlaces, rememberLearned } from './memory.ts'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
 import { playSound } from './sounds.ts'
@@ -29,6 +39,11 @@ export function App() {
   >('menu')
   const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
+  const [lesson, setLesson] = useState<{
+    places: RevealedPlace[]
+    /** Those of a game, rather than new ones. */
+    fromGame: boolean
+  }>()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(() =>
     signInFailed() ? SIGN_IN_FAILED : undefined,
@@ -43,22 +58,50 @@ export function App() {
 
   const backToMenu = () => setScreen('menu')
 
-  async function play() {
+  /** Leaves whatever is open. */
+  function closeAll() {
+    setGame(undefined)
+    setLesson(undefined)
+  }
+
+  /** Opens something once it is loaded. */
+  async function open(load: () => Promise<void>) {
     setLoading(true)
     setError(undefined)
     try {
-      const next = await createGame(options)
-      // Load the first image now, so the game never opens on a black screen.
-      if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
+      await load()
       playSound('start')
-      setGame(next)
     } catch {
-      setGame(undefined)
-      setError('Could not start the game. Is the server running?')
+      closeAll()
+      setError('Could not start. Is the server running?')
     } finally {
       setLoading(false)
     }
   }
+
+  const play = () =>
+    open(async () => {
+      const next = await createGame(options)
+      // Load the first image now, so the game never opens on a black screen.
+      if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
+      closeAll()
+      setGame(next)
+    })
+
+  const learn = () =>
+    open(async () => {
+      const places = await fetchLesson({ ...options, seen: learnedPlaces() })
+      rememberLearned(places.map((p) => p.id))
+      closeAll()
+      setLesson({ places, fromGame: false })
+    })
+
+  const learnAgain = (ids: string[]) =>
+    open(async () => {
+      const places = await fetchPlaces(ids)
+      closeAll()
+      setLesson({ places, fromGame: true })
+    })
 
   if (game) {
     return (
@@ -67,7 +110,20 @@ export function App() {
         game={game}
         options={options}
         onPlayAgain={play}
-        onExit={() => setGame(undefined)}
+        onLearn={learnAgain}
+        onExit={closeAll}
+      />
+    )
+  }
+  if (lesson) {
+    return (
+      <Learn
+        // Starts over with other places.
+        key={lesson.places.map((p) => p.id).join()}
+        places={lesson.places}
+        onMore={lesson.fromGame ? undefined : learn}
+        loading={loading}
+        onExit={closeAll}
       />
     )
   }
@@ -94,6 +150,7 @@ export function App() {
       options={options}
       onChange={setOptions}
       onPlay={play}
+      onLearn={learn}
       onShowHistory={() => setScreen('history')}
       onShowProgress={() => setScreen('progress')}
       onShowLeaderboards={() => setScreen('leaderboards')}

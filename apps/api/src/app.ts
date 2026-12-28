@@ -18,6 +18,7 @@ import {
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
+  type LessonRequest,
   MAX_NAME_LENGTH,
   type Me,
   nearestInShape,
@@ -26,6 +27,7 @@ import {
   type ProfileChanges,
   type Progress,
   progress,
+  type RevealedPlace,
   ROUND_SECONDS,
   type RoundResult,
   type RoundStart,
@@ -106,6 +108,28 @@ const startSchema = {
       category: { type: 'string', enum: CATEGORIES },
       difficulty: { type: 'string', enum: DIFFICULTIES },
     },
+  },
+}
+
+const lessonSchema = {
+  body: {
+    type: 'object',
+    properties: {
+      ...startSchema.body.properties,
+      seen: {
+        type: 'array',
+        maxItems: 1000,
+        items: { type: 'string', maxLength: 100 },
+      },
+    },
+  },
+}
+
+const placesSchema = {
+  querystring: {
+    type: 'object',
+    required: ['ids'],
+    properties: { ids: { type: 'string', maxLength: 1000 } },
   },
 }
 
@@ -494,6 +518,44 @@ export function createApp({
         .header('cache-control', 'public, max-age=86400')
         .send(image)
     },
+  )
+
+  /** With its countries and its shape, whatever the game mode. */
+  const reveal = (place: Location): RevealedPlace => {
+    const { id, lat, lon, category, article, widthKm } = place
+    const shape = getShape(id)
+    return {
+      id,
+      lat,
+      lon,
+      category,
+      article,
+      widthKm,
+      name: prompt(place, 'easy'),
+      ...(shape && { shape }),
+    }
+  }
+
+  // Nothing to guess in a lesson, so it hides nothing.
+  app.post<{ Body: LessonRequest }>(
+    '/api/lessons',
+    { schema: lessonSchema },
+    async (request): Promise<RevealedPlace[]> =>
+      pickLocations({
+        difficulty: DEFAULT_DIFFICULTY,
+        ...request.body,
+      }).map(reveal),
+  )
+
+  // To look again at the places of a finished game.
+  app.get<{ Querystring: { ids: string } }>(
+    '/api/places',
+    { schema: placesSchema },
+    async (request): Promise<RevealedPlace[]> =>
+      request.query.ids
+        .split(',')
+        .flatMap((id) => findPlace(id) ?? [])
+        .map(reveal),
   )
 
   app.get('/api/history', async (request): Promise<PastGame[]> => {
