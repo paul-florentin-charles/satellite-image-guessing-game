@@ -9,6 +9,7 @@ import {
   shortestPath,
 } from '@game/core'
 import {
+  type ExpressionSpecification,
   type GeoJSONSource,
   LngLatBounds,
   Map as MapLibreMap,
@@ -37,6 +38,40 @@ const THUMBNAILS = {
 
 /** The same green as the answer's pin. */
 const SHAPE_COLOR = '#15803d'
+
+/**
+ * The style draws thin grey borders, which disappear on the imagery. There,
+ * lines are bright, with a dark edge from the "-edge" layers below them.
+ */
+const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
+  ['boundary_2', 'line-color', '#fff'],
+  ['boundary_2', 'line-opacity', 1],
+  ['boundary_2', 'line-width', lineWidth(0)],
+  ['boundary_disputed', 'line-color', '#fff'],
+  ['boundary_disputed', 'line-width', lineWidth(0)],
+  ['boundary_3', 'line-color', 'rgb(255 255 255 / 75%)'],
+  ['shape-fill', 'fill-color', '#4ade80'],
+  ['shape-fill', 'fill-opacity', 0.2],
+  ['shape-line', 'line-color', '#4ade80'],
+  ['shape-line', 'line-opacity', 1],
+  // Dark dashes would disappear on the imagery, white ones on the map.
+  ['path', 'line-color', '#fff'],
+]
+
+/** Of borders on the imagery, thicker when closer. */
+function lineWidth(extra: number): ExpressionSpecification {
+  return [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    1,
+    1.2 + extra,
+    5,
+    2 + extra,
+    12,
+    3.5 + extra,
+  ]
+}
 
 /** The longest: MapLibre skips flights for those who want less motion. */
 const FLIGHT_MS = 4500
@@ -181,6 +216,8 @@ export function GuessMap({
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
   const labelLayers = useRef<{ id: string; names: boolean }[]>([])
+  /** What ON_SATELLITE replaces. */
+  const onMap = useRef<unknown[]>([])
 
   useEffect(() => {
     if (!container.current) return
@@ -223,6 +260,22 @@ export function GuessMap({
         },
         layers[firstLabel]?.id,
       )
+      const borders = layers.find((l) => l.id === 'boundary_2')
+      if (borders?.type === 'line') {
+        instance.addLayer(
+          {
+            ...borders,
+            id: 'boundary-edge',
+            layout: { ...borders.layout, visibility: 'none' },
+            paint: {
+              'line-color': '#000',
+              'line-opacity': 0.55,
+              'line-width': lineWidth(2.5),
+            },
+          },
+          layers[firstLabel]?.id,
+        )
+      }
       instance.addSource('shape', {
         type: 'geojson',
         data: shapeData(undefined),
@@ -233,6 +286,21 @@ export function GuessMap({
         source: 'shape',
         filter: ['==', ['geometry-type'], 'Polygon'],
         paint: { 'fill-color': SHAPE_COLOR, 'fill-opacity': 0.35 },
+      })
+      instance.addLayer({
+        id: 'shape-edge',
+        type: 'line',
+        source: 'shape',
+        layout: {
+          'line-cap': 'round',
+          'line-join': 'round',
+          visibility: 'none',
+        },
+        paint: {
+          'line-color': '#000',
+          'line-width': ['case', ['==', ['geometry-type'], 'Polygon'], 5, 9],
+          'line-opacity': 0.55,
+        },
       })
       instance.addLayer({
         id: 'shape-line',
@@ -251,10 +319,16 @@ export function GuessMap({
         type: 'line',
         source: 'path',
         paint: {
+          'line-color': '#111827',
           'line-width': 3,
           'line-dasharray': [2, 1.5],
         },
       })
+      onMap.current = ON_SATELLITE.map(
+        ([layer, property]) =>
+          instance.getLayer(layer) &&
+          instance.getPaintProperty(layer, property as never),
+      )
       setStyleReady(true)
     })
     setMap(instance)
@@ -403,9 +477,26 @@ export function GuessMap({
       'visibility',
       satellite ? 'visible' : 'none',
     )
-    // Dark dashes would disappear on the imagery, white ones on the map.
-    map.setPaintProperty('path', 'line-color', satellite ? '#fff' : '#111827')
+    ON_SATELLITE.forEach(([layer, property, value], i) => {
+      if (!map.getLayer(layer)) return
+      const paint = satellite ? value : onMap.current[i]
+      map.setPaintProperty(layer, property as never, paint as never)
+    })
+    map.setLayoutProperty(
+      'shape-edge',
+      'visibility',
+      satellite ? 'visible' : 'none',
+    )
   }, [map, styleReady, satellite])
+
+  useEffect(() => {
+    if (!map || !styleReady || !map.getLayer('boundary-edge')) return
+    map.setLayoutProperty(
+      'boundary-edge',
+      'visibility',
+      satellite && labels ? 'visible' : 'none',
+    )
+  }, [map, styleReady, satellite, labels])
 
   useEffect(() => {
     if (!map || !styleReady) return
