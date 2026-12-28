@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
+import { SignOutButton } from './SignOutButton.tsx'
 
 interface Props {
   name: string
@@ -60,17 +61,12 @@ export function AccountMenu({ name, onShowProfile, onSignOut }: Props) {
             <ButtonIcon name="user" />
             Your profile
           </button>
-          <button
-            type="button"
-            className="with-symbol"
-            onClick={() => {
+          <SignOutButton
+            onSignOut={() => {
               setOpen(false)
               onSignOut()
             }}
-          >
-            <ButtonIcon name="leave" />
-            Sign out
-          </button>
+          />
         </div>
       )}
     </div>

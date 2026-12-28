@@ -602,10 +602,13 @@ test('shows statistics per mode, and achievements', async () => {
   await screen.findByText('12,345')
   screen.getByText('Seas and gulfs')
   screen.getByText('Achievements: 1 of 22')
+  expect(api.signOut).not.toHaveBeenCalled()
+  await click('Sign out now')
   screen.getByText('Earned on Dec 27, 2026')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
 })
+  await click('Sign out now')
 
 test('the results show achievements earned in that game only', async () => {
   const later = { ...played, id: 'game-2', mode: 'find' as const }

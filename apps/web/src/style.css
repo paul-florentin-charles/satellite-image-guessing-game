@@ -153,13 +153,13 @@ button:disabled {
   box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
 }
 
-.account-menu button {
+.account-menu > button {
   width: 100%;
   padding: 8px 12px;
   border: 0;
 }
 
-.account-menu button:hover {
+.account-menu > button:hover {
   background: light-dark(#f3f4f6, #323a48);
 }
 

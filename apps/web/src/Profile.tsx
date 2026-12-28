@@ -1,7 +1,9 @@
 import type { Me } from '@game/core'
 import { useRef, useState } from 'react'
 import { deleteAccount, signOut } from './api.ts'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
+import { SignOutButton } from './SignOutButton.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -36,13 +38,10 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
       <LeaderboardSettings me={me} onSaved={onChanged} />
       {message && <p role="alert">{message}</p>}
       <div className="actions">
-        <button
-          type="button"
+        <SignOutButton
           disabled={busy}
-          onClick={() => run(async () => signOut().then(onLeft))}
-        >
-          Sign out
-        </button>
+          onSignOut={() => run(async () => signOut().then(onLeft))}
+        />
         <button
           type="button"
           className="danger"
@@ -55,20 +54,16 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
           Menu
         </button>
       </div>
-      <dialog ref={deleteDialog} aria-labelledby="delete-title">
-        <h2 id="delete-title">Delete your account?</h2>
-        <p>Your name, email and all your games are deleted for good.</p>
-        <form method="dialog">
-          <button type="submit">Keep it</button>
-          <button
-            type="submit"
-            className="danger"
-            onClick={() => run(async () => deleteAccount().then(onLeft))}
-          >
-            Delete for good
-          </button>
-        </form>
-      </dialog>
+      <ConfirmDialog
+        ref={deleteDialog}
+        title="Delete your account?"
+        cancel="Keep it"
+        confirm="Delete for good"
+        danger
+        onConfirm={() => run(async () => deleteAccount().then(onLeft))}
+      >
+        Your name, email and all your games are deleted for good.
+      </ConfirmDialog>
     </main>
   )
 }
