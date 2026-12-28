@@ -1,5 +1,4 @@
 import {
-  formatDistance,
   GAME_MODES,
   type GameMode,
   type Statistics as StatisticsData,
@@ -10,11 +9,11 @@ import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { progressData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
-import { CATEGORY_LABELS, MODE_LABELS } from './labels.ts'
+import { formatDistance, formatNumber, t } from './language.ts'
 import { Toggles } from './Toggles.tsx'
 
 const points = (value: number | null) =>
-  value === null ? '–' : Math.round(value).toLocaleString('en')
+  value === null ? '–' : formatNumber(value)
 
 const distance = (meters: number | null) =>
   meters === null ? '–' : formatDistance(meters)
@@ -28,28 +27,28 @@ export function Progress({ onBack }: { onBack: () => void }) {
   return (
     <main className="menu">
       <Toggles />
-      <h1>Your progress</h1>
-      {failed && <p role="alert">Could not load your progress.</p>}
+      <h1>{t.home.progress}</h1>
+      {failed && <p role="alert">{t.progress.failed}</p>}
       {!data && !failed && <Loading />}
       {data && (
         <>
-          <h2>Statistics</h2>
+          <h2>{t.progress.statistics}</h2>
           <Choice
-            title="Game"
-            choices={GAME_MODES.map((m) => [m, MODE_LABELS[m]] as const)}
+            title={t.progress.game}
+            choices={GAME_MODES.map((m) => [m, t.modes[m]] as const)}
             selected={mode}
             onSelect={setMode}
           />
           <Statistics data={data.statistics[mode]} />
           <h2>
-            Achievements: {earned} of {data.achievements.length}
+            {t.progress.achievements(earned ?? 0, data.achievements.length)}
           </h2>
           <AchievementList achievements={data.achievements} />
         </>
       )}
       <div className="actions page-actions">
         <button type="button" className="primary" onClick={onBack}>
-          Menu
+          {t.menu}
         </button>
       </div>
     </main>
@@ -57,24 +56,24 @@ export function Progress({ onBack }: { onBack: () => void }) {
 }
 
 function Statistics({ data }: { data: StatisticsData }) {
-  if (data.games === 0) return <p>No finished games yet.</p>
+  if (data.games === 0) return <p>{t.history.empty}</p>
   return (
     <>
       <dl className="figures">
-        <Figure label="Games" value={data.games.toLocaleString('en')} />
-        <Figure label="Best score" value={points(data.bestScore)} />
+        <Figure label={t.progress.games} value={formatNumber(data.games)} />
+        <Figure label={t.progress.bestScore} value={points(data.bestScore)} />
         <Figure
-          label="Average time"
-          value={`${data.averageSeconds.toFixed(1)} s`}
+          label={t.progress.averageTime}
+          value={`${formatNumber(data.averageSeconds, 1)} s`}
         />
       </dl>
       <table>
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Rounds</th>
-            <th>Average distance</th>
-            <th>Average score</th>
+            <th>{t.progress.category}</th>
+            <th>{t.progress.rounds}</th>
+            <th>{t.progress.averageDistance}</th>
+            <th>{t.progress.averageScore}</th>
           </tr>
         </thead>
         <tbody>
@@ -83,10 +82,10 @@ function Statistics({ data }: { data: StatisticsData }) {
               <td>
                 <div className="with-icon">
                   <CategoryIcon name={c.category} />
-                  {CATEGORY_LABELS[c.category]}
+                  {t.categories[c.category]}
                 </div>
               </td>
-              <td>{c.rounds.toLocaleString('en')}</td>
+              <td>{formatNumber(c.rounds)}</td>
               <td>{distance(c.averageMeters)}</td>
               <td>{points(c.averageScore)}</td>
             </tr>
@@ -94,14 +93,14 @@ function Statistics({ data }: { data: StatisticsData }) {
         </tbody>
         <tfoot>
           <tr>
-            <th>All</th>
-            <th>{data.rounds.toLocaleString('en')}</th>
+            <th>{t.progress.all}</th>
+            <th>{formatNumber(data.rounds)}</th>
             <th>{distance(data.averageMeters)}</th>
             <th>{points(data.averageScore)}</th>
           </tr>
         </tfoot>
       </table>
-      <small>Average scores leave out what guesses in a row add.</small>
+      <small>{t.progress.note}</small>
     </>
   )
 }

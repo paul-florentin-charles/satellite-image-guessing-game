@@ -1,6 +1,4 @@
 import {
-  type Category,
-  type CategoryGroup,
   COMBO_KM,
   COMBO_MULTIPLIERS,
   COMBO_WIDTH_PART,
@@ -12,70 +10,25 @@ import {
   hasSatelliteView,
   isTimed,
   ROUND_SECONDS,
-  type Scoring,
 } from '@game/core'
+import { formatMultiplier, t } from './language.ts'
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  country: 'Countries',
-  region: 'States and regions',
-  city: 'Cities',
-  monument: 'Famous monuments',
-  'ancient-city': 'Ancient cities',
-  battle: 'Battles',
-  landmark: 'Historical landmarks',
-  sea: 'Seas and gulfs',
-  lake: 'Lakes',
-  river: 'Rivers',
-  mountain: 'Mountain ranges',
-  peak: 'Mountain peaks',
-  volcano: 'Volcanoes',
-  island: 'Islands',
-  peninsula: 'Peninsulas',
-  delta: 'Deltas and estuaries',
-  desert: 'Deserts',
-  forest: 'Forests',
-}
-
-export const GROUP_LABELS: Record<CategoryGroup, string> = {
-  geophysical: 'Geophysical',
-  administrative: 'Administrative',
-  geohistorical: 'Geohistorical',
-}
-
-export const MODE_LABELS: Record<GameMode, string> = {
-  guess: 'From images',
-  find: 'From names',
-}
-
-export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-  'very-hard': 'Very hard',
-}
-
-const KNOWN_PLACES: Record<Difficulty, string> = {
-  easy: 'The best known places.',
-  medium: 'Well known places.',
-  hard: 'Less known places.',
-  'very-hard': 'Places few people know.',
-}
+export const categoryLabel = (category: GameOptions['category']) =>
+  category ? t.categories[category] : t.mix
 
 /** What a level consists of, in one mode or in both. */
 export function difficultyHelp(
   difficulty: Difficulty,
   { mode, category }: Pick<GameOptions, 'mode' | 'category'> = {},
 ) {
-  const country = COUNTRY_SHOWN[difficulty] ? 'with' : 'without'
+  const help = t.difficultyHelp
   return [
-    KNOWN_PLACES[difficulty],
+    help.places[difficulty],
     ...(mode === 'guess' || category === 'country'
       ? []
-      : [`Names come ${country} their country.`]),
-    ...(hasSatelliteView(difficulty) ? [] : ['The map has no satellite view.']),
-    isTimed(difficulty)
-      ? `${ROUND_SECONDS} seconds per round.`
-      : 'No timer and no leaderboard.',
+      : [COUNTRY_SHOWN[difficulty] ? help.withCountry : help.withoutCountry]),
+    ...(hasSatelliteView(difficulty) ? [] : [help.noSatellite]),
+    isTimed(difficulty) ? help.seconds(ROUND_SECONDS) : help.noTimer,
   ].join(' ')
 }
 
@@ -85,28 +38,15 @@ export const describeOptions = ({
   difficulty = DEFAULT_DIFFICULTY,
 }: GameOptions) =>
   [
-    category ? CATEGORY_LABELS[category] : 'Mix of everything',
-    DIFFICULTY_LABELS[difficulty],
-    ...(isTimed(difficulty) ? [] : ['No timer']),
+    categoryLabel(category),
+    t.difficulties[difficulty],
+    ...(isTimed(difficulty) ? [] : [t.noTimer]),
   ].join(' · ')
 
-/** Only the first is still played. */
-export const SCORING_LABELS: Record<Scoring, string> = {
-  mixed: 'Current scoring',
-  'mixed-near': 'Stricter combo scoring',
-  'mixed-wide': 'Easier combo scoring',
-  'mixed-low': 'First mixed scoring',
-  classic: 'Classic scoring',
-  precision: 'Precision scoring',
-  combo: 'Combo scoring',
-}
-
-const comboHelp = (goodGuess: string) =>
-  `${goodGuess} raises the points of the next round, from ×${COMBO_MULTIPLIERS[0]} to ×${COMBO_MULTIPLIERS.at(-1)}. Any other starts over.`
-
-export const COMBO_HELP: Record<GameMode, string> = {
-  guess: comboHelp(
-    `Every guess within ${COMBO_KM} km of the target, or ${COMBO_WIDTH_PART * 100}% of the width of a large image,`,
-  ),
-  find: comboHelp('Every click on the place itself'),
+export function comboHelp(mode: GameMode) {
+  const from = formatMultiplier(COMBO_MULTIPLIERS[0] ?? 1)
+  const to = formatMultiplier(COMBO_MULTIPLIERS.at(-1) ?? 1)
+  return mode === 'guess'
+    ? t.comboHelp.guess(COMBO_KM, COMBO_WIDTH_PART * 100, from, to)
+    : t.comboHelp.find(from, to)
 }

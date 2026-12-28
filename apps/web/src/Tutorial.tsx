@@ -4,7 +4,6 @@ import {
   comboMultiplier,
   DIFFICULTIES,
   distanceMeters,
-  formatDistance,
   MAX_ROUND_SCORE,
   nearestInShape,
   type RevealedPlace,
@@ -12,11 +11,18 @@ import {
   ROUNDS_PER_GAME,
   scoreGuess,
 } from '@game/core'
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { GuessMap } from './GuessMap.tsx'
-import { COMBO_HELP, DIFFICULTY_LABELS, difficultyHelp } from './labels.ts'
+import { comboHelp, difficultyHelp } from './labels.ts'
+import {
+  formatDistance,
+  formatMultiplier,
+  formatNumber,
+  t,
+} from './language.ts'
 import { Puzzle } from './Puzzle.tsx'
 import { placeImageUrl } from './places.ts'
+import { RichText } from './RichText.tsx'
 import { playSound } from './sounds.ts'
 import { Toggles } from './Toggles.tsx'
 
@@ -68,59 +74,19 @@ export function Tutorial({
           distanceMeters: guess && distanceMeters(guess, place),
         }
   const meters = nearest.distanceMeters ?? 0
-  const score = scoreGuess(meters).score.toLocaleString('en')
-  const max = MAX_ROUND_SCORE.toLocaleString('en')
+  const scored = t.tutorial.result(
+    formatDistance(meters),
+    formatNumber(scoreGuess(meters).score),
+    formatNumber(MAX_ROUND_SCORE),
+  )
 
-  const texts: Record<(typeof STEPS)[number], ReactNode> = {
-    image: (
-      <>
-        <strong>This is somewhere on Earth, seen from space.</strong> The pink
-        cross marks the exact spot to find. Click the image to shrink it and
-        give the map more room, and again to enlarge it.
-      </>
-    ),
-    'image-guess': (
-      <>
-        <strong>Do you see the boot?</strong> Drag the map to move it, scroll to
-        zoom, and click where the pink cross is. You can click again to change
-        your mind. Then press Guess.
-      </>
-    ),
-    'image-result': (
-      <>
-        <strong>
-          {formatDistance(meters)} away: {score} of {max} points.
-        </strong>{' '}
-        It was the {place.name.replace(/,.*/, '')}. Closer guesses earn more,
-        and in most games, quicker ones too: you have {ROUND_SECONDS} seconds.
-      </>
-    ),
-    combo: (
-      <>
-        <strong>
-          Good guesses in a row are worth up to ×{COMBO_MULTIPLIERS.at(-1)}.
-        </strong>{' '}
-        {COMBO_HELP.guess}
-      </>
-    ),
-    'name-guess': (
-      <>
-        <strong>The other game gives you a name.</strong> Click anywhere on{' '}
-        {place.name}, the large island east of Africa. The buttons on the map
-        switch to the satellite view, and hide the borders.
-      </>
-    ),
-    'name-result': (
-      <>
-        <strong>
-          {meters === 0
-            ? 'Right on it: that is a perfect score!'
-            : `${formatDistance(meters)} away: ${score} of ${max} points.`}
-        </strong>{' '}
-        The green area is all that counts as the place. Outside, the distance is
-        to its closest point.
-      </>
-    ),
+  const texts: Record<(typeof STEPS)[number], string> = {
+    image: t.tutorial.image,
+    'image-guess': t.tutorial.imageGuess,
+    'image-result': `${scored} ${t.tutorial.imageResult(ROUND_SECONDS)}`,
+    combo: `${t.tutorial.combo(formatMultiplier(COMBO_MULTIPLIERS.at(-1) ?? 1))} ${comboHelp('guess')}`,
+    'name-guess': t.tutorial.nameGuess,
+    'name-result': `${meters === 0 ? t.tutorial.perfect : scored} ${t.tutorial.nameResult}`,
   }
 
   function goOn() {
@@ -147,15 +113,15 @@ export function Tutorial({
     >
       <header>
         <button type="button" onClick={onExit}>
-          Menu
+          {t.menu}
         </button>
-        <span>How to play</span>
+        <span>{t.home.howToPlay}</span>
         <strong key={multiplier} className="combo">
-          ×{multiplier}
+          {formatMultiplier(multiplier)}
         </strong>
         {named && (
           <h2 className="prompt">
-            Find <strong>{place.name}</strong>
+            <RichText>{t.game.find(place.name)}</RichText>
           </h2>
         )}
         <span className="total" />
@@ -184,9 +150,11 @@ export function Tutorial({
           {/* Appears again for each step. */}
           <div key={step} role="status" className="appear">
             <small className="coach-step">
-              Step {index + 1} of {STEPS.length}
+              {t.tutorial.step(index + 1, STEPS.length)}
             </small>
-            <p>{texts[step]}</p>
+            <p>
+              <RichText>{texts[step]}</RichText>
+            </p>
           </div>
           <button
             type="button"
@@ -194,7 +162,7 @@ export function Tutorial({
             onClick={goOn}
             disabled={guessing && !guess}
           >
-            {guessing ? 'Guess' : 'Next'}
+            {guessing ? t.guess : t.next}
           </button>
         </footer>
       </section>
@@ -210,28 +178,25 @@ function Ending({
   return (
     <main className="menu">
       <Toggles />
-      <h1>You are ready!</h1>
-      <p>
-        A game has {ROUNDS_PER_GAME} places. Choose how hard it is after
-        pressing Play in the menu:
-      </p>
+      <h1>{t.tutorial.ready}</h1>
+      <p>{t.tutorial.levels(ROUNDS_PER_GAME)}</p>
       <dl className="levels">
         {DIFFICULTIES.map((level) => (
           <div key={level}>
-            <dt>{DIFFICULTY_LABELS[level]}</dt>
+            <dt>{t.difficulties[level]}</dt>
             <dd>{difficultyHelp(level)}</dd>
           </div>
         ))}
       </dl>
       <div className="actions">
         <button type="button" onClick={onExit}>
-          Menu
+          {t.menu}
         </button>
         <button type="button" onClick={onLearn}>
-          Learn some places first
+          {t.tutorial.learnFirst}
         </button>
         <button type="button" className="primary" onClick={onPlay}>
-          Play
+          {t.play}
         </button>
       </div>
     </main>

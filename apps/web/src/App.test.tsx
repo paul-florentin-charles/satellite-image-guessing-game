@@ -74,6 +74,7 @@ const result = (round: number): RoundResult => ({
     lon: 0,
     name: `Place ${round + 1}, Country`,
     article: `Article ${round + 1}`,
+    articleLanguage: 'en',
     category: 'city',
     widthKm: 10,
   },
@@ -316,7 +317,9 @@ test('links to Wikipedia, with a preview on hover', async () => {
   expect(api.fetchPreview).not.toHaveBeenCalled()
   await user.hover(link)
   await screen.findByText('A nice place.')
-  expect(api.fetchPreview).toHaveBeenCalledWith('Article 1')
+  expect(api.fetchPreview).toHaveBeenCalledWith(
+    expect.objectContaining({ article: 'Article 1', articleLanguage: 'en' }),
+  )
   await user.unhover(link)
   expect(screen.queryByText('A nice place.')).toBeNull()
 })
@@ -752,6 +755,7 @@ const revealed = (id: string, lat: number): RevealedPlace => ({
   id,
   name: `${id}, Country`,
   article: id,
+  articleLanguage: 'en',
   category: 'city',
   lat,
   lon: 2,
@@ -760,7 +764,7 @@ const revealed = (id: string, lat: number): RevealedPlace => ({
 })
 
 test('a lesson shows each place, then asks where they were', async () => {
-  vi.mocked(api.fetchPreview).mockImplementation(async (article) => ({
+  vi.mocked(api.fetchPreview).mockImplementation(async ({ article }) => ({
     text: `About ${article}.`,
     description: 'A town',
     imageUrl: undefined,
@@ -837,7 +841,7 @@ test('the tutorial leads through both games, then into a real one', async () => 
   expect(button('Guess').disabled).toBe(true)
   await click('map')
   await click('Guess')
-  screen.getByText(/It was the Italy/)
+  screen.getByText(/It was the Italian Peninsula/)
   await click('Next')
   screen.getByText(/Good guesses in a row/)
   await click('Next')
@@ -854,4 +858,16 @@ test('the tutorial leads through both games, then into a real one', async () => 
   await click('Menu')
   await click('Leave game')
   await screen.findByText('How to play')
+})
+
+test('the language can be changed, and is remembered', async () => {
+  render(<App />)
+  const user = userEvent.setup()
+  await user.selectOptions(screen.getByLabelText('Language'), 'Français')
+  expect(screen.getByRole('button', { name: 'Jouer' })).toBeTruthy()
+  expect(screen.queryByText('Play')).toBeNull()
+  expect(document.documentElement.lang).toBe('fr')
+  expect(localStorage.getItem('language')).toBe('fr')
+  await user.selectOptions(screen.getByLabelText('Langue'), 'English')
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
 })

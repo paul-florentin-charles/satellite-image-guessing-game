@@ -15,23 +15,28 @@ import type {
   RoundResult,
   RoundStart,
 } from '@game/core'
+import { language } from './language.ts'
+import { type Article, articleUrl } from './places.ts'
 
 async function send(
-  method: 'POST' | 'PATCH' | 'DELETE',
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   url: string,
   body?: unknown,
 ): Promise<Response> {
   const response = await fetch(url, {
     method,
-    ...(body !== undefined && {
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    }),
+    headers: {
+      // For the names of places.
+      'accept-language': language,
+      ...(body !== undefined && { 'content-type': 'application/json' }),
+    },
+    ...(body !== undefined && { body: JSON.stringify(body) }),
   })
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response
 }
 
+const get = async (url: string) => (await send('GET', url)).json()
 const post = (url: string, body?: unknown) => send('POST', url, body)
 
 export async function createGame(options: GameOptions): Promise<GameStart> {
@@ -58,22 +63,16 @@ export async function sendGuess(
 
 /** Finished games of this player, the latest first. */
 export async function fetchHistory(): Promise<PastGame[]> {
-  const response = await fetch('/api/history')
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  return response.json()
+  return get('/api/history')
 }
 
 /** Achievements and statistics of this player. */
 export async function fetchProgress(): Promise<Progress> {
-  const response = await fetch('/api/progress')
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  return response.json()
+  return get('/api/progress')
 }
 
 export async function fetchMe(): Promise<Me> {
-  const response = await fetch('/api/me')
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  return response.json()
+  return get('/api/me')
 }
 
 /** Leaves for Google, which sends the player back here. */
@@ -98,9 +97,7 @@ export async function fetchLeaderboard(
   period: LeaderboardPeriod,
 ): Promise<LeaderboardEntry[]> {
   const query = new URLSearchParams({ mode, difficulty, period })
-  const response = await fetch(`/api/leaderboard?${query}`)
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  return response.json()
+  return get(`/api/leaderboard?${query}`)
 }
 
 export async function fetchLesson(
@@ -110,11 +107,7 @@ export async function fetchLesson(
 }
 
 export async function fetchPlaces(ids: string[]): Promise<RevealedPlace[]> {
-  const response = await fetch(
-    `/api/places?${new URLSearchParams({ ids: ids.join(',') })}`,
-  )
-  if (!response.ok) throw new Error(`Request failed (${response.status})`)
-  return response.json()
+  return get(`/api/places?${new URLSearchParams({ ids: ids.join(',') })}`)
 }
 
 export async function deleteAccount() {
@@ -131,17 +124,21 @@ export interface Preview {
 const previews = new Map<string, Promise<Preview>>()
 
 /** The start of a Wikipedia article. Only for places already revealed. */
-export function fetchPreview(article: string): Promise<Preview> {
-  const preview = previews.get(article) ?? downloadPreview(article)
-  previews.set(article, preview)
+export function fetchPreview(place: Article): Promise<Preview> {
+  const url = articleUrl(place)
+  const preview = previews.get(url) ?? downloadPreview(place)
+  previews.set(url, preview)
   // So that it can be tried again.
-  preview.catch(() => previews.delete(article))
+  preview.catch(() => previews.delete(url))
   return preview
 }
 
-async function downloadPreview(article: string): Promise<Preview> {
+async function downloadPreview({
+  article,
+  articleLanguage,
+}: Article): Promise<Preview> {
   const response = await fetch(
-    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article)}`,
+    `https://${articleLanguage}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article)}`,
   )
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   const { extract, description, thumbnail } = await response.json()

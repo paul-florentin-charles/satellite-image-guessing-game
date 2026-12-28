@@ -7,6 +7,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 - `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
 - `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it, and from the shapes.
 - `npm run shapes`: work out the ground each place covers, for the "find" mode. Needed after adding or moving a place; `-- city` does one category, which takes minutes for cities.
+- `npm run titles`: look up the names of new places in the other languages, on Wikidata.
 - `npm run migration -- --name what-changes`: write a migration after changing `apps/api/src/db/schema.ts`. The API applies it when it starts. Never edit or regenerate one that has been committed.
 - `npm run dev`: API on port 3001, web on port 5173.
 - `npm run typecheck`, `npm run lint`, `npm test`. A Stop hook runs all three.
@@ -21,9 +22,10 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Adding places
 
-- A place is one line in its category's file: `['id', 'Name, Country', lat, lon, widthKm]`, with the year after the name when an event made it famous, as in "Waterloo (1815), Belgium" or "Valley Forge (1777–1778), United States", plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame` and `npm run shapes`, and look at the new image, in `apps/api/images` or the `IMAGES_FOLDER` of `apps/api/.env`, in the folder of the set in use: right place, not cloudy, at least 8 km wide. A name without its country, such as a sea or river, also needs a line in `apps/api/src/locations/countries.ts`. A famous place whose image shows only ordinary fields goes in `PLAIN_IMAGES` in `apps/api/src/locations/location.ts`. Cities, forests, rivers, battles, historical landmarks, and deltas unknown to Natural Earth also need their outline in `apps/api/scripts/shape-rules.ts`, and regions their name there if it differs (`BORDER_NAMES`).
+- A place is one line in its category's file: `['id', 'Name, Country', lat, lon, widthKm]`, with the year after the name when an event made it famous, as in "Waterloo (1815), Belgium" or "Valley Forge (1777–1778), United States", plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame`, `npm run titles` and `npm run shapes`, and look at the new image, in `apps/api/images` or the `IMAGES_FOLDER` of `apps/api/.env`, in the folder of the set in use: right place, not cloudy, at least 8 km wide. A name without its country, such as a sea or river, also needs a line in `apps/api/src/locations/countries.ts`. A famous place whose image shows only ordinary fields goes in `PLAIN_IMAGES` in `apps/api/src/locations/location.ts`. Cities, forests, rivers, battles, historical landmarks, and deltas unknown to Natural Earth also need their outline in `apps/api/scripts/shape-rules.ts`, and regions their name there if it differs (`BORDER_NAMES`).
+- Names are written in English only. The other languages use the titles of the Wikipedia articles; where one does not suit, add a line to `apps/api/src/locations/translated-names.ts`.
 - The id is permanent: names can change, ids never, because players' histories refer to them. For the same reason, do not remove a place. New ids look like `city-porto-portugal`.
-- New category: add it to its group in `CATEGORY_GROUPS` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/labels.ts`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 25 places: 5 per difficulty, in both modes.
+- New category: add it to its group in `CATEGORY_GROUPS` in `packages/core/src/game.ts` and `categories` in every `apps/web/src/texts/*.ts`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 25 places: 5 per difficulty, in both modes.
 
 ## Hard rules
 
@@ -34,4 +36,5 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 ## Conventions
 
 - Node 24 runs the TypeScript directly, so there is no API build. Use `.ts`/`.tsx` in relative imports, and no enums, namespaces or parameter properties.
+- No text in the components: they read `t` from `apps/web/src/language.ts`, while rendering and never when a module loads. English, in `texts/en.ts`, sets which texts there are; the types require them in the other languages. See `docs/decisions/0013-languages.md`.
 - Tests sit next to the code as `*.test.ts`.

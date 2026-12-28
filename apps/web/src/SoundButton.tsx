@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { t } from './language.ts'
 import { isMuted, setMuted } from './sounds.ts'
 
 /** From Tabler Icons (icons/LICENSE-tabler). */
@@ -16,7 +17,7 @@ const OFF = [
 
 export function SoundButton() {
   const [off, setOff] = useState(isMuted)
-  const label = off ? 'Unmute sounds' : 'Mute sounds'
+  const label = off ? t.settings.unmute : t.settings.mute
   return (
     <button
       type="button"

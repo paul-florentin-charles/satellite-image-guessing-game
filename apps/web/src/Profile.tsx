@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { deleteAccount, signOut } from './api.ts'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
+import { t } from './language.ts'
 import { SignOutButton } from './SignOutButton.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -15,17 +16,17 @@ interface Props {
 }
 
 export function Profile({ me, onChanged, onLeft, onBack }: Props) {
-  const [message, setMessage] = useState<string>()
+  const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
   const deleteDialog = useRef<HTMLDialogElement>(null)
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
-    setMessage(undefined)
+    setFailed(false)
     try {
       await action()
     } catch {
-      setMessage('That did not work. Please try again.')
+      setFailed(true)
     } finally {
       setBusy(false)
     }
@@ -34,9 +35,9 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
   return (
     <main className="menu">
       <Toggles />
-      <h1>Your profile</h1>
+      <h1>{t.account.profile}</h1>
       <LeaderboardSettings me={me} onSaved={onChanged} />
-      {message && <p role="alert">{message}</p>}
+      {failed && <p role="alert">{t.errors.other}</p>}
       <div className="actions">
         <SignOutButton
           disabled={busy}
@@ -48,21 +49,21 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
           disabled={busy}
           onClick={() => deleteDialog.current?.showModal()}
         >
-          Delete account
+          {t.account.delete}
         </button>
         <button type="button" className="primary" onClick={onBack}>
-          Menu
+          {t.menu}
         </button>
       </div>
       <ConfirmDialog
         ref={deleteDialog}
-        title="Delete your account?"
-        cancel="Keep it"
-        confirm="Delete for good"
+        title={t.account.confirmDelete}
+        cancel={t.account.keep}
+        confirm={t.account.deleteNow}
         danger
         onConfirm={() => run(async () => deleteAccount().then(onLeft))}
       >
-        Your name, email and all your games are deleted for good.
+        {t.account.deleteHelp}
       </ConfirmDialog>
     </main>
   )

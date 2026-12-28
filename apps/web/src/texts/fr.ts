@@ -1,0 +1,363 @@
+import type { Texts } from './en.ts'
+
+export const fr: Texts = {
+  title: 'Devinez depuis l’espace',
+  language: 'Langue',
+  menu: 'Menu',
+  loading: 'Chargement…',
+  next: 'Suivant',
+  back: 'Retour',
+  cancel: 'Annuler',
+  play: 'Jouer',
+  guess: 'Valider',
+  recenter: 'Recentrer',
+  retry: 'Réessayer',
+  points: (n) => `${n} points`,
+  away: (distance) => `À ${distance}`,
+  colon: ' : ',
+  onIt: 'En plein dessus !',
+
+  categories: {
+    country: 'Pays',
+    region: 'États et régions',
+    city: 'Villes',
+    monument: 'Monuments célèbres',
+    'ancient-city': 'Cités antiques',
+    battle: 'Batailles',
+    landmark: 'Lieux historiques',
+    sea: 'Mers et golfes',
+    lake: 'Lacs',
+    river: 'Fleuves et rivières',
+    mountain: 'Chaînes de montagnes',
+    peak: 'Sommets',
+    volcano: 'Volcans',
+    island: 'Îles',
+    peninsula: 'Péninsules',
+    delta: 'Deltas et estuaires',
+    desert: 'Déserts',
+    forest: 'Forêts',
+  },
+  mix: 'Un peu de tout',
+  groups: {
+    geophysical: 'Géophysique',
+    administrative: 'Administratif',
+    geohistorical: 'Géohistorique',
+  },
+  modes: { guess: 'Par image', find: 'Par nom' },
+  difficulties: {
+    easy: 'Facile',
+    medium: 'Moyen',
+    hard: 'Difficile',
+    'very-hard': 'Très difficile',
+  },
+  difficultyHelp: {
+    places: {
+      easy: 'Les lieux les plus connus.',
+      medium: 'Des lieux bien connus.',
+      hard: 'Des lieux moins connus.',
+      'very-hard': 'Des lieux que peu de gens connaissent.',
+    },
+    withCountry: 'Les noms sont donnés avec leur pays.',
+    withoutCountry: 'Les noms sont donnés sans leur pays.',
+    noSatellite: 'La carte n’a pas de vue satellite.',
+    seconds: (n) => `${n} secondes par manche.`,
+    noTimer: 'Ni chronomètre ni classement.',
+  },
+  noTimer: 'Sans chronomètre',
+  scorings: {
+    mixed: 'Barème actuel',
+    'mixed-near': 'Barème à combo plus strict',
+    'mixed-wide': 'Barème à combo plus facile',
+    'mixed-low': 'Premier barème mixte',
+    classic: 'Barème classique',
+    precision: 'Barème de précision',
+    combo: 'Barème à combo',
+  },
+  comboHelp: {
+    guess: (km, percent, from, to) =>
+      `Chaque réponse à moins de ${km} km de la cible, ou de ${percent} % de la largeur d’une grande image, augmente les points de la manche suivante, de ${from} à ${to}. Toute autre réponse remet à zéro.`,
+    find: (from, to) =>
+      `Chaque clic sur le lieu lui-même augmente les points de la manche suivante, de ${from} à ${to}. Toute autre réponse remet à zéro.`,
+  },
+
+  home: {
+    title: 'Où est-ce sur Terre ?',
+    intro: (n) =>
+      `Trouvez ${n} lieux, d’après des images satellite ou leur nom.`,
+    howToPlay: 'Comment jouer',
+    newHere: 'Première visite ? Voir comment jouer',
+    learn: 'Découvrir des lieux',
+    learnHelp:
+      'Découvrez des lieux, de la catégorie et de la difficulté choisies sous Jouer',
+    signIn: 'Se connecter',
+    withGoogle: 'avec Google',
+    signInHelp: 'Conserve vos parties, sur tous vos appareils',
+    history: 'Vos parties',
+    progress: 'Votre progression',
+    leaderboards: 'Classements',
+  },
+  errors: {
+    signIn: 'La connexion a échoué. Veuillez réessayer.',
+    signOut: 'Vous êtes toujours connecté. Veuillez réessayer.',
+    start: 'Impossible de démarrer. Le serveur est-il lancé ?',
+    round: 'Un problème est survenu. Veuillez réessayer.',
+    other: 'Cela n’a pas fonctionné. Veuillez réessayer.',
+  },
+
+  playDialog: {
+    places: 'Quels lieux ?',
+    game: 'Quel jeu ?',
+    step: (n) => `Étape ${n} sur 2`,
+    start: 'Commencer',
+    category: 'Catégorie',
+    mode: 'Jeu',
+    difficulty: 'Difficulté',
+    mixHelp: 'La seule avec des classements',
+    modes: {
+      guess: {
+        label: 'Deviner le lieu d’après une image',
+        help: (n) =>
+          `${n} images satellite. Placez chaque lieu sur la carte : plus c’est près, mieux c’est.`,
+      },
+      find: {
+        label: 'Trouver le lieu d’après son nom',
+        help: (n) =>
+          `${n} lieux à trouver sur une carte sans noms. Un clic n’importe où sur le lieu est parfait.`,
+      },
+    },
+  },
+
+  game: {
+    round: (n, of) => `Manche ${n} / ${of}`,
+    find: (name) => `Trouvez **${name}**`,
+    clickMap: 'Cliquez sur la carte là où vous pensez que se trouve le lieu',
+    timeUp: 'Temps écoulé !',
+    parts: (accuracy, speed) => `${accuracy} précision + ${speed} vitesse`,
+    nextRound: 'Manche suivante',
+    seeResults: 'Voir les résultats',
+    leave: 'Quitter cette partie ?',
+    keepPlaying: 'Continuer à jouer',
+    leaveNow: 'Quitter la partie',
+    scoreLost: 'Votre score sera perdu.',
+    clockRuns: 'Le chronomètre continue de tourner.',
+    shrink: 'Réduire l’image',
+    enlarge: 'Agrandir l’image',
+    imageAlt: 'Vue satellite d’un lieu mystère',
+  },
+
+  map: {
+    yourGuess: 'Votre réponse',
+    correct: 'Bon endroit',
+    closest: 'Point le plus proche',
+    zoom: 'Double-cliquez pour zoomer',
+    map: 'Carte',
+    satellite: 'Satellite',
+    hideBorders: 'Masquer les frontières',
+    showBorders: 'Afficher les frontières',
+    hideAll: 'Masquer les noms et les frontières',
+    showAll: 'Afficher les noms et les frontières',
+    failed:
+      'La carte n’a pas pu être chargée. Vérifiez votre connexion, puis rechargez la page.',
+  },
+
+  results: {
+    place: 'Lieu',
+    distance: 'Distance',
+    time: 'Temps',
+    accuracy: 'Précision',
+    speed: 'Vitesse',
+    combo: 'Combo',
+    score: 'Score',
+    noGuess: 'Sans réponse',
+    onIt: 'Dessus',
+    newAchievements: (n) => (n > 1 ? 'Nouveaux succès' : 'Nouveau succès'),
+    learnThese: 'Découvrir ces lieux',
+    playAgain: 'Rejouer',
+  },
+
+  learn: {
+    known: (n, of) => `Vous connaissez ${n} lieux sur ${of}`,
+    learnMissed: (n) =>
+      n === 1 ? 'Revoir le lieu manqué' : `Revoir les ${n} lieux manqués`,
+    more: 'Découvrir d’autres lieux',
+    leave: 'Quitter cette leçon ?',
+    keepLearning: 'Continuer la leçon',
+    leaveNow: 'Quitter la leçon',
+    leaveHelp: 'Vous ne pourrez pas la reprendre là où vous en êtes.',
+    place: (n, of) => `Lieu ${n} / ${of}`,
+    learning: 'Leçon',
+    backToMenu: 'Retour au menu',
+    nextPlace: 'Lieu suivant',
+    test: 'Se tester',
+    imageAlt: (name) => `Vue satellite : ${name}`,
+    imageWidth: (km) => `image de ${km} km de large`,
+    fromWikipedia: 'Tiré de Wikipédia, CC BY-SA 4.0',
+    noArticle: 'Impossible de charger le texte de Wikipédia.',
+    question: (n, of) => `Question ${n} / ${of}`,
+    whereWas: (name) => `Où était **${name}** ?`,
+    clickMap: 'Cliquez sur la carte là où vous pensez que c’était',
+    check: 'Vérifier',
+    seeResult: 'Voir mon résultat',
+    nextQuestion: 'Question suivante',
+  },
+
+  tutorial: {
+    step: (n, of) => `Étape ${n} sur ${of}`,
+    image:
+      '**Voici un endroit sur Terre, vu de l’espace.** La croix rose marque le point exact à trouver. Cliquez sur l’image pour la réduire et laisser plus de place à la carte, et encore une fois pour l’agrandir.',
+    imageGuess:
+      '**Voyez-vous la botte ?** Faites glisser la carte pour la déplacer, utilisez la molette pour zoomer, et cliquez là où se trouve la croix rose. Vous pouvez cliquer à nouveau pour changer d’avis. Puis appuyez sur Valider.',
+    result: (distance, score, max) =>
+      `**À ${distance} : ${score} points sur ${max}.**`,
+    imageResult: (seconds) =>
+      `C’était la péninsule italienne. Les réponses plus proches rapportent plus et, dans la plupart des parties, les plus rapides aussi : vous avez ${seconds} secondes.`,
+    combo: (to) => `**De bonnes réponses d’affilée rapportent jusqu’à ${to}.**`,
+    nameGuess:
+      '**L’autre jeu vous donne un nom.** Cliquez n’importe où sur Madagascar, la grande île à l’est de l’Afrique. Les boutons sur la carte passent en vue satellite et masquent les frontières.',
+    perfect: '**En plein dessus : c’est un score parfait !**',
+    nameResult:
+      'Toute la zone verte compte comme le lieu. En dehors, la distance est mesurée jusqu’à son point le plus proche.',
+    ready: 'Vous êtes prêt !',
+    levels: (n) =>
+      `Une partie compte ${n} lieux. Choisissez sa difficulté après avoir appuyé sur Jouer dans le menu :`,
+    learnFirst: 'Découvrir d’abord des lieux',
+  },
+
+  history: {
+    failed: 'Impossible de charger vos parties.',
+    empty: 'Aucune partie terminée pour l’instant.',
+  },
+  progress: {
+    failed: 'Impossible de charger votre progression.',
+    statistics: 'Statistiques',
+    game: 'Jeu',
+    achievements: (n, of) => `Succès : ${n} sur ${of}`,
+    games: 'Parties',
+    bestScore: 'Meilleur score',
+    averageTime: 'Temps moyen',
+    category: 'Catégorie',
+    rounds: 'Manches',
+    averageDistance: 'Distance moyenne',
+    averageScore: 'Score moyen',
+    all: 'Total',
+    note: 'Les scores moyens ne comptent pas ce qu’ajoutent les bonnes réponses d’affilée.',
+    earned: (date) => `Obtenu le ${date}`,
+  },
+  leaderboards: {
+    period: 'Période',
+    week: 'Cette semaine',
+    allTime: 'Depuis toujours',
+    failed: 'Impossible de charger le classement.',
+    empty: 'Aucun score pour l’instant.',
+    note: 'La meilleure partie de chaque joueur. Seules comptent les parties avec un peu de tout. Les semaines commencent le lundi, UTC.',
+    signIn: 'Connectez-vous depuis le menu pour participer.',
+    player: 'Joueur',
+    date: 'Date',
+    you: '(vous)',
+    join: 'Rejoindre les classements ?',
+    joinHelp:
+      'Tout le monde peut les voir. Vous n’y figurez que si vous le choisissez.',
+    shown: (name) =>
+      `Tout le monde peut voir vos meilleurs scores, sous le nom **${name}**.`,
+    hidden: 'Vous êtes masqué : personne ne voit vos scores.',
+    nickname: 'Pseudo (facultatif)',
+    googleName: (name) =>
+      `Sans pseudo, votre nom Google est affiché : **${name}**`,
+    hide: 'Me masquer',
+    stayHidden: 'Rester masqué',
+    show: (name) => `M’afficher sous « ${name} »`,
+  },
+
+  account: {
+    profile: 'Votre profil',
+    signOut: 'Se déconnecter',
+    confirmSignOut: 'Se déconnecter ?',
+    staySignedIn: 'Rester connecté',
+    signOutNow: 'Me déconnecter',
+    signOutHelp:
+      'Vos parties restent enregistrées. Reconnectez-vous pour les voir.',
+    delete: 'Supprimer le compte',
+    confirmDelete: 'Supprimer votre compte ?',
+    keep: 'Le garder',
+    deleteNow: 'Supprimer définitivement',
+    deleteHelp:
+      'Votre nom, votre e-mail et toutes vos parties sont supprimés définitivement.',
+  },
+  settings: {
+    light: 'Passer au thème clair',
+    dark: 'Passer au thème sombre',
+    mute: 'Couper le son',
+    unmute: 'Activer le son',
+  },
+  credits: {
+    images: 'Images satellite :',
+    map: 'Carte :',
+    dataFrom: 'données de',
+    elevation: 'Relief :',
+  },
+
+  achievements: {
+    'first-game': ['Décollage', 'Terminer une partie'],
+    'games-10': ['En orbite', 'Terminer 10 parties'],
+    'games-50': ['Station spatiale', 'Terminer 50 parties'],
+    'both-modes': [
+      'Dans les deux sens',
+      'Terminer une partie par image et une par nom',
+    ],
+    'categories-5': [
+      'Curiosité',
+      'Terminer une partie dans 5 catégories différentes',
+    ],
+    'categories-13': [
+      'Géographe',
+      'Terminer une partie dans 13 catégories différentes',
+    ],
+    'places-100': ['Exploration', 'Découvrir 100 lieux différents'],
+    'places-400': ['Globe-trotter', 'Découvrir 400 lieux différents'],
+    'within-10-km': [
+      'Dans le mille',
+      'Répondre à moins de 10 km d’après une image',
+    ],
+    'within-1-km': [
+      'Au point près',
+      'Répondre à moins de 1 km d’après une image',
+    ],
+    'found-1': ['Trouvé !', 'Cliquer en plein sur un lieu d’après son nom'],
+    'found-50': [
+      'Atlas vivant',
+      'Cliquer en plein sur 50 lieux d’après leur nom',
+    ],
+    'found-all': [
+      'Sans faute',
+      'Cliquer en plein sur tous les lieux d’une partie',
+    ],
+    quick: [
+      'Étoile filante',
+      'Répondre à moins de 100 km en moins de 5 secondes',
+    ],
+    'score-15000': ['Navigation', 'Marquer 15 000 points en une partie'],
+    'score-22500': ['Cartographe', 'Marquer 22 500 points en une partie'],
+    'score-27500': ['Satellite humain', 'Marquer 27 500 points en une partie'],
+    'hard-15000': [
+      'Hors des sentiers battus',
+      'Marquer 15 000 points en une partie difficile ou très difficile',
+    ],
+    'very-hard-15000': [
+      'Terra incognita',
+      'Marquer 15 000 points en une partie très difficile',
+    ],
+    'map-only-15000': [
+      'À l’ancienne',
+      'Marquer 15 000 points par image, sans la vue satellite',
+    ],
+    'precision-15000': [
+      'Œil de lynx',
+      'Marquer 15 000 points en une partie de précision',
+    ],
+    'all-within-250-km': [
+      'Main sûre',
+      'Répondre à moins de 250 km pour toutes les images d’une partie',
+    ],
+    'combo-full': ['En feu', 'Atteindre le multiplicateur maximal'],
+  },
+}

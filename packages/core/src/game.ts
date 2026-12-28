@@ -1,4 +1,5 @@
 import type { Coordinates } from './geo.ts'
+import type { Language } from './language.ts'
 import type { RoundScore, Scoring } from './scoring.ts'
 import type { Shape } from './shape.ts'
 
@@ -117,8 +118,10 @@ export interface RevealedPlace extends Coordinates {
   id: string
   name: string
   category: Category
-  /** Title of its English Wikipedia article. */
+  /** Title of its Wikipedia article. */
   article: string
+  /** The player's, or English when there is no article in it. */
+  articleLanguage: Language
   /** Ground width of its image. */
   widthKm: number
   /** Left out when an image had to be guessed: only its centre counted. */
@@ -139,7 +142,7 @@ export interface RoundResult extends RoundScore {
 export interface PastRound extends RoundScore {
   distanceMeters: number | null
   seconds: number
-  answer: Pick<RevealedPlace, 'id' | 'name' | 'article'>
+  answer: Pick<RevealedPlace, 'id' | 'name' | 'article' | 'articleLanguage'>
 }
 
 export interface PastGame extends GameOptions {

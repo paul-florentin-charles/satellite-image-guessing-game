@@ -14,7 +14,7 @@ import { Choice } from './Choice.tsx'
 import { useData } from './data.ts'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Loading } from './Loading.tsx'
-import { DIFFICULTY_LABELS, MODE_LABELS } from './labels.ts'
+import { formatDate, formatNumber, t } from './language.ts'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -37,55 +37,52 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   return (
     <main className="menu">
       <Toggles />
-      <h1>Leaderboards</h1>
+      <h1>{t.home.leaderboards}</h1>
       <div className="choices">
         <Choice
-          title="Game"
-          choices={GAME_MODES.map((m) => [m, MODE_LABELS[m]] as const)}
+          title={t.playDialog.mode}
+          choices={GAME_MODES.map((m) => [m, t.modes[m]] as const)}
           selected={mode}
           onSelect={setMode}
         />
         <Choice
-          title="Difficulty"
+          title={t.playDialog.difficulty}
           choices={LEADERBOARD_DIFFICULTIES.map(
-            (d) => [d, DIFFICULTY_LABELS[d]] as const,
+            (d) => [d, t.difficulties[d]] as const,
           )}
           selected={difficulty}
           onSelect={setDifficulty}
         />
         <Choice
-          title="Period"
+          title={t.leaderboards.period}
           choices={[
-            ['week', 'This week'],
-            ['all', 'All time'],
+            ['week', t.leaderboards.week],
+            ['all', t.leaderboards.allTime],
           ]}
           selected={period}
           onSelect={setPeriod}
         />
       </div>
       {failed ? (
-        <p role="alert">Could not load the leaderboard.</p>
+        <p role="alert">{t.leaderboards.failed}</p>
       ) : !entries ? (
         <Loading />
       ) : entries.length === 0 ? (
-        <p>No scores yet.</p>
+        <p>{t.leaderboards.empty}</p>
       ) : (
         <Entries entries={entries} />
       )}
-      <small>
-        The best game of each player. Only games with a mix of everything count.
-        Weeks start on Monday, UTC.
-      </small>
+      <small>{t.leaderboards.note}</small>
       {me?.name !== undefined ? (
         me.listed ? null : (
           <LeaderboardSettings me={me} onSaved={onMeChanged} />
         )
       ) : (
-        me?.canSignIn && <p>Sign in from the menu to join.</p>
+        me?.canSignIn && <p>{t.leaderboards.signIn}</p>
       )}
       <div className="actions page-actions">
         <button type="button" className="primary" onClick={onBack}>
-          Menu
+          {t.menu}
         </button>
       </div>
     </main>
@@ -97,9 +94,9 @@ function Entries({ entries }: { entries: LeaderboardEntry[] }) {
     <table className="leaderboard">
       <thead>
         <tr>
-          <th>Player</th>
-          <th>Score</th>
-          <th>Date</th>
+          <th>{t.leaderboards.player}</th>
+          <th>{t.results.score}</th>
+          <th>{t.leaderboards.date}</th>
         </tr>
       </thead>
       <tbody>
@@ -107,15 +104,11 @@ function Entries({ entries }: { entries: LeaderboardEntry[] }) {
           <tr key={e.rank} className={e.isMe ? 'me' : undefined}>
             <td>
               {e.rank}. {e.name}
-              {e.isMe && ' (you)'}
+              {e.isMe && ` ${t.leaderboards.you}`}
             </td>
-            <td>{e.score.toLocaleString('en')}</td>
+            <td>{formatNumber(e.score)}</td>
             <td>
-              <time dateTime={e.finishedAt}>
-                {new Date(e.finishedAt).toLocaleDateString('en', {
-                  dateStyle: 'medium',
-                })}
-              </time>
+              <time dateTime={e.finishedAt}>{formatDate(e.finishedAt)}</time>
             </td>
           </tr>
         ))}

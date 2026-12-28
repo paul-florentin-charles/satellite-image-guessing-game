@@ -4,10 +4,10 @@
 // measure them all again.
 import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
-import { setTimeout as sleep } from 'node:timers/promises'
 import { distanceMeters } from '@game/core'
 import { type Location, locations } from '../src/locations/index.ts'
 import type { Fame } from '../src/locations/location.ts'
+import { BATCH, get } from './wikipedia.ts'
 
 /**
  * For places whose article is not simply their name up to the first comma,
@@ -268,8 +268,6 @@ const ARTICLES: Record<string, string> = {
   'delta-mackenzie-delta-canada': 'Mackenzie River',
 }
 
-const BATCH = 50
-const ATTEMPTS = 5
 const fameFile = new URL('../src/locations/fame.json', import.meta.url)
 
 interface Page {
@@ -287,32 +285,6 @@ interface QueryResponse {
     redirects?: { from: string; to: string }[]
     pages: Page[]
   }
-}
-
-async function get<T>(
-  host: string,
-  params: Record<string, string>,
-  attempt = 1,
-): Promise<T> {
-  const query = new URLSearchParams({
-    format: 'json',
-    formatversion: '2',
-    ...params,
-  })
-  const response = await fetch(`https://${host}/w/api.php?${query}`, {
-    headers: { 'user-agent': 'node-script/1.0' },
-    signal: AbortSignal.timeout(60_000),
-  })
-  if (response.status === 429 && attempt < ATTEMPTS) {
-    const seconds = Number(response.headers.get('retry-after')) || 10
-    console.log(`${host} asks to wait ${seconds} s`)
-    await sleep(seconds * 1000)
-    return get(host, params, attempt + 1)
-  }
-  if (!response.ok) throw new Error(`${host} answered ${response.status}`)
-  // Stay well below the rate limit.
-  await sleep(500)
-  return (await response.json()) as T
 }
 
 const articleOf = ({ id, name }: Location) =>

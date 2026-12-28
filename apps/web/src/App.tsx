@@ -20,6 +20,7 @@ import { forgetData, outdateData } from './data.ts'
 import { History } from './History.tsx'
 import { Leaderboards } from './Leaderboards.tsx'
 import { Loading } from './Loading.tsx'
+import { t, useLanguage } from './language.ts'
 import { Menu } from './Menu.tsx'
 import { learnedPlaces, rememberLearned, rememberTutorial } from './memory.ts'
 import { Profile } from './Profile.tsx'
@@ -28,13 +29,13 @@ import { playSound } from './sounds.ts'
 
 const loadMapScreens = () => import('./map-screens.ts')
 
-const SIGN_IN_FAILED = 'You were not signed in. Please try again.'
-
 /** The server adds this to the address when signing in did not work. */
 const signInFailed = () =>
   new URLSearchParams(window.location.search).get('sign-in') === 'failed'
 
 export function App() {
+  // All screens change with it.
+  useLanguage()
   const [options, setOptions] = useState<GameOptions>({
     mode: 'guess',
     difficulty: DEFAULT_DIFFICULTY,
@@ -54,8 +55,8 @@ export function App() {
   const [mapScreens, setMapScreens] =
     useState<Awaited<ReturnType<typeof loadMapScreens>>>()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(() =>
-    signInFailed() ? SIGN_IN_FAILED : undefined,
+  const [error, setError] = useState<keyof typeof t.errors | undefined>(() =>
+    signInFailed() ? 'signIn' : undefined,
   )
 
   useEffect(() => {
@@ -95,7 +96,7 @@ export function App() {
       playSound('start')
     } catch {
       closeAll()
-      setError('Could not start. Is the server running?')
+      setError('start')
     } finally {
       setLoading(false)
     }
@@ -205,13 +206,11 @@ export function App() {
         onShowProfile={() => setScreen('profile')}
         onSignOut={() => {
           setError(undefined)
-          signOut().then(becomeGuest, () =>
-            setError('You are still signed in. Please try again.'),
-          )
+          signOut().then(becomeGuest, () => setError('signOut'))
         }}
-        onSignIn={() => signIn().catch(() => setError(SIGN_IN_FAILED))}
+        onSignIn={() => signIn().catch(() => setError('signIn'))}
         loading={loading}
-        error={error}
+        error={error && t.errors[error]}
       />
     )
   }

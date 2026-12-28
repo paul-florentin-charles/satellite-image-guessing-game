@@ -1,5 +1,6 @@
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
+import { t } from './language.ts'
 
 /** Four arms around a dot, which marks the exact point. */
 const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
@@ -19,7 +20,7 @@ export function Puzzle({ image, loading, small, onToggle }: Props) {
       <button
         type="button"
         className="puzzle-toggle"
-        aria-label={small ? 'Enlarge image' : 'Shrink image'}
+        aria-label={small ? t.game.enlarge : t.game.shrink}
         onClick={onToggle}
       >
         {image && (
@@ -28,7 +29,7 @@ export function Puzzle({ image, loading, small, onToggle }: Props) {
             key={image}
             className="zoom-in"
             src={image}
-            alt="Satellite view of a mystery place"
+            alt={t.game.imageAlt}
           />
         )}
         <svg className="target" viewBox="-20 -20 40 40" aria-hidden="true">

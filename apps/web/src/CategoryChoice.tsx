@@ -1,7 +1,8 @@
 import { CATEGORY_GROUPS, type Category, type CategoryGroup } from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Chip } from './Choice.tsx'
-import { CATEGORY_LABELS, GROUP_LABELS } from './labels.ts'
+import { categoryLabel } from './labels.ts'
+import { t } from './language.ts'
 
 const GROUPS = Object.entries(CATEGORY_GROUPS) as [
   CategoryGroup,
@@ -19,21 +20,25 @@ export function CategoryChoice({ selected, onSelect }: Props) {
     <Chip
       key={category ?? 'mix'}
       name="Category"
-      label={category ? CATEGORY_LABELS[category] : 'Mix of everything'}
+      label={categoryLabel(category)}
       icon={<CategoryIcon name={category ?? 'mix'} />}
       checked={selected === category}
       onSelect={() => onSelect(category)}
     />
   )
   return (
-    <div className="categories" role="radiogroup" aria-label="Category">
+    <div
+      className="categories"
+      role="radiogroup"
+      aria-label={t.playDialog.category}
+    >
       <div className="category-mix">
         {chip(undefined)}
-        <small className="choice-help">The only one with leaderboards</small>
+        <small className="choice-help">{t.playDialog.mixHelp}</small>
       </div>
       {GROUPS.map(([group, categories]) => (
         <fieldset key={group} className="category-group">
-          <legend>{GROUP_LABELS[group]}</legend>
+          <legend>{t.groups[group]}</legend>
           {categories.map(chip)}
         </fieldset>
       ))}

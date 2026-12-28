@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
+import { t } from './language.ts'
 
 interface Props {
   disabled?: boolean
@@ -18,16 +19,16 @@ export function SignOutButton({ disabled, onSignOut }: Props) {
         onClick={() => dialog.current?.showModal()}
       >
         <ButtonIcon name="leave" />
-        Sign out
+        {t.account.signOut}
       </button>
       <ConfirmDialog
         ref={dialog}
-        title="Sign out?"
-        cancel="Stay signed in"
-        confirm="Sign out now"
+        title={t.account.confirmSignOut}
+        cancel={t.account.staySignedIn}
+        confirm={t.account.signOutNow}
         onConfirm={onSignOut}
       >
-        Your games stay saved. Sign in again to see them.
+        {t.account.signOutHelp}
       </ConfirmDialog>
     </>
   )

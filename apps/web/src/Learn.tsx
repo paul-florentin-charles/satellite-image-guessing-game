@@ -1,6 +1,5 @@
 import {
   type Coordinates,
-  formatDistance,
   nearestInShape,
   type RevealedPlace,
 } from '@game/core'
@@ -11,9 +10,10 @@ import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
-import { CATEGORY_LABELS } from './labels.ts'
+import { formatDistance, formatNumber, t } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
+import { RichText } from './RichText.tsx'
 import { playSound } from './sounds.ts'
 import { Toggles } from './Toggles.tsx'
 
@@ -23,9 +23,7 @@ const KNOWN_METERS = 100_000
 const isKnown = (distanceMeters: number) => distanceMeters <= KNOWN_METERS
 
 const describeDistance = (distanceMeters: number) =>
-  distanceMeters === 0
-    ? 'Right on it!'
-    : `${formatDistance(distanceMeters)} away`
+  distanceMeters === 0 ? t.onIt : t.away(formatDistance(distanceMeters))
 
 interface Props {
   places: RevealedPlace[]
@@ -72,9 +70,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
   return (
     <main className="menu">
       <Toggles />
-      <h1>
-        You know {lesson.length - missed.length} of {lesson.length} places
-      </h1>
+      <h1>{t.learn.known(lesson.length - missed.length, lesson.length)}</h1>
       <table>
         <tbody>
           {lesson.map((place, i) => (
@@ -101,7 +97,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
       <ShortImageryCredit />
       <div className="actions page-actions">
         <button type="button" onClick={onExit}>
-          Menu
+          {t.menu}
         </button>
         {missed.length > 0 && (
           <button
@@ -111,9 +107,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
               setStage('tour')
             }}
           >
-            {missed.length === 1
-              ? 'Learn the missed one again'
-              : `Learn the ${missed.length} missed ones again`}
+            {t.learn.learnMissed(missed.length)}
           </button>
         )}
         {onMore && (
@@ -123,7 +117,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
             onClick={onMore}
             disabled={loading}
           >
-            {loading ? 'Loading…' : 'Learn more places'}
+            {loading ? t.loading : t.learn.more}
           </button>
         )}
       </div>
@@ -137,16 +131,16 @@ function LeaveButton({ onLeave }: { onLeave: () => void }) {
   return (
     <>
       <button type="button" onClick={() => dialog.current?.showModal()}>
-        Menu
+        {t.menu}
       </button>
       <ConfirmDialog
         ref={dialog}
-        title="Leave this lesson?"
-        cancel="Keep learning"
-        confirm="Leave lesson"
+        title={t.learn.leave}
+        cancel={t.learn.keepLearning}
+        confirm={t.learn.leaveNow}
         onConfirm={onLeave}
       >
-        You cannot come back to where you are in it.
+        {t.learn.leaveHelp}
       </ConfirmDialog>
     </>
   )
@@ -168,7 +162,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
     // So that the next one is there at once.
     if (!next) return
     new Image().src = placeImageUrl(next.id, 'full')
-    fetchPreview(next.article).catch(() => {})
+    fetchPreview(next).catch(() => {})
   }, [next])
 
   function goTo(other: number) {
@@ -181,8 +175,8 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
       <header>
         <LeaveButton onLeave={onExit} />
         <div>
-          Place {index + 1} / {places.length}
-          <small className="played-options">Learning</small>
+          {t.learn.place(index + 1, places.length)}
+          <small className="played-options">{t.learn.learning}</small>
         </div>
         <Toggles />
       </header>
@@ -204,17 +198,17 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
         />
         <footer>
           <button type="button" onClick={() => setRecentered(recentered + 1)}>
-            Recenter
+            {t.recenter}
           </button>
           <div className="actions">
             {!next && (
               <button type="button" onClick={onExit}>
-                Back to menu
+                {t.learn.backToMenu}
               </button>
             )}
             {index > 0 && (
               <button type="button" onClick={() => goTo(index - 1)}>
-                Back
+                {t.back}
               </button>
             )}
             <button
@@ -222,7 +216,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
               className="primary"
               onClick={next ? () => goTo(index + 1) : onQuiz}
             >
-              {next ? 'Next place' : 'Test yourself'}
+              {next ? t.learn.nextPlace : t.learn.test}
             </button>
           </div>
         </footer>
@@ -239,7 +233,7 @@ function Article({ place }: { place: RevealedPlace }) {
 
   useEffect(() => {
     let current = true
-    fetchPreview(place.article).then(
+    fetchPreview(place).then(
       (loaded) => current && setPreview(loaded),
       () => current && setFailed(true),
     )
@@ -254,7 +248,7 @@ function Article({ place }: { place: RevealedPlace }) {
         <img
           className="zoom-in"
           src={placeImageUrl(place.id, 'full')}
-          alt={`Satellite view of ${place.name}`}
+          alt={t.learn.imageAlt(place.name)}
           onLoad={() => setImageShown(true)}
           onError={() => setImageShown(true)}
         />
@@ -267,8 +261,8 @@ function Article({ place }: { place: RevealedPlace }) {
         </h2>
         <p className="lesson-facts">
           <CategoryIcon name={place.category} />
-          {CATEGORY_LABELS[place.category]} · image{' '}
-          {place.widthKm.toLocaleString('en')} km wide
+          {t.categories[place.category]} ·{' '}
+          {t.learn.imageWidth(formatNumber(place.widthKm))}
         </p>
         {preview ? (
           <div className="appear">
@@ -281,12 +275,10 @@ function Article({ place }: { place: RevealedPlace }) {
             {preview.imageUrl && (
               <img className="lesson-photo" src={preview.imageUrl} alt="" />
             )}
-            <small className="lesson-credit">
-              From Wikipedia, CC BY-SA 4.0
-            </small>
+            <small className="lesson-credit">{t.learn.fromWikipedia}</small>
           </div>
         ) : failed ? (
-          <p>Could not load the text from Wikipedia.</p>
+          <p>{t.learn.noArticle}</p>
         ) : (
           <Loading />
         )}
@@ -349,11 +341,11 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
       <header>
         <LeaveButton onLeave={onExit} />
         <div>
-          Question {asked + 1} / {places.length}
-          <small className="played-options">Learning</small>
+          {t.learn.question(asked + 1, places.length)}
+          <small className="played-options">{t.learn.learning}</small>
         </div>
         <h2 className="prompt">
-          Where was <strong>{place.name}</strong>?
+          <RichText>{t.learn.whereWas(place.name)}</RichText>
         </h2>
         <span className="total" />
         <Toggles />
@@ -375,7 +367,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
             {answer ? (
               <strong>{describeDistance(answer.distanceMeters)}</strong>
             ) : (
-              'Click the map where you think it was'
+              t.learn.clickMap
             )}
           </div>
           <button
@@ -384,7 +376,11 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
             disabled={!guess}
             onClick={answer ? goOn : check}
           >
-            {!answer ? 'Check' : isLast ? 'See how I did' : 'Next question'}
+            {!answer
+              ? t.learn.check
+              : isLast
+                ? t.learn.seeResult
+                : t.learn.nextQuestion}
           </button>
         </footer>
       </section>

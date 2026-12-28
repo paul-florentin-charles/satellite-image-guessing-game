@@ -11,6 +11,7 @@ import { ButtonIcon } from './ButtonIcon.tsx'
 import { progressData, reload } from './data.ts'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { describeOptions } from './labels.ts'
+import { formatNumber, t } from './language.ts'
 import { useCountUp } from './motion.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Toggles } from './Toggles.tsx'
@@ -56,21 +57,19 @@ export function Summary({
   return (
     <main className="menu">
       <Toggles />
-      <h1>
-        {shownTotal.toLocaleString('en')} / {max.toLocaleString('en')} points
-      </h1>
+      <h1>{t.points(`${formatNumber(shownTotal)} / ${formatNumber(max)}`)}</h1>
       <small>{describeOptions(options)}</small>
       <ResultsTable mode={mode} timed={timed} results={results} />
       <ShortImageryCredit />
       {earned.length > 0 && (
         <section className="new-achievements" aria-live="polite">
-          <h2>{earned.length > 1 ? 'New achievements' : 'New achievement'}</h2>
+          <h2>{t.results.newAchievements(earned.length)}</h2>
           <AchievementList achievements={earned} />
         </section>
       )}
       <div className="actions page-actions">
         <button type="button" onClick={onExit}>
-          Menu
+          {t.menu}
         </button>
         <button
           type="button"
@@ -78,7 +77,7 @@ export function Summary({
           onClick={() => onLearn(results.map((r) => r.answer.id))}
         >
           <ButtonIcon name="book" />
-          Learn these places
+          {t.results.learnThese}
         </button>
         <button
           type="button"
@@ -89,7 +88,7 @@ export function Summary({
             onPlayAgain()
           }}
         >
-          {loading ? 'Loading…' : 'Play again'}
+          {loading ? t.loading : t.results.playAgain}
         </button>
       </div>
     </main>

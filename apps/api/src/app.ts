@@ -14,6 +14,7 @@ import {
   type GuessRequest,
   hasSatelliteView,
   isTimed,
+  type Language,
   LEADERBOARD_DIFFICULTIES,
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
@@ -26,6 +27,7 @@ import {
   type PlayedGame,
   type ProfileChanges,
   type Progress,
+  pickLanguage,
   progress,
   type RevealedPlace,
   ROUND_SECONDS,
@@ -36,7 +38,7 @@ import {
   scoreRound,
   scoringOf,
 } from '@game/core'
-import Fastify, { type FastifyError } from 'fastify'
+import Fastify, { type FastifyError, type FastifyRequest } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
 import type { Database } from './db/database.ts'
 import {
@@ -60,6 +62,7 @@ import {
   prompt,
 } from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
+import { articleIn, translate } from './locations/translate.ts'
 import { lockImage } from './lock-image.ts'
 import {
   type PickRequest,
@@ -185,9 +188,17 @@ const imageSchema = {
   },
 }
 
+/** The browser sends the one the player reads. */
+const languageOf = ({ headers }: Pick<FastifyRequest, 'headers'>) =>
+  pickLanguage(
+    (headers['accept-language'] ?? '')
+      .split(',')
+      .map((l) => l.split(';')[0] ?? ''),
+  )
+
 /** Which stretch of a river the image shows only matters with an image. */
-const answerName = (place: Location, mode: GameMode) =>
-  mode === 'find' ? nameToFind(place) : place.name
+const answerName = (place: Location, mode: GameMode, language: Language) =>
+  translate(mode === 'find' ? nameToFind(place) : place.name, place, language)
 
 /** Without invisible characters, which could imitate another name. */
 const cleanName = (name: string) =>
@@ -334,7 +345,11 @@ export function createApp({
           ? {
               ...(place && {
                 // Games always have one, but not those saved before 2026-12-28.
-                placeName: prompt(place, game.difficulty ?? DEFAULT_DIFFICULTY),
+                placeName: translate(
+                  prompt(place, game.difficulty ?? DEFAULT_DIFFICULTY),
+                  place,
+                  languageOf(request),
+                ),
               }),
             }
           : { ...(current?.imageKey && { imageKey: current.imageKey }) }
@@ -360,6 +375,7 @@ export function createApp({
       const tooLate = game.timed && elapsed > ROUND_SECONDS + GRACE_SECONDS
       const guess = tooLate ? undefined : request.body.guess
 
+      const language = languageOf(request)
       const { id, lat, lon, category, article, widthKm } = location
       // Without a shape, only the exact point is perfect.
       const shape = game.mode === 'find' ? getShape(id) : undefined
@@ -396,9 +412,9 @@ export function createApp({
           id,
           lat,
           lon,
-          name: answerName(location, game.mode),
+          name: answerName(location, game.mode, language),
           category,
-          article,
+          ...articleIn(article, language),
           widthKm,
           ...(shape && { shape }),
         },
@@ -522,7 +538,7 @@ export function createApp({
   )
 
   /** With its countries and its shape, whatever the game mode. */
-  const reveal = (place: Location): RevealedPlace => {
+  const reveal = (place: Location, language: Language): RevealedPlace => {
     const { id, lat, lon, category, article, widthKm } = place
     const shape = getShape(id)
     return {
@@ -530,9 +546,9 @@ export function createApp({
       lat,
       lon,
       category,
-      article,
+      ...articleIn(article, language),
       widthKm,
-      name: prompt(place, 'easy'),
+      name: translate(prompt(place, 'easy'), place, language),
       ...(shape && { shape }),
     }
   }
@@ -545,7 +561,7 @@ export function createApp({
       pickLocations({
         difficulty: DEFAULT_DIFFICULTY,
         ...request.body,
-      }).map(reveal),
+      }).map((place) => reveal(place, languageOf(request))),
   )
 
   // To look again at the places of a finished game, and for the tutorial.
@@ -556,12 +572,13 @@ export function createApp({
       request.query.ids
         .split(',')
         .flatMap((id) => findPlace(id) ?? [])
-        .map(reveal),
+        .map((place) => reveal(place, languageOf(request))),
   )
 
   app.get('/api/history', async (request): Promise<PastGame[]> => {
     const { playerId } = await auth.findPlayer(request.headers)
     if (!playerId) return []
+    const language = languageOf(request)
     const games = await finishedGames(db, playerId, HISTORY_LENGTH)
     return games.map((game) => ({
       id: game.id,
@@ -574,8 +591,9 @@ export function createApp({
       score: game.score ?? 0,
       rounds: game.rounds.map((round, i) => {
         const place = placeOf(round)
-        const name = place ? answerName(place, game.mode) : round.placeId
-        const article = place?.article ?? round.placeId
+        const name = place
+          ? answerName(place, game.mode, language)
+          : round.placeId
         const multiplier = comboMultiplier(
           game.rounds.slice(0, i).map(comboRound),
           game.mode,
@@ -588,7 +606,11 @@ export function createApp({
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
           ...(multiplier !== undefined && { multiplier }),
-          answer: { id: round.placeId, name, article },
+          answer: {
+            id: round.placeId,
+            name,
+            ...articleIn(place?.article ?? round.placeId, language),
+          },
         }
       }),
     }))

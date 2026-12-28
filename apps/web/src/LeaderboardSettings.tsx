@@ -1,6 +1,8 @@
 import { MAX_NAME_LENGTH, type Me } from '@game/core'
 import { type FormEvent, useState } from 'react'
 import { saveProfile } from './api.ts'
+import { t } from './language.ts'
+import { RichText } from './RichText.tsx'
 
 interface Props {
   /** Of a player who is signed in. */
@@ -41,22 +43,21 @@ export function LeaderboardSettings({ me, onSaved }: Props) {
   return (
     <form className="listing" onSubmit={show}>
       <h2>
-        {me.listed === undefined ? 'Join the leaderboards?' : 'Leaderboards'}
+        {me.listed === undefined ? t.leaderboards.join : t.home.leaderboards}
       </h2>
       <p role="status">
         {me.listed === undefined ? (
-          'Everyone can see them. You are not on them unless you choose to be.'
+          t.leaderboards.joinHelp
         ) : me.listed ? (
-          <>
-            Everyone can see your best scores, under the name{' '}
-            <strong>{me.nickname ?? me.name}</strong>.
-          </>
+          <RichText>
+            {t.leaderboards.shown(me.nickname ?? me.name ?? '')}
+          </RichText>
         ) : (
-          'You are hidden: nobody sees your scores.'
+          t.leaderboards.hidden
         )}
       </p>
       <label>
-        Nickname (optional)
+        {t.leaderboards.nickname}
         <input
           type="text"
           value={nickname}
@@ -65,8 +66,7 @@ export function LeaderboardSettings({ me, onSaved }: Props) {
         />
       </label>
       <small>
-        Without a nickname, your Google name is shown:{' '}
-        <strong>{me.name}</strong>
+        <RichText>{t.leaderboards.googleName(me.name ?? '')}</RichText>
       </small>
       <div className="actions">
         <button
@@ -74,17 +74,17 @@ export function LeaderboardSettings({ me, onSaved }: Props) {
           disabled={busy || (me.listed === false && unchanged)}
           onClick={() => save(false)}
         >
-          {me.listed ? 'Hide me' : 'Stay hidden'}
+          {me.listed ? t.leaderboards.hide : t.leaderboards.stayHidden}
         </button>
         <button
           type="submit"
           className="primary"
           disabled={busy || (me.listed === true && unchanged)}
         >
-          Show me as “{shownName}”
+          {t.leaderboards.show(shownName ?? '')}
         </button>
       </div>
-      {failed && <p role="alert">That did not work. Please try again.</p>}
+      {failed && <p role="alert">{t.errors.other}</p>}
     </form>
   )
 }

@@ -1,4 +1,5 @@
 import type { Achievement } from '@game/core'
+import { formatDate, formatNumber, t } from './language.ts'
 
 export function AchievementList({
   achievements,
@@ -7,7 +8,7 @@ export function AchievementList({
 }) {
   return (
     <ul className="achievements">
-      {achievements.map(({ id, name, description, goal, count, earned }) => (
+      {achievements.map(({ id, goal, count, earned }) => (
         <li key={id} className={earned ? 'earned' : ''}>
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
             {/* The trophy of Tabler Icons. */}
@@ -16,19 +17,14 @@ export function AchievementList({
             <path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
           </svg>
           <div>
-            <strong>{name}</strong>
-            <span>{description}</span>
+            <strong>{t.achievements[id][0]}</strong>
+            <span>{t.achievements[id][1]}</span>
             {earned ? (
-              <small>
-                Earned on{' '}
-                {new Date(earned.at).toLocaleDateString('en', {
-                  dateStyle: 'medium',
-                })}
-              </small>
+              <small>{t.progress.earned(formatDate(earned.at))}</small>
             ) : (
               goal > 1 && (
                 <small>
-                  {count.toLocaleString('en')} / {goal.toLocaleString('en')}
+                  {formatNumber(count)} / {formatNumber(goal)}
                 </small>
               )
             )}

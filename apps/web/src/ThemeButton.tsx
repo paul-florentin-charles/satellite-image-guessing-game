@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
+import { t } from './language.ts'
 import { getTheme, onSystemThemeChange, setTheme } from './theme.ts'
 
 /** From Tabler Icons (icons/LICENSE-tabler). */
@@ -14,7 +15,7 @@ export function ThemeButton() {
   const theme = useSyncExternalStore(onSystemThemeChange, getTheme)
   const [, refresh] = useState({})
   const other = theme === 'dark' ? 'light' : 'dark'
-  const label = `Switch to ${other} theme`
+  const label = t.settings[other]
   return (
     <button
       type="button"

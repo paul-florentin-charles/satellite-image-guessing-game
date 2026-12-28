@@ -1,4 +1,5 @@
 import { IMAGERY } from '@game/core'
+import { t } from './language.ts'
 
 const { credit, licence } = IMAGERY
 
@@ -9,10 +10,11 @@ const { credit, licence } = IMAGERY
 export function MapCredit() {
   return (
     <small>
-      Map: <a href="https://openfreemap.org">OpenFreeMap</a> ©{' '}
-      <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from{' '}
-      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
-      Elevation:{' '}
+      {t.credits.map} <a href="https://openfreemap.org">OpenFreeMap</a> ©{' '}
+      <a href="https://www.openmaptiles.org/">OpenMapTiles</a>,{' '}
+      {t.credits.dataFrom}{' '}
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.{' '}
+      {t.credits.elevation}{' '}
       <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
         Terrain Tiles
       </a>
@@ -24,8 +26,8 @@ export function MapCredit() {
 export function ImageryCredit() {
   return (
     <small>
-      Satellite images: <a href={credit.url}>{credit.name}</a> {credit.details},{' '}
-      <a href={licence.url}>{licence.name}</a>
+      {t.credits.images} <a href={credit.url}>{credit.name}</a> {credit.details}
+      , <a href={licence.url}>{licence.name}</a>
     </small>
   )
 }

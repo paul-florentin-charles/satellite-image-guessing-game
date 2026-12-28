@@ -2,7 +2,6 @@ import {
   type Coordinates,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
-  formatDistance,
   type GameOptions,
   type GameStart,
   hasSatelliteView,
@@ -20,10 +19,17 @@ import {
 } from './api.ts'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { GuessMap } from './GuessMap.tsx'
-import { COMBO_HELP, describeOptions } from './labels.ts'
+import { comboHelp, describeOptions } from './labels.ts'
+import {
+  formatDistance,
+  formatMultiplier,
+  formatNumber,
+  t,
+} from './language.ts'
 import { useCountUp } from './motion.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Puzzle } from './Puzzle.tsx'
+import { RichText } from './RichText.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
@@ -62,7 +68,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
   const [small, setSmall] = useState(false)
   const [recentered, setRecentered] = useState(0)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState(false)
   const quitDialog = useRef<HTMLDialogElement>(null)
 
   const result = results[round]
@@ -80,11 +86,11 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
-    setError(undefined)
+    setError(false)
     try {
       await action()
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(true)
     } finally {
       setBusy(false)
     }
@@ -133,7 +139,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
     const timeouts = [
       setTimeout(() => {
         playSound('timeUp')
-        setError(undefined)
+        setError(false)
         setTimeUp(true)
       }, left),
     ]
@@ -203,28 +209,24 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
     >
       <header>
         <button type="button" onClick={() => quitDialog.current?.showModal()}>
-          Menu
+          {t.menu}
         </button>
         <div>
-          <span>
-            Round {round + 1} / {rounds}
-          </span>
+          <span>{t.game.round(round + 1, rounds)}</span>
           <small className="played-options">{describeOptions(options)}</small>
         </div>
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
-        <strong key={multiplier} className="combo" title={COMBO_HELP[mode]}>
-          ×{multiplier}
+        <strong key={multiplier} className="combo" title={comboHelp(mode)}>
+          {formatMultiplier(multiplier)}
         </strong>
         {placeName && (
           <h2 className="prompt">
-            Find <strong>{placeName}</strong>
+            <RichText>{t.game.find(placeName)}</RichText>
           </h2>
         )}
-        <strong className="total">
-          {shownTotal.toLocaleString('en')} points
-        </strong>
+        <strong className="total">{t.points(formatNumber(shownTotal))}</strong>
         <Toggles />
       </header>
       {mode === 'guess' && (
@@ -255,7 +257,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         <footer>
           <div role="status">
             {error ? (
-              error
+              t.errors.round
             ) : result ? (
               <>
                 <strong>
@@ -263,20 +265,20 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
                 </strong>
                 <br />
                 {result.distanceMeters === null
-                  ? "Time's up! "
+                  ? `${t.game.timeUp} `
                   : result.distanceMeters === 0 && result.answer.shape
-                    ? 'Right on it! '
-                    : `${formatDistance(result.distanceMeters)} away: `}
+                    ? `${t.onIt} `
+                    : t.away(formatDistance(result.distanceMeters)) + t.colon}
                 {timed &&
                   result.distanceMeters !== null &&
-                  `${result.accuracyPoints.toLocaleString('en')} accuracy + ${result.timeBonus.toLocaleString('en')} speed = `}
+                  `${t.game.parts(formatNumber(result.accuracyPoints), formatNumber(result.timeBonus))} = `}
                 <strong className="score-sum">
-                  {result.score.toLocaleString('en')} /{' '}
-                  {maxScore(result).toLocaleString('en')}
+                  {formatNumber(result.score)} /{' '}
+                  {formatNumber(maxScore(result))}
                 </strong>
               </>
             ) : (
-              'Click the map where you think the place is'
+              t.game.clickMap
             )}
           </div>
           {result ? (
@@ -285,7 +287,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
                 type="button"
                 onClick={() => setRecentered(recentered + 1)}
               >
-                Recenter
+                {t.recenter}
               </button>
               <button
                 type="button"
@@ -294,12 +296,12 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
                 onClick={isLast ? finish : nextRound}
                 disabled={busy}
               >
-                {isLast ? 'See results' : 'Next round'}
+                {isLast ? t.game.seeResults : t.game.nextRound}
               </button>
             </div>
           ) : startedAt === undefined && error ? (
             <button type="button" onClick={begin} disabled={busy}>
-              Retry
+              {t.retry}
             </button>
           ) : (
             <button
@@ -309,19 +311,20 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
               onClick={submit}
               disabled={busy || startedAt === undefined || (!guess && !timeUp)}
             >
-              Guess
+              {t.guess}
             </button>
           )}
         </footer>
       </section>
       <ConfirmDialog
         ref={quitDialog}
-        title="Leave this game?"
-        cancel="Keep playing"
-        confirm="Leave game"
+        title={t.game.leave}
+        cancel={t.game.keepPlaying}
+        confirm={t.game.leaveNow}
         onConfirm={onExit}
       >
-        Your score will be lost.{timed && ' The clock keeps running.'}
+        {t.game.scoreLost}
+        {timed && ` ${t.game.clockRuns}`}
       </ConfirmDialog>
     </main>
   )

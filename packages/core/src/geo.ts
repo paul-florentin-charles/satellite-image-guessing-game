@@ -1,4 +1,5 @@
 import geodesic from 'geographiclib-geodesic'
+import type { Language } from './language.ts'
 
 export interface Coordinates {
   lat: number
@@ -35,9 +36,12 @@ export function shortestPath(
 }
 
 /** "1.3 km" from 1 km up, whole metres below. */
-export function formatDistance(meters: number): string {
+export function formatDistance(
+  meters: number,
+  language: Language = 'en',
+): string {
   if (Math.round(meters) < 1000) return `${Math.round(meters)} m`
-  const km = (meters / 1000).toLocaleString('en', {
+  const km = (meters / 1000).toLocaleString(language, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   })

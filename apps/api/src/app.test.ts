@@ -622,3 +622,51 @@ test('a database error does not reveal the answer', async () => {
   expect(response.statusCode).toBe(500)
   expect(response.body).not.toMatch(leak)
 })
+
+test('names and articles come in the language of the player', async () => {
+  const nile = locations.find((l) => l.id === 'river-nile-at-qena-egypt')
+  if (!nile) throw new Error('No Nile')
+  const app = createApp({ db, pickLocations: () => [nile] })
+  const headers = { 'accept-language': 'fr-CA,fr;q=0.8,en;q=0.5' }
+  const play = async (difficulty: 'medium' | 'hard') => {
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/games',
+      headers,
+      payload: { mode: 'find', difficulty },
+    })
+    const url = `/api/games/${created.json<GameStart>().gameId}/rounds/0`
+    const start = await app.inject({
+      method: 'POST',
+      url: `${url}/start`,
+      headers,
+    })
+    const guess = await app.inject({
+      method: 'POST',
+      url: `${url}/guess`,
+      headers,
+      payload: { guess: { lat: 0, lon: 0 } },
+    })
+    return { start: start.json(), answer: guess.json().answer }
+  }
+  const { start, answer } = await play('medium')
+  expect(start).toEqual({
+    placeName: "Nil, Égypte, Soudan, Soudan du Sud, Éthiopie et d'autres",
+  })
+  expect(answer).toMatchObject({
+    name: 'Nil',
+    article: 'Nil',
+    articleLanguage: 'fr',
+  })
+  // The country stays hidden in every language, and so does the article.
+  expect((await play('hard')).start).toEqual({ placeName: 'Nil' })
+
+  const lesson = await app.inject({
+    url: `/api/places?ids=${nile.id}`,
+    headers: { 'accept-language': 'de' },
+  })
+  expect(lesson.json<RevealedPlace[]>()[0]).toMatchObject({
+    article: 'Nile',
+    articleLanguage: 'en',
+  })
+})

@@ -20,6 +20,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
+import { language, t } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
 
@@ -211,7 +212,7 @@ function zoomOnDoubleClick(
   widthKm = 100,
 ) {
   pin.classList.add('zoomable')
-  pin.title = 'Double-click to zoom in'
+  pin.title = t.map.zoom
   pin.addEventListener('dblclick', (event) => {
     // The map would zoom in one more step.
     event.stopPropagation()
@@ -305,6 +306,19 @@ export function GuessMap({
       labelLayers.current = layers
         .filter((l, i) => i >= firstLabel || l.type === 'symbol')
         .map((l) => ({ id: l.id, names: l.type === 'symbol' }))
+      if (language !== 'en') {
+        for (const layer of layers) {
+          if (layer.type !== 'symbol') continue
+          const names = layer.layout?.['text-field']
+          // Others show road numbers, for instance.
+          if (!JSON.stringify(names ?? '').includes('name:latin')) continue
+          instance.setLayoutProperty(layer.id, 'text-field', [
+            'coalesce',
+            ['get', `name:${language}`],
+            names as ExpressionSpecification,
+          ])
+        }
+      }
       // Below borders and labels, so that they can be shown on the imagery.
       instance.addLayer(
         {
@@ -453,7 +467,7 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !guess) return
-    const pin = createPin('guess', 'Your guess')
+    const pin = createPin('guess', t.map.yourGuess)
     // When it is on the place, there is no other pin to zoom in with.
     if (answer && isSamePoint(guess, answer)) {
       zoomOnDoubleClick(map, pin, guess.lon, answer, shape, widthKm)
@@ -479,7 +493,7 @@ export function GuessMap({
     const end = path.at(-1) ?? answer
     const pin = createPin(
       'answer',
-      answerLabel ?? (shape && guess ? 'Closest point' : 'Correct place'),
+      answerLabel ?? (shape && guess ? t.map.closest : t.map.correct),
     )
     zoomOnDoubleClick(map, pin, end.lon, answer, shape, widthKm)
     const marker = new Marker({
@@ -577,15 +591,20 @@ export function GuessMap({
   }, [map, styleReady, labels, namesAllowed])
 
   const otherView = satellite ? 'map' : 'satellite'
-  const overlayLabel = `${labels ? 'Hide' : 'Show'} ${namesAllowed ? 'place names and ' : ''}borders`
+  const overlayLabel = namesAllowed
+    ? labels
+      ? t.map.hideAll
+      : t.map.showAll
+    : labels
+      ? t.map.hideBorders
+      : t.map.showBorders
 
   return (
     <div className={globe ? 'map globe' : 'map'}>
       <div className="map-canvas" ref={container} />
       {failed && !styleReady ? (
         <p className="map-failed" role="alert">
-          The map could not be loaded. Check your connection, then reload the
-          page.
+          {t.map.failed}
         </p>
       ) : (
         !(globe ? globeReady : styleReady) && <Loading over="parent" />
@@ -598,7 +617,7 @@ export function GuessMap({
             style={{ backgroundImage: `url("${THUMBNAILS[otherView]}")` }}
             onClick={() => setSatellite(!satellite)}
           >
-            <span>{satellite ? 'Map' : 'Satellite'}</span>
+            <span>{satellite ? t.map.map : t.map.satellite}</span>
           </button>
         )}
         <button

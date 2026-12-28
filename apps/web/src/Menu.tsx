@@ -5,6 +5,7 @@ import { ButtonIcon } from './ButtonIcon.tsx'
 import { historyData, prefetch, progressData } from './data.ts'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
+import { t } from './language.ts'
 import { hasSeenTutorial } from './memory.ts'
 import { PlayDialog } from './PlayDialog.tsx'
 import { Toggles } from './Toggles.tsx'
@@ -48,7 +49,7 @@ export function Menu({
   const [open, setOpen] = useState(false)
   return (
     <main className="menu home">
-      <Toggles />
+      <Toggles withLanguage />
       {me && (me.name !== undefined || me.canSignIn) && (
         <div className="account">
           {me.name !== undefined ? (
@@ -62,21 +63,22 @@ export function Menu({
               type="button"
               className="with-symbol account-button"
               onClick={onSignIn}
-              title="Keeps your games, on every device"
+              title={t.home.signInHelp}
             >
               <ButtonIcon name="user" />
-              Sign in with Google
+              <span>
+                {t.home.signIn}{' '}
+                <span className="wide-only">{t.home.withGoogle}</span>
+              </span>
             </button>
           )}
         </div>
       )}
-      <h1>Where on Earth is it?</h1>
+      <h1>{t.home.title}</h1>
       {me?.name !== undefined && me.listed === undefined && (
         <LeaderboardSettings me={me} onSaved={onMeChanged} />
       )}
-      <p>
-        Find {ROUNDS_PER_GAME} places, from satellite images or their names.
-      </p>
+      <p>{t.home.intro(ROUNDS_PER_GAME)}</p>
       <button
         type="button"
         className="primary play"
@@ -84,7 +86,7 @@ export function Menu({
         onClick={() => setOpen(true)}
         disabled={loading}
       >
-        {loading ? 'Loading…' : 'Play'}
+        {loading ? t.loading : t.play}
       </button>
       {open && (
         <PlayDialog
@@ -105,17 +107,17 @@ export function Menu({
           disabled={loading}
         >
           <ButtonIcon name="help" />
-          {hasSeenTutorial() ? 'How to play' : 'New here? See how to play'}
+          {hasSeenTutorial() ? t.home.howToPlay : t.home.newHere}
         </button>
         <button
           type="button"
           className="with-symbol learn-button"
           onClick={onLearn}
           disabled={loading}
-          title="Discover places, of the category and difficulty chosen under Play"
+          title={t.home.learnHelp}
         >
           <ButtonIcon name="book" />
-          Learn places
+          {t.home.learn}
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
@@ -128,7 +130,7 @@ export function Menu({
           onClick={onShowHistory}
         >
           <ButtonIcon name="history" />
-          Your games
+          {t.home.history}
         </button>
         <button
           type="button"
@@ -138,7 +140,7 @@ export function Menu({
           onClick={onShowProgress}
         >
           <ButtonIcon name="progress" />
-          Your progress
+          {t.home.progress}
         </button>
         <button
           type="button"
@@ -146,7 +148,7 @@ export function Menu({
           onClick={onShowLeaderboards}
         >
           <ButtonIcon name="trophy" />
-          Leaderboards
+          {t.home.leaderboards}
         </button>
       </nav>
       <footer className="home-credits">

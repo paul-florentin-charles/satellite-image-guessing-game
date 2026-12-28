@@ -2,7 +2,6 @@ import {
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   GAME_MODES,
-  type GameMode,
   type GameOptions,
   ROUNDS_PER_GAME,
 } from '@game/core'
@@ -10,28 +9,10 @@ import { useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryChoice } from './CategoryChoice.tsx'
 import { Choice } from './Choice.tsx'
-import {
-  CATEGORY_LABELS,
-  COMBO_HELP,
-  DIFFICULTY_LABELS,
-  difficultyHelp,
-} from './labels.ts'
+import { categoryLabel, comboHelp, difficultyHelp } from './labels.ts'
+import { t } from './language.ts'
 
-const MODES: Record<
-  GameMode,
-  { label: string; help: string; icon: 'image' | 'pin' }
-> = {
-  guess: {
-    label: 'Guess the place from an image',
-    help: `${ROUNDS_PER_GAME} satellite images. Pin each place on the map: the closer, the better.`,
-    icon: 'image',
-  },
-  find: {
-    label: 'Find the place from its name',
-    help: `${ROUNDS_PER_GAME} places to find on a map without names. A click anywhere on the place is perfect.`,
-    icon: 'pin',
-  },
-}
+const MODE_ICONS = { guess: 'image', find: 'pin' } as const
 
 interface Props {
   options: GameOptions
@@ -72,12 +53,12 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
       <div className="play-step">
         <header className="play-header">
           <h2 id="play-title" className="play-title">
-            {step === 'places' ? 'Which places?' : 'Which game?'}
+            {step === 'places' ? t.playDialog.places : t.playDialog.game}
           </h2>
           <small>
             {step === 'places'
-              ? 'Step 1 of 2'
-              : `Step 2 of 2 · ${options.category ? CATEGORY_LABELS[options.category] : 'Mix of everything'}`}
+              ? t.playDialog.step(1)
+              : `${t.playDialog.step(2)} · ${categoryLabel(options.category)}`}
           </small>
         </header>
         {step === 'places' ? (
@@ -94,10 +75,10 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
             />
             <div className="actions">
               <button type="button" onClick={onClose}>
-                Cancel
+                {t.cancel}
               </button>
               <button type="submit" className="primary">
-                Next
+                {t.next}
               </button>
             </div>
           </form>
@@ -109,7 +90,11 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
               onPlay()
             }}
           >
-            <div className="modes" role="radiogroup" aria-label="Game">
+            <div
+              className="modes"
+              role="radiogroup"
+              aria-label={t.playDialog.mode}
+            >
               {GAME_MODES.map((m) => (
                 <label key={m} className="mode">
                   <input
@@ -120,30 +105,30 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
                     aria-labelledby={`mode-${m}`}
                     aria-describedby={`mode-${m}-help`}
                   />
-                  <ButtonIcon name={MODES[m].icon} />
-                  <strong id={`mode-${m}`}>{MODES[m].label}</strong>
+                  <ButtonIcon name={MODE_ICONS[m]} />
+                  <strong id={`mode-${m}`}>
+                    {t.playDialog.modes[m].label}
+                  </strong>
                   <span id={`mode-${m}-help`}>
-                    {MODES[m].help}
-                    <small className="mode-combo">{COMBO_HELP[m]}</small>
+                    {t.playDialog.modes[m].help(ROUNDS_PER_GAME)}
+                    <small className="mode-combo">{comboHelp(m)}</small>
                   </span>
                 </label>
               ))}
             </div>
             <Choice
-              title="Difficulty"
-              choices={DIFFICULTIES.map(
-                (d) => [d, DIFFICULTY_LABELS[d]] as const,
-              )}
+              title={t.playDialog.difficulty}
+              choices={DIFFICULTIES.map((d) => [d, t.difficulties[d]] as const)}
               selected={difficulty}
               onSelect={(next) => onChange({ ...options, difficulty: next })}
               help={difficultyHelp(difficulty, { ...options, mode })}
             />
             <div className="actions">
               <button type="button" onClick={() => setStep('places')}>
-                Back
+                {t.back}
               </button>
               <button type="submit" className="primary">
-                Start
+                {t.playDialog.start}
               </button>
             </div>
           </form>

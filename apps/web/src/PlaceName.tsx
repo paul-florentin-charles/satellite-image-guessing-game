@@ -1,6 +1,8 @@
 import type { PastRound } from '@game/core'
 import { useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
+import { t } from './language.ts'
+import { articleUrl } from './places.ts'
 
 /**
  * Links the place, but not its country, to its Wikipedia article, with a
@@ -18,7 +20,7 @@ export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
   function show() {
     setOpen(true)
     // Without a preview, the link still works.
-    if (!preview) fetchPreview(answer.article).then(setPreview, () => {})
+    if (!preview) fetchPreview(answer).then(setPreview, () => {})
   }
 
   return (
@@ -33,7 +35,7 @@ export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
       >
         <a
           className="place-link"
-          href={`https://en.wikipedia.org/wiki/${encodeURIComponent(answer.article)}`}
+          href={articleUrl(answer)}
           target="_blank"
           rel="noreferrer"
         >
@@ -44,9 +46,7 @@ export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
             <span className="preview-card">
               {preview.imageUrl && <img src={preview.imageUrl} alt="" />}
               <span className="preview-text">{preview.text}</span>
-              <small className="preview-credit">
-                From Wikipedia, CC BY-SA 4.0
-              </small>
+              <small className="preview-credit">{t.learn.fromWikipedia}</small>
             </span>
           </span>
         )}

@@ -107,6 +107,31 @@ button:disabled {
   gap: 8px;
 }
 
+/* The list of languages, invisible, covers the icon. */
+.language-button {
+  position: relative;
+  border: 1px solid light-dark(#9ca3af, #5b6576);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.language-button:has(:focus-visible) {
+  outline: 2px solid var(--guess);
+  outline-offset: 2px;
+}
+
+.language-button select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.language-button option {
+  background: var(--surface);
+}
+
 .menu .toggles {
   position: absolute;
   top: 8px;
@@ -1320,7 +1345,7 @@ dialog form,
 
 .home .home-start button {
   justify-content: center;
-  padding: 12px 24px;
+  padding: 12px clamp(16px, 4vw, 24px);
   border-radius: 10px;
 }
 
@@ -1432,10 +1457,16 @@ dialog form,
     grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
   }
 
+  /* As wide as the longest text, which depends on the language. */
   .home-start {
     flex-direction: column;
     gap: 12px;
-    width: 300px;
+    min-width: 300px;
+    max-width: 100%;
+  }
+
+  .wide-only {
+    display: none;
   }
 
   /* Three equal buttons, with the icon above the name. */

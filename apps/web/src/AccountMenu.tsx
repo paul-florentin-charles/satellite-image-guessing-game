@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
+import { t } from './language.ts'
 import { SignOutButton } from './SignOutButton.tsx'
 
 interface Props {
@@ -59,7 +60,7 @@ export function AccountMenu({ name, onShowProfile, onSignOut }: Props) {
         <div className="account-menu">
           <button type="button" className="with-symbol" onClick={onShowProfile}>
             <ButtonIcon name="user" />
-            Your profile
+            {t.account.profile}
           </button>
           <SignOutButton
             onSignOut={() => {

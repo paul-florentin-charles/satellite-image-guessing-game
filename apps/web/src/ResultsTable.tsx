@@ -1,4 +1,10 @@
-import { formatDistance, type GameMode, type PastRound } from '@game/core'
+import type { GameMode, PastRound } from '@game/core'
+import {
+  formatDistance,
+  formatMultiplier,
+  formatNumber,
+  t,
+} from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 
@@ -30,17 +36,17 @@ export function ResultsTable({ mode, timed, results }: Props) {
     <table className="results">
       <thead>
         <tr>
-          <th>Place</th>
-          <th>Distance</th>
+          <th>{t.results.place}</th>
+          <th>{t.results.distance}</th>
           {timed && (
             <>
-              <th>Time</th>
-              <th>Accuracy</th>
-              <th>Speed</th>
+              <th>{t.results.time}</th>
+              <th>{t.results.accuracy}</th>
+              <th>{t.results.speed}</th>
             </>
           )}
-          {combo && <th>Combo</th>}
-          <th>Score</th>
+          {combo && <th>{t.results.combo}</th>}
+          <th>{t.results.score}</th>
         </tr>
       </thead>
       <tbody>
@@ -54,25 +60,33 @@ export function ResultsTable({ mode, timed, results }: Props) {
                 </span>
               </div>
             </td>
-            <td data-label="Distance">
+            <td data-label={t.results.distance}>
               {r.distanceMeters === null
-                ? 'No guess'
+                ? t.results.noGuess
                 : r.distanceMeters === 0 && mode === 'find'
-                  ? 'On it'
+                  ? t.results.onIt
                   : formatDistance(r.distanceMeters)}
             </td>
             {timed && (
               <>
-                <td data-label="Time">{r.seconds.toFixed(1)} s</td>
-                <td data-label="Accuracy">
-                  {r.accuracyPoints.toLocaleString('en')}
+                <td data-label={t.results.time}>
+                  {formatNumber(r.seconds, 1)} s
                 </td>
-                <td data-label="Speed">{r.timeBonus.toLocaleString('en')}</td>
+                <td data-label={t.results.accuracy}>
+                  {formatNumber(r.accuracyPoints)}
+                </td>
+                <td data-label={t.results.speed}>
+                  {formatNumber(r.timeBonus)}
+                </td>
               </>
             )}
-            {combo && <td data-label="Combo">×{r.multiplier}</td>}
+            {combo && (
+              <td data-label={t.results.combo}>
+                {r.multiplier && formatMultiplier(r.multiplier)}
+              </td>
+            )}
             <td>
-              <strong>{r.score.toLocaleString('en')}</strong>
+              <strong>{formatNumber(r.score)}</strong>
             </td>
           </tr>
         ))}
