@@ -164,22 +164,75 @@ button:disabled {
 }
 
 .play {
-  padding: 12px 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 40px 12px 56px;
+  border-radius: 28px;
   font-size: 1.25rem;
 }
 
-.options summary {
-  color: var(--accent);
-  text-align: center;
-  cursor: pointer;
+.play-panel {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 820px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
-.options > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding-top: 16px;
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.mode {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  white-space: normal;
+}
+
+/* A line between the two games. */
+.mode + .mode {
+  border-left: 1px solid var(--line);
+  border-radius: 0 12px 12px 0;
+}
+
+.mode:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.mode:hover,
+.mode:focus-visible {
+  background: light-dark(#eff6ff, #263145);
+}
+
+.mode strong {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.mode-start {
+  margin-top: 4px;
+  padding: 6px 24px;
+  border-radius: 20px;
+  background: var(--guess);
+  color: #fff;
+}
+
+.mode-combo {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
 }
 
 .listing {
@@ -681,11 +734,18 @@ dialog form,
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 8px;
   max-width: 760px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px 16px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.menu legend {
+  margin: 0 auto 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .choices {
@@ -704,6 +764,40 @@ dialog form,
 
 .menu input {
   margin: 0;
+}
+
+/* Radio buttons that look like chips. */
+.menu .chip {
+  position: relative;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip:has(:checked) {
+  border-color: var(--guess);
+  background: var(--guess);
+  color: #fff;
+}
+
+.chip:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Still there for the keyboard and screen readers. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .history {
@@ -840,6 +934,24 @@ dialog form,
   stroke: light-dark(#b45309, #fbbf24);
 }
 
+.play .icon {
+  stroke: currentColor;
+}
+
+.icon-down {
+  transition: transform 0.2s;
+}
+
+[aria-expanded="true"] .icon-down {
+  transform: rotate(180deg);
+}
+
+.mode .icon {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.5;
+}
+
 /* Struck through: a gap on both sides keeps the bar readable on the icon. */
 .icon-slash {
   paint-order: stroke;
@@ -922,6 +1034,10 @@ dialog form,
   flex: none;
 }
 
+.chip:has(:checked) .icon {
+  stroke: #fff;
+}
+
 /* Not faded: the text must stay readable. */
 .achievements li:not(.earned) {
   border-style: dashed;
@@ -931,20 +1047,16 @@ dialog form,
   stroke: var(--muted);
 }
 
-.menu fieldset small {
+.choice-help {
   flex-basis: 100%;
   color: var(--muted);
   text-align: center;
 }
 
-/* Stays in place when the options open. */
+/* Stays in place when the games to choose from open. */
 .menu.home {
   align-content: start;
   padding-top: max(64px, 14vh);
-}
-
-.menu .options small {
-  color: var(--muted);
 }
 
 /* The place on the left, a globe to fly over on the right. */
@@ -1002,6 +1114,28 @@ dialog form,
   .lesson-image > img {
     height: 22vh;
   }
+
+  .play-panel {
+    padding: 12px;
+  }
+
+  .modes {
+    grid-template-columns: 1fr;
+  }
+
+  .mode {
+    padding: 14px 8px;
+  }
+
+  .mode + .mode {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .mode:first-child {
+    border-radius: 12px 12px 0 0;
+  }
 }
 
 /* Only for those who did not ask their system for less motion. */
@@ -1015,6 +1149,7 @@ dialog form,
   }
 
   .appear,
+  .play-panel,
   .menu tbody tr,
   .new-achievements {
     animation: appear 0.4s ease-out backwards;

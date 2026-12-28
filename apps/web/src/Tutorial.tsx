@@ -212,14 +212,14 @@ function Ending({
       <Toggles />
       <h1>You are ready!</h1>
       <p>
-        A game has {ROUNDS_PER_GAME} places. Choose how hard it is under
-        “Options”:
+        A game has {ROUNDS_PER_GAME} places. Choose how hard it is after
+        pressing Play in the menu:
       </p>
       <dl className="levels">
         {DIFFICULTIES.map((level) => (
           <div key={level}>
             <dt>{DIFFICULTY_LABELS[level]}</dt>
-            <dd>{DIFFICULTY_HELP.guess[level]}</dd>
+            <dd>{DIFFICULTY_HELP[level]}</dd>
           </div>
         ))}
       </dl>

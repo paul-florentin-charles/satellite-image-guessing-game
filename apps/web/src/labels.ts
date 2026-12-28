@@ -42,19 +42,11 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 }
 
 /** What each level consists of. */
-export const DIFFICULTY_HELP: Record<GameMode, Record<Difficulty, string>> = {
-  guess: {
-    easy: 'The best known places. No timer.',
-    medium: `Well known places, ${ROUND_SECONDS} seconds per round.`,
-    hard: `Less known places, ${ROUND_SECONDS} seconds per round.`,
-    'very-hard': `Places few people know, ${ROUND_SECONDS} seconds per round. No satellite view on the map.`,
-  },
-  find: {
-    easy: 'The best known places, with their country. No timer.',
-    medium: `Well known places, with their country. ${ROUND_SECONDS} seconds per round.`,
-    hard: `Less known places, without their country. ${ROUND_SECONDS} seconds per round.`,
-    'very-hard': `Places few people know, without their country. ${ROUND_SECONDS} seconds per round, and no satellite view on the map.`,
-  },
+export const DIFFICULTY_HELP: Record<Difficulty, string> = {
+  easy: 'The best known places. Names come with their country. No timer.',
+  medium: `Well known places. Names come with their country. ${ROUND_SECONDS} seconds per round.`,
+  hard: `Less known places. Names come without their country. ${ROUND_SECONDS} seconds per round.`,
+  'very-hard': `Places few people know. Names come without their country, and the map has no satellite view. ${ROUND_SECONDS} seconds per round.`,
 }
 
 /** What a game was started with, without its mode. */

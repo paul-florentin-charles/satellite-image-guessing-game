@@ -21,7 +21,7 @@ export function Choice<T>({
     <fieldset>
       <legend>{title}</legend>
       {choices.map(([value, label, icon]) => (
-        <label key={label}>
+        <label key={label} className="chip">
           <input
             type="radio"
             name={title}
@@ -32,7 +32,7 @@ export function Choice<T>({
           {label}
         </label>
       ))}
-      {help && <small>{help}</small>}
+      {help && <small className="choice-help">{help}</small>}
     </fieldset>
   )
 }

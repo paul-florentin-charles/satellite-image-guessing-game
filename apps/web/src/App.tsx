@@ -100,9 +100,12 @@ export function App() {
     }
   }
 
-  const play = () =>
+  /** In the same mode as before, unless told otherwise. */
+  const play = (mode = options.mode ?? 'guess') =>
     open(async () => {
-      const next = await createGame(options)
+      const chosen = { ...options, mode }
+      setOptions(chosen)
+      const next = await createGame(chosen)
       // Load the first image now, so the game never opens on a black screen.
       if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
       return () => setGame(next)
@@ -145,7 +148,7 @@ export function App() {
           key={game.gameId}
           game={game}
           options={options}
-          onPlayAgain={play}
+          onPlayAgain={() => play()}
           onLearn={learnAgain}
           onExit={closeAll}
         />
@@ -168,7 +171,7 @@ export function App() {
         <mapScreens.Tutorial
           imagePlace={tutorial.guess}
           namedPlace={tutorial.find}
-          onPlay={play}
+          onPlay={() => play()}
           onLearn={learn}
           onExit={closeAll}
         />
