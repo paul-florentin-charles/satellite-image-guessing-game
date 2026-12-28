@@ -156,9 +156,9 @@ test('times a round from its start, which cannot be reset', async () => {
   expect(guess.json()).toMatchObject({
     distanceMeters: 0,
     seconds: 35,
-    accuracyPoints: 4000,
-    timeBonus: 500,
-    score: 4500,
+    accuracyPoints: 133,
+    timeBonus: 17,
+    score: 150,
     multiplier: 1,
     answer: { name: 'Secret Place', article: 'Secret Article' },
   })
@@ -170,7 +170,7 @@ test('a guess sent as time runs out counts, a later one does not', async () => {
   clock.now += 61_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
     seconds: 60,
-    score: 4000,
+    score: 133,
   })
   await post('1/start')
   clock.now += 66_000
@@ -197,9 +197,9 @@ test('without a timer, slow guesses can still score everything', async () => {
   await post('0/start')
   clock.now += 600_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
-    accuracyPoints: 5000,
+    accuracyPoints: 167,
     timeBonus: 0,
-    score: 5000,
+    score: 167,
   })
 })
 
@@ -241,7 +241,7 @@ test('anywhere on the place to find is perfect', async () => {
   expect((await post('0/guess', { guess: inside })).json()).toMatchObject({
     distanceMeters: 0,
     nearest: inside,
-    score: 5000,
+    score: 167,
     answer: { shape: { marginKm: 100 } },
   })
   await post('1/start')
@@ -532,9 +532,9 @@ test('good guesses raise the points round after round', async () => {
     scores.push([multiplier, score])
   }
   expect(scores).toEqual([
-    [1, 5000],
-    [1.1, 5500],
-    [1.2, 6000],
+    [1, 167],
+    [1.1, 183],
+    [1.2, 200],
   ])
 })
 

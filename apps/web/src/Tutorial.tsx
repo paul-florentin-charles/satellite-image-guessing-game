@@ -4,7 +4,7 @@ import {
   comboMultiplier,
   DIFFICULTIES,
   distanceMeters,
-  MAX_ROUND_SCORE,
+  maxScore,
   nearestInShape,
   type RevealedPlace,
   ROUND_SECONDS,
@@ -77,7 +77,7 @@ export function Tutorial({
   const scored = t.tutorial.result(
     formatDistance(meters),
     formatNumber(scoreGuess(meters).score),
-    formatNumber(MAX_ROUND_SCORE),
+    formatNumber(maxScore()),
   )
 
   const texts: Record<(typeof STEPS)[number], string> = {

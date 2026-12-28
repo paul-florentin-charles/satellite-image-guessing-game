@@ -339,22 +339,22 @@ export const en = {
     'found-50': ['Living atlas', 'Click right on 50 places from their names'],
     'found-all': ['Clean sweep', 'Click right on every place of a game'],
     quick: ['Shooting star', 'Guess within 100 km in less than 5 seconds'],
-    'score-15000': ['Navigator', 'Score 15,000 points in a game'],
-    'score-22500': ['Cartographer', 'Score 22,500 points in a game'],
-    'score-27500': ['Human satellite', 'Score 27,500 points in a game'],
-    'hard-15000': [
+    'score-500': ['Navigator', 'Score 500 points in a game'],
+    'score-750': ['Cartographer', 'Score 750 points in a game'],
+    'score-900': ['Human satellite', 'Score 900 points in a game'],
+    'hard-500': [
       'Off the beaten track',
-      'Score 15,000 points in a hard or very hard game',
+      'Score 500 points in a hard or very hard game',
     ],
-    'very-hard-15000': [
+    'very-hard-500': [
       'Terra incognita',
-      'Score 15,000 points in a very hard game',
+      'Score 500 points in a very hard game',
     ],
-    'map-only-15000': [
+    'map-only-500': [
       'Old school',
-      'Score 15,000 points from images, without the satellite view',
+      'Score 500 points from images, without the satellite view',
     ],
-    'precision-15000': ['Eagle eye', 'Score 15,000 points in a precision game'],
+    'precision-600': ['Eagle eye', 'Score 600 points in a precision game'],
     'all-within-250-km': [
       'Steady hand',
       'Guess within 250 km of every image of a game',

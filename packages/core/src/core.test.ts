@@ -4,7 +4,7 @@ import {
   discOutline,
   distanceMeters,
   formatDistance,
-  MAX_ROUND_SCORE,
+  maxScore,
   nearestInShape,
   type Shape,
   scoreGuess,
@@ -42,33 +42,33 @@ test('formats tenths of a km from 1 km up and metres below', () => {
 })
 
 test('scores accuracy and speed together', () => {
-  expect(scoreGuess(0, 5).score).toBe(MAX_ROUND_SCORE)
+  expect(scoreGuess(0, 5).score).toBe(maxScore())
   expect(scoreGuess(0, 35)).toMatchObject({
-    accuracyPoints: 4000,
-    timeBonus: 500,
+    accuracyPoints: 133,
+    timeBonus: 17,
   })
   expect(scoreGuess(0, 60).timeBonus).toBe(0)
 })
 
 test('without a timer, accuracy gives all the points', () => {
   expect(scoreGuess(0)).toEqual({
-    accuracyPoints: MAX_ROUND_SCORE,
+    accuracyPoints: maxScore(),
     timeBonus: 0,
-    score: MAX_ROUND_SCORE,
+    score: maxScore(),
   })
 })
 
 test('accuracy drops quickly over long distances', () => {
-  expect(scoreGuess(100_000, 60).accuracyPoints).toBe(3212)
-  expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(1063)
-  expect(scoreGuess(5_000_000, 60).accuracyPoints).toBe(71)
+  expect(scoreGuess(100_000, 60).accuracyPoints).toBe(107)
+  expect(scoreGuess(1_000_000, 60).accuracyPoints).toBe(35)
+  expect(scoreGuess(5_000_000, 60).accuracyPoints).toBe(2)
 })
 
 test('a fast wild guess loses to a slow accurate one', () => {
   const wild = scoreGuess(8_000_000, 1)
   const accurate = scoreGuess(100_000, 300)
   expect(wild.score).toBeLessThan(accurate.score)
-  expect(wild.timeBonus).toBeLessThan(50)
+  expect(wild.timeBonus).toBeLessThan(3)
 })
 
 /** From 0 to 10 degrees both ways, with a hole from 4 to 6. */

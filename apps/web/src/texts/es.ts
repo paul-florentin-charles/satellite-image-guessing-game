@@ -344,24 +344,24 @@ export const es: Texts = {
       'Estrella fugaz',
       'Responde a menos de 100 km en menos de 5 segundos',
     ],
-    'score-15000': ['Navegante', 'Consigue 15.000 puntos en una partida'],
-    'score-22500': ['Cartografía', 'Consigue 22.500 puntos en una partida'],
-    'score-27500': ['Satélite humano', 'Consigue 27.500 puntos en una partida'],
-    'hard-15000': [
+    'score-500': ['Navegante', 'Consigue 500 puntos en una partida'],
+    'score-750': ['Cartografía', 'Consigue 750 puntos en una partida'],
+    'score-900': ['Satélite humano', 'Consigue 900 puntos en una partida'],
+    'hard-500': [
       'Fuera de ruta',
-      'Consigue 15.000 puntos en una partida difícil o muy difícil',
+      'Consigue 500 puntos en una partida difícil o muy difícil',
     ],
-    'very-hard-15000': [
+    'very-hard-500': [
       'Terra incognita',
-      'Consigue 15.000 puntos en una partida muy difícil',
+      'Consigue 500 puntos en una partida muy difícil',
     ],
-    'map-only-15000': [
+    'map-only-500': [
       'A la antigua',
-      'Consigue 15.000 puntos por imagen, sin la vista de satélite',
+      'Consigue 500 puntos por imagen, sin la vista de satélite',
     ],
-    'precision-15000': [
+    'precision-600': [
       'Ojo de lince',
-      'Consigue 15.000 puntos en una partida de precisión',
+      'Consigue 600 puntos en una partida de precisión',
     ],
     'all-within-250-km': [
       'Pulso firme',

@@ -197,7 +197,7 @@ test('clearing the history deletes only the games of that player', async () => {
 })
 
 test('nobody is on a leaderboard before agreeing to it', async () => {
-  const ada = await rival('Ada', 9000)
+  const ada = await rival('Ada', 900)
   expect(await ada.leaderboard()).toEqual([])
   await ada.change({ nickname: 'Countess' })
   expect(await ada.leaderboard()).toEqual([])
@@ -206,7 +206,7 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
     {
       rank: 1,
       name: 'Countess',
-      score: 9000,
+      score: 900,
       finishedAt: new Date(NOW).toISOString(),
       isMe: true,
     },
@@ -217,36 +217,33 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
     'GET',
     '/api/leaderboard?mode=guess&difficulty=medium&period=all',
   )
-  expect(listing(response.json())).toEqual(['1 Ada 9000'])
+  expect(listing(response.json())).toEqual(['1 Ada 900'])
   expect(response.body).not.toMatch(/example\.com|Id/)
   await ada.change({ listed: false })
   expect(await ada.leaderboard()).toEqual([])
 })
 
 test('ranks the best timed game of each player, per difficulty', async () => {
-  const ada = await rival('Ada', 9000)
+  const ada = await rival('Ada', 900)
   const second = await ada.play()
-  await db
-    .update(gameTable)
-    .set({ score: 12_000 })
-    .where(eq(gameTable.id, second))
+  await db.update(gameTable).set({ score: 950 }).where(eq(gameTable.id, second))
   await ada.change({ listed: true })
-  const grace = await rival('Grace', 10_000)
+  const grace = await rival('Grace', 920)
   await grace.change({ listed: true })
-  await (await rival('Finder', 7000, { mode: 'find' })).change({ listed: true })
-  const lakes = await rival('Lakes', 25_000, { category: 'lake' })
+  await (await rival('Finder', 700, { mode: 'find' })).change({ listed: true })
+  const lakes = await rival('Lakes', 990, { category: 'lake' })
   await lakes.change({ listed: true })
-  const hard = await rival('Hard', 25_000, { difficulty: 'hard' })
+  const hard = await rival('Hard', 990, { difficulty: 'hard' })
   await hard.change({ listed: true })
   const entries = await grace.leaderboard()
-  expect(listing(entries)).toEqual(['1 Ada 12000', '2 Grace 10000'])
+  expect(listing(entries)).toEqual(['1 Ada 950', '2 Grace 920'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
   expect(
     listing(await grace.leaderboard('mode=find&difficulty=medium&period=week')),
-  ).toEqual(['1 Finder 7000'])
+  ).toEqual(['1 Finder 700'])
   expect(
     listing(await grace.leaderboard('mode=guess&difficulty=hard&period=week')),
-  ).toEqual(['1 Hard 25000'])
+  ).toEqual(['1 Hard 990'])
   // Points of older scorings do not compare.
   await db.update(gameTable).set({ scoring: 'distance-time-1' })
   expect(await grace.leaderboard()).toEqual([])
@@ -254,7 +251,7 @@ test('ranks the best timed game of each player, per difficulty', async () => {
 
 test('a new week starts on Monday, but all time stays', async () => {
   clock = Date.UTC(2027, 0, 10, 23, 59)
-  const ada = await rival('Ada', 9000)
+  const ada = await rival('Ada', 900)
   await ada.change({ listed: true })
   expect((await ada.leaderboard()).length).toBe(1)
   clock = Date.UTC(2027, 0, 11)
@@ -285,12 +282,12 @@ test('players below the top still see their own rank', async () => {
       scoring: SCORING_VERSIONS.mixed,
       startedAt: new Date(NOW),
       finishedAt: new Date(NOW),
-      score: 1000 + i,
+      score: 100 + i,
     })),
   )
   const entries = await ada.leaderboard()
   expect(entries.length).toBe(21)
-  expect(listing(entries.slice(0, 1))).toEqual(['1 Other 24 1024'])
+  expect(listing(entries.slice(0, 1))).toEqual(['1 Other 24 124'])
   expect(listing(entries.slice(-1))).toEqual(['26 Ada 1'])
   expect((await browser().leaderboard()).length).toBe(20)
 })

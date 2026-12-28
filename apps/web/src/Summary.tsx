@@ -2,7 +2,7 @@ import {
   type Achievement,
   type GameMode,
   type GameOptions,
-  maxGameScore,
+  MAX_GAME_SCORE,
   type RoundResult,
 } from '@game/core'
 import { useEffect, useState } from 'react'
@@ -52,12 +52,15 @@ export function Summary({
 
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const shownTotal = useCountUp(total, 1200, 0)
-  const max = maxGameScore(results.length)
 
   return (
     <main className="menu">
       <Toggles />
-      <h1>{t.points(`${formatNumber(shownTotal)} / ${formatNumber(max)}`)}</h1>
+      <h1>
+        {t.points(
+          `${formatNumber(shownTotal)} / ${formatNumber(MAX_GAME_SCORE)}`,
+        )}
+      </h1>
       <small>{describeOptions(options)}</small>
       <ResultsTable mode={mode} timed={timed} results={results} />
       <ShortImageryCredit />

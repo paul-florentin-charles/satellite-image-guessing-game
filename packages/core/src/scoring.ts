@@ -1,4 +1,4 @@
-import type { GameMode } from './game.ts'
+import { type GameMode, ROUNDS_PER_GAME } from './game.ts'
 
 /**
  * New games are mixed: half the accuracy is for being roughly right, half for
@@ -25,7 +25,8 @@ export type Scoring = (typeof SCORINGS)[number]
 
 /**
  * Saved with each game. When the points of a scoring system change, give it
- * a new version, and keep the old one in SCORING_OF.
+ * a new version, and keep the old one in SCORING_OF. Or, when all points only
+ * change in proportion, convert the saved ones in a migration.
  */
 export const SCORING_VERSIONS: Record<Scoring, string> = {
   mixed: 'mixed-4',
@@ -53,8 +54,10 @@ export function scoringOf(version: string): Scoring {
   return scoring
 }
 
-export const MAX_ROUND_SCORE = 5000
-const MAX_TIME_BONUS = 1000
+/** What a perfect game gives, whatever its scoring. */
+export const MAX_GAME_SCORE = 1000
+/** Of the points of a round. The rest is for accuracy. */
+const SPEED_PART = 0.2
 
 /** Length of a round in a timed game. */
 export const ROUND_SECONDS = 60
@@ -110,6 +113,15 @@ const MULTIPLIERS: Record<Scoring, number[] | undefined> = {
   combo: LOW_MULTIPLIERS,
 }
 
+/** The most points of a round that nothing multiplies. */
+function baseScore(scoring: Scoring) {
+  const multipliers = MULTIPLIERS[scoring] ?? Array(ROUNDS_PER_GAME).fill(1)
+  return (
+    MAX_GAME_SCORE /
+    multipliers.slice(0, ROUNDS_PER_GAME).reduce((sum, m) => sum + m, 0)
+  )
+}
+
 export interface RoundScore {
   accuracyPoints: number
   timeBonus: number
@@ -130,20 +142,19 @@ export function scoreGuess(
 ): RoundScore {
   const falloffs = FALLOFFS[scoring]
   const shares = falloffs.map((meters) => Math.exp(-distanceMeters / meters))
-  const accuracy =
-    (shares.reduce((sum, share) => sum + share, 0) / shares.length) * multiplier
+  const accuracy = shares.reduce((sum, share) => sum + share, 0) / shares.length
+  const points = baseScore(scoring) * multiplier * accuracy
   if (seconds === undefined) {
-    const score = Math.round(MAX_ROUND_SCORE * accuracy)
+    const score = Math.round(points)
     return { accuracyPoints: score, timeBonus: 0, score }
   }
   const timeLeft =
     (ROUND_SECONDS - seconds) / (ROUND_SECONDS - FULL_BONUS_SECONDS)
   const speed = Math.min(1, Math.max(0, timeLeft))
-  const accuracyPoints = Math.round(
-    (MAX_ROUND_SCORE - MAX_TIME_BONUS) * accuracy,
-  )
-  const timeBonus = Math.round(MAX_TIME_BONUS * accuracy * speed)
-  return { accuracyPoints, timeBonus, score: accuracyPoints + timeBonus }
+  const accuracyPoints = Math.round(points * (1 - SPEED_PART))
+  // Not both parts rounded: a perfect round could miss a point.
+  const score = Math.round(points * (1 - SPEED_PART + SPEED_PART * speed))
+  return { accuracyPoints, timeBonus: score - accuracyPoints, score }
 }
 
 /** How many of the latest guesses, without a break, were good. */
@@ -199,18 +210,7 @@ export function scoreRound(
 }
 
 /** The most points a round can give. */
-export const maxScore = ({ multiplier = 1 }: Pick<RoundScore, 'multiplier'>) =>
-  Math.round(MAX_ROUND_SCORE * multiplier)
-
-/** What a perfect game gives. */
-export const maxGameScore = (rounds: number, scoring: Scoring = 'mixed') =>
-  Array.from({ length: rounds }, (_, round) =>
-    maxScore({
-      multiplier:
-        comboMultiplier(
-          Array(round).fill({ distanceMeters: 0 }),
-          'find',
-          scoring,
-        ) ?? 1,
-    }),
-  ).reduce((sum, score) => sum + score, 0)
+export const maxScore = (
+  { multiplier = 1 }: Pick<RoundScore, 'multiplier'> = {},
+  scoring: Scoring = 'mixed',
+) => Math.round(baseScore(scoring) * multiplier)

@@ -345,24 +345,24 @@ export const fr: Texts = {
       'Étoile filante',
       'Répondre à moins de 100 km en moins de 5 secondes',
     ],
-    'score-15000': ['Navigation', 'Marquer 15 000 points en une partie'],
-    'score-22500': ['Cartographe', 'Marquer 22 500 points en une partie'],
-    'score-27500': ['Satellite humain', 'Marquer 27 500 points en une partie'],
-    'hard-15000': [
+    'score-500': ['Navigation', 'Marquer 500 points en une partie'],
+    'score-750': ['Cartographe', 'Marquer 750 points en une partie'],
+    'score-900': ['Satellite humain', 'Marquer 900 points en une partie'],
+    'hard-500': [
       'Hors des sentiers battus',
-      'Marquer 15 000 points en une partie difficile ou très difficile',
+      'Marquer 500 points en une partie difficile ou très difficile',
     ],
-    'very-hard-15000': [
+    'very-hard-500': [
       'Terra incognita',
-      'Marquer 15 000 points en une partie très difficile',
+      'Marquer 500 points en une partie très difficile',
     ],
-    'map-only-15000': [
+    'map-only-500': [
       'À l’ancienne',
-      'Marquer 15 000 points par image, sans la vue satellite',
+      'Marquer 500 points par image, sans la vue satellite',
     ],
-    'precision-15000': [
+    'precision-600': [
       'Œil de lynx',
-      'Marquer 15 000 points en une partie de précision',
+      'Marquer 600 points en une partie de précision',
     ],
     'all-within-250-km': [
       'Main sûre',

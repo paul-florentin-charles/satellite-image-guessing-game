@@ -66,9 +66,9 @@ vi.mock('./GuessMap.tsx', () => ({
 const result = (round: number): RoundResult => ({
   distanceMeters: 1234,
   seconds: 7,
-  accuracyPoints: 900,
-  timeBonus: 100,
-  score: 1000,
+  accuracyPoints: 90,
+  timeBonus: 10,
+  score: 100,
   answer: {
     id: `place-${round + 1}`,
     lat: 0,
@@ -282,7 +282,7 @@ test('plays a whole game, adding up the score', async () => {
   await openGame()
   await playRound()
   await screen.findByText('Place 1')
-  screen.getByText('1,000 points')
+  screen.getByText('100 points')
   expect(api.sendGuess).toHaveBeenCalledWith('game-1', 0, { lat: 1, lon: 2 })
   expect(button('map').disabled).toBe(true)
 
@@ -294,7 +294,7 @@ test('plays a whole game, adding up the score', async () => {
 
   await playRound()
   await click('See results')
-  await screen.findByText('2,000 / 10,500 points')
+  await screen.findByText('200 / 1,000 points')
   screen.getByText('Place 1')
   screen.getByText('Place 2')
 
@@ -533,7 +533,7 @@ const ada: Me = { name: 'Ada Lovelace', canSignIn: true }
 const entry: LeaderboardEntry = {
   rank: 1,
   name: 'Grace',
-  score: 21_000,
+  score: 870,
   finishedAt: '2026-12-28T10:00:00.000Z',
   isMe: false,
 }
@@ -572,7 +572,7 @@ test('shows a leaderboard per mode and period', async () => {
   render(<App />)
   await click('Leaderboards')
   await screen.findByText('1. Grace')
-  screen.getByText('21,000')
+  screen.getByText('870')
   screen.getByText('31. Ada (you)')
   expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
     'guess',
@@ -650,7 +650,7 @@ const played: PlayedGame = {
   scoring: 'mixed',
   mapOnly: false,
   finishedAt: '2026-12-27T20:00:00.000Z',
-  score: 12_345,
+  score: 456,
   rounds: [
     {
       placeId: 'a',
@@ -666,7 +666,7 @@ test('shows statistics per mode, and achievements', async () => {
   vi.mocked(api.fetchProgress).mockResolvedValue(progress([played]))
   render(<App />)
   await click('Your progress')
-  await screen.findByText('12,345')
+  await screen.findByText('456')
   screen.getByText('Seas and gulfs')
   screen.getByText('Achievements: 1 of 22')
   screen.getByText('Earned on Dec 27, 2026')
@@ -699,7 +699,7 @@ test('a game shows what each round counts for', async () => {
   await screen.findByText('×1')
   await click('map')
   await click('Guess')
-  await screen.findByText('1,000 / 5,000')
+  await screen.findByText('100 / 167')
   // It belongs to the round on screen until the next one starts.
   screen.getByText('×1')
   await click('Next round')
@@ -715,14 +715,14 @@ test('lists the finished games', async () => {
       timed: false,
       scoring: 'precision',
       startedAt: '2026-12-27T20:00:00.000Z',
-      score: 1000,
+      score: 640,
       rounds: [{ ...result(0), distanceMeters: 0 }],
     },
   ])
   render(<App />)
   await click('Your games')
   await screen.findByText('From names · Lakes · Precision scoring · No timer')
-  screen.getByText('1,000 / 5,000')
+  screen.getByText('640 / 1,000')
   screen.getByText('On it')
   await click('Menu')
   await screen.findByRole('button', { name: 'Play' })
@@ -919,7 +919,7 @@ test('clears the history and progress only after a warning', async () => {
   vi.mocked(api.clearHistory).mockRejectedValueOnce(new Error('offline'))
   await click('Clear for good')
   await screen.findByRole('alert')
-  screen.getByText('12,345')
+  screen.getByText('456')
 
   await click('Clear history and progress')
   await click('Clear for good')

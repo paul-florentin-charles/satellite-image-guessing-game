@@ -329,24 +329,24 @@ export const it: Texts = {
       'Fai clic proprio su tutti i luoghi di una partita',
     ],
     quick: ['Stella cadente', 'Rispondi entro 100 km in meno di 5 secondi'],
-    'score-15000': ['Navigante', 'Fai 15.000 punti in una partita'],
-    'score-22500': ['Cartografia', 'Fai 22.500 punti in una partita'],
-    'score-27500': ['Satellite umano', 'Fai 27.500 punti in una partita'],
-    'hard-15000': [
+    'score-500': ['Navigante', 'Fai 500 punti in una partita'],
+    'score-750': ['Cartografia', 'Fai 750 punti in una partita'],
+    'score-900': ['Satellite umano', 'Fai 900 punti in una partita'],
+    'hard-500': [
       'Fuori dai sentieri battuti',
-      'Fai 15.000 punti in una partita difficile o molto difficile',
+      'Fai 500 punti in una partita difficile o molto difficile',
     ],
-    'very-hard-15000': [
+    'very-hard-500': [
       'Terra incognita',
-      'Fai 15.000 punti in una partita molto difficile',
+      'Fai 500 punti in una partita molto difficile',
     ],
-    'map-only-15000': [
+    'map-only-500': [
       'Vecchia scuola',
-      'Fai 15.000 punti per immagine, senza la vista satellite',
+      'Fai 500 punti per immagine, senza la vista satellite',
     ],
-    'precision-15000': [
+    'precision-600': [
       'Occhio di lince',
-      'Fai 15.000 punti in una partita di precisione',
+      'Fai 600 punti in una partita di precisione',
     ],
     'all-within-250-km': [
       'Mano ferma',

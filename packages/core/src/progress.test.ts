@@ -23,7 +23,7 @@ const game = (values: Partial<PlayedGame> = {}): PlayedGame => ({
   scoring: 'mixed',
   mapOnly: false,
   finishedAt: new Date(made * 60_000).toISOString(),
-  score: 10_000,
+  score: 300,
   rounds: [round(), round()],
   ...values,
 })
@@ -91,23 +91,21 @@ test('running out of time is not a quick guess', () => {
 })
 
 test('scores count for the kind of game they were made in', () => {
-  const score = 15_000
-  expect(earned([game({ score })])).toEqual(['first-game', 'score-15000'])
+  const score = 500
+  expect(earned([game({ score })])).toEqual(['first-game', 'score-500'])
   // Earned before the scoring changed, so it stays.
-  expect(earned([game({ score, scoring: 'classic' })])).toContain('score-15000')
-  expect(earned([game({ score, scoring: 'mixed-low' })])).toContain(
-    'score-15000',
-  )
-  expect(earned([game({ score, difficulty: 'hard' })])).toContain('hard-15000')
+  expect(earned([game({ score, scoring: 'classic' })])).toContain('score-500')
+  expect(earned([game({ score, scoring: 'mixed-low' })])).toContain('score-500')
+  expect(earned([game({ score, difficulty: 'hard' })])).toContain('hard-500')
   expect(earned([game({ score, difficulty: 'very-hard' })])).toEqual(
-    expect.arrayContaining(['hard-15000', 'very-hard-15000']),
+    expect.arrayContaining(['hard-500', 'very-hard-500']),
   )
   expect(earned([game({ score, difficulty: 'hard' })])).not.toContain(
-    'very-hard-15000',
+    'very-hard-500',
   )
-  expect(earned([game({ score, mapOnly: true })])).toContain('map-only-15000')
+  expect(earned([game({ score, mapOnly: true })])).toContain('map-only-500')
   expect(earned([game({ score, mapOnly: true, mode: 'find' })])).not.toContain(
-    'map-only-15000',
+    'map-only-500',
   )
 })
 
@@ -125,18 +123,18 @@ test('the same place or category counts once', () => {
 })
 
 test('score achievements only count games with their scoring', () => {
-  const score = 25_000
+  const score = 900
   expect(earned([game({ score, scoring: 'combo' })])).toEqual(['first-game'])
   expect(earned([game({ score, scoring: 'precision' })])).toEqual([
     'first-game',
-    'precision-15000',
+    'precision-600',
   ])
 })
 
 test('what can no longer be earned only shows to those who have it', () => {
-  expect(find([game()], 'precision-15000')).toBeUndefined()
-  const old = game({ scoring: 'precision', score: 15_000 })
-  expect(find([old, game()], 'precision-15000')?.earned?.gameId).toBe(old.id)
+  expect(find([game()], 'precision-600')).toBeUndefined()
+  const old = game({ scoring: 'precision', score: 600 })
+  expect(find([old, game()], 'precision-600')?.earned?.gameId).toBe(old.id)
 })
 
 test('a steady hand needs every image of a game', () => {
@@ -167,27 +165,27 @@ test('the combo achievement needs a round played at the full multiplier', () => 
 test('statistics keep modes apart, and the best score to the current scoring', () => {
   const games = [
     game({
-      score: 9000,
+      score: 300,
       rounds: [
         round({ distanceMeters: 0, seconds: 10 }),
         round({ distanceMeters: null, seconds: 60 }),
         round({ category: 'city', distanceMeters: 0, seconds: 35 }),
       ],
     }),
-    game({ score: 12_000, timed: false, rounds: [] }),
-    game({ score: 27_000, scoring: 'combo', rounds: [] }),
-    game({ mode: 'find', score: 20_000 }),
+    game({ score: 400, timed: false, rounds: [] }),
+    game({ score: 950, scoring: 'combo', rounds: [] }),
+    game({ mode: 'find', score: 700 }),
   ]
   expect(statistics(games, 'guess')).toEqual({
     games: 3,
     rounds: 3,
-    averageScore: 9500 / 3,
+    averageScore: (167 + 0 + 150) / 3,
     averageMeters: 0,
     averageSeconds: 35,
-    bestScore: 12_000,
+    bestScore: 400,
     categories: [
-      { category: 'lake', rounds: 2, averageScore: 2500, averageMeters: 0 },
-      { category: 'city', rounds: 1, averageScore: 4500, averageMeters: 0 },
+      { category: 'lake', rounds: 2, averageScore: 83.5, averageMeters: 0 },
+      { category: 'city', rounds: 1, averageScore: 150, averageMeters: 0 },
     ],
   })
 })

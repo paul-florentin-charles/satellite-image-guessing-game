@@ -2,8 +2,7 @@ import { expect, test } from 'vitest'
 import { type GameMode, ROUNDS_PER_GAME } from './game.ts'
 import {
   comboMultiplier,
-  MAX_ROUND_SCORE,
-  maxGameScore,
+  MAX_GAME_SCORE,
   maxScore,
   SCORING_VERSIONS,
   SCORINGS,
@@ -36,11 +35,8 @@ const total = (rounds: { score: number }[]) =>
 
 test.each(SCORINGS)('a perfect %s game gives the maximum', (scoring) => {
   const rounds = play(scoring, Array(ROUNDS_PER_GAME).fill(0))
-  expect(total(rounds)).toBe(maxGameScore(ROUNDS_PER_GAME, scoring))
-  expect(total(rounds)).toBe(
-    ['mixed', 'mixed-near', 'mixed-wide'].includes(scoring) ? 30_000 : 25_000,
-  )
-  for (const round of rounds) expect(round.score).toBe(maxScore(round))
+  expect(total(rounds)).toBe(MAX_GAME_SCORE)
+  for (const round of rounds) expect(round.score).toBe(maxScore(round, scoring))
 })
 
 test.each(SCORINGS)('%s gives nothing without a guess', (scoring) => {
@@ -57,7 +53,7 @@ test('an unknown version is not taken for another scoring', () => {
 
 test('precision only rewards close guesses', () => {
   const points = [0, 10_000, 100_000, 1_000_000].map(
-    (d) => total(play('precision', [d])) / MAX_ROUND_SCORE,
+    (d) => total(play('precision', [d])) / maxScore({}, 'precision'),
   )
   expect(points.map((p) => Math.round(p * 100))).toEqual([100, 96, 67, 2])
 })
@@ -66,8 +62,12 @@ test('mixed is halfway between classic and precision', () => {
   for (const distance of [0, 10_000, 500_000, 3_000_000]) {
     const [mixed, classic, precision] = (
       ['mixed', 'classic', 'precision'] as const
-    ).map((s) => scoreGuess(distance, 5, s).score) as [number, number, number]
-    expect(Math.abs(mixed - (classic + precision) / 2)).toBeLessThan(2)
+    ).map((s) => scoreGuess(distance, 5, s).score / maxScore({}, s)) as [
+      number,
+      number,
+      number,
+    ]
+    expect(mixed).toBeCloseTo((classic + precision) / 2, 1.5)
   }
 })
 
@@ -98,9 +98,19 @@ test.each([
 test('the multiplier is included in accuracy, speed and score', () => {
   const [, second] = play('combo', [0, 0])
   expect(second).toEqual({
-    accuracyPoints: 3200,
-    timeBonus: 800,
-    score: 4000,
+    accuracyPoints: 128,
+    timeBonus: 32,
+    score: 160,
     multiplier: 0.8,
   })
+})
+
+test('the parts of a round add up, and never go below zero', () => {
+  for (let distance = 0; distance < 3_000_000; distance += 7919) {
+    for (const seconds of [1, 25, 47.3, 60]) {
+      const round = scoreGuess(distance, seconds, 'mixed', 1.3)
+      expect(round.accuracyPoints + round.timeBonus).toBe(round.score)
+      expect(round.timeBonus).toBeGreaterThanOrEqual(0)
+    }
+  }
 })

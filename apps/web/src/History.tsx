@@ -1,4 +1,4 @@
-import { maxGameScore, type PastGame } from '@game/core'
+import { MAX_GAME_SCORE, type PastGame } from '@game/core'
 import { ClearButton } from './ClearButton.tsx'
 import { historyData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
@@ -38,7 +38,7 @@ export function History({ onBack }: { onBack: () => void }) {
                 </time>
                 <span>{describe(game)}</span>
                 <strong>
-                  {formatNumber(game.score)} / {formatNumber(maxGameScore(game.rounds.length, game.scoring))}
+                  {formatNumber(game.score)} / {formatNumber(MAX_GAME_SCORE)}
                 </strong>
               </summary>
               <ResultsTable

@@ -335,24 +335,24 @@ export const ca: Texts = {
     'found-50': ['Atles vivent', 'Fes clic just en 50 llocs pel seu nom'],
     'found-all': ['Ple', 'Fes clic just en tots els llocs d’una partida'],
     quick: ['Estel fugaç', 'Respon a menys de 100 km en menys de 5 segons'],
-    'score-15000': ['Navegant', 'Fes 15.000 punts en una partida'],
-    'score-22500': ['Cartografia', 'Fes 22.500 punts en una partida'],
-    'score-27500': ['Satèl·lit humà', 'Fes 27.500 punts en una partida'],
-    'hard-15000': [
+    'score-500': ['Navegant', 'Fes 500 punts en una partida'],
+    'score-750': ['Cartografia', 'Fes 750 punts en una partida'],
+    'score-900': ['Satèl·lit humà', 'Fes 900 punts en una partida'],
+    'hard-500': [
       'Fora de ruta',
-      'Fes 15.000 punts en una partida difícil o molt difícil',
+      'Fes 500 punts en una partida difícil o molt difícil',
     ],
-    'very-hard-15000': [
+    'very-hard-500': [
       'Terra incognita',
-      'Fes 15.000 punts en una partida molt difícil',
+      'Fes 500 punts en una partida molt difícil',
     ],
-    'map-only-15000': [
+    'map-only-500': [
       'A l’antiga',
-      'Fes 15.000 punts per imatge, sense la vista de satèl·lit',
+      'Fes 500 punts per imatge, sense la vista de satèl·lit',
     ],
-    'precision-15000': [
+    'precision-600': [
       'Ull de linx',
-      'Fes 15.000 punts en una partida de precisió',
+      'Fes 600 punts en una partida de precisió',
     ],
     'all-within-250-km': [
       'Pols ferm',

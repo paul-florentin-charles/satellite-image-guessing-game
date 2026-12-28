@@ -57,13 +57,13 @@ export type AchievementId =
   | 'found-50'
   | 'found-all'
   | 'quick'
-  | 'score-15000'
-  | 'score-22500'
-  | 'score-27500'
-  | 'hard-15000'
-  | 'very-hard-15000'
-  | 'map-only-15000'
-  | 'precision-15000'
+  | 'score-500'
+  | 'score-750'
+  | 'score-900'
+  | 'hard-500'
+  | 'very-hard-500'
+  | 'map-only-500'
+  | 'precision-600'
   | 'all-within-250-km'
   | 'combo-full'
 
@@ -213,23 +213,23 @@ const RULES: Rule[] = [
       ),
   },
   {
-    id: 'score-15000',
-    goal: 15_000,
+    id: 'score-500',
+    goal: 500,
     count: bestMain,
   },
   {
-    id: 'score-22500',
-    goal: 22_500,
+    id: 'score-750',
+    goal: 750,
     count: bestMain,
   },
   {
-    id: 'score-27500',
-    goal: 27_500,
+    id: 'score-900',
+    goal: 900,
     count: bestMain,
   },
   {
-    id: 'hard-15000',
-    goal: 15_000,
+    id: 'hard-500',
+    goal: 500,
     count: (games) =>
       bestMain(
         games.filter(
@@ -238,21 +238,21 @@ const RULES: Rule[] = [
       ),
   },
   {
-    id: 'very-hard-15000',
-    goal: 15_000,
+    id: 'very-hard-500',
+    goal: 500,
     count: (games) =>
       bestMain(games.filter((g) => g.difficulty === 'very-hard')),
   },
   {
-    id: 'map-only-15000',
-    goal: 15_000,
+    id: 'map-only-500',
+    goal: 500,
     count: (games) =>
       bestMain(games.filter((g) => g.mapOnly && g.mode === 'guess')),
   },
   {
-    id: 'precision-15000',
+    id: 'precision-600',
     retired: true,
-    goal: 15_000,
+    goal: 600,
     count: (games) => bestScore(withScoring(games, 'precision')),
   },
   {
