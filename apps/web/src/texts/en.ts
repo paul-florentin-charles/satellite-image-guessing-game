@@ -288,6 +288,13 @@ export const en = {
     show: (name: string) => `Show me as “${name}”`,
   },
 
+  clear: {
+    button: 'Clear history and progress',
+    title: 'Clear all your games?',
+    help: 'Your history, statistics and achievements are deleted, and your scores leave the leaderboards. **This cannot be undone.**',
+    keep: 'Keep them',
+    now: 'Clear for good',
+  },
   account: {
     profile: 'Your profile',
     signOut: 'Sign out',

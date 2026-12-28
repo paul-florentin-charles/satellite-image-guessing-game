@@ -903,3 +903,33 @@ test('explains the bonus of each game only when asked', async () => {
   expect(help.closest('[hidden]')).toBeTruthy()
   screen.getByText('Which game?')
 })
+
+test('clears the history and progress only after a warning', async () => {
+  vi.mocked(api.clearHistory).mockResolvedValue()
+  vi.mocked(api.fetchProgress).mockResolvedValue(progress([played]))
+  localStorage.setItem('learned-places', 'a,b')
+  render(<App />)
+  await click('Your progress')
+  await click('Clear history and progress')
+  screen.getByText('This cannot be undone.')
+  await click('Keep them')
+  expect(api.clearHistory).not.toHaveBeenCalled()
+
+  await click('Clear history and progress')
+  vi.mocked(api.clearHistory).mockRejectedValueOnce(new Error('offline'))
+  await click('Clear for good')
+  await screen.findByRole('alert')
+  screen.getByText('12,345')
+
+  await click('Clear history and progress')
+  await click('Clear for good')
+  await screen.findByRole('button', { name: 'Play' })
+  expect(localStorage.getItem('learned-places')).toBeNull()
+  // Nothing of it is shown again, not even while loading.
+  vi.mocked(api.fetchProgress).mockResolvedValue(progress([]))
+  await click('Your progress')
+  await screen.findByText('No finished games yet.')
+  expect(
+    screen.queryByRole('button', { name: 'Clear history and progress' }),
+  ).toBeNull()
+})

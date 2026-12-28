@@ -12,6 +12,8 @@ export const rememberTutorial = () => localStorage.setItem(TUTORIAL_KEY, 'true')
 export const learnedPlaces = (): string[] =>
   (localStorage.getItem(LEARNED_KEY) ?? '').split(',').filter(Boolean)
 
+export const forgetLearned = () => localStorage.removeItem(LEARNED_KEY)
+
 export function rememberLearned(ids: string[]) {
   const others = learnedPlaces().filter((id) => !ids.includes(id))
   localStorage.setItem(

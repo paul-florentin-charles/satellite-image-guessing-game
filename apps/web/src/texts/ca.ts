@@ -270,6 +270,13 @@ export const ca: Texts = {
     show: (name) => `Mostra’m com a «${name}»`,
   },
 
+  clear: {
+    button: 'Esborra l’historial i el progrés',
+    title: 'Vols esborrar totes les teves partides?',
+    help: 'El teu historial, les estadístiques i els assoliments se suprimeixen, i les teves puntuacions surten de les classificacions. **És irreversible.**',
+    keep: 'Conserva-les',
+    now: 'Esborra-ho per sempre',
+  },
   account: {
     profile: 'El teu perfil',
     signOut: 'Tanca la sessió',

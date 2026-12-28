@@ -174,6 +174,28 @@ async function rival(name: string, score: number, options?: GameOptions) {
 const listing = (entries: LeaderboardEntry[]) =>
   entries.map((e) => `${e.rank} ${e.name} ${e.score}`)
 
+test('clearing the history deletes only the games of that player', async () => {
+  const ada = await rival('Ada', 900)
+  const grace = await rival('Grace', 700)
+  for (const player of [ada, grace]) await player.change({ listed: true })
+  expect((await ada.call('DELETE', '/api/history')).statusCode).toBe(204)
+  expect((await ada.call('GET', '/api/history')).json()).toEqual([])
+  const { achievements, statistics } = (
+    await ada.call('GET', '/api/progress')
+  ).json()
+  expect(achievements.some((a: { count: number }) => a.count > 0)).toBe(false)
+  expect(statistics.guess.games).toBe(0)
+  expect(listing(await ada.leaderboard())).toEqual(['1 Grace 700'])
+  expect((await grace.call('GET', '/api/history')).json().length).toBe(1)
+  // Still signed in, and ready to play again.
+  expect((await ada.call('GET', '/api/me')).json()).toMatchObject({
+    name: 'Ada',
+  })
+  await ada.play()
+  // Someone who never played has nothing to delete.
+  expect((await browser().call('DELETE', '/api/history')).statusCode).toBe(204)
+})
+
 test('nobody is on a leaderboard before agreeing to it', async () => {
   const ada = await rival('Ada', 9000)
   expect(await ada.leaderboard()).toEqual([])

@@ -201,6 +201,14 @@ button:disabled {
   gap: 16px;
 }
 
+/* Apart from what is safe to press. */
+.clear {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 16px;
+}
+
 /* The "i" lies over a corner of the card. */
 .mode-card {
   position: relative;

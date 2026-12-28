@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
+import { ClearButton } from './ClearButton.tsx'
 import { progressData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, t } from './language.ts'
@@ -44,6 +45,9 @@ export function Progress({ onBack }: { onBack: () => void }) {
             {t.progress.achievements(earned ?? 0, data.achievements.length)}
           </h2>
           <AchievementList achievements={data.achievements} />
+          {GAME_MODES.some((m) => data.statistics[m].games > 0) && (
+            <ClearButton onCleared={onBack} />
+          )}
         </>
       )}
       <div className="actions page-actions">

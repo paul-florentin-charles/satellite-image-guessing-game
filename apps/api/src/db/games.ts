@@ -173,6 +173,11 @@ export async function moveGames(db: Database, from: string, to: string) {
   await db.update(game).set({ playerId: to }).where(eq(game.playerId, from))
 }
 
+/** Rounds go with them. */
+export async function deleteGames(db: Database, playerId: string) {
+  await db.delete(game).where(eq(game.playerId, playerId))
+}
+
 const isFinishedBy = (playerId: string) =>
   and(eq(game.playerId, playerId), isNotNull(game.finishedAt))
 

@@ -268,6 +268,13 @@ export const it: Texts = {
     show: (name) => `Mostrami come «${name}»`,
   },
 
+  clear: {
+    button: 'Cancella cronologia e progressi',
+    title: 'Cancellare tutte le tue partite?',
+    help: 'La cronologia, le statistiche e gli obiettivi vengono eliminati, e i tuoi punteggi escono dalle classifiche. **È irreversibile.**',
+    keep: 'Conservale',
+    now: 'Cancella per sempre',
+  },
   account: {
     profile: 'Il tuo profilo',
     signOut: 'Esci',

@@ -66,6 +66,11 @@ export async function fetchHistory(): Promise<PastGame[]> {
   return get('/api/history')
 }
 
+/** Progress goes with it. */
+export async function clearHistory() {
+  await send('DELETE', '/api/history')
+}
+
 /** Achievements and statistics of this player. */
 export async function fetchProgress(): Promise<Progress> {
   return get('/api/progress')

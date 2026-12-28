@@ -48,6 +48,7 @@ The server decides every score and achievement. The browser only displays them.
 - When a guest signs in, `onLinkAccount` moves their games to the account, also if it already exists from another device. Better Auth then deletes the guest. If moving fails, so does the sign-in, and the guest stays.
 - From Google we keep the name, email and account id. Not the picture, nor the tokens, which would only serve to act in the player's name.
 - Deleting the account deletes the player, sessions, games and rounds at once.
+- Players, guests too, can clear their history and progress: `DELETE /api/history` deletes all their games, so achievements, statistics, leaderboard entries and the memory of places seen go with them. The account and its settings stay.
 - The keys are in `apps/api/.env`, never in git. Without them, everyone is a guest and the button is hidden.
 
 ## How step 3 works

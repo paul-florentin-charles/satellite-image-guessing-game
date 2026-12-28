@@ -270,6 +270,13 @@ export const es: Texts = {
     show: (name) => `Mostrarme como «${name}»`,
   },
 
+  clear: {
+    button: 'Borrar historial y progreso',
+    title: '¿Borrar todas tus partidas?',
+    help: 'Tu historial, tus estadísticas y tus logros se eliminan, y tus puntuaciones salen de las clasificaciones. **Es irreversible.**',
+    keep: 'Conservarlas',
+    now: 'Borrar para siempre',
+  },
   account: {
     profile: 'Tu perfil',
     signOut: 'Cerrar sesión',

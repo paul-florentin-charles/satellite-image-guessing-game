@@ -43,6 +43,7 @@ import { createAuth, type GoogleKeys } from './auth.ts'
 import type { Database } from './db/database.ts'
 import {
   createGame,
+  deleteGames,
   findGame,
   finishedGames,
   type Game,
@@ -614,6 +615,13 @@ export function createApp({
         }
       }),
     }))
+  })
+
+  // Progress is calculated from the games, so it goes with them.
+  app.delete('/api/history', async (request, reply) => {
+    const { playerId } = await auth.findPlayer(request.headers)
+    if (playerId) await deleteGames(db, playerId)
+    return reply.code(204).send()
   })
 
   // Only finished games count, so this tells nothing about places to come.

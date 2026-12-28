@@ -1,4 +1,5 @@
 import { maxGameScore, type PastGame } from '@game/core'
+import { ClearButton } from './ClearButton.tsx'
 import { historyData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
 import { categoryLabel } from './labels.ts'
@@ -37,8 +38,7 @@ export function History({ onBack }: { onBack: () => void }) {
                 </time>
                 <span>{describe(game)}</span>
                 <strong>
-                  {formatNumber(game.score)} /{' '}
-                  {formatNumber(maxGameScore(game.rounds.length, game.scoring))}
+                  {formatNumber(game.score)} / {formatNumber(maxGameScore(game.rounds.length, game.scoring))}
                 </strong>
               </summary>
               <ResultsTable
@@ -50,6 +50,7 @@ export function History({ onBack }: { onBack: () => void }) {
           ))}
         </div>
       )}
+      {games && games.length > 0 && <ClearButton onCleared={onBack} />}
       <div className="actions page-actions">
         <button type="button" className="primary" onClick={onBack}>
           {t.menu}

@@ -271,6 +271,13 @@ export const fr: Texts = {
     show: (name) => `M’afficher sous « ${name} »`,
   },
 
+  clear: {
+    button: 'Effacer historique et progression',
+    title: 'Effacer toutes vos parties ?',
+    help: 'Votre historique, vos statistiques et vos succès sont supprimés, et vos scores quittent les classements. **C’est irréversible.**',
+    keep: 'Les garder',
+    now: 'Effacer définitivement',
+  },
   account: {
     profile: 'Votre profil',
     signOut: 'Se déconnecter',
