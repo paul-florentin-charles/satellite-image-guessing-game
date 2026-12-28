@@ -9,13 +9,18 @@ import {
 import { expect, test } from 'vitest'
 import { COUNTRIES } from './countries.ts'
 import { locations, nameToFind, prompt, withoutCountry } from './index.ts'
-import { fame, places } from './location.ts'
+import { fame, PLAIN_IMAGES, places } from './location.ts'
 import { shapes } from './shapes.ts'
 
 test('location ids are unique and safe as file names', () => {
   const ids = locations.map((l) => l.id)
   expect(new Set(ids).size).toBe(ids.length)
   for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
+})
+
+test('the places with a plain image exist', () => {
+  const ids = new Set(locations.map((l) => l.id))
+  expect([...PLAIN_IMAGES].filter((id) => !ids.has(id))).toEqual([])
 })
 
 test('no place has been renumbered or removed', () => {
@@ -51,7 +56,12 @@ test('famous places and wide images are easier', () => {
 test('how well known a place is limits its difficulty', () => {
   for (const { id, name, difficulty } of locations) {
     const readers = fame[id]?.dailyReaders ?? 0
-    for (const level of Object.values(difficulty)) {
+    if (PLAIN_IMAGES.has(id)) {
+      expect(['hard', 'very-hard'], name).toContain(difficulty.guess)
+    }
+    for (const mode of GAME_MODES) {
+      if (mode === 'guess' && PLAIN_IMAGES.has(id)) continue
+      const level = difficulty[mode]
       const order = DIFFICULTIES.indexOf(level)
       if (readers >= 700) expect(order, name).toBeLessThanOrEqual(1)
       if (readers >= 300) expect(order, name).toBeLessThanOrEqual(2)

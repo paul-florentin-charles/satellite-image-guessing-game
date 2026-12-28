@@ -2499,6 +2499,596 @@
     "dailyReaders": 38,
     "languages": 64
   },
+  "landmark-aboukir-bay-egypt": {
+    "article": "Battle of the Nile",
+    "dailyReaders": 318,
+    "languages": 46
+  },
+  "landmark-actium-greece": {
+    "article": "Battle of Actium",
+    "dailyReaders": 510,
+    "languages": 64
+  },
+  "landmark-adwa-ethiopia": {
+    "article": "Battle of Adwa",
+    "dailyReaders": 293,
+    "languages": 44
+  },
+  "landmark-agincourt-france": {
+    "article": "Battle of Agincourt",
+    "dailyReaders": 1408,
+    "languages": 59
+  },
+  "landmark-alesia-france": {
+    "article": "Battle of Alesia",
+    "dailyReaders": 516,
+    "languages": 49
+  },
+  "landmark-antietam-united-states": {
+    "article": "Battle of Antietam",
+    "dailyReaders": 1141,
+    "languages": 41
+  },
+  "landmark-anuradhapura-sri-lanka": {
+    "article": "Anuradhapura",
+    "dailyReaders": 163,
+    "languages": 72
+  },
+  "landmark-anzac-cove-turkey": {
+    "article": "ANZAC Cove",
+    "dailyReaders": 37,
+    "languages": 13
+  },
+  "landmark-anzio-italy": {
+    "article": "Battle of Anzio",
+    "dailyReaders": 435,
+    "languages": 34
+  },
+  "landmark-arnhem-netherlands": {
+    "article": "Battle of Arnhem",
+    "dailyReaders": 315,
+    "languages": 28
+  },
+  "landmark-austerlitz-czech-republic": {
+    "article": "Battle of Austerlitz",
+    "dailyReaders": 1281,
+    "languages": 74
+  },
+  "landmark-ayacucho-peru": {
+    "article": "Battle of Ayacucho",
+    "dailyReaders": 69,
+    "languages": 31
+  },
+  "landmark-babylon-iraq": {
+    "article": "Babylon",
+    "dailyReaders": 2566,
+    "languages": 116
+  },
+  "landmark-baikonur-cosmodrome-kazakhstan": {
+    "article": "Baikonur Cosmodrome",
+    "dailyReaders": 498,
+    "languages": 82
+  },
+  "landmark-balaklava-ukraine": {
+    "article": "Battle of Balaclava",
+    "dailyReaders": 708,
+    "languages": 39
+  },
+  "landmark-bannockburn-united-kingdom": {
+    "article": "Battle of Bannockburn",
+    "dailyReaders": 520,
+    "languages": 50
+  },
+  "landmark-bastogne-belgium": {
+    "article": "Siege of Bastogne",
+    "dailyReaders": 520,
+    "languages": 21
+  },
+  "landmark-bay-of-pigs-cuba": {
+    "article": "Bay of Pigs Invasion",
+    "dailyReaders": 1797,
+    "languages": 53
+  },
+  "landmark-bikini-atoll-marshall-islands": {
+    "article": "Bikini Atoll",
+    "dailyReaders": 953,
+    "languages": 66
+  },
+  "landmark-blenheim-germany": {
+    "article": "Battle of Blenheim",
+    "dailyReaders": 285,
+    "languages": 39
+  },
+  "landmark-borodino-russia": {
+    "article": "Battle of Borodino",
+    "dailyReaders": 807,
+    "languages": 62
+  },
+  "landmark-bosworth-field-united-kingdom": {
+    "article": "Battle of Bosworth Field",
+    "dailyReaders": 550,
+    "languages": 45
+  },
+  "landmark-botany-bay-australia": {
+    "article": "Botany Bay",
+    "dailyReaders": 215,
+    "languages": 42
+  },
+  "landmark-boyaca-bridge-colombia": {
+    "article": "Battle of Boyacá",
+    "dailyReaders": 38,
+    "languages": 24
+  },
+  "landmark-bridge-on-the-river-kwai-thailand": {
+    "article": "Burma Railway",
+    "dailyReaders": 347,
+    "languages": 29
+  },
+  "landmark-cajamarca-peru": {
+    "article": "Battle of Cajamarca",
+    "dailyReaders": 117,
+    "languages": 22
+  },
+  "landmark-cannae-italy": {
+    "article": "Battle of Cannae",
+    "dailyReaders": 891,
+    "languages": 66
+  },
+  "landmark-cape-trafalgar-spain": {
+    "article": "Battle of Trafalgar",
+    "dailyReaders": 1373,
+    "languages": 77
+  },
+  "landmark-caporetto-slovenia": {
+    "article": "Battle of Caporetto",
+    "dailyReaders": 299,
+    "languages": 45
+  },
+  "landmark-carthage-tunisia": {
+    "article": "Carthage",
+    "dailyReaders": 1597,
+    "languages": 108
+  },
+  "landmark-chaeronea-greece": {
+    "article": "Battle of Chaeronea (338 BC)",
+    "dailyReaders": 148,
+    "languages": 50
+  },
+  "landmark-chernobyl-ukraine": {
+    "article": "Chernobyl disaster",
+    "dailyReaders": 5884,
+    "languages": 112
+  },
+  "landmark-chuuk-lagoon-micronesia": {
+    "article": "Chuuk Lagoon",
+    "dailyReaders": 214,
+    "languages": 33
+  },
+  "landmark-corregidor-philippines": {
+    "article": "Corregidor",
+    "dailyReaders": 148,
+    "languages": 30
+  },
+  "landmark-crecy-france": {
+    "article": "Battle of Crécy",
+    "dailyReaders": 510,
+    "languages": 50
+  },
+  "landmark-culloden-united-kingdom": {
+    "article": "Battle of Culloden",
+    "dailyReaders": 666,
+    "languages": 40
+  },
+  "landmark-dien-bien-phu-vietnam": {
+    "article": "Battle of Dien Bien Phu",
+    "dailyReaders": 804,
+    "languages": 57
+  },
+  "landmark-dunkirk-france": {
+    "article": "Dunkirk evacuation",
+    "dailyReaders": 1224,
+    "languages": 55
+  },
+  "landmark-el-alamein-egypt": {
+    "article": "Second Battle of El Alamein",
+    "dailyReaders": 610,
+    "languages": 46
+  },
+  "landmark-fort-sumter-united-states": {
+    "article": "Fort Sumter",
+    "dailyReaders": 417,
+    "languages": 35
+  },
+  "landmark-gettysburg-united-states": {
+    "article": "Battle of Gettysburg",
+    "dailyReaders": 1847,
+    "languages": 57
+  },
+  "landmark-goose-green-falkland-islands": {
+    "article": "Battle of Goose Green",
+    "dailyReaders": 193,
+    "languages": 12
+  },
+  "landmark-goree-senegal": {
+    "article": "Gorée",
+    "dailyReaders": 112,
+    "languages": 57
+  },
+  "landmark-grunwald-poland": {
+    "article": "Battle of Grunwald",
+    "dailyReaders": 504,
+    "languages": 69
+  },
+  "landmark-haldighati-india": {
+    "article": "Battle of Haldighati",
+    "dailyReaders": 204,
+    "languages": 12
+  },
+  "landmark-hastings-battlefield-united-kingdom": {
+    "article": "Battle of Hastings",
+    "dailyReaders": 1346,
+    "languages": 81
+  },
+  "landmark-horns-of-hattin-israel": {
+    "article": "Battle of Hattin",
+    "dailyReaders": 712,
+    "languages": 61
+  },
+  "landmark-isandlwana-south-africa": {
+    "article": "Battle of Isandlwana",
+    "dailyReaders": 903,
+    "languages": 31
+  },
+  "landmark-iwo-jima-japan": {
+    "article": "Iwo Jima",
+    "dailyReaders": 693,
+    "languages": 56
+  },
+  "landmark-jamestown-united-states": {
+    "article": "Jamestown",
+    "dailyReaders": 840,
+    "languages": 59
+  },
+  "landmark-karakorum-mongolia": {
+    "article": "Karakorum",
+    "dailyReaders": 391,
+    "languages": 57
+  },
+  "landmark-kealakekua-bay-united-states": {
+    "article": "Kealakekua Bay",
+    "dailyReaders": 117,
+    "languages": 10
+  },
+  "landmark-khe-sanh-vietnam": {
+    "article": "Siege of Khe Sanh",
+    "dailyReaders": 268,
+    "languages": 33
+  },
+  "landmark-knossos-greece": {
+    "article": "Knossos",
+    "dailyReaders": 482,
+    "languages": 70
+  },
+  "landmark-kokoda-papua-new-guinea": {
+    "article": "Kokoda Track campaign",
+    "dailyReaders": 202,
+    "languages": 21
+  },
+  "landmark-lanse-aux-meadows-canada": {
+    "article": "L'Anse aux Meadows",
+    "dailyReaders": 487,
+    "languages": 53
+  },
+  "landmark-little-bighorn-united-states": {
+    "article": "Battle of the Little Bighorn",
+    "dailyReaders": 1689,
+    "languages": 50
+  },
+  "landmark-longwood-house-saint-helena": {
+    "article": "Longwood House",
+    "dailyReaders": 153,
+    "languages": 22
+  },
+  "landmark-los-alamos-united-states": {
+    "article": "Los Alamos National Laboratory",
+    "dailyReaders": 439,
+    "languages": 46
+  },
+  "landmark-lutzen-germany": {
+    "article": "Battle of Lützen (1632)",
+    "dailyReaders": 154,
+    "languages": 36
+  },
+  "landmark-manzikert-turkey": {
+    "article": "Battle of Manzikert",
+    "dailyReaders": 476,
+    "languages": 63
+  },
+  "landmark-marathon-greece": {
+    "article": "Battle of Marathon",
+    "dailyReaders": 530,
+    "languages": 75
+  },
+  "landmark-marco-polo-bridge-china": {
+    "article": "Marco Polo Bridge incident",
+    "dailyReaders": 315,
+    "languages": 50
+  },
+  "landmark-marengo-italy": {
+    "article": "Battle of Marengo",
+    "dailyReaders": 313,
+    "languages": 46
+  },
+  "landmark-megiddo-israel": {
+    "article": "Tel Megiddo",
+    "dailyReaders": 329,
+    "languages": 52
+  },
+  "landmark-midway-atoll-united-states": {
+    "article": "Midway Atoll",
+    "dailyReaders": 946,
+    "languages": 93
+  },
+  "landmark-mohacs-hungary": {
+    "article": "Battle of Mohács",
+    "dailyReaders": 405,
+    "languages": 66
+  },
+  "landmark-monte-cassino-italy": {
+    "article": "Battle of Monte Cassino",
+    "dailyReaders": 672,
+    "languages": 47
+  },
+  "landmark-mycenae-greece": {
+    "article": "Mycenae",
+    "dailyReaders": 705,
+    "languages": 83
+  },
+  "landmark-nalanda-india": {
+    "article": "Nalanda mahavihara",
+    "dailyReaders": 368,
+    "languages": 71
+  },
+  "landmark-nineveh-iraq": {
+    "article": "Nineveh",
+    "dailyReaders": 856,
+    "languages": 84
+  },
+  "landmark-olduvai-gorge-tanzania": {
+    "article": "Olduvai Gorge",
+    "dailyReaders": 152,
+    "languages": 42
+  },
+  "landmark-olympia-greece": {
+    "article": "Olympia, Greece",
+    "dailyReaders": 273,
+    "languages": 81
+  },
+  "landmark-omaha-beach-france": {
+    "article": "Omaha Beach",
+    "dailyReaders": 792,
+    "languages": 41
+  },
+  "landmark-panipat-india": {
+    "article": "First Battle of Panipat",
+    "dailyReaders": 260,
+    "languages": 46
+  },
+  "landmark-panmunjom-north-korea-and-south-korea": {
+    "article": "Panmunjom",
+    "dailyReaders": 151,
+    "languages": 38
+  },
+  "landmark-passchendaele-belgium": {
+    "article": "Battle of Passchendaele",
+    "dailyReaders": 728,
+    "languages": 46
+  },
+  "landmark-pearl-harbor-united-states": {
+    "article": "Pearl Harbor",
+    "dailyReaders": 757,
+    "languages": 86
+  },
+  "landmark-peenemunde-germany": {
+    "article": "Peenemünde Army Research Center",
+    "dailyReaders": 96,
+    "languages": 11
+  },
+  "landmark-peleliu-palau": {
+    "article": "Battle of Peleliu",
+    "dailyReaders": 780,
+    "languages": 35
+  },
+  "landmark-plains-of-abraham-canada": {
+    "article": "Battle of the Plains of Abraham",
+    "dailyReaders": 300,
+    "languages": 30
+  },
+  "landmark-plassey-india": {
+    "article": "Battle of Plassey",
+    "dailyReaders": 629,
+    "languages": 55
+  },
+  "landmark-poltava-ukraine": {
+    "article": "Battle of Poltava",
+    "dailyReaders": 294,
+    "languages": 60
+  },
+  "landmark-port-arthur-australia": {
+    "article": "Port Arthur, Tasmania",
+    "dailyReaders": 183,
+    "languages": 30
+  },
+  "landmark-prokhorovka-russia": {
+    "article": "Battle of Prokhorovka",
+    "dailyReaders": 184,
+    "languages": 31
+  },
+  "landmark-red-cliffs-china": {
+    "article": "Battle of Red Cliffs",
+    "dailyReaders": 260,
+    "languages": 36
+  },
+  "landmark-robben-island-south-africa": {
+    "article": "Robben Island",
+    "dailyReaders": 224,
+    "languages": 68
+  },
+  "landmark-rocroi-france": {
+    "article": "Battle of Rocroi",
+    "dailyReaders": 159,
+    "languages": 33
+  },
+  "landmark-salamis-strait-greece": {
+    "article": "Battle of Salamis",
+    "dailyReaders": 404,
+    "languages": 66
+  },
+  "landmark-scapa-flow-united-kingdom": {
+    "article": "Scapa Flow",
+    "dailyReaders": 313,
+    "languages": 40
+  },
+  "landmark-sedan-france": {
+    "article": "Battle of Sedan",
+    "dailyReaders": 339,
+    "languages": 46
+  },
+  "landmark-sekigahara-japan": {
+    "article": "Battle of Sekigahara",
+    "dailyReaders": 765,
+    "languages": 47
+  },
+  "landmark-solferino-italy": {
+    "article": "Battle of Solferino",
+    "dailyReaders": 298,
+    "languages": 40
+  },
+  "landmark-somme-battlefield-france": {
+    "article": "Battle of the Somme",
+    "dailyReaders": 1834,
+    "languages": 66
+  },
+  "landmark-sparta-greece": {
+    "article": "Sparta",
+    "dailyReaders": 1667,
+    "languages": 103
+  },
+  "landmark-spion-kop-south-africa": {
+    "article": "Battle of Spion Kop",
+    "dailyReaders": 142,
+    "languages": 14
+  },
+  "landmark-taxila-pakistan": {
+    "article": "Taxila",
+    "dailyReaders": 277,
+    "languages": 71
+  },
+  "landmark-teutoburg-forest-battlefield-germany": {
+    "article": "Battle of the Teutoburg Forest",
+    "dailyReaders": 865,
+    "languages": 64
+  },
+  "landmark-the-alamo-united-states": {
+    "article": "Battle of the Alamo",
+    "dailyReaders": 1925,
+    "languages": 51
+  },
+  "landmark-thermopylae-greece": {
+    "article": "Battle of Thermopylae",
+    "dailyReaders": 1377,
+    "languages": 80
+  },
+  "landmark-tobruk-libya": {
+    "article": "Siege of Tobruk",
+    "dailyReaders": 307,
+    "languages": 33
+  },
+  "landmark-trinity-site-united-states": {
+    "article": "Trinity (nuclear test)",
+    "dailyReaders": 859,
+    "languages": 52
+  },
+  "landmark-troy-turkey": {
+    "article": "Troy",
+    "dailyReaders": 2696,
+    "languages": 112
+  },
+  "landmark-ur-iraq": {
+    "article": "Ur",
+    "dailyReaders": 871,
+    "languages": 84
+  },
+  "landmark-utah-beach-france": {
+    "article": "Utah Beach",
+    "dailyReaders": 235,
+    "languages": 32
+  },
+  "landmark-valley-forge-united-states": {
+    "article": "Valley Forge",
+    "dailyReaders": 390,
+    "languages": 19
+  },
+  "landmark-verdun-france": {
+    "article": "Battle of Verdun",
+    "dailyReaders": 1341,
+    "languages": 68
+  },
+  "landmark-vicksburg-united-states": {
+    "article": "Siege of Vicksburg",
+    "dailyReaders": 364,
+    "languages": 26
+  },
+  "landmark-vimy-ridge-france": {
+    "article": "Battle of Vimy Ridge",
+    "dailyReaders": 298,
+    "languages": 30
+  },
+  "landmark-wagram-austria": {
+    "article": "Battle of Wagram",
+    "dailyReaders": 268,
+    "languages": 42
+  },
+  "landmark-waitangi-new-zealand": {
+    "article": "Treaty of Waitangi",
+    "dailyReaders": 304,
+    "languages": 47
+  },
+  "landmark-wake-island-united-states": {
+    "article": "Wake Island",
+    "dailyReaders": 735,
+    "languages": 100
+  },
+  "landmark-waterloo-belgium": {
+    "article": "Battle of Waterloo",
+    "dailyReaders": 2973,
+    "languages": 94
+  },
+  "landmark-wounded-knee-united-states": {
+    "article": "Wounded Knee Massacre",
+    "dailyReaders": 952,
+    "languages": 49
+  },
+  "landmark-wright-brothers-national-memorial-united-states": {
+    "article": "Wright Brothers National Memorial",
+    "dailyReaders": 36,
+    "languages": 14
+  },
+  "landmark-xanadu-china": {
+    "article": "Shangdu",
+    "dailyReaders": 342,
+    "languages": 48
+  },
+  "landmark-yanan-china": {
+    "article": "Yan'an",
+    "dailyReaders": 134,
+    "languages": 44
+  },
+  "landmark-yorktown-united-states": {
+    "article": "Siege of Yorktown",
+    "dailyReaders": 990,
+    "languages": 44
+  },
   "monument-abu-simbel-egypt": {
     "article": "Abu Simbel",
     "dailyReaders": 625,

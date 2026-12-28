@@ -19,6 +19,7 @@ export type GameMode = (typeof GAME_MODES)[number]
 export const CATEGORIES = [
   'city',
   'monument',
+  'landmark',
   'sea',
   'lake',
   'river',

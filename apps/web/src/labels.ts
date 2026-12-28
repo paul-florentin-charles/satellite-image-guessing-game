@@ -14,6 +14,7 @@ import {
 export const CATEGORY_LABELS: Record<Category, string> = {
   city: 'Cities',
   monument: 'Famous monuments',
+  landmark: 'Historical landmarks',
   sea: 'Seas and gulfs',
   lake: 'Lakes',
   river: 'Rivers',

@@ -83,6 +83,49 @@ function rank(easiness: Map<string, number>): Map<string, Difficulty> {
   )
 }
 
+/**
+ * Famous names whose image shows only fields or small towns, like many others.
+ * Never easier than hard to guess from it.
+ */
+export const PLAIN_IMAGES = new Set([
+  'landmark-somme-battlefield-france',
+  'landmark-verdun-france',
+  'landmark-waterloo-belgium',
+  'landmark-austerlitz-czech-republic',
+  'landmark-borodino-russia',
+  'landmark-cannae-italy',
+  'landmark-teutoburg-forest-battlefield-germany',
+  'landmark-sparta-greece',
+  'landmark-mycenae-greece',
+  'landmark-hastings-battlefield-united-kingdom',
+  'landmark-agincourt-france',
+  'landmark-gettysburg-united-states',
+  'landmark-antietam-united-states',
+  'landmark-little-bighorn-united-states',
+  'landmark-wounded-knee-united-states',
+  'landmark-monte-cassino-italy',
+  'landmark-passchendaele-belgium',
+  'landmark-alesia-france',
+  'landmark-olympia-greece',
+  'landmark-crecy-france',
+  'landmark-bannockburn-united-kingdom',
+  'landmark-bosworth-field-united-kingdom',
+  'landmark-grunwald-poland',
+  'landmark-mohacs-hungary',
+  'landmark-poltava-ukraine',
+  'landmark-sedan-france',
+  'landmark-isandlwana-south-africa',
+  'landmark-plassey-india',
+  'landmark-nalanda-india',
+  'landmark-xanadu-china',
+  'landmark-karakorum-mongolia',
+  'landmark-megiddo-israel',
+  'landmark-manzikert-turkey',
+])
+
+const fromImage = (id: string, level: Difficulty): Difficulty =>
+  PLAIN_IMAGES.has(id) && level !== 'very-hard' ? 'hard' : level
+
 function placeKm(id: string): number {
   const shape = shapes[id]
   // A new place has no shape yet.
@@ -122,7 +165,7 @@ export function places(category: Category, rows: Row[]): Location[] {
     lon,
     widthKm,
     difficulty: {
-      guess: guess.get(id) ?? 'very-hard',
+      guess: fromImage(id, guess.get(id) ?? 'very-hard'),
       find: find.get(id) ?? 'very-hard',
     },
   }))
