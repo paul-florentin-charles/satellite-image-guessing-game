@@ -13,5 +13,12 @@ export const imagesDir = () =>
     IMAGERY.id,
   )
 
-export const imagePath = (locationId: string) =>
-  join(imagesDir(), `${locationId}.jpg`)
+export type ImageSize = 'full' | 'thumbnail'
+
+/** Thumbnails have their own folder, inside the one of the imagery set. */
+export const imagePath = (locationId: string, size: ImageSize = 'full') =>
+  join(
+    imagesDir(),
+    size === 'thumbnail' ? 'thumbnails' : '',
+    `${locationId}.jpg`,
+  )

@@ -320,6 +320,23 @@ test('the answer to a named river is not a stretch of it either', async () => {
   for (const name of guess ?? []) expect(name).toContain(' at ')
 })
 
+test('images of places can be asked by their id, and nothing else', async () => {
+  const asked: unknown[] = []
+  const app = createApp({
+    db,
+    readImage: async (...request) => {
+      asked.push(request)
+      return Buffer.from('jpeg')
+    },
+  })
+  const status = async (url: string) => (await app.inject({ url })).statusCode
+  expect(await status('/api/places/city-porto-portugal/thumbnail')).toBe(200)
+  expect(await status('/api/places/city-porto-portugal/huge')).toBe(400)
+  expect(await status('/api/places/unknown/full')).toBe(404)
+  expect(await status('/api/places/..%2F..%2F.env/full')).toBe(404)
+  expect(asked).toEqual([['city-porto-portugal', 'thumbnail']])
+})
+
 test('rejects unknown games and options', async () => {
   const { app } = await startGame()
   const missing = await app.inject({

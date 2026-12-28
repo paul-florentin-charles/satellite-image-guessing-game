@@ -49,7 +49,7 @@ import {
 } from './db/games.ts'
 import { bestGames } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
-import { imagePath } from './images.ts'
+import { type ImageSize, imagePath } from './images.ts'
 import {
   findLocation,
   type Location,
@@ -88,7 +88,7 @@ interface AppOptions {
   google?: GoogleKeys | undefined
   pickLocations?: (request: PickRequest) => Location[]
   findPlace?: (id: string) => Location | undefined
-  readImage?: (locationId: string) => Promise<Buffer>
+  readImage?: (locationId: string, size?: ImageSize) => Promise<Buffer>
   getShape?: (locationId: string) => Shape | undefined
   now?: () => number
 }
@@ -153,6 +153,13 @@ const leaderboardSchema = {
   },
 }
 
+const imageSchema = {
+  params: {
+    type: 'object',
+    properties: { size: { type: 'string', enum: ['full', 'thumbnail'] } },
+  },
+}
+
 /** Which stretch of a river the image shows only matters with an image. */
 const answerName = (place: Location, mode: GameMode) =>
   mode === 'find' ? nameToFind(place) : place.name
@@ -180,7 +187,7 @@ export function createApp({
   google,
   pickLocations = pickRandomLocations,
   findPlace = findLocation,
-  readImage = (id) => readFile(imagePath(id)),
+  readImage = (id, size) => readFile(imagePath(id, size)),
   getShape = (id) => shapes[id],
   now = Date.now,
 }: AppOptions) {
@@ -470,6 +477,25 @@ export function createApp({
     },
   )
 
+  // Images of places no longer secret, by their id. The browser only learns an
+  // id after the guess.
+  app.get<{ Params: { placeId: string; size: ImageSize } }>(
+    '/api/places/:placeId/:size',
+    { schema: imageSchema },
+    async (request, reply) => {
+      const { placeId, size } = request.params
+      // Also keeps other files of the server out of reach.
+      const place = findPlace(placeId)
+      const image =
+        place && (await readImage(place.id, size).catch(() => undefined))
+      if (!image) return reply.code(404).send({ error: 'Image not found' })
+      return reply
+        .type('image/jpeg')
+        .header('cache-control', 'public, max-age=86400')
+        .send(image)
+    },
+  )
+
   app.get('/api/history', async (request): Promise<PastGame[]> => {
     const { playerId } = await auth.findPlayer(request.headers)
     if (!playerId) return []
@@ -499,7 +525,7 @@ export function createApp({
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
           ...(multiplier !== undefined && { multiplier }),
-          answer: { name, article },
+          answer: { id: round.placeId, name, article },
         }
       }),
     }))

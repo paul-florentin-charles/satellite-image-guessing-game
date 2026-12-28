@@ -86,6 +86,19 @@ export interface GuessRequest {
   guess?: Coordinates
 }
 
+/** All about a place that is no secret, or no longer. */
+export interface RevealedPlace extends Coordinates {
+  id: string
+  name: string
+  category: Category
+  /** Title of its English Wikipedia article. */
+  article: string
+  /** Ground width of its image. */
+  widthKm: number
+  /** Left out when an image had to be guessed: only its centre counted. */
+  shape?: Shape
+}
+
 /** Sent after a guess. */
 export interface RoundResult extends RoundScore {
   /** Null when time ran out before a guess was made. */
@@ -93,26 +106,14 @@ export interface RoundResult extends RoundScore {
   /** Where the distance is measured to. The guess itself when it is on it. */
   nearest?: Coordinates
   seconds: number
-  answer: Coordinates & {
-    id: string
-    name: string
-    category: Category
-    /** Title of its English Wikipedia article. */
-    article: string
-    /** Ground width of its image. */
-    widthKm: number
-    /** What had to be found, in that mode only. */
-    shape?: Shape
-  }
+  answer: RevealedPlace
 }
 
 /** A round in the player's history. */
 export interface PastRound extends RoundScore {
   distanceMeters: number | null
   seconds: number
-  /** Only the name and article in the history. */
-  answer: Pick<RoundResult['answer'], 'name' | 'article'> &
-    Partial<Pick<RoundResult['answer'], 'lat' | 'lon' | 'widthKm'>>
+  answer: Pick<RevealedPlace, 'id' | 'name' | 'article'>
 }
 
 export interface PastGame extends GameOptions {
