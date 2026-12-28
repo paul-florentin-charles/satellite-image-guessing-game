@@ -1,5 +1,6 @@
 // Writes src/locations/shapes.json: the ground each place covers, for the
 // game mode where the player looks for it on the map. See decision 10.
+// With a category, as in "npm run shapes -- city", keeps all other shapes.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { nearestInShape, type Position, type Shape } from '@game/core'
 import * as turf from '@turf/turf'
@@ -14,6 +15,7 @@ import {
   RULES,
   type Rule,
 } from './shape-rules.ts'
+import { withoutWater } from './water.ts'
 
 const SOURCE =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
@@ -160,13 +162,14 @@ async function loadRelations(ids: number[], threshold: number) {
   return cached
 }
 
-const outlines = await loadRelations(
-  [
-    ...Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
-    ...Object.values(CITY_LIMITS).flat(),
-  ],
-  0.002,
-)
+const outlines = {
+  ...(await loadRelations(
+    Object.values(RULES).flatMap((rule) => ('osm' in rule ? rule.osm : [])),
+    0.002,
+  )),
+  // Cities are small, so their limits need more detail.
+  ...(await loadRelations(Object.values(CITY_LIMITS).flat(), 0.0003)),
+}
 const rivers = await loadRelations(Object.values(RIVERS).flat(), 0.01)
 
 function outlineOf(id: number): Polygon[] {
@@ -315,14 +318,14 @@ function build(pin: Location): Shape {
   }
   const limits = CITY_LIMITS[pin.id]
   if (limits) {
-    // Many reach far into the sea, or include remote islands.
-    const parts = limits
-      .flatMap(outlineOf)
-      .flatMap((polygon) => clip(landNear(polygon), polygon))
-      .filter(
-        (part) => nearestInShape(pin, asArea([part])).distanceMeters < 40_000,
-      )
-    return asArea(parts)
+    // Some include remote islands.
+    return asArea(
+      limits
+        .flatMap(outlineOf)
+        .filter(
+          (part) => nearestInShape(pin, asArea([part])).distanceMeters < 40_000,
+        ),
+    )
   }
   if (pin.category === 'city') {
     const disc = turf.circle([pin.lon, pin.lat], CITY_RADIUS_KM)
@@ -332,12 +335,21 @@ function build(pin: Location): Shape {
       ({ bbox: [w = 0, s = 0, e = 0, n = 0] }) =>
         w < east && e > west && s < north && n > south,
     )
-    return asArea(
-      clip(
-        near.map((a) => a.polygon),
-        mask,
+    // Neighbouring towns are not part of it.
+    return asArea([
+      areaAt(
+        pin,
+        clip(
+          near.map((a) => a.polygon),
+          mask,
+        ).map((polygon) => ({
+          name: '',
+          kind: '',
+          polygon,
+          bbox: turf.bbox(turf.polygon(polygon)),
+        })),
       ),
-    )
+    ])
   }
   const kind = REGION_KINDS[pin.category]
   const region = regions
@@ -395,11 +407,23 @@ function simplify(shape: Shape): Shape {
   return asArea(polygons)
 }
 
+const only = process.argv[2]
+const known: Record<string, Shape> = only
+  ? JSON.parse(await readFile(outputFile, 'utf8'))
+  : {}
 const shapes: Record<string, Shape> = {}
 let failures = 0
 for (const place of locations) {
+  const kept = known[place.id]
+  if (kept && place.category !== only) {
+    shapes[place.id] = kept
+    continue
+  }
   try {
     let rough = build(place)
+    if (place.category === 'city' && rough.type === 'area') {
+      rough = asArea(await withoutWater(rough.polygons))
+    }
     if (
       place.category === 'mountain' &&
       rough.type === 'area' &&

@@ -13,9 +13,11 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
     "@turf/turf": "^7.5.1",
     "@types/node": "^24.19.5",
-    "drizzle-kit": "^0.31.11"
+    "drizzle-kit": "^0.31.11",
+    "pbf": "^5.2.1"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.32",

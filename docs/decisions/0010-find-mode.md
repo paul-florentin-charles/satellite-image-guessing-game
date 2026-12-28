@@ -7,7 +7,7 @@
 `npm run shapes` writes the ground each place covers to `apps/api/src/locations/shapes.json`:
 
 - from [Natural Earth](https://www.naturalearthdata.com) (public domain), where it has the place: seas (with the smaller seas inside them), lakes, islands, most deserts, many deltas and peninsulas
-- cities: their official limits in OpenStreetMap, without the sea; for Sydney and Melbourne, whose official city is only the centre, the built-up area up to 25 km from the pin
+- cities: their official limits in OpenStreetMap. `apps/api/scripts/water.ts` cuts out the sea, and the lakes and very wide rivers they border, along the detailed shores of the map tiles: Natural Earth's coast is up to 2 km off, and counts lakes as land. Where the official city is only the centre (Sydney, Melbourne, Perth), reaches far into the wild (Manaus) or is not in OpenStreetMap, the built-up area counts instead, from Natural Earth or traced by hand on the imagery
 - rivers: their whole course in OpenStreetMap, joined where the name changes on the way (the Nile with the White and the Blue Nile, the Yangtze with the Jinsha)
 - mountain ranges: the rugged ground inside the outline of Natural Earth, which alone is too wide. `apps/api/scripts/relief.ts` finds it in the open elevation data of [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). `RANGES_AS_DRAWN` lists the exceptions
 - most forests: the outline of the forest or its national park in OpenStreetMap

@@ -6,7 +6,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
 - `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it, and from the shapes.
-- `npm run shapes`: work out the ground each place covers, for the "find" mode. Needed after adding or moving a place.
+- `npm run shapes`: work out the ground each place covers, for the "find" mode. Needed after adding or moving a place; `-- city` does one category, which takes minutes for cities.
 - `npm run migration -- --name what-changes`: write a migration after changing `apps/api/src/db/schema.ts`. The API applies it when it starts. Never edit or regenerate one that has been committed.
 - `npm run dev`: API on port 3001, web on port 5173.
 - `npm run typecheck`, `npm run lint`, `npm test`. A Stop hook runs all three.
