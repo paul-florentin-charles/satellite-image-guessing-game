@@ -66,6 +66,7 @@ const LEVELS: {
   { level: 'easy', part: 0.3, atLeast: 200, alwaysFrom: Infinity },
   { level: 'medium', part: 0.6, atLeast: 50, alwaysFrom: 700 },
   { level: 'hard', part: 0.8, atLeast: 0, alwaysFrom: 300 },
+  { level: 'very-hard', part: 0.9, atLeast: 0, alwaysFrom: Infinity },
 ]
 
 /**
@@ -89,7 +90,7 @@ function rank(
           : readers >= alwaysFrom ||
             (index / sorted.length < part && readers >= atLeast),
       )
-      return [id, fit?.level ?? 'very-hard']
+      return [id, fit?.level ?? 'extreme']
     }),
   )
 }
@@ -153,7 +154,7 @@ export const PLAIN_IMAGES = new Set([
 ])
 
 const fromImage = (id: string, level: Difficulty): Difficulty =>
-  PLAIN_IMAGES.has(id) && level !== 'very-hard' ? 'hard' : level
+  PLAIN_IMAGES.has(id) && ['easy', 'medium'].includes(level) ? 'hard' : level
 
 function placeKm(id: string): number {
   const shape = shapes[id]
@@ -175,7 +176,7 @@ type Row = [
 
 /**
  * The difficulty is relative to the category, so that each one has places for
- * every difficulty. The two hardest levels are smaller, to keep out places
+ * every difficulty. The hardest levels are smaller, to keep out places
  * that many people know.
  */
 export function places(category: Category, rows: Row[]): Location[] {
@@ -196,8 +197,8 @@ export function places(category: Category, rows: Row[]): Location[] {
     lon,
     widthKm,
     difficulty: {
-      guess: fromImage(id, guess.get(id) ?? 'very-hard'),
-      find: find.get(id) ?? 'very-hard',
+      guess: fromImage(id, guess.get(id) ?? 'extreme'),
+      find: find.get(id) ?? 'extreme',
     },
   }))
 }

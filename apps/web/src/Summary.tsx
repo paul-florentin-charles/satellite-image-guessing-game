@@ -1,5 +1,6 @@
 import {
   type Achievement,
+  CHALLENGE_LEVELS,
   type GameMode,
   type GameOptions,
   MAX_CHALLENGE_SCORE,
@@ -13,7 +14,7 @@ import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { progressData, reload } from './data.ts'
 import type { ChallengeState } from './Game.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
-import { describeOptions } from './labels.ts'
+import { categoryLabel, describeOptions } from './labels.ts'
 import { formatNumber, t } from './language.ts'
 import { useCountUp } from './motion.ts'
 import { ResultsTable } from './ResultsTable.tsx'
@@ -32,6 +33,10 @@ interface Props {
   onLearn: (ids: string[]) => void
   onExit: () => void
 }
+
+/** Of a game of a challenge, from 0. */
+const levelOf = (game: number) =>
+  CHALLENGE_LEVELS[game]?.difficulty ?? 'extreme'
 
 export function Summary({
   gameId,
@@ -58,6 +63,7 @@ export function Summary({
 
   const leaveDialog = useRef<HTMLDialogElement>(null)
   const next = challenge?.onNext
+  const nextLevel = levelOf(challenge?.number ?? 0)
   const challengeTotal = challenge?.scores.reduce((sum, s) => sum + s, 0) ?? 0
   // At the end of a challenge, its own score is what matters.
   const isChallengeOver = challenge !== undefined && !next
@@ -72,9 +78,14 @@ export function Summary({
       <Toggles />
       <h1>{t.points(`${formatNumber(shownTotal)} / ${formatNumber(max)}`)}</h1>
       <small>
-        {challenge &&
-          `${next ? t.challenge.game(challenge.number, challenge.games) : t.challenge.name} · `}
-        {describeOptions(options)}
+        {isChallengeOver
+          ? `${t.challenge.name} · ${categoryLabel(options.category)}`
+          : [
+              ...(challenge
+                ? [t.challenge.game(challenge.number, challenge.games)]
+                : []),
+              describeOptions(options),
+            ].join(' · ')}
       </small>
       {next && (
         <p className="challenge-total">
@@ -83,20 +94,29 @@ export function Summary({
               `${formatNumber(challengeTotal)} / ${formatNumber(MAX_CHALLENGE_SCORE)}`,
             )}
           </RichText>
+          <br />
+          <RichText>{t.challenge.next(t.difficulties[nextLevel])}</RichText>
         </p>
       )}
       {isChallengeOver && (
         <>
+          <p className="challenge-total">
+            <RichText>
+              {(challenge.scores.at(-1) ?? 0) < challenge.pass
+                ? t.challenge.failed(formatNumber(challenge.pass))
+                : t.challenge.completed}
+            </RichText>
+          </p>
           <ol className="challenge-scores">
             {challenge.scores.map((score, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: the games never change places
               <li key={i}>
-                <small>{t.challenge.game(i + 1, challenge.games)}</small>
+                <small>{t.difficulties[levelOf(i)]}</small>
                 <strong>{formatNumber(score)}</strong>
               </li>
             ))}
           </ol>
-          <h2>{t.challenge.game(challenge.number, challenge.games)}</h2>
+          <h2>{t.difficulties[levelOf(challenge.number - 1)]}</h2>
         </>
       )}
       <ResultsTable mode={mode} timed={timed} results={results} />

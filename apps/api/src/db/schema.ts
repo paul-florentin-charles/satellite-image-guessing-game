@@ -93,7 +93,8 @@ export const challenge = pgTable(
     playerId: userId(),
     mode: text().$type<GameMode>().notNull(),
     category: text().$type<CategoryGroup>().notNull(),
-    difficulty: text().$type<Difficulty>().notNull(),
+    /** Null when each game is harder than the one before, as all are now. */
+    difficulty: text().$type<Difficulty>(),
     /** The scoring system it was played with. */
     scoring: text().notNull(),
     startedAt: date().notNull(),

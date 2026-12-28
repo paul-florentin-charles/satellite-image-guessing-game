@@ -45,7 +45,6 @@ export function App() {
   const [challengeOptions, setChallengeOptions] = useState<ChallengeOptions>({
     mode: 'guess',
     category: 'geophysical',
-    difficulty: DEFAULT_DIFFICULTY,
   })
   const [screen, setScreen] = useState<
     'menu' | 'history' | 'progress' | 'leaderboards' | 'profile'

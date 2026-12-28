@@ -2,7 +2,6 @@ import type {
   CategoryGroup,
   ChallengeOptions,
   Coordinates,
-  Difficulty,
   GameMode,
   GameOptions,
   GameStart,
@@ -109,10 +108,9 @@ export async function saveProfile(changes: ProfileChanges): Promise<Me> {
 export async function fetchLeaderboard(
   mode: GameMode,
   category: CategoryGroup,
-  difficulty: Difficulty,
   period: LeaderboardPeriod,
 ): Promise<LeaderboardEntry[]> {
-  const query = new URLSearchParams({ mode, category, difficulty, period })
+  const query = new URLSearchParams({ mode, category, period })
   return get(`/api/leaderboard?${query}`)
 }
 

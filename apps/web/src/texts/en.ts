@@ -61,6 +61,7 @@ export const en = {
     medium: 'Medium',
     hard: 'Hard',
     'very-hard': 'Very hard',
+    extreme: 'Extreme',
   } as Record<Difficulty, string>,
   difficultyHelp: {
     places: {
@@ -68,10 +69,12 @@ export const en = {
       medium: 'Well known places.',
       hard: 'Less known places.',
       'very-hard': 'Places few people know.',
+      extreme: 'Places hardly anyone knows.',
     } as Record<Difficulty, string>,
     withCountry: 'Names come with their country.',
     withoutCountry: 'Names come without their country.',
     noSatellite: 'The map has no satellite view.',
+    noBorders: 'The map has no borders.',
     seconds: (n: number) => `${n} seconds per round.`,
     noTimer: 'No timer.',
   },
@@ -292,9 +295,14 @@ export const en = {
     name: 'Challenge',
     menuHelp: 'A challenge for the leaderboards',
     help: (games: number, rounds: number, points: string) =>
-      `${games} games of ${rounds} places in a row, out of ${points} points. Only challenges count for the leaderboards.`,
+      `${games} games of ${rounds} places, each harder than the one before. With too few points in one, the challenge ends. Only challenges count for the leaderboards, out of ${points} points.`,
     game: (n: number, of: number) => `Game ${n} / ${of}`,
     soFar: (points: string) => `Challenge so far: **${points}**`,
+    levels: 'Points it takes to go on',
+    next: (level: string) => `Next: **${level}**`,
+    failed: (points: string) =>
+      `The challenge ends here: this game took **${points}** points.`,
+    completed: 'All games completed!',
     nextGame: 'Next game',
     leave: 'Leave this challenge?',
     leaveHelp:

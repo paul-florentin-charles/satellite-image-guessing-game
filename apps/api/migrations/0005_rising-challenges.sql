@@ -1,0 +1,1 @@
+ALTER TABLE "challenge" ALTER COLUMN "difficulty" DROP NOT NULL;

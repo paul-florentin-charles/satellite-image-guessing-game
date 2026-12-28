@@ -1,8 +1,8 @@
 import {
-  CHALLENGE_DIFFICULTIES,
   type ChallengeOptions,
   DEFAULT_DIFFICULTY,
-  DIFFICULTIES,
+  type Difficulty,
+  GAME_DIFFICULTIES,
   GAME_MODES,
   GAMES_PER_CHALLENGE,
   type GameOptions,
@@ -12,6 +12,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryChoice } from './CategoryChoice.tsx'
+import { ChallengeLevels } from './ChallengeLevels.tsx'
 import { Choice } from './Choice.tsx'
 import { GroupChoice } from './GroupChoice.tsx'
 import { InfoTip } from './InfoTip.tsx'
@@ -181,15 +182,19 @@ function PlayDialog<T extends GameOptions>({
                 </div>
               ))}
             </div>
-            <Choice
-              title={t.playDialog.difficulty}
-              choices={(challenge ? CHALLENGE_DIFFICULTIES : DIFFICULTIES).map(
-                (d) => [d, t.difficulties[d]] as const,
-              )}
-              selected={difficulty}
-              onSelect={(next) => onChange({ ...options, difficulty: next })}
-              help={difficultyHelp(difficulty, { ...options, mode })}
-            />
+            {challenge ? (
+              <ChallengeLevels mode={mode} />
+            ) : (
+              <Choice<Difficulty>
+                title={t.playDialog.difficulty}
+                choices={GAME_DIFFICULTIES.map(
+                  (d) => [d, t.difficulties[d]] as const,
+                )}
+                selected={difficulty}
+                onSelect={(next) => onChange({ ...options, difficulty: next })}
+                help={difficultyHelp(difficulty, { ...options, mode })}
+              />
+            )}
             <div className="actions">
               <button type="button" onClick={() => setStep('places')}>
                 {t.back}

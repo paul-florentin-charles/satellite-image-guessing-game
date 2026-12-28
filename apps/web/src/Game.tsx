@@ -4,6 +4,7 @@ import {
   DEFAULT_DIFFICULTY,
   type GameOptions,
   type GameStart,
+  hasBorders,
   hasSatelliteView,
   maxScore,
   ROUND_SECONDS,
@@ -49,10 +50,12 @@ export interface ChallengeState {
   /** From 1. */
   number: number
   games: number
+  /** The points this game takes to go on. 0 in the last one. */
+  pass: number
   /** Of its finished games. */
   scores: number[]
   onFinished: (score: number) => void
-  /** Undefined in the last game. */
+  /** Undefined when the challenge is over. */
   onNext: (() => void) | undefined
 }
 
@@ -96,8 +99,8 @@ export function Game(props: Props) {
     mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
-  const before = challenge?.scores.reduce((sum, s) => sum + s, 0) ?? 0
-  const shownTotal = useCountUp(before + total)
+  const shownTotal = useCountUp(total)
+  const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
   const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
@@ -248,7 +251,15 @@ export function Game(props: Props) {
             <RichText>{t.game.find(placeName)}</RichText>
           </h2>
         )}
-        <strong className="total">{t.points(formatNumber(shownTotal))}</strong>
+        <strong
+          className="total"
+          title={challenge?.pass ? t.challenge.levels : undefined}
+        >
+          {t.points(
+            formatNumber(shownTotal) +
+              (challenge?.pass ? ` / ${formatNumber(challenge.pass)}` : ''),
+          )}
+        </strong>
         <Toggles />
       </header>
       {mode === 'guess' && (
@@ -263,9 +274,9 @@ export function Game(props: Props) {
       <section className="guess">
         <GuessMap
           round={round}
-          satelliteAllowed={hasSatelliteView(
-            options.difficulty ?? DEFAULT_DIFFICULTY,
-          )}
+          satelliteAllowed={hasSatelliteView(difficulty)}
+          // Once answered, they show where it was.
+          bordersAllowed={hasBorders(difficulty) || result !== undefined}
           thumbnailShown={small}
           guess={guess}
           answer={result && (result.nearest ?? result.answer)}

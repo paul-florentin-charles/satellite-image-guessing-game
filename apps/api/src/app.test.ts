@@ -1,10 +1,9 @@
 import { webcrypto } from 'node:crypto'
 import {
-  CHALLENGE_DIFFICULTIES,
+  CHALLENGE_LEVELS,
   categoriesOf,
-  DIFFICULTIES,
+  GAME_DIFFICULTIES,
   GAME_MODES,
-  GAMES_PER_CHALLENGE,
   type GameOptions,
   type GameStart,
   GROUPS,
@@ -22,7 +21,7 @@ import { openDatabase } from './db/database.ts'
 import { game as gameTable, round as roundTable } from './db/schema.ts'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 import type { PickRequest } from './pick-locations.ts'
-import { pickLocations } from './pick-locations.ts'
+import { fitsLevel, pickChallenge, pickLocations } from './pick-locations.ts'
 
 const place = (id: string): Location => ({
   id,
@@ -425,7 +424,7 @@ test('a game never asks for the same river or forest twice', () => {
 
 const options = GAME_MODES.flatMap((mode) =>
   [undefined, ...TOPICS].flatMap((category) =>
-    [undefined, ...DIFFICULTIES].map((difficulty) => ({
+    [undefined, ...GAME_DIFFICULTIES].map((difficulty) => ({
       mode,
       ...(category && { category }),
       ...(difficulty && { difficulty }),
@@ -439,7 +438,7 @@ test.each(options)('picks different matching places for %o', (option) => {
   const { mode, category, difficulty } = option
   for (const l of picked) {
     if (category) expect(categoriesOf(category)).toContain(l.category)
-    if (difficulty) expect(l.difficulty[mode]).toBe(difficulty)
+    if (difficulty) expect(fitsLevel(l, mode, difficulty)).toBe(true)
   }
 })
 
@@ -676,23 +675,20 @@ test('names and articles come in the language of the player', async () => {
 })
 
 test.each(
-  GROUPS.flatMap((category) =>
-    GAME_MODES.flatMap((mode) =>
-      CHALLENGE_DIFFICULTIES.map((difficulty) => ({
-        category,
-        mode,
-        difficulty,
-      })),
-    ),
-  ),
-)('a challenge asks for 25 different names for %o', (option) => {
-  const count = GAMES_PER_CHALLENGE * ROUNDS_PER_GAME
-  // Whatever was seen before.
-  const seen = pickLocations({ ...option, count }).map((l) => l.id)
-  for (const picked of [
-    pickLocations({ ...option, count }),
-    pickLocations({ ...option, count, seen }),
-  ]) {
-    expect(new Set(picked.map(nameToFind)).size).toBe(count)
+  GROUPS.flatMap((category) => GAME_MODES.map((mode) => ({ category, mode }))),
+)('a challenge gets harder without a name twice for %o', (options) => {
+  const first = pickChallenge(options)
+  // Also when places have to come back.
+  const again = pickChallenge(
+    options,
+    locations.map((l) => l.id),
+  )
+  for (const games of [first, again]) {
+    expect(new Set(games.flat().map(nameToFind)).size).toBe(25)
+    for (const [i, { difficulty }] of CHALLENGE_LEVELS.entries()) {
+      expect(games[i]?.map((l) => l.difficulty[options.mode])).toEqual(
+        Array(ROUNDS_PER_GAME).fill(difficulty),
+      )
+    }
   }
 })

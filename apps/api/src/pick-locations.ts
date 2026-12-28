@@ -1,12 +1,18 @@
 import { randomInt } from 'node:crypto'
-import { categoriesOf, type GameOptions, ROUNDS_PER_GAME } from '@game/core'
+import {
+  CHALLENGE_LEVELS,
+  type ChallengeOptions,
+  categoriesOf,
+  type Difficulty,
+  type GameMode,
+  type GameOptions,
+  ROUNDS_PER_GAME,
+} from '@game/core'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 
 export interface PickRequest extends GameOptions {
   /** Ids of places the player already knows, the latest last. */
   seen?: string[]
-  /** Leave out for those of one game. */
-  count?: number
 }
 
 function pickRandom(pool: Location[], count: number): Location[] {
@@ -21,29 +27,26 @@ function pickRandom(pool: Location[], count: number): Location[] {
   return picked
 }
 
+/** On its own, a very hard game also has the extreme places. */
+export const fitsLevel = (
+  place: Location,
+  mode: GameMode,
+  difficulty: Difficulty,
+) =>
+  place.difficulty[mode] === difficulty ||
+  (difficulty === 'very-hard' && place.difficulty[mode] === 'extreme')
+
 /**
- * Different random places. New places come first; once the
+ * Different random places for one game. New places come first; once the
  * player has seen them all, the ones seen longest ago come back.
  */
-export function pickLocations({
-  mode = 'guess',
-  category,
-  difficulty,
-  seen = [],
-  count = ROUNDS_PER_GAME,
-}: PickRequest): Location[] {
-  const categories = category && categoriesOf(category)
-  const matching = locations.filter(
-    (l) =>
-      (!categories || categories.includes(l.category)) &&
-      (!difficulty || l.difficulty[mode] === difficulty),
-  )
+function pickFrom(matching: Location[], seen: string[]): Location[] {
   const seenAt = new Map(seen.map((id, index) => [id, index]))
   const picked = pickRandom(
     matching.filter((l) => !seenAt.has(l.id)),
-    count,
+    ROUNDS_PER_GAME,
   )
-  const missing = count - picked.length
+  const missing = ROUNDS_PER_GAME - picked.length
   if (missing === 0) return picked
 
   const names = new Set(picked.map(nameToFind))
@@ -57,4 +60,44 @@ export function pickLocations({
     ...picked,
     ...pickRandom(oldestFirst.slice(0, Math.max(half, missing)), missing),
   ]
+}
+
+/** Different random places for one game. */
+export function pickLocations({
+  mode = 'guess',
+  category,
+  difficulty,
+  seen = [],
+}: PickRequest): Location[] {
+  const categories = category && categoriesOf(category)
+  return pickFrom(
+    locations.filter(
+      (l) =>
+        (!categories || categories.includes(l.category)) &&
+        (!difficulty || fitsLevel(l, mode, difficulty)),
+    ),
+    seen,
+  )
+}
+
+/** The places of each game of a challenge, none of them twice. */
+export function pickChallenge(
+  { mode = 'guess', category }: ChallengeOptions,
+  seen: string[] = [],
+): Location[][] {
+  const categories = categoriesOf(category)
+  const names = new Set<string>()
+  return CHALLENGE_LEVELS.map(({ difficulty }) => {
+    const picked = pickFrom(
+      locations.filter(
+        (l) =>
+          categories.includes(l.category) &&
+          l.difficulty[mode] === difficulty &&
+          !names.has(nameToFind(l)),
+      ),
+      seen,
+    )
+    for (const place of picked) names.add(nameToFind(place))
+    return picked
+  })
 }

@@ -577,19 +577,16 @@ test('shows a leaderboard per group, mode and period', async () => {
   expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
     'guess',
     'geophysical',
-    'medium',
     'week',
   )
   vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
   await user.click(screen.getByRole('radio', { name: 'Administrative' }))
   await user.click(screen.getByRole('radio', { name: 'From names' }))
-  await user.click(screen.getByRole('radio', { name: 'Hard' }))
   await user.click(screen.getByRole('radio', { name: 'All time' }))
   await screen.findByText('No scores yet.')
   expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
     'find',
     'administrative',
-    'hard',
     'all',
   )
 })
@@ -961,17 +958,20 @@ async function startChallenge() {
   await user.click(
     screen.getByRole('radio', { name: 'Find the place from its name' }),
   )
-  expect(screen.queryByRole('radio', { name: 'Easy' })).toBeNull()
+  // The levels come by themselves.
+  expect(screen.getAllByRole('radio').length).toBe(2)
+  screen.getByText('Points it takes to go on')
   await click('Start')
   expect(api.createChallenge).toHaveBeenCalledWith({
     mode: 'find',
     category: 'administrative',
-    difficulty: 'medium',
   })
   await screen.findByText(/^Game 1 \/ 2/)
 }
 
-async function finishGame() {
+/** Both games have one round. */
+async function finishGame(score: number) {
+  vi.mocked(api.sendGuess).mockResolvedValueOnce({ ...result(0), score })
   await click('map')
   await click('Guess')
   await click('See results')
@@ -979,25 +979,38 @@ async function finishGame() {
 
 test('a challenge goes from game to game, adding up the scores', async () => {
   await startChallenge()
-  await finishGame()
-  await screen.findByText('100 / 1,000 points')
-  screen.getByText('100 / 5,000')
+  screen.getByText('0 / 800 points')
+  await finishGame(800)
+  await screen.findByText('800 / 1,000 points')
+  screen.getByText('800 / 5,000')
+  screen.getByText('Medium')
   expect(screen.queryByRole('button', { name: 'Play again' })).toBeNull()
 
   await click('Next game')
-  await screen.findByText(/^Game 2 \/ 2/)
-  // What was scored before still shows.
-  screen.getByText('100 points')
-  await finishGame()
-  await screen.findByText('200 / 5,000 points')
+  await screen.findByText(/^Game 2 \/ 2 · Administrative · Medium/)
+  screen.getByText('0 / 700 points')
+  await finishGame(750)
+  await screen.findByText('1,550 / 5,000 points')
+  screen.getByText('All games completed!')
   expect(screen.queryByRole('button', { name: 'Next game' })).toBeNull()
   await click('Play again')
   await waitFor(() => expect(api.createChallenge).toHaveBeenCalledTimes(2))
 })
 
+test('a challenge ends with too few points', async () => {
+  await startChallenge()
+  await finishGame(799)
+  await screen.findByText('799 / 5,000 points')
+  screen.getByText(/^The challenge ends here/)
+  expect(screen.queryByRole('button', { name: 'Next game' })).toBeNull()
+  // Nothing is lost by leaving now.
+  await click('Menu')
+  await screen.findByRole('button', { name: 'Play' })
+})
+
 test('leaving a challenge between two games needs a confirmation', async () => {
   await startChallenge()
-  await finishGame()
+  await finishGame(900)
   await click('Menu')
   screen.getByText('Leave this challenge?')
   await click('Leave challenge')

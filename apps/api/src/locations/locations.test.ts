@@ -1,12 +1,15 @@
 import {
   CATEGORIES,
+  COUNTRY_SHOWN,
   DIFFICULTIES,
+  GAME_DIFFICULTIES,
   GAME_MODES,
   nearestInShape,
   ROUNDS_PER_GAME,
   type Shape,
 } from '@game/core'
 import { expect, test } from 'vitest'
+import { fitsLevel } from '../pick-locations.ts'
 import { COUNTRIES } from './countries.ts'
 import { locations, nameToFind, prompt, withoutCountry } from './index.ts'
 import { fame, PLAIN_IMAGES, places } from './location.ts'
@@ -59,7 +62,7 @@ test('how well known a place is limits its difficulty', () => {
     if (category === 'country') continue
     const readers = fame[id]?.dailyReaders ?? 0
     if (PLAIN_IMAGES.has(id)) {
-      expect(['hard', 'very-hard'], name).toContain(difficulty.guess)
+      expect(['hard', 'very-hard', 'extreme'], name).toContain(difficulty.guess)
     }
     for (const mode of GAME_MODES) {
       if (mode === 'guess' && PLAIN_IMAGES.has(id)) continue
@@ -120,7 +123,7 @@ test('easy and medium names have their countries', () => {
 test('hard and very hard names are clear without their country', () => {
   const bare = (l: (typeof locations)[number]) => withoutCountry(nameToFind(l))
   for (const place of locations) {
-    if (!['hard', 'very-hard'].includes(place.difficulty.find)) continue
+    if (COUNTRY_SHOWN[place.difficulty.find]) continue
     const others = locations.filter(
       (l) => bare(l) === bare(place) && nameToFind(l) !== nameToFind(place),
     )
@@ -149,13 +152,13 @@ test('large places are easier to find by name', () => {
 
 test.each(
   GAME_MODES.flatMap((m) =>
-    CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d, m] as const)),
+    CATEGORIES.flatMap((c) => GAME_DIFFICULTIES.map((d) => [c, d, m] as const)),
   ),
 )(
   'there are enough places for a %s game on %s in %s mode',
   (category, difficulty, mode) => {
     const matching = locations.filter(
-      (l) => l.category === category && l.difficulty[mode] === difficulty,
+      (l) => l.category === category && fitsLevel(l, mode, difficulty),
     )
     expect(new Set(matching.map(nameToFind)).size).toBeGreaterThanOrEqual(
       ROUNDS_PER_GAME,

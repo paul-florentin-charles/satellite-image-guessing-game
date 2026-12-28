@@ -1,10 +1,11 @@
-import type {
-  CategoryGroup,
-  Coordinates,
-  Difficulty,
-  GameMode,
-  RoundScore,
-  Topic,
+import {
+  type CategoryGroup,
+  CHALLENGE_LEVELS,
+  type Coordinates,
+  type Difficulty,
+  type GameMode,
+  type RoundScore,
+  type Topic,
 } from '@game/core'
 import {
   and,
@@ -61,11 +62,11 @@ async function insertGame(
 export const createGame = (db: Database, values: NewGame): Promise<string> =>
   db.transaction((tx) => insertGame(tx, values))
 
-interface NewChallenge extends Omit<NewGame, 'placeIds'> {
+interface NewChallenge
+  extends Pick<NewGame, 'playerId' | 'mode' | 'scoring' | 'startedAt'> {
   category: CategoryGroup
-  difficulty: Difficulty
-  /** Those of each game. */
-  games: string[][]
+  /** In the order of CHALLENGE_LEVELS. */
+  games: Pick<NewGame, 'difficulty' | 'timed' | 'mapOnly' | 'placeIds'>[]
 }
 
 /** Returns the ids of its games, in order. */
@@ -74,37 +75,61 @@ export async function createChallenge(
   { games, ...values }: NewChallenge,
 ): Promise<string[]> {
   return db.transaction(async (tx) => {
-    const { playerId, mode, category, difficulty, scoring, startedAt } = values
     const [created] = await tx
       .insert(challenge)
-      .values({ playerId, mode, category, difficulty, scoring, startedAt })
+      .values(values)
       .returning({ id: challenge.id })
     if (!created) throw new Error('The challenge was not saved')
     const ids: string[] = []
-    for (const placeIds of games) {
+    for (const own of games) {
       ids.push(
-        await insertGame(tx, { ...values, placeIds, challengeId: created.id }),
+        await insertGame(tx, { ...values, ...own, challengeId: created.id }),
       )
     }
     return ids
   })
 }
 
-/** Gives the challenge its score, if that was its last game to finish. */
-async function finishChallenge(tx: Transaction, id: string, finishedAt: Date) {
-  // One at a time, or two last games would both see the other unfinished.
-  await tx.select().from(challenge).where(eq(challenge.id, id)).for('update')
-  const [games] = await tx
+/** The games of a challenge in order, with the points it takes to pass. */
+async function challengeGames(db: Database | Transaction, id: string) {
+  const games = await db
     .select({
-      finished: sql<boolean>`bool_and(${game.finishedAt} is not null)`,
-      score: sql<number>`sum(${game.score})::int`,
+      id: game.id,
+      difficulty: game.difficulty,
+      finishedAt: game.finishedAt,
+      score: game.score,
     })
     .from(game)
     .where(eq(game.challengeId, id))
-  if (!games?.finished) return
+  return CHALLENGE_LEVELS.flatMap(({ difficulty, pass }) =>
+    games
+      .filter((g) => g.difficulty === difficulty)
+      .map((g) => ({ ...g, passed: g.finishedAt && (g.score ?? 0) >= pass })),
+  )
+}
+
+/** False for a game of a challenge until all those before it are passed. */
+export async function canStart(
+  db: Database,
+  { id, challengeId }: Game,
+): Promise<boolean> {
+  if (!challengeId) return true
+  const games = await challengeGames(db, challengeId)
+  return games.find((g) => !g.passed)?.id === id
+}
+
+/** Gives the challenge its score, if its last game is over or one failed. */
+async function finishChallenge(tx: Transaction, id: string, finishedAt: Date) {
+  const games = await challengeGames(tx, id)
+  // The first one that is not passed yet may still be to come.
+  const stop = games.find((g) => !g.passed)
+  if (stop && !stop.finishedAt) return
   await tx
     .update(challenge)
-    .set({ finishedAt, score: games.score })
+    .set({
+      finishedAt,
+      score: games.reduce((sum, g) => sum + (g.score ?? 0), 0),
+    })
     .where(eq(challenge.id, id))
 }
 

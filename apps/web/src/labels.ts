@@ -7,6 +7,7 @@ import {
   type Difficulty,
   type GameMode,
   type GameOptions,
+  hasBorders,
   hasSatelliteView,
   isGroup,
   isTimed,
@@ -31,6 +32,7 @@ export function difficultyHelp(
       ? []
       : [COUNTRY_SHOWN[difficulty] ? help.withCountry : help.withoutCountry]),
     ...(hasSatelliteView(difficulty) ? [] : [help.noSatellite]),
+    ...(hasBorders(difficulty) ? [] : [help.noBorders]),
     isTimed(difficulty) ? help.seconds(ROUND_SECONDS) : help.noTimer,
   ].join(' ')
 }

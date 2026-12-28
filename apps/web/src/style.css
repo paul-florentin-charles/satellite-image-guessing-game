@@ -219,6 +219,17 @@ button:disabled {
   margin: 0;
 }
 
+.challenge-ladder {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.challenge-ladder strong {
+  color: var(--text);
+}
+
 .challenge-scores {
   display: flex;
   flex-wrap: wrap;

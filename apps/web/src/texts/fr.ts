@@ -50,6 +50,7 @@ export const fr: Texts = {
     medium: 'Moyen',
     hard: 'Difficile',
     'very-hard': 'Très difficile',
+    extreme: 'Extrême',
   },
   difficultyHelp: {
     places: {
@@ -57,10 +58,12 @@ export const fr: Texts = {
       medium: 'Des lieux bien connus.',
       hard: 'Des lieux moins connus.',
       'very-hard': 'Des lieux que peu de gens connaissent.',
+      extreme: 'Des lieux que presque personne ne connaît.',
     },
     withCountry: 'Les noms sont donnés avec leur pays.',
     withoutCountry: 'Les noms sont donnés sans leur pays.',
     noSatellite: 'La carte n’a pas de vue satellite.',
+    noBorders: 'La carte n’a pas de frontières.',
     seconds: (n) => `${n} secondes par manche.`,
     noTimer: 'Sans chronomètre.',
   },
@@ -275,9 +278,14 @@ export const fr: Texts = {
     name: 'Défi',
     menuHelp: 'Un défi pour les classements',
     help: (games, rounds, points) =>
-      `${games} parties de ${rounds} lieux à la suite, sur ${points} points. Seuls les défis comptent pour les classements.`,
+      `${games} parties de ${rounds} lieux, de plus en plus difficiles. Trop peu de points dans l’une, et le défi s’arrête. Seuls les défis comptent pour les classements, sur ${points} points.`,
     game: (n, of) => `Partie ${n} / ${of}`,
     soFar: (points) => `Défi en cours : **${points}**`,
+    levels: 'Points nécessaires pour continuer',
+    next: (level) => `Ensuite : **${level}**`,
+    failed: (points) =>
+      `Le défi s’arrête ici : il fallait **${points}** points dans cette partie.`,
+    completed: 'Toutes les parties sont terminées !',
     nextGame: 'Partie suivante',
     leave: 'Quitter ce défi ?',
     leaveHelp:

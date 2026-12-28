@@ -50,6 +50,7 @@ export const it: Texts = {
     medium: 'Medio',
     hard: 'Difficile',
     'very-hard': 'Molto difficile',
+    extreme: 'Estremo',
   },
   difficultyHelp: {
     places: {
@@ -57,10 +58,12 @@ export const it: Texts = {
       medium: 'Luoghi ben conosciuti.',
       hard: 'Luoghi meno conosciuti.',
       'very-hard': 'Luoghi che pochi conoscono.',
+      extreme: 'Luoghi che quasi nessuno conosce.',
     },
     withCountry: 'I nomi hanno il loro paese.',
     withoutCountry: 'I nomi sono senza il loro paese.',
     noSatellite: 'La mappa non ha la vista satellite.',
+    noBorders: 'La mappa non ha confini.',
     seconds: (n) => `${n} secondi per turno.`,
     noTimer: 'Senza cronometro.',
   },
@@ -272,9 +275,14 @@ export const it: Texts = {
     name: 'Sfida',
     menuHelp: 'Una sfida per le classifiche',
     help: (games, rounds, points) =>
-      `${games} partite di ${rounds} luoghi di fila, su ${points} punti. Solo le sfide contano per le classifiche.`,
+      `${games} partite di ${rounds} luoghi, sempre più difficili. Con troppo pochi punti in una, la sfida finisce. Solo le sfide contano per le classifiche, su ${points} punti.`,
     game: (n, of) => `Partita ${n} / ${of}`,
     soFar: (points) => `Sfida finora: **${points}**`,
+    levels: 'Punti necessari per proseguire',
+    next: (level) => `Prossima: **${level}**`,
+    failed: (points) =>
+      `La sfida finisce qui: questa partita richiedeva **${points}** punti.`,
+    completed: 'Tutte le partite completate!',
     nextGame: 'Prossima partita',
     leave: 'Uscire da questa sfida?',
     leaveHelp: 'Non potrai riprenderla, e non conterà per le classifiche.',

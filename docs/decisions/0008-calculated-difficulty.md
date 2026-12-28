@@ -9,7 +9,7 @@
 
 Fame decides most: being ten times as large counts for less than twice the readers, or twice the languages. A place has two difficulties, one per mode.
 
-Each category is then ranked: the easiest 30% are easy, the next 30% medium, the next 20% hard and the last 20% very hard. Limits in daily readers, the same for all categories, correct this:
+Each category is then ranked: the easiest 30% are easy, the next 30% medium, the next 20% hard the next 10% very hard and the last 10% extreme. Limits in daily readers, the same for all categories, correct this:
 
 - from 300, never very hard; from 700, never harder than medium
 - below 200, never easy; below 50, at least hard
@@ -18,12 +18,15 @@ Countries have no such limits, only the ranking: even the least known have over 
 
 A game has one level, medium unless chosen otherwise:
 
-| Level     | Places               | Country, when finding a name | Satellite view of the map | Timer and challenges |
-| --------- | -------------------- | ---------------------------- | ------------------------- | -------------------- |
-| Easy      | the best known       | yes                          | yes                       | no                   |
-| Medium    | well known           | yes                          | yes                       | yes                  |
-| Hard      | less known           | no                           | yes                       | yes                  |
-| Very hard | few people know them | no                           | no                        | yes                  |
+| Level     | Places               | Country, when finding a name | Satellite view of the map | Borders on the map | Timer |
+| --------- | -------------------- | ---------------------------- | ------------------------- | ------------------ | ----- |
+| Easy      | the best known       | yes                          | yes                       | yes                | no    |
+| Medium    | well known           | yes                          | yes                       | yes                | yes   |
+| Hard      | less known           | no                           | yes                       | yes                | yes   |
+| Very hard | few people know them | no                           | no                        | yes                | yes   |
+| Extreme   | hardly anyone does   | no                           | no                        | no, until answered | yes   |
+
+Extreme only exists as the last game of a challenge (decision 14): some categories have too few such places for a game of their own. A very hard game on its own picks from both hardest levels.
 
 A mix of all levels was the default until 2026-12-28. It went away when the levels got their own rules.
 

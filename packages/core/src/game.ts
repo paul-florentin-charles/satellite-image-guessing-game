@@ -55,15 +55,30 @@ export const TOPICS: readonly Topic[] = [...GROUPS, ...CATEGORIES]
 export const categoriesOf = (topic: Topic): readonly Category[] =>
   isGroup(topic) ? CATEGORY_GROUPS[topic] : [topic]
 
-export const DIFFICULTIES = ['easy', 'medium', 'hard', 'very-hard'] as const
+export const DIFFICULTIES = [
+  'easy',
+  'medium',
+  'hard',
+  'very-hard',
+  'extreme',
+] as const
 
 export type Difficulty = (typeof DIFFICULTIES)[number]
+
+/**
+ * Those to choose from. Extreme is the end of a challenge; on its own, a very
+ * hard game has its places too.
+ */
+export const GAME_DIFFICULTIES = DIFFICULTIES.filter((d) => d !== 'extreme')
 
 export const DEFAULT_DIFFICULTY: Difficulty = 'medium'
 
 /** Whether the map to guess on can also show satellite images. */
 export const hasSatelliteView = (difficulty: Difficulty) =>
-  difficulty !== 'very-hard'
+  difficulty !== 'very-hard' && difficulty !== 'extreme'
+
+/** Whether the map to guess on can show borders, and names if allowed. */
+export const hasBorders = (difficulty: Difficulty) => difficulty !== 'extreme'
 
 /** Whether the place to find is named with its country. */
 export const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
@@ -71,13 +86,11 @@ export const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
   medium: true,
   hard: false,
   'very-hard': false,
+  extreme: false,
 }
 
 /** Whether each round has a countdown of ROUND_SECONDS. */
 export const isTimed = (difficulty: Difficulty) => difficulty !== 'easy'
-
-/** Easy games are for learning: there are no easy challenges. */
-export const CHALLENGE_DIFFICULTIES = DIFFICULTIES.filter(isTimed)
 
 export interface GameOptions {
   /** Leave out to guess places from images. */
@@ -88,10 +101,25 @@ export interface GameOptions {
   difficulty?: Difficulty
 }
 
-export const GAMES_PER_CHALLENGE = 5
+/**
+ * The games of a challenge, in order. With fewer points than it takes to pass,
+ * the challenge ends. Nothing comes after the last one.
+ */
+export const CHALLENGE_LEVELS: readonly {
+  difficulty: Difficulty
+  pass: number
+}[] = [
+  { difficulty: 'easy', pass: 800 },
+  { difficulty: 'medium', pass: 700 },
+  { difficulty: 'hard', pass: 600 },
+  { difficulty: 'very-hard', pass: 500 },
+  { difficulty: 'extreme', pass: 0 },
+]
 
-/** Several games in a row, for the leaderboards. */
-export interface ChallengeOptions extends GameOptions {
+export const GAMES_PER_CHALLENGE = CHALLENGE_LEVELS.length
+
+/** Harder and harder games in a row, for the leaderboards. */
+export interface ChallengeOptions extends Omit<GameOptions, 'difficulty'> {
   category: CategoryGroup
 }
 

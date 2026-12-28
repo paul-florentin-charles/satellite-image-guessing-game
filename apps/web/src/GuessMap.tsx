@@ -229,6 +229,8 @@ const thumbnailWidth = () => Math.min(260, window.innerWidth * 0.35)
 interface Props {
   round: number
   satelliteAllowed: boolean
+  /** False to hide borders and names, whatever the player prefers. */
+  bordersAllowed?: boolean
   /** The puzzle image covers the map's top left corner. */
   thumbnailShown: boolean
   guess: Coordinates | undefined
@@ -250,6 +252,7 @@ interface Props {
 export function GuessMap({
   round,
   satelliteAllowed,
+  bordersAllowed = true,
   thumbnailShown,
   guess,
   answer,
@@ -585,10 +588,10 @@ export function GuessMap({
   useEffect(() => {
     if (!map || !styleReady) return
     for (const { id, names } of labelLayers.current) {
-      const shown = labels && (namesAllowed || !names)
+      const shown = bordersAllowed && labels && (namesAllowed || !names)
       map.setLayoutProperty(id, 'visibility', shown ? 'visible' : 'none')
     }
-  }, [map, styleReady, labels, namesAllowed])
+  }, [map, styleReady, labels, bordersAllowed, namesAllowed])
 
   const otherView = satellite ? 'map' : 'satellite'
   const overlayLabel = namesAllowed
@@ -620,18 +623,20 @@ export function GuessMap({
             <span>{satellite ? t.map.map : t.map.satellite}</span>
           </button>
         )}
-        <button
-          type="button"
-          className="icon-button"
-          aria-label={overlayLabel}
-          title={overlayLabel}
-          onClick={() => setLabels(!labels)}
-        >
-          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4h16v16h-16z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16" />
-            {!labels && <path d="M2 2l20 20" className="icon-slash" />}
-          </svg>
-        </button>
+        {bordersAllowed && (
+          <button
+            type="button"
+            className="icon-button"
+            aria-label={overlayLabel}
+            title={overlayLabel}
+            onClick={() => setLabels(!labels)}
+          >
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v16h-16z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16" />
+              {!labels && <path d="M2 2l20 20" className="icon-slash" />}
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   )

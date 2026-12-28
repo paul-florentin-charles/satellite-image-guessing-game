@@ -50,6 +50,7 @@ export const ca: Texts = {
     medium: 'Mitjà',
     hard: 'Difícil',
     'very-hard': 'Molt difícil',
+    extreme: 'Extrem',
   },
   difficultyHelp: {
     places: {
@@ -57,10 +58,12 @@ export const ca: Texts = {
       medium: 'Llocs ben coneguts.',
       hard: 'Llocs menys coneguts.',
       'very-hard': 'Llocs que poca gent coneix.',
+      extreme: 'Llocs que gairebé ningú no coneix.',
     },
     withCountry: 'Els noms van amb el seu país.',
     withoutCountry: 'Els noms van sense el seu país.',
     noSatellite: 'El mapa no té vista de satèl·lit.',
+    noBorders: 'El mapa no té fronteres.',
     seconds: (n) => `${n} segons per ronda.`,
     noTimer: 'Sense cronòmetre.',
   },
@@ -274,9 +277,14 @@ export const ca: Texts = {
     name: 'Repte',
     menuHelp: 'Un repte per a les classificacions',
     help: (games, rounds, points) =>
-      `${games} partides de ${rounds} llocs seguides, sobre ${points} punts. Només els reptes compten per a les classificacions.`,
+      `${games} partides de ${rounds} llocs, cada vegada més difícils. Amb massa pocs punts en una, el repte s’acaba. Només els reptes compten per a les classificacions, sobre ${points} punts.`,
     game: (n, of) => `Partida ${n} / ${of}`,
     soFar: (points) => `Repte fins ara: **${points}**`,
+    levels: 'Punts necessaris per continuar',
+    next: (level) => `A continuació: **${level}**`,
+    failed: (points) =>
+      `El repte s’acaba aquí: aquesta partida exigia **${points}** punts.`,
+    completed: 'Totes les partides completades!',
     nextGame: 'Partida següent',
     leave: 'Vols sortir d’aquest repte?',
     leaveHelp:

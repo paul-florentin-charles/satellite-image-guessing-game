@@ -1,17 +1,22 @@
+import { type CategoryGroup, type GameMode, SCORING_VERSIONS } from '@game/core'
 import {
-  type CategoryGroup,
-  type Difficulty,
-  type GameMode,
-  SCORING_VERSIONS,
-} from '@game/core'
-import { and, asc, desc, eq, gte, isNotNull, lte, or, sql } from 'drizzle-orm'
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  isNotNull,
+  isNull,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm'
 import type { Database } from './database.ts'
 import { challenge, user } from './schema.ts'
 
 interface Request {
   mode: GameMode
   category: CategoryGroup
-  difficulty: Difficulty
   /** Leave out for all time. */
   since?: Date | undefined
   /** Always included, whatever their rank. */
@@ -25,7 +30,7 @@ interface Request {
  */
 export async function bestChallenges(
   db: Database,
-  { mode, category, difficulty, since, playerId, length }: Request,
+  { mode, category, since, playerId, length }: Request,
 ) {
   const best = db
     .selectDistinctOn([challenge.playerId], {
@@ -44,7 +49,8 @@ export async function bestChallenges(
         eq(user.listed, true),
         eq(challenge.mode, mode),
         eq(challenge.category, category),
-        eq(challenge.difficulty, difficulty),
+        // The first ones, for a day, had the same difficulty throughout.
+        isNull(challenge.difficulty),
         eq(challenge.scoring, SCORING_VERSIONS.mixed),
         isNotNull(challenge.finishedAt),
         since && gte(challenge.finishedAt, since),

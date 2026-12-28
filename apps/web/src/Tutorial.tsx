@@ -2,8 +2,8 @@ import {
   COMBO_MULTIPLIERS,
   type Coordinates,
   comboMultiplier,
-  DIFFICULTIES,
   distanceMeters,
+  GAME_DIFFICULTIES,
   maxScore,
   nearestInShape,
   type RevealedPlace,
@@ -181,7 +181,7 @@ function Ending({
       <h1>{t.tutorial.ready}</h1>
       <p>{t.tutorial.levels(ROUNDS_PER_GAME)}</p>
       <dl className="levels">
-        {DIFFICULTIES.map((level) => (
+        {GAME_DIFFICULTIES.map((level) => (
           <div key={level}>
             <dt>{t.difficulties[level]}</dt>
             <dd>{difficultyHelp(level)}</dd>

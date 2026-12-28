@@ -41,6 +41,9 @@ export interface PlayedRound {
   seconds: number
 }
 
+const isVeryHard = ({ difficulty }: PlayedGame) =>
+  difficulty === 'very-hard' || difficulty === 'extreme'
+
 /** Permanent. The web app has their names, in every language. */
 export type AchievementId =
   | 'first-game'
@@ -231,17 +234,12 @@ const RULES: Rule[] = [
     id: 'hard-500',
     goal: 500,
     count: (games) =>
-      bestMain(
-        games.filter(
-          (g) => g.difficulty === 'hard' || g.difficulty === 'very-hard',
-        ),
-      ),
+      bestMain(games.filter((g) => g.difficulty === 'hard' || isVeryHard(g))),
   },
   {
     id: 'very-hard-500',
     goal: 500,
-    count: (games) =>
-      bestMain(games.filter((g) => g.difficulty === 'very-hard')),
+    count: (games) => bestMain(games.filter(isVeryHard)),
   },
   {
     id: 'map-only-500',

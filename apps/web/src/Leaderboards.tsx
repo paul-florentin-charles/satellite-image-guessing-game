@@ -1,8 +1,5 @@
 import {
   type CategoryGroup,
-  CHALLENGE_DIFFICULTIES,
-  DEFAULT_DIFFICULTY,
-  type Difficulty,
   GAME_MODES,
   type GameMode,
   GROUPS,
@@ -31,11 +28,10 @@ interface Props {
 export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   const [category, setCategory] = useState<CategoryGroup>('geophysical')
   const [mode, setMode] = useState<GameMode>('guess')
-  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY)
   const [period, setPeriod] = useState<LeaderboardPeriod>('week')
   const { data: entries, failed } = useData({
-    key: `leaderboard ${mode} ${category} ${difficulty} ${period}`,
-    load: () => fetchLeaderboard(mode, category, difficulty, period),
+    key: `leaderboard ${mode} ${category} ${period}`,
+    load: () => fetchLeaderboard(mode, category, period),
   })
 
   return (
@@ -54,14 +50,6 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
           choices={GAME_MODES.map((m) => [m, t.modes[m]] as const)}
           selected={mode}
           onSelect={setMode}
-        />
-        <Choice
-          title={t.playDialog.difficulty}
-          choices={CHALLENGE_DIFFICULTIES.map(
-            (d) => [d, t.difficulties[d]] as const,
-          )}
-          selected={difficulty}
-          onSelect={setDifficulty}
         />
         <Choice
           title={t.leaderboards.period}
