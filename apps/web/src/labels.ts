@@ -20,6 +20,8 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   region: 'States and regions',
   city: 'Cities',
   monument: 'Famous monuments',
+  'ancient-city': 'Ancient cities',
+  battle: 'Battles',
   landmark: 'Historical landmarks',
   sea: 'Seas and gulfs',
   lake: 'Lakes',

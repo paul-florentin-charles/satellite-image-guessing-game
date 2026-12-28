@@ -16,6 +16,15 @@ import type { Fame } from '../src/locations/location.ts'
  * article is well read: few are.
  */
 const ARTICLES: Record<string, string> = {
+  'landmark-tunguska-russia': 'Tunguska event',
+  'landmark-fukushima-daiichi-japan': 'Fukushima nuclear accident',
+  'landmark-roswell-united-states': 'Roswell incident',
+  'landmark-san-salvador-island-the-bahamas': 'San Salvador Island',
+  'landmark-three-mile-island-united-states': 'Three Mile Island accident',
+  'landmark-promontory-summit-united-states':
+    'Golden Spike National Historical Park',
+  'ancient-city-cyrene-libya': 'Cyrene, Libya',
+  'ancient-city-mesa-verde-united-states': 'Mesa Verde National Park',
   'country-georgia': 'Georgia (country)',
   'country-micronesia': 'Federated States of Micronesia',
   'country-dr-congo': 'Democratic Republic of the Congo',

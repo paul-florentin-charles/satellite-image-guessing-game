@@ -31,7 +31,7 @@ export const CATEGORY_GROUPS = {
     'forest',
   ],
   administrative: ['country', 'region', 'city'],
-  geohistorical: ['monument', 'landmark'],
+  geohistorical: ['monument', 'ancient-city', 'battle', 'landmark'],
 } as const
 
 export type CategoryGroup = keyof typeof CATEGORY_GROUPS

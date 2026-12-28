@@ -1,4 +1,59 @@
 {
+  "ancient-city-aksum-ethiopia": {
+    "article": "Axum",
+    "dailyReaders": 219,
+    "languages": 77
+  },
+  "ancient-city-ani-turkey": {
+    "article": "Ani",
+    "dailyReaders": 162,
+    "languages": 56
+  },
+  "ancient-city-calakmul-mexico": {
+    "article": "Calakmul",
+    "dailyReaders": 124,
+    "languages": 51
+  },
+  "ancient-city-caral-peru": {
+    "article": "Caral",
+    "dailyReaders": 117,
+    "languages": 45
+  },
+  "ancient-city-ctesiphon-iraq": {
+    "article": "Ctesiphon",
+    "dailyReaders": 405,
+    "languages": 74
+  },
+  "ancient-city-cyrene-libya": {
+    "article": "Cyrene, Libya",
+    "dailyReaders": 271,
+    "languages": 74
+  },
+  "ancient-city-harappa-pakistan": {
+    "article": "Harappa",
+    "dailyReaders": 282,
+    "languages": 74
+  },
+  "ancient-city-jerash-jordan": {
+    "article": "Jerash",
+    "dailyReaders": 120,
+    "languages": 51
+  },
+  "ancient-city-mesa-verde-united-states": {
+    "article": "Mesa Verde National Park",
+    "dailyReaders": 251,
+    "languages": 55
+  },
+  "ancient-city-pergamon-turkey": {
+    "article": "Pergamon",
+    "dailyReaders": 362,
+    "languages": 73
+  },
+  "ancient-city-uruk-iraq": {
+    "article": "Uruk",
+    "dailyReaders": 758,
+    "languages": 73
+  },
   "city-agadez-niger": {
     "article": "Agadez",
     "dailyReaders": 93,
@@ -3519,6 +3574,11 @@
     "dailyReaders": 435,
     "languages": 34
   },
+  "landmark-area-51-united-states": {
+    "article": "Area 51",
+    "dailyReaders": 3523,
+    "languages": 66
+  },
   "landmark-arnhem-netherlands": {
     "article": "Battle of Arnhem",
     "dailyReaders": 315,
@@ -3609,6 +3669,11 @@
     "dailyReaders": 891,
     "languages": 66
   },
+  "landmark-cape-coast-castle-ghana": {
+    "article": "Cape Coast Castle",
+    "dailyReaders": 139,
+    "languages": 20
+  },
   "landmark-cape-trafalgar-spain": {
     "article": "Battle of Trafalgar",
     "dailyReaders": 1373,
@@ -3654,6 +3719,11 @@
     "dailyReaders": 666,
     "languages": 40
   },
+  "landmark-devils-island-french-guiana": {
+    "article": "Devil's Island",
+    "dailyReaders": 418,
+    "languages": 44
+  },
   "landmark-dien-bien-phu-vietnam": {
     "article": "Battle of Dien Bien Phu",
     "dailyReaders": 804,
@@ -3669,10 +3739,20 @@
     "dailyReaders": 610,
     "languages": 46
   },
+  "landmark-elba-italy": {
+    "article": "Elba",
+    "dailyReaders": 435,
+    "languages": 91
+  },
   "landmark-fort-sumter-united-states": {
     "article": "Fort Sumter",
     "dailyReaders": 417,
     "languages": 35
+  },
+  "landmark-fukushima-daiichi-japan": {
+    "article": "Fukushima nuclear accident",
+    "dailyReaders": 1686,
+    "languages": 66
   },
   "landmark-gettysburg-united-states": {
     "article": "Battle of Gettysburg",
@@ -3884,6 +3964,11 @@
     "dailyReaders": 629,
     "languages": 55
   },
+  "landmark-plymouth-rock-united-states": {
+    "article": "Plymouth Rock",
+    "dailyReaders": 471,
+    "languages": 16
+  },
   "landmark-poltava-ukraine": {
     "article": "Battle of Poltava",
     "dailyReaders": 294,
@@ -3899,10 +3984,20 @@
     "dailyReaders": 184,
     "languages": 31
   },
+  "landmark-promontory-summit-united-states": {
+    "article": "Golden Spike National Historical Park",
+    "dailyReaders": 20,
+    "languages": 7
+  },
   "landmark-red-cliffs-china": {
     "article": "Battle of Red Cliffs",
     "dailyReaders": 260,
     "languages": 36
+  },
+  "landmark-roanoke-colony-united-states": {
+    "article": "Roanoke Colony",
+    "dailyReaders": 1702,
+    "languages": 41
   },
   "landmark-robben-island-south-africa": {
     "article": "Robben Island",
@@ -3914,10 +4009,20 @@
     "dailyReaders": 159,
     "languages": 33
   },
+  "landmark-roswell-united-states": {
+    "article": "Roswell incident",
+    "dailyReaders": 1106,
+    "languages": 45
+  },
   "landmark-salamis-strait-greece": {
     "article": "Battle of Salamis",
     "dailyReaders": 404,
     "languages": 66
+  },
+  "landmark-san-salvador-island-the-bahamas": {
+    "article": "San Salvador Island",
+    "dailyReaders": 133,
+    "languages": 40
   },
   "landmark-scapa-flow-united-kingdom": {
     "article": "Scapa Flow",
@@ -3933,6 +4038,11 @@
     "article": "Battle of Sekigahara",
     "dailyReaders": 765,
     "languages": 47
+  },
+  "landmark-semipalatinsk-test-site-kazakhstan": {
+    "article": "Semipalatinsk Test Site",
+    "dailyReaders": 181,
+    "languages": 36
   },
   "landmark-solferino-italy": {
     "article": "Battle of Solferino",
@@ -3954,6 +4064,11 @@
     "dailyReaders": 142,
     "languages": 14
   },
+  "landmark-sutters-mill-united-states": {
+    "article": "Sutter's Mill",
+    "dailyReaders": 117,
+    "languages": 9
+  },
   "landmark-taxila-pakistan": {
     "article": "Taxila",
     "dailyReaders": 277,
@@ -3974,6 +4089,11 @@
     "dailyReaders": 1377,
     "languages": 80
   },
+  "landmark-three-mile-island-united-states": {
+    "article": "Three Mile Island accident",
+    "dailyReaders": 1271,
+    "languages": 39
+  },
   "landmark-tobruk-libya": {
     "article": "Siege of Tobruk",
     "dailyReaders": 307,
@@ -3988,6 +4108,11 @@
     "article": "Troy",
     "dailyReaders": 2696,
     "languages": 112
+  },
+  "landmark-tunguska-russia": {
+    "article": "Tunguska event",
+    "dailyReaders": 1325,
+    "languages": 80
   },
   "landmark-ur-iraq": {
     "article": "Ur",

@@ -1,3 +1,5 @@
+import { ancientCities } from './ancient-cities.ts'
+import { battles } from './battles.ts'
 import { cities } from './cities.ts'
 import { deltas } from './deltas.ts'
 import { deserts } from './deserts.ts'
@@ -36,6 +38,8 @@ export const locations: Location[] = [
   ...islands,
   ...deltas,
   ...monuments,
+  ...ancientCities,
+  ...battles,
   ...landmarks,
   ...peninsulas,
   ...deserts,

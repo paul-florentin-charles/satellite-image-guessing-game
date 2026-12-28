@@ -12,7 +12,7 @@
 - mountain ranges: the rugged ground inside the outline of Natural Earth, which alone is too wide. `apps/api/scripts/relief.ts` finds it in the open elevation data of [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). `RANGES_AS_DRAWN` lists the exceptions
 - most forests: the outline of the forest or its national park in OpenStreetMap
 - estuaries: the water between their shores
-- estimated by hand in `apps/api/scripts/shape-rules.ts`: the rest, as an outline (cut to the real coastline for peninsulas and deltas), a zone along a line, or a disc (as for historical landmarks)
+- estimated by hand in `apps/api/scripts/shape-rules.ts`: the rest, as an outline (cut to the real coastline for peninsulas and deltas), a zone along a line, or a disc (as for battles and historical landmarks)
 
 **Why:** clicking the south of Madagascar instead of its centre is not a mistake. Real outlines are fairer than discs, and Natural Earth is free, also in a paid game.
 

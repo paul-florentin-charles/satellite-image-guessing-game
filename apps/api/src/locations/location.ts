@@ -132,6 +132,9 @@ export const PLAIN_IMAGES = new Set([
   'landmark-karakorum-mongolia',
   'landmark-megiddo-israel',
   'landmark-manzikert-turkey',
+  'landmark-tunguska-russia',
+  'ancient-city-uruk-iraq',
+  'ancient-city-harappa-pakistan',
 ])
 
 const fromImage = (id: string, level: Difficulty): Difficulty =>

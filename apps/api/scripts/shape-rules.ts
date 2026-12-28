@@ -30,6 +30,7 @@ export const DEFAULT_RADIUS: Partial<
   Record<Category, (widthKm: number) => number>
 > = {
   monument: () => 0.5,
+  'ancient-city': () => 1,
   peak: () => 5,
   volcano: () => 10,
 }
@@ -825,7 +826,21 @@ export const RULES: Record<string, Rule> = {
     ],
     km: 6,
   },
+  'landmark-elba-italy': { island: true },
+  'landmark-san-salvador-island-the-bahamas': { island: true },
   ...radii('landmark', {
+    'area-51-united-states': 8,
+    'tunguska-russia': 20,
+    'fukushima-daiichi-japan': 2,
+    'roswell-united-states': 6,
+    'devils-island-french-guiana': 2,
+    'plymouth-rock-united-states': 2,
+    'roanoke-colony-united-states': 4,
+    'three-mile-island-united-states': 2,
+    'semipalatinsk-test-site-kazakhstan': 40,
+    'sutters-mill-united-states': 2,
+    'cape-coast-castle-ghana': 2,
+    'promontory-summit-united-states': 3,
     'omaha-beach-france': 4,
     'utah-beach-france': 4,
     'dunkirk-france': 6,
@@ -943,6 +958,12 @@ export const RULES: Record<string, Rule> = {
     'waitangi-new-zealand': 3,
     'kealakekua-bay-united-states': 3,
     'kokoda-papua-new-guinea': 4,
+  }),
+  ...radii('ancient-city', {
+    'uruk-iraq': 2.5,
+    'ctesiphon-iraq': 3,
+    'calakmul-mexico': 2,
+    'mesa-verde-united-states': 12,
   }),
   ...radii('monument', {
     'pyramids-of-giza-egypt': 1,

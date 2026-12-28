@@ -27,7 +27,18 @@ const PATHS: Record<Category | 'mix', string[]> = {
     'M9 18l0 .01',
   ],
   monument: ['M8 18l2 -13l2 -2l2 2l2 13', 'M5 21v-3h14v3', 'M3 21l18 0'],
-  landmark: [
+  'ancient-city': [
+    'M3 21l18 0',
+    'M3 10l18 0',
+    'M5 6l7 -3l7 3',
+    'M4 10l0 11',
+    'M20 10l0 11',
+    'M8 14l0 3',
+    'M12 14l0 3',
+    'M16 14l0 3',
+  ],
+  landmark: ['M12 8l0 4l2 2', 'M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'],
+  battle: [
     'M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11z',
     'M5 13l6 6',
     'M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365',
