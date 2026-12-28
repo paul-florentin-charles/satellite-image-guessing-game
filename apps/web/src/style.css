@@ -195,22 +195,70 @@ button:disabled {
 }
 
 .modes {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+/* The "i" lies over a corner of the card. */
+.mode-card {
+  display: grid;
+}
+
+.mode-card > * {
+  grid-area: 1 / 1;
+}
+
+.info-tip {
+  place-self: start end;
+}
+
+.info-button {
+  position: relative;
+  display: flex;
+  border: 0;
+  padding: 10px;
+  background: none;
+  color: var(--muted);
+}
+
+.info-button:hover,
+.info-button[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+/* Under both cards, so that they stay in sight, and over all the rest. */
+.info-text {
+  position: absolute;
+  box-sizing: border-box;
+  min-height: 118px;
+  z-index: 2;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: light-dark(#f3f4f6, #2b3341);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+  text-align: left;
+}
+
+.info-text[hidden] {
+  display: none;
 }
 
 /* Radio buttons that look like cards. */
 .menu .mode {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr;
   gap: 8px;
-  align-items: start;
+  align-content: center;
   justify-items: center;
   border: 2px solid var(--line);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 24px 36px;
   text-align: center;
   transition:
     background-color 0.15s,
@@ -1490,11 +1538,15 @@ dialog form,
   }
 
   .modes {
-    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .menu .mode {
-    padding: 12px;
+    padding: 28px 10px 16px;
+  }
+
+  .mode strong {
+    font-size: 1rem;
   }
 }
 

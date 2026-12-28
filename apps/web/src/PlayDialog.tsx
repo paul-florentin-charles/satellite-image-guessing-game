@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryChoice } from './CategoryChoice.tsx'
 import { Choice } from './Choice.tsx'
+import { InfoTip } from './InfoTip.tsx'
 import { categoryLabel, comboHelp, difficultyHelp } from './labels.ts'
 import { t } from './language.ts'
 
@@ -96,24 +97,26 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
               aria-label={t.playDialog.mode}
             >
               {GAME_MODES.map((m) => (
-                <label key={m} className="mode">
-                  <input
-                    type="radio"
-                    name="Game"
-                    checked={mode === m}
-                    onChange={() => onChange({ ...options, mode: m })}
-                    aria-labelledby={`mode-${m}`}
-                    aria-describedby={`mode-${m}-help`}
-                  />
-                  <ButtonIcon name={MODE_ICONS[m]} />
-                  <strong id={`mode-${m}`}>
-                    {t.playDialog.modes[m].label}
-                  </strong>
-                  <span id={`mode-${m}-help`}>
+                <div key={m} className="mode-card">
+                  <label className="mode">
+                    <input
+                      type="radio"
+                      name="Game"
+                      checked={mode === m}
+                      onChange={() => onChange({ ...options, mode: m })}
+                      aria-describedby={`mode-${m}-help`}
+                    />
+                    <ButtonIcon name={MODE_ICONS[m]} />
+                    <strong>{t.playDialog.modes[m].label}</strong>
+                  </label>
+                  <InfoTip
+                    id={`mode-${m}-help`}
+                    label={`${t.playDialog.info}: ${t.playDialog.modes[m].label}`}
+                  >
                     {t.playDialog.modes[m].help(ROUNDS_PER_GAME)}
                     <small className="mode-combo">{comboHelp(m)}</small>
-                  </span>
-                </label>
+                  </InfoTip>
+                </div>
               ))}
             </div>
             <Choice

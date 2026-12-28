@@ -886,3 +886,18 @@ test('a game can mix the categories of one group', async () => {
     expect.objectContaining({ category: 'geohistorical' }),
   )
 })
+
+test('explains each game only when asked', async () => {
+  render(<App />)
+  await click('Play')
+  await click('Next')
+  const help = screen.getByText(/A click anywhere on the place is perfect/)
+  const info = 'How it works: Find the place from its name'
+  expect(help.closest('[hidden]')).toBeTruthy()
+  await click(info)
+  expect(help.closest('[hidden]')).toBeNull()
+  // Closes the explanation, and not the dialog.
+  await user.keyboard('{Escape}')
+  expect(help.closest('[hidden]')).toBeTruthy()
+  screen.getByText('Which game?')
+})
