@@ -1,11 +1,14 @@
 import {
+  type CategoryGroup,
+  CHALLENGE_DIFFICULTIES,
   DEFAULT_DIFFICULTY,
   type Difficulty,
   GAME_MODES,
   type GameMode,
-  LEADERBOARD_DIFFICULTIES,
+  GROUPS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
+  MAX_CHALLENGE_SCORE,
   type Me,
 } from '@game/core'
 import { useState } from 'react'
@@ -24,14 +27,15 @@ interface Props {
   onBack: () => void
 }
 
-/** The best scores of all players who agreed to be shown. */
+/** The best challenges of all players who agreed to be shown. */
 export function Leaderboards({ me, onMeChanged, onBack }: Props) {
+  const [category, setCategory] = useState<CategoryGroup>('geophysical')
   const [mode, setMode] = useState<GameMode>('guess')
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY)
   const [period, setPeriod] = useState<LeaderboardPeriod>('week')
   const { data: entries, failed } = useData({
-    key: `leaderboard ${mode} ${difficulty} ${period}`,
-    load: () => fetchLeaderboard(mode, difficulty, period),
+    key: `leaderboard ${mode} ${category} ${difficulty} ${period}`,
+    load: () => fetchLeaderboard(mode, category, difficulty, period),
   })
 
   return (
@@ -40,6 +44,12 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
       <h1>{t.home.leaderboards}</h1>
       <div className="choices">
         <Choice
+          title={t.playDialog.category}
+          choices={GROUPS.map((g) => [g, t.groups[g]] as const)}
+          selected={category}
+          onSelect={setCategory}
+        />
+        <Choice
           title={t.playDialog.mode}
           choices={GAME_MODES.map((m) => [m, t.modes[m]] as const)}
           selected={mode}
@@ -47,7 +57,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         />
         <Choice
           title={t.playDialog.difficulty}
-          choices={LEADERBOARD_DIFFICULTIES.map(
+          choices={CHALLENGE_DIFFICULTIES.map(
             (d) => [d, t.difficulties[d]] as const,
           )}
           selected={difficulty}
@@ -72,7 +82,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
       ) : (
         <Entries entries={entries} />
       )}
-      <small>{t.leaderboards.note}</small>
+      <small>{t.leaderboards.note(formatNumber(MAX_CHALLENGE_SCORE))}</small>
       {me?.name !== undefined ? (
         me.listed ? null : (
           <LeaderboardSettings me={me} onSaved={onMeChanged} />

@@ -1,5 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import {
+  type CategoryGroup,
+  CHALLENGE_DIFFICULTIES,
+  type ChallengeOptions,
   type ComboRound,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
@@ -7,14 +10,15 @@ import {
   type Difficulty,
   distanceMeters,
   GAME_MODES,
+  GAMES_PER_CHALLENGE,
   type GameMode,
   type GameOptions,
   type GameStart,
+  GROUPS,
   type GuessRequest,
   hasSatelliteView,
   isTimed,
   type Language,
-  LEADERBOARD_DIFFICULTIES,
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
@@ -30,6 +34,7 @@ import {
   progress,
   type RevealedPlace,
   ROUND_SECONDS,
+  ROUNDS_PER_GAME,
   type RoundResult,
   type RoundStart,
   SCORING_VERSIONS,
@@ -42,6 +47,7 @@ import Fastify, { type FastifyError, type FastifyRequest } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
 import type { Database } from './db/database.ts'
 import {
+  createChallenge,
   createGame,
   deleteGames,
   findGame,
@@ -53,7 +59,7 @@ import {
   seenPlaces,
   startRound,
 } from './db/games.ts'
-import { bestGames } from './db/leaderboard.ts'
+import { bestChallenges } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
 import { type ImageSize, imagePath } from './images.ts'
 import {
@@ -116,6 +122,18 @@ const startSchema = {
   },
 }
 
+const challengeSchema = {
+  body: {
+    type: 'object',
+    required: ['category'],
+    properties: {
+      mode: { type: 'string', enum: GAME_MODES },
+      category: { type: 'string', enum: GROUPS },
+      difficulty: { type: 'string', enum: CHALLENGE_DIFFICULTIES },
+    },
+  },
+}
+
 const lessonSchema = {
   body: {
     type: 'object',
@@ -173,10 +191,11 @@ const profileSchema = {
 const leaderboardSchema = {
   querystring: {
     type: 'object',
-    required: ['mode', 'difficulty', 'period'],
+    required: ['mode', 'category', 'difficulty', 'period'],
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
-      difficulty: { type: 'string', enum: LEADERBOARD_DIFFICULTIES },
+      category: { type: 'string', enum: GROUPS },
+      difficulty: { type: 'string', enum: CHALLENGE_DIFFICULTIES },
       period: { type: 'string', enum: LEADERBOARD_PERIODS },
     },
   },
@@ -218,6 +237,25 @@ function startOfWeek(now: number) {
   date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7))
   return date
 }
+
+const describeStart = (
+  gameId: string,
+  mode: GameMode,
+  timed: boolean,
+  rounds: number,
+): GameStart => ({
+  gameId,
+  mode,
+  timed,
+  rounds,
+  imageUrls:
+    mode === 'find'
+      ? []
+      : Array.from(
+          { length: rounds },
+          (_, round) => `/api/games/${gameId}/rounds/${round}/image`,
+        ),
+})
 
 export function createApp({
   db,
@@ -278,18 +316,49 @@ export function createApp({
         placeIds: locations.map((l) => l.id),
       })
       reply.code(201)
-      return {
-        gameId,
+      return describeStart(gameId, mode, timed, locations.length)
+    },
+  )
+
+  // All its games at once, so that no place comes twice.
+  app.post<{ Body: ChallengeOptions }>(
+    '/api/challenges',
+    { schema: challengeSchema },
+    async (request, reply): Promise<GameStart[]> => {
+      const {
+        mode = 'guess',
+        category,
+        difficulty = DEFAULT_DIFFICULTY,
+      } = request.body
+      const timed = isTimed(difficulty)
+      const { playerId, cookies } = await auth.findOrCreatePlayer(
+        request.headers,
+      )
+      if (cookies.length > 0) reply.header('set-cookie', cookies)
+      const ids = pickLocations({
         mode,
+        category,
+        difficulty,
+        seen: await seenPlaces(db, playerId, mode),
+        count: GAMES_PER_CHALLENGE * ROUNDS_PER_GAME,
+      }).map((l) => l.id)
+      const gameIds = await createChallenge(db, {
+        playerId,
+        mode,
+        category,
+        difficulty,
         timed,
-        rounds: locations.length,
-        imageUrls:
-          mode === 'find'
-            ? []
-            : locations.map(
-                (_, round) => `/api/games/${gameId}/rounds/${round}/image`,
-              ),
-      }
+        mapOnly: !hasSatelliteView(difficulty),
+        scoring: SCORING_VERSIONS.mixed,
+        startedAt: new Date(now()),
+        games: Array.from({ length: GAMES_PER_CHALLENGE }, (_, i) =>
+          ids.slice(i * ROUNDS_PER_GAME, (i + 1) * ROUNDS_PER_GAME),
+        ),
+      })
+      reply.code(201)
+      return gameIds.map((id) =>
+        describeStart(id, mode, timed, ROUNDS_PER_GAME),
+      )
     },
   )
 
@@ -492,6 +561,7 @@ export function createApp({
   app.get<{
     Querystring: {
       mode: GameMode
+      category: CategoryGroup
       difficulty: Difficulty
       period: LeaderboardPeriod
     }
@@ -499,10 +569,11 @@ export function createApp({
     '/api/leaderboard',
     { schema: leaderboardSchema },
     async (request): Promise<LeaderboardEntry[]> => {
-      const { mode, difficulty, period } = request.query
+      const { mode, category, difficulty, period } = request.query
       const { playerId } = await auth.findPlayer(request.headers)
-      const games = await bestGames(db, {
+      const games = await bestChallenges(db, {
         mode,
+        category,
         difficulty,
         since: period === 'week' ? startOfWeek(now()) : undefined,
         playerId,
@@ -588,6 +659,7 @@ export function createApp({
       ...(game.difficulty && { difficulty: game.difficulty }),
       timed: game.timed,
       scoring: scoringOf(game.scoring),
+      ...(game.challengeId && { inChallenge: true as const }),
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
       rounds: game.rounds.map((round, i) => {

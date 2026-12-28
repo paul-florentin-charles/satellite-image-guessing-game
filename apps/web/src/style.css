@@ -201,6 +201,43 @@ button:disabled {
   gap: 16px;
 }
 
+.modes.groups {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.groups small {
+  color: var(--muted);
+}
+
+.challenge-help {
+  max-width: 60ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.challenge-total {
+  margin: 0;
+}
+
+.challenge-scores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenge-scores li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+
 /* Apart from what is safe to press. */
 .clear {
   display: grid;
@@ -274,6 +311,10 @@ button:disabled {
   transition:
     background-color 0.15s,
     border-color 0.15s;
+}
+
+.groups .mode {
+  padding-inline: 14px;
 }
 
 .mode strong {
@@ -1384,9 +1425,18 @@ dialog form,
   font-size: 1.125rem;
 }
 
-.home .play {
+.home-play {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
   margin: 12px 0 20px;
-  padding: 16px 72px;
+}
+
+.home .play {
+  justify-content: center;
+  min-width: 220px;
+  padding: 16px 32px;
   border-radius: 32px;
   font-size: 1.375rem;
 }
@@ -1513,6 +1563,12 @@ dialog form,
     grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
   }
 
+  .home .play {
+    min-width: 0;
+    padding: 14px 24px;
+    font-size: 1.25rem;
+  }
+
   /* As wide as the longest text, which depends on the language. */
   .home-start {
     flex-direction: column;
@@ -1549,7 +1605,8 @@ dialog form,
     padding: 16px 12px 4px;
   }
 
-  .modes {
+  .modes,
+  .modes.groups {
     grid-template-columns: 1fr;
     gap: 12px;
   }

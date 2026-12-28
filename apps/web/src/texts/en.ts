@@ -73,7 +73,7 @@ export const en = {
     withoutCountry: 'Names come without their country.',
     noSatellite: 'The map has no satellite view.',
     seconds: (n: number) => `${n} seconds per round.`,
-    noTimer: 'No timer and no leaderboard.',
+    noTimer: 'No timer.',
   },
   noTimer: 'No timer',
   scorings: {
@@ -128,7 +128,6 @@ export const en = {
     /** Categories of a group. */
     all: 'All',
     info: 'Bonus',
-    mixHelp: 'The only one with leaderboards',
     modes: {
       guess: {
         label: 'Guess the place from an image',
@@ -269,7 +268,8 @@ export const en = {
     allTime: 'All time',
     failed: 'Could not load the leaderboard.',
     empty: 'No scores yet.',
-    note: 'The best game of each player. Only games with a mix of everything count. Weeks start on Monday, UTC.',
+    note: (points: string) =>
+      `The best challenge of each player, out of ${points} points. Weeks start on Monday, UTC.`,
     signIn: 'Sign in from the menu to join.',
     player: 'Player',
     date: 'Date',
@@ -286,6 +286,20 @@ export const en = {
     hide: 'Hide me',
     stayHidden: 'Stay hidden',
     show: (name: string) => `Show me as “${name}”`,
+  },
+
+  challenge: {
+    name: 'Challenge',
+    menuHelp: 'A challenge for the leaderboards',
+    help: (games: number, rounds: number, points: string) =>
+      `${games} games of ${rounds} places in a row, out of ${points} points. Only challenges count for the leaderboards.`,
+    game: (n: number, of: number) => `Game ${n} / ${of}`,
+    soFar: (points: string) => `Challenge so far: **${points}**`,
+    nextGame: 'Next game',
+    leave: 'Leave this challenge?',
+    leaveHelp:
+      'It cannot be continued later, and will not count for the leaderboards.',
+    leaveNow: 'Leave challenge',
   },
 
   clear: {

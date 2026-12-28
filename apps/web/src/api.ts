@@ -1,4 +1,6 @@
 import type {
+  CategoryGroup,
+  ChallengeOptions,
   Coordinates,
   Difficulty,
   GameMode,
@@ -42,6 +44,14 @@ const post = (url: string, body?: unknown) => send('POST', url, body)
 export async function createGame(options: GameOptions): Promise<GameStart> {
   images.clear()
   return (await post('/api/games', options)).json()
+}
+
+/** Its games, in order. */
+export async function createChallenge(
+  options: ChallengeOptions,
+): Promise<GameStart[]> {
+  images.clear()
+  return (await post('/api/challenges', options)).json()
 }
 
 /** Starts the server's clock for this round, and tells what it asks. */
@@ -98,10 +108,11 @@ export async function saveProfile(changes: ProfileChanges): Promise<Me> {
 /** The best first. The player's own entry is always there, if any. */
 export async function fetchLeaderboard(
   mode: GameMode,
+  category: CategoryGroup,
   difficulty: Difficulty,
   period: LeaderboardPeriod,
 ): Promise<LeaderboardEntry[]> {
-  const query = new URLSearchParams({ mode, difficulty, period })
+  const query = new URLSearchParams({ mode, category, difficulty, period })
   return get(`/api/leaderboard?${query}`)
 }
 

@@ -5,6 +5,8 @@ import { type Location, locations, nameToFind } from './locations/index.ts'
 export interface PickRequest extends GameOptions {
   /** Ids of places the player already knows, the latest last. */
   seen?: string[]
+  /** Leave out for those of one game. */
+  count?: number
 }
 
 function pickRandom(pool: Location[], count: number): Location[] {
@@ -20,7 +22,7 @@ function pickRandom(pool: Location[], count: number): Location[] {
 }
 
 /**
- * Different random places for one game. New places come first; once the
+ * Different random places. New places come first; once the
  * player has seen them all, the ones seen longest ago come back.
  */
 export function pickLocations({
@@ -28,6 +30,7 @@ export function pickLocations({
   category,
   difficulty,
   seen = [],
+  count = ROUNDS_PER_GAME,
 }: PickRequest): Location[] {
   const categories = category && categoriesOf(category)
   const matching = locations.filter(
@@ -38,9 +41,9 @@ export function pickLocations({
   const seenAt = new Map(seen.map((id, index) => [id, index]))
   const picked = pickRandom(
     matching.filter((l) => !seenAt.has(l.id)),
-    ROUNDS_PER_GAME,
+    count,
   )
-  const missing = ROUNDS_PER_GAME - picked.length
+  const missing = count - picked.length
   if (missing === 0) return picked
 
   const names = new Set(picked.map(nameToFind))

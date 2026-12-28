@@ -1,4 +1,5 @@
 import type {
+  CategoryGroup,
   Coordinates,
   Difficulty,
   GameMode,
@@ -18,7 +19,7 @@ import {
 } from 'drizzle-orm'
 import { newImageKey } from '../lock-image.ts'
 import type { Database } from './database.ts'
-import { game, round } from './schema.ts'
+import { challenge, game, round } from './schema.ts'
 
 export type Round = typeof round.$inferSelect
 export type Game = typeof game.$inferSelect & { rounds: Round[] }
@@ -35,26 +36,76 @@ interface NewGame {
   placeIds: string[]
 }
 
-export async function createGame(
-  db: Database,
-  { placeIds, ...values }: NewGame,
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+async function insertGame(
+  tx: Transaction,
+  { placeIds, ...values }: NewGame & { challengeId?: string },
 ): Promise<string> {
+  const [created] = await tx
+    .insert(game)
+    .values(values)
+    .returning({ id: game.id })
+  if (!created) throw new Error('The game was not saved')
+  await tx.insert(round).values(
+    placeIds.map((placeId, number) => ({
+      gameId: created.id,
+      number,
+      placeId,
+      imageKey: newImageKey(),
+    })),
+  )
+  return created.id
+}
+
+export const createGame = (db: Database, values: NewGame): Promise<string> =>
+  db.transaction((tx) => insertGame(tx, values))
+
+interface NewChallenge extends Omit<NewGame, 'placeIds'> {
+  category: CategoryGroup
+  difficulty: Difficulty
+  /** Those of each game. */
+  games: string[][]
+}
+
+/** Returns the ids of its games, in order. */
+export async function createChallenge(
+  db: Database,
+  { games, ...values }: NewChallenge,
+): Promise<string[]> {
   return db.transaction(async (tx) => {
+    const { playerId, mode, category, difficulty, scoring, startedAt } = values
     const [created] = await tx
-      .insert(game)
-      .values(values)
-      .returning({ id: game.id })
-    if (!created) throw new Error('The game was not saved')
-    await tx.insert(round).values(
-      placeIds.map((placeId, number) => ({
-        gameId: created.id,
-        number,
-        placeId,
-        imageKey: newImageKey(),
-      })),
-    )
-    return created.id
+      .insert(challenge)
+      .values({ playerId, mode, category, difficulty, scoring, startedAt })
+      .returning({ id: challenge.id })
+    if (!created) throw new Error('The challenge was not saved')
+    const ids: string[] = []
+    for (const placeIds of games) {
+      ids.push(
+        await insertGame(tx, { ...values, placeIds, challengeId: created.id }),
+      )
+    }
+    return ids
   })
+}
+
+/** Gives the challenge its score, if that was its last game to finish. */
+async function finishChallenge(tx: Transaction, id: string, finishedAt: Date) {
+  // One at a time, or two last games would both see the other unfinished.
+  await tx.select().from(challenge).where(eq(challenge.id, id)).for('update')
+  const [games] = await tx
+    .select({
+      finished: sql<boolean>`bool_and(${game.finishedAt} is not null)`,
+      score: sql<number>`sum(${game.score})::int`,
+    })
+    .from(game)
+    .where(eq(game.challengeId, id))
+  if (!games?.finished) return
+  await tx
+    .update(challenge)
+    .set({ finishedAt, score: games.score })
+    .where(eq(challenge.id, id))
 }
 
 const UUID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i
@@ -99,10 +150,18 @@ export async function startRound(
   number: number,
   shownAt: Date,
 ) {
-  await db
+  const started = await db
     .update(round)
     .set({ shownAt })
     .where(and(isRound(gameId, number), isNull(round.shownAt)))
+    .returning({ number: round.number })
+  // The games of a challenge are created long before most of them start.
+  if (number === 0 && started.length > 0) {
+    await db
+      .update(game)
+      .set({ startedAt: shownAt })
+      .where(and(eq(game.id, gameId), isNotNull(game.challengeId)))
+  }
 }
 
 interface Guess extends RoundScore {
@@ -114,7 +173,7 @@ interface Guess extends RoundScore {
 /** Returns false if the round already has a guess, which then stays. */
 export async function saveGuess(
   db: Database,
-  { id, rounds }: Game,
+  { id, rounds, challengeId }: Game,
   number: number,
   { guess, ...values }: Guess,
 ): Promise<boolean> {
@@ -138,6 +197,7 @@ export async function saveGuess(
         .update(game)
         .set({ finishedAt: values.guessedAt, score: sql`(${total})` })
         .where(eq(game.id, id))
+      if (challengeId) await finishChallenge(tx, challengeId, values.guessedAt)
     }
     return true
   })
@@ -170,12 +230,22 @@ export async function seenPlaces(
 
 /** When a guest signs in, their games follow them. */
 export async function moveGames(db: Database, from: string, to: string) {
-  await db.update(game).set({ playerId: to }).where(eq(game.playerId, from))
+  await db.transaction(async (tx) => {
+    for (const table of [game, challenge]) {
+      await tx
+        .update(table)
+        .set({ playerId: to })
+        .where(eq(table.playerId, from))
+    }
+  })
 }
 
-/** Rounds go with them. */
+/** Rounds and challenges go with them. */
 export async function deleteGames(db: Database, playerId: string) {
-  await db.delete(game).where(eq(game.playerId, playerId))
+  await db.transaction(async (tx) => {
+    await tx.delete(challenge).where(eq(challenge.playerId, playerId))
+    await tx.delete(game).where(eq(game.playerId, playerId))
+  })
 }
 
 const isFinishedBy = (playerId: string) =>

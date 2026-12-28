@@ -5,7 +5,7 @@ How well do you know the Earth from above? Each game has five rounds, scored on 
 - **By image**: look at a satellite image, and click on the map where you think it is.
 - **By name**: find a named place on a map without names. A click anywhere within it is perfect.
 
-There are about 1,600 places in 19 categories, from volcanoes to natural disasters, and four difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, and leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
+There are about 1,600 places in 19 categories, from volcanoes to natural disasters, and four difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, and challenges of five games in a row, with leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
 
 ## Getting started
 
@@ -29,6 +29,8 @@ Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api
 1. Press **Play**, and choose a category or a mix of everything.
 2. Choose a mode and a difficulty, then start.
 3. Click on the map to place your guess, and confirm it. Except in easy, you have 60 seconds per round.
+
+A **Challenge** is five games in a row about one group of categories, from medium up: only challenges count for the leaderboards.
 
 A perfect game gives 1,000 points, and good guesses in a row are worth more and more. The harder the level, the less known the places. The two hardest hide the country in the names, and the very hardest has no satellite view on the map.
 

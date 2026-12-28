@@ -18,12 +18,12 @@ Countries have no such limits, only the ranking: even the least known have over 
 
 A game has one level, medium unless chosen otherwise:
 
-| Level     | Places               | Country, when finding a name | Satellite view of the map | Timer and leaderboard |
-| --------- | -------------------- | ---------------------------- | ------------------------- | --------------------- |
-| Easy      | the best known       | yes                          | yes                       | no                    |
-| Medium    | well known           | yes                          | yes                       | yes                   |
-| Hard      | less known           | no                           | yes                       | yes                   |
-| Very hard | few people know them | no                           | no                        | yes                   |
+| Level     | Places               | Country, when finding a name | Satellite view of the map | Timer and challenges |
+| --------- | -------------------- | ---------------------------- | ------------------------- | -------------------- |
+| Easy      | the best known       | yes                          | yes                       | no                   |
+| Medium    | well known           | yes                          | yes                       | yes                  |
+| Hard      | less known           | no                           | yes                       | yes                  |
+| Very hard | few people know them | no                           | no                        | yes                  |
 
 A mix of all levels was the default until 2026-12-28. It went away when the levels got their own rules.
 

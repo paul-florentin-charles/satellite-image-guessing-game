@@ -563,7 +563,7 @@ test('does not ask again after choosing to stay hidden', async () => {
   expect(screen.queryByText('Join the leaderboards?')).toBeNull()
 })
 
-test('shows a leaderboard per mode and period', async () => {
+test('shows a leaderboard per group, mode and period', async () => {
   vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: true })
   vi.mocked(api.fetchLeaderboard).mockResolvedValue([
     entry,
@@ -576,15 +576,22 @@ test('shows a leaderboard per mode and period', async () => {
   screen.getByText('31. Ada (you)')
   expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
     'guess',
+    'geophysical',
     'medium',
     'week',
   )
   vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
+  await user.click(screen.getByRole('radio', { name: 'Administrative' }))
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   await user.click(screen.getByRole('radio', { name: 'Hard' }))
   await user.click(screen.getByRole('radio', { name: 'All time' }))
   await screen.findByText('No scores yet.')
-  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith('find', 'hard', 'all')
+  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
+    'find',
+    'administrative',
+    'hard',
+    'all',
+  )
 })
 
 test('guests can read the leaderboards, and learn how to join', async () => {
@@ -932,4 +939,67 @@ test('clears the history and progress only after a warning', async () => {
   expect(
     screen.queryByRole('button', { name: 'Clear history and progress' }),
   ).toBeNull()
+})
+
+async function startChallenge() {
+  vi.mocked(api.createChallenge).mockResolvedValue(
+    ['a', 'b'].map((id) => ({
+      gameId: id,
+      mode: 'find',
+      timed: true,
+      rounds: 1,
+      imageUrls: [],
+    })),
+  )
+  vi.mocked(api.startRound).mockResolvedValue({ placeName: 'Somewhere' })
+  render(<App />)
+  await click('Challenge')
+  await user.click(screen.getByRole('radio', { name: 'Administrative' }))
+  // Only whole groups can be chosen.
+  expect(screen.getAllByRole('radio').length).toBe(3)
+  await click('Next')
+  await user.click(
+    screen.getByRole('radio', { name: 'Find the place from its name' }),
+  )
+  expect(screen.queryByRole('radio', { name: 'Easy' })).toBeNull()
+  await click('Start')
+  expect(api.createChallenge).toHaveBeenCalledWith({
+    mode: 'find',
+    category: 'administrative',
+    difficulty: 'medium',
+  })
+  await screen.findByText(/^Game 1 \/ 2/)
+}
+
+async function finishGame() {
+  await click('map')
+  await click('Guess')
+  await click('See results')
+}
+
+test('a challenge goes from game to game, adding up the scores', async () => {
+  await startChallenge()
+  await finishGame()
+  await screen.findByText('100 / 1,000 points')
+  screen.getByText('100 / 5,000')
+  expect(screen.queryByRole('button', { name: 'Play again' })).toBeNull()
+
+  await click('Next game')
+  await screen.findByText(/^Game 2 \/ 2/)
+  // What was scored before still shows.
+  screen.getByText('100 points')
+  await finishGame()
+  await screen.findByText('200 / 5,000 points')
+  expect(screen.queryByRole('button', { name: 'Next game' })).toBeNull()
+  await click('Play again')
+  await waitFor(() => expect(api.createChallenge).toHaveBeenCalledTimes(2))
+})
+
+test('leaving a challenge between two games needs a confirmation', async () => {
+  await startChallenge()
+  await finishGame()
+  await click('Menu')
+  screen.getByText('Leave this challenge?')
+  await click('Leave challenge')
+  await screen.findByRole('button', { name: 'Play' })
 })

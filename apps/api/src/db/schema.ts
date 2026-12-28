@@ -1,4 +1,4 @@
-import type { Difficulty, GameMode, Topic } from '@game/core'
+import type { CategoryGroup, Difficulty, GameMode, Topic } from '@game/core'
 import {
   boolean,
   doublePrecision,
@@ -85,11 +85,34 @@ export const verification = pgTable(
   (t) => [index().on(t.identifier)],
 )
 
+/** Its games are created with it. The leaderboards rank these. */
+export const challenge = pgTable(
+  'challenge',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    playerId: userId(),
+    mode: text().$type<GameMode>().notNull(),
+    category: text().$type<CategoryGroup>().notNull(),
+    difficulty: text().$type<Difficulty>().notNull(),
+    /** The scoring system it was played with. */
+    scoring: text().notNull(),
+    startedAt: date().notNull(),
+    /** Null until its last game is finished. */
+    finishedAt: date(),
+    score: integer(),
+  },
+  (t) => [index().on(t.playerId)],
+)
+
 export const game = pgTable(
   'game',
   {
     id: uuid().primaryKey().defaultRandom(),
     playerId: userId(),
+    /** Null for a game on its own. */
+    challengeId: uuid().references(() => challenge.id, {
+      onDelete: 'cascade',
+    }),
     mode: text().$type<GameMode>().notNull(),
     /** Null for a mix. */
     category: text().$type<Topic>(),
@@ -104,7 +127,7 @@ export const game = pgTable(
     finishedAt: date(),
     score: integer(),
   },
-  (t) => [index().on(t.playerId, t.startedAt)],
+  (t) => [index().on(t.playerId, t.startedAt), index().on(t.challengeId)],
 )
 
 /** All rounds of a game are created with it; the rest is filled in later. */

@@ -62,7 +62,7 @@ export const es: Texts = {
     withoutCountry: 'Los nombres van sin su país.',
     noSatellite: 'El mapa no tiene vista de satélite.',
     seconds: (n) => `${n} segundos por ronda.`,
-    noTimer: 'Sin cronómetro ni clasificación.',
+    noTimer: 'Sin cronómetro.',
   },
   noTimer: 'Sin cronómetro',
   scorings: {
@@ -115,7 +115,6 @@ export const es: Texts = {
     difficulty: 'Dificultad',
     all: 'Todas',
     info: 'Bonus',
-    mixHelp: 'La única con clasificaciones',
     modes: {
       guess: {
         label: 'Adivina el lugar por una imagen',
@@ -252,7 +251,8 @@ export const es: Texts = {
     allTime: 'Desde siempre',
     failed: 'No se ha podido cargar la clasificación.',
     empty: 'Todavía no hay puntuaciones.',
-    note: 'La mejor partida de cada jugador. Solo cuentan las partidas con un poco de todo. Las semanas empiezan el lunes, UTC.',
+    note: (points) =>
+      `El mejor desafío de cada jugador, sobre ${points} puntos. Las semanas empiezan el lunes, UTC.`,
     signIn: 'Inicia sesión desde el menú para participar.',
     player: 'Jugador',
     date: 'Fecha',
@@ -268,6 +268,20 @@ export const es: Texts = {
     hide: 'Ocultarme',
     stayHidden: 'No aparecer',
     show: (name) => `Mostrarme como «${name}»`,
+  },
+
+  challenge: {
+    name: 'Desafío',
+    menuHelp: 'Un desafío para las clasificaciones',
+    help: (games, rounds, points) =>
+      `${games} partidas de ${rounds} lugares seguidas, sobre ${points} puntos. Solo los desafíos cuentan para las clasificaciones.`,
+    game: (n, of) => `Partida ${n} / ${of}`,
+    soFar: (points) => `Desafío hasta ahora: **${points}**`,
+    nextGame: 'Siguiente partida',
+    leave: '¿Salir de este desafío?',
+    leaveHelp:
+      'No podrás continuarlo después, y no contará para las clasificaciones.',
+    leaveNow: 'Salir del desafío',
   },
 
   clear: {

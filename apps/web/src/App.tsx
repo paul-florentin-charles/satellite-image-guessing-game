@@ -1,4 +1,5 @@
 import {
+  type ChallengeOptions,
   DEFAULT_DIFFICULTY,
   type GameOptions,
   type GameStart,
@@ -8,6 +9,7 @@ import {
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import {
+  createChallenge,
   createGame,
   fetchLesson,
   fetchMe,
@@ -40,11 +42,17 @@ export function App() {
     mode: 'guess',
     difficulty: DEFAULT_DIFFICULTY,
   })
+  const [challengeOptions, setChallengeOptions] = useState<ChallengeOptions>({
+    mode: 'guess',
+    category: 'geophysical',
+    difficulty: DEFAULT_DIFFICULTY,
+  })
   const [screen, setScreen] = useState<
     'menu' | 'history' | 'progress' | 'leaderboards' | 'profile'
   >('menu')
   const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
+  const [challenge, setChallenge] = useState<GameStart[]>()
   const [lesson, setLesson] = useState<{
     places: RevealedPlace[]
     /** Those of a game, rather than new ones. */
@@ -80,6 +88,7 @@ export function App() {
   /** Leaves whatever is open. */
   function closeAll() {
     setGame(undefined)
+    setChallenge(undefined)
     setLesson(undefined)
     setTutorial(undefined)
   }
@@ -108,6 +117,14 @@ export function App() {
       // Load the first image now, so the game never opens on a black screen.
       if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
       return () => setGame(next)
+    })
+
+  const playChallenge = () =>
+    open(async () => {
+      const games = await createChallenge(challengeOptions)
+      const firstImage = games[0]?.imageUrls[0]
+      if (firstImage) await preloadImage(firstImage)
+      return () => setChallenge(games)
     })
 
   const learn = () =>
@@ -148,6 +165,18 @@ export function App() {
           game={game}
           options={options}
           onPlayAgain={play}
+          onLearn={learnAgain}
+          onExit={closeAll}
+        />
+      )
+    }
+    if (mapScreens && challenge) {
+      return (
+        <mapScreens.Challenge
+          key={challenge[0]?.gameId}
+          games={challenge}
+          options={challengeOptions}
+          onPlayAgain={playChallenge}
           onLearn={learnAgain}
           onExit={closeAll}
         />
@@ -196,6 +225,9 @@ export function App() {
         options={options}
         onChange={setOptions}
         onPlay={play}
+        challengeOptions={challengeOptions}
+        onChallengeChange={setChallengeOptions}
+        onChallenge={playChallenge}
         onLearn={learn}
         onTutorial={startTutorial}
         onShowHistory={() => setScreen('history')}

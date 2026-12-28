@@ -1,4 +1,9 @@
-import { type GameOptions, type Me, ROUNDS_PER_GAME } from '@game/core'
+import {
+  type ChallengeOptions,
+  type GameOptions,
+  type Me,
+  ROUNDS_PER_GAME,
+} from '@game/core'
 import { useState } from 'react'
 import { AccountMenu } from './AccountMenu.tsx'
 import { ButtonIcon } from './ButtonIcon.tsx'
@@ -7,13 +12,16 @@ import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { t } from './language.ts'
 import { hasSeenTutorial } from './memory.ts'
-import { PlayDialog } from './PlayDialog.tsx'
+import { ChallengeDialog, GameDialog } from './PlayDialog.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
   onPlay: () => void
+  challengeOptions: ChallengeOptions
+  onChallengeChange: (options: ChallengeOptions) => void
+  onChallenge: () => void
   onLearn: () => void
   onTutorial: () => void
   onShowHistory: () => void
@@ -33,6 +41,9 @@ export function Menu({
   options,
   onChange,
   onPlay,
+  challengeOptions,
+  onChallengeChange,
+  onChallenge,
   onLearn,
   onTutorial,
   onShowHistory,
@@ -46,7 +57,7 @@ export function Menu({
   loading,
   error,
 }: Props) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<'game' | 'challenge'>()
   return (
     <main className="menu home">
       <Toggles withLanguage />
@@ -79,24 +90,48 @@ export function Menu({
         <LeaderboardSettings me={me} onSaved={onMeChanged} />
       )}
       <p>{t.home.intro(ROUNDS_PER_GAME)}</p>
-      <button
-        type="button"
-        className="primary play"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        disabled={loading}
-      >
-        {loading ? t.loading : t.play}
-      </button>
-      {open && (
-        <PlayDialog
+      <div className="home-play">
+        <button
+          type="button"
+          className="primary play"
+          aria-haspopup="dialog"
+          onClick={() => setOpen('game')}
+          disabled={loading}
+        >
+          {loading ? t.loading : t.play}
+        </button>
+        <button
+          type="button"
+          className="with-symbol play challenge-button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen('challenge')}
+          disabled={loading}
+          title={t.challenge.menuHelp}
+        >
+          <ButtonIcon name="target" />
+          {t.challenge.name}
+        </button>
+      </div>
+      {open === 'game' && (
+        <GameDialog
           options={options}
           onChange={onChange}
           onPlay={() => {
-            setOpen(false)
+            setOpen(undefined)
             onPlay()
           }}
-          onClose={() => setOpen(false)}
+          onClose={() => setOpen(undefined)}
+        />
+      )}
+      {open === 'challenge' && (
+        <ChallengeDialog
+          options={challengeOptions}
+          onChange={onChallengeChange}
+          onPlay={() => {
+            setOpen(undefined)
+            onChallenge()
+          }}
+          onClose={() => setOpen(undefined)}
         />
       )}
       <div className="home-start">

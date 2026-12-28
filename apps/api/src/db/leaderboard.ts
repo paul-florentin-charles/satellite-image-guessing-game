@@ -1,21 +1,16 @@
-import { type Difficulty, type GameMode, SCORING_VERSIONS } from '@game/core'
 import {
-  and,
-  asc,
-  desc,
-  eq,
-  gte,
-  isNotNull,
-  isNull,
-  lte,
-  or,
-  sql,
-} from 'drizzle-orm'
+  type CategoryGroup,
+  type Difficulty,
+  type GameMode,
+  SCORING_VERSIONS,
+} from '@game/core'
+import { and, asc, desc, eq, gte, isNotNull, lte, or, sql } from 'drizzle-orm'
 import type { Database } from './database.ts'
-import { game, user } from './schema.ts'
+import { challenge, user } from './schema.ts'
 
 interface Request {
   mode: GameMode
+  category: CategoryGroup
   difficulty: Difficulty
   /** Leave out for all time. */
   since?: Date | undefined
@@ -25,40 +20,41 @@ interface Request {
 }
 
 /**
- * The best game of each player who agreed to be listed, among those with a
- * timer and all categories mixed. Of equal scores, the first one made ranks
- * higher.
+ * The best finished challenge of each player who agreed to be listed. Of equal
+ * scores, the first one made ranks higher.
  */
-export async function bestGames(
+export async function bestChallenges(
   db: Database,
-  { mode, difficulty, since, playerId, length }: Request,
+  { mode, category, difficulty, since, playerId, length }: Request,
 ) {
   const best = db
-    .selectDistinctOn([game.playerId], {
-      playerId: game.playerId,
+    .selectDistinctOn([challenge.playerId], {
+      playerId: challenge.playerId,
       // Not "name" for both: they come from the same table.
       shownName: sql<string>`coalesce(${user.nickname}, ${user.name})`.as(
         'shown_name',
       ),
-      score: game.score,
-      finishedAt: game.finishedAt,
+      score: challenge.score,
+      finishedAt: challenge.finishedAt,
     })
-    .from(game)
-    .innerJoin(user, eq(user.id, game.playerId))
+    .from(challenge)
+    .innerJoin(user, eq(user.id, challenge.playerId))
     .where(
       and(
         eq(user.listed, true),
-        eq(game.mode, mode),
-        eq(game.timed, true),
-        // The same for everyone: easy places would give the best scores.
-        eq(game.difficulty, difficulty),
-        isNull(game.category),
-        eq(game.scoring, SCORING_VERSIONS.mixed),
-        isNotNull(game.finishedAt),
-        since && gte(game.finishedAt, since),
+        eq(challenge.mode, mode),
+        eq(challenge.category, category),
+        eq(challenge.difficulty, difficulty),
+        eq(challenge.scoring, SCORING_VERSIONS.mixed),
+        isNotNull(challenge.finishedAt),
+        since && gte(challenge.finishedAt, since),
       ),
     )
-    .orderBy(asc(game.playerId), desc(game.score), asc(game.finishedAt))
+    .orderBy(
+      asc(challenge.playerId),
+      desc(challenge.score),
+      asc(challenge.finishedAt),
+    )
     .as('best')
   const ranked = db
     .select({

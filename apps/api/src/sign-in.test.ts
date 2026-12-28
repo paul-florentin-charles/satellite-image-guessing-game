@@ -1,4 +1,5 @@
 import {
+  type ChallengeOptions,
   type GameOptions,
   type GameStart,
   type LeaderboardEntry,
@@ -6,11 +7,17 @@ import {
   type PastGame,
   SCORING_VERSIONS,
 } from '@game/core'
-import { eq } from 'drizzle-orm'
+import { eq, inArray } from 'drizzle-orm'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { createApp } from './app.ts'
 import { openDatabase } from './db/database.ts'
-import { account, game as gameTable, user } from './db/schema.ts'
+import {
+  account,
+  challenge as challengeTable,
+  game as gameTable,
+  round as roundTable,
+  user,
+} from './db/schema.ts'
 
 const { db } = await openDatabase()
 const google = { clientId: 'client', clientSecret: 'secret' }
@@ -72,12 +79,39 @@ function browser() {
   }
   const play = async (options: GameOptions = {}) => {
     const game = (await call('POST', '/api/games', options)).json<GameStart>()
+    await playAll(game)
+    return game.gameId
+  }
+  const playAll = async (game: GameStart) => {
     for (let i = 0; i < game.rounds; i++) {
       const url = `/api/games/${game.gameId}/rounds/${i}`
       await call('POST', `${url}/start`)
       await call('POST', `${url}/guess`, { guess: { lat: 1, lon: 1 } })
     }
-    return game.gameId
+  }
+  const challenge = async (
+    score?: number,
+    options: Partial<ChallengeOptions> = {},
+    games = 5,
+  ) => {
+    const body = { category: 'geophysical', ...options }
+    const started = (await call('POST', '/api/challenges', body)).json<
+      GameStart[]
+    >()
+    for (const game of started.slice(0, games)) await playAll(game)
+    const [saved] = await db
+      .select()
+      .from(challengeTable)
+      .innerJoin(gameTable, eq(gameTable.challengeId, challengeTable.id))
+      .where(eq(gameTable.id, started[0]?.gameId ?? ''))
+    if (!saved) throw new Error('No challenge was saved')
+    if (score !== undefined) {
+      await db
+        .update(challengeTable)
+        .set({ score })
+        .where(eq(challengeTable.id, saved.challenge.id))
+    }
+    return { started, saved: saved.challenge }
   }
   const signIn = async () => {
     const { url } = (await call('POST', '/api/sign-in')).json()
@@ -89,10 +123,10 @@ function browser() {
     (await call('GET', '/api/history')).json<PastGame[]>().map((g) => g.id)
   const change = (changes: object) => call('PATCH', '/api/me', changes)
   const leaderboard = async (
-    query = 'mode=guess&difficulty=medium&period=week',
+    query = 'mode=guess&category=geophysical&difficulty=medium&period=week',
   ) =>
     (await call('GET', `/api/leaderboard?${query}`)).json<LeaderboardEntry[]>()
-  return { call, play, signIn, me, games, change, leaderboard }
+  return { call, play, challenge, signIn, me, games, change, leaderboard }
 }
 
 test('sends the player to Google and back', async () => {
@@ -162,13 +196,16 @@ test('a nickname survives signing in again, and can be dropped', async () => {
   expect(long.statusCode).toBe(400)
 })
 
-/** Signs in as someone new, plays a game and gives it this score. */
-async function rival(name: string, score: number, options?: GameOptions) {
+/** Signs in as someone new, plays a challenge and gives it this score. */
+async function rival(
+  name: string,
+  score: number,
+  options?: Partial<ChallengeOptions>,
+) {
   profile = { sub: name, name, email: `${name}@example.com` }
   const player = browser()
   await player.signIn()
-  const id = await player.play(options)
-  await db.update(gameTable).set({ score }).where(eq(gameTable.id, id))
+  await player.challenge(score, options)
   return player
 }
 const listing = (entries: LeaderboardEntry[]) =>
@@ -186,7 +223,7 @@ test('clearing the history deletes only the games of that player', async () => {
   expect(achievements.some((a: { count: number }) => a.count > 0)).toBe(false)
   expect(statistics.guess.games).toBe(0)
   expect(listing(await ada.leaderboard())).toEqual(['1 Grace 700'])
-  expect((await grace.call('GET', '/api/history')).json().length).toBe(1)
+  expect((await grace.call('GET', '/api/history')).json().length).toBe(5)
   // Still signed in, and ready to play again.
   expect((await ada.call('GET', '/api/me')).json()).toMatchObject({
     name: 'Ada',
@@ -194,6 +231,42 @@ test('clearing the history deletes only the games of that player', async () => {
   await ada.play()
   // Someone who never played has nothing to delete.
   expect((await browser().call('DELETE', '/api/history')).statusCode).toBe(204)
+})
+
+test('a challenge is five games without a place twice, scored at its end', async () => {
+  const guest = browser()
+  const { started, saved: halfway } = await guest.challenge(undefined, {}, 4)
+  expect(started.length).toBe(5)
+  expect(halfway).toMatchObject({ finishedAt: null, score: null })
+
+  clock += 60_000
+  const { started: games, saved } = await guest.challenge()
+  const ids = games.map((g) => g.gameId)
+  const rounds = await db
+    .select()
+    .from(roundTable)
+    .where(inArray(roundTable.gameId, ids))
+  expect(new Set(rounds.map((r) => r.placeId)).size).toBe(25)
+  const history = (await guest.call('GET', '/api/history')).json<PastGame[]>()
+  const mine = history.filter((g) => ids.includes(g.id))
+  expect(mine.length).toBe(5)
+  expect(mine.every((g) => g.inChallenge)).toBe(true)
+  expect(saved.score).toBe(mine.reduce((sum, g) => sum + g.score, 0))
+  expect(saved.finishedAt).toEqual(new Date(clock))
+
+  // It follows a guest who signs in.
+  await guest.signIn()
+  await guest.change({ listed: true })
+  expect(listing(await guest.leaderboard())).toEqual([`1 Ada ${saved.score}`])
+})
+
+test.each([
+  {},
+  { category: 'lake' },
+  { category: 'geophysical', difficulty: 'easy' },
+])('there is no challenge with %o', async (options) => {
+  const response = await browser().call('POST', '/api/challenges', options)
+  expect(response.statusCode).toBe(400)
 })
 
 test('nobody is on a leaderboard before agreeing to it', async () => {
@@ -215,7 +288,7 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   // For guests too, without anything else about the player.
   const response = await browser().call(
     'GET',
-    '/api/leaderboard?mode=guess&difficulty=medium&period=all',
+    '/api/leaderboard?mode=guess&category=geophysical&difficulty=medium&period=all',
   )
   expect(listing(response.json())).toEqual(['1 Ada 900'])
   expect(response.body).not.toMatch(/example\.com|Id/)
@@ -223,29 +296,42 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   expect(await ada.leaderboard()).toEqual([])
 })
 
-test('ranks the best timed game of each player, per difficulty', async () => {
+test('ranks the best challenge of each player, per group, mode and difficulty', async () => {
   const ada = await rival('Ada', 900)
-  const second = await ada.play()
-  await db.update(gameTable).set({ score: 950 }).where(eq(gameTable.id, second))
+  await ada.challenge(950)
+  // Neither a game on its own, nor a challenge left halfway.
+  await ada.play()
+  await db.update(gameTable).set({ score: 999 })
+  await ada.challenge(999, {}, 4)
   await ada.change({ listed: true })
   const grace = await rival('Grace', 920)
   await grace.change({ listed: true })
   await (await rival('Finder', 700, { mode: 'find' })).change({ listed: true })
-  const lakes = await rival('Lakes', 990, { category: 'lake' })
-  await lakes.change({ listed: true })
+  const admin = await rival('Admin', 990, {
+    category: 'administrative',
+  })
+  await admin.change({ listed: true })
   const hard = await rival('Hard', 990, { difficulty: 'hard' })
   await hard.change({ listed: true })
   const entries = await grace.leaderboard()
   expect(listing(entries)).toEqual(['1 Ada 950', '2 Grace 920'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
   expect(
-    listing(await grace.leaderboard('mode=find&difficulty=medium&period=week')),
+    listing(
+      await grace.leaderboard(
+        'mode=find&category=geophysical&difficulty=medium&period=week',
+      ),
+    ),
   ).toEqual(['1 Finder 700'])
   expect(
-    listing(await grace.leaderboard('mode=guess&difficulty=hard&period=week')),
+    listing(
+      await grace.leaderboard(
+        'mode=guess&category=geophysical&difficulty=hard&period=week',
+      ),
+    ),
   ).toEqual(['1 Hard 990'])
   // Points of older scorings do not compare.
-  await db.update(gameTable).set({ scoring: 'distance-time-1' })
+  await db.update(challengeTable).set({ scoring: 'distance-time-1' })
   expect(await grace.leaderboard()).toEqual([])
 })
 
@@ -257,7 +343,11 @@ test('a new week starts on Monday, but all time stays', async () => {
   clock = Date.UTC(2027, 0, 11)
   expect(await ada.leaderboard()).toEqual([])
   expect(
-    (await ada.leaderboard('mode=guess&difficulty=medium&period=all')).length,
+    (
+      await ada.leaderboard(
+        'mode=guess&category=geophysical&difficulty=medium&period=all',
+      )
+    ).length,
   ).toBe(1)
 })
 
@@ -272,13 +362,12 @@ test('players below the top still see their own rank', async () => {
       listed: true,
     })),
   )
-  await db.insert(gameTable).values(
+  await db.insert(challengeTable).values(
     Array.from({ length: 25 }, (_, i) => ({
       playerId: `other-${i}`,
       mode: 'guess' as const,
+      category: 'geophysical' as const,
       difficulty: 'medium' as const,
-      timed: true,
-      mapOnly: false,
       scoring: SCORING_VERSIONS.mixed,
       startedAt: new Date(NOW),
       finishedAt: new Date(NOW),
@@ -295,11 +384,19 @@ test('players below the top still see their own rank', async () => {
 test('deleting the account deletes everything about the player', async () => {
   const player = browser()
   await player.play()
+  await player.challenge()
   await player.signIn()
   const response = await player.call('DELETE', '/api/me')
   expect(response.statusCode).toBe(204)
   expect(await player.me()).toEqual({ canSignIn: true })
-  for (const table of ['user', 'session', 'account', 'game', 'round']) {
+  for (const table of [
+    'user',
+    'session',
+    'account',
+    'game',
+    'round',
+    'challenge',
+  ]) {
     const { rows } = await db.execute(`select * from "${table}"`)
     expect(rows, table).toEqual([])
   }

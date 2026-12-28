@@ -38,10 +38,7 @@ export function CategoryChoice({ selected, onSelect }: Props) {
       role="radiogroup"
       aria-label={t.playDialog.category}
     >
-      <div className="category-mix">
-        {chip(undefined)}
-        <small className="choice-help">{t.playDialog.mixHelp}</small>
-      </div>
+      <div className="category-mix">{chip(undefined)}</div>
       {GROUPS.map(([group, categories]) => (
         <fieldset key={group} className="category-group">
           <legend>{t.groups[group]}</legend>

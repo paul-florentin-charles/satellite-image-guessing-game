@@ -62,7 +62,7 @@ export const fr: Texts = {
     withoutCountry: 'Les noms sont donnés sans leur pays.',
     noSatellite: 'La carte n’a pas de vue satellite.',
     seconds: (n) => `${n} secondes par manche.`,
-    noTimer: 'Ni chronomètre ni classement.',
+    noTimer: 'Sans chronomètre.',
   },
   noTimer: 'Sans chronomètre',
   scorings: {
@@ -115,7 +115,6 @@ export const fr: Texts = {
     difficulty: 'Difficulté',
     all: 'Toutes',
     info: 'Bonus',
-    mixHelp: 'La seule avec des classements',
     modes: {
       guess: {
         label: 'Deviner le lieu d’après une image',
@@ -252,7 +251,8 @@ export const fr: Texts = {
     allTime: 'Depuis toujours',
     failed: 'Impossible de charger le classement.',
     empty: 'Aucun score pour l’instant.',
-    note: 'La meilleure partie de chaque joueur. Seules comptent les parties avec un peu de tout. Les semaines commencent le lundi, UTC.',
+    note: (points) =>
+      `Le meilleur défi de chaque joueur, sur ${points} points. Les semaines commencent le lundi, UTC.`,
     signIn: 'Connectez-vous depuis le menu pour participer.',
     player: 'Joueur',
     date: 'Date',
@@ -269,6 +269,20 @@ export const fr: Texts = {
     hide: 'Me masquer',
     stayHidden: 'Rester masqué',
     show: (name) => `M’afficher sous « ${name} »`,
+  },
+
+  challenge: {
+    name: 'Défi',
+    menuHelp: 'Un défi pour les classements',
+    help: (games, rounds, points) =>
+      `${games} parties de ${rounds} lieux à la suite, sur ${points} points. Seuls les défis comptent pour les classements.`,
+    game: (n, of) => `Partie ${n} / ${of}`,
+    soFar: (points) => `Défi en cours : **${points}**`,
+    nextGame: 'Partie suivante',
+    leave: 'Quitter ce défi ?',
+    leaveHelp:
+      'Il ne pourra pas être repris, et ne comptera pas pour les classements.',
+    leaveNow: 'Quitter le défi',
   },
 
   clear: {

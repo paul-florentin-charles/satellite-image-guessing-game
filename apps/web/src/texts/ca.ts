@@ -62,7 +62,7 @@ export const ca: Texts = {
     withoutCountry: 'Els noms van sense el seu país.',
     noSatellite: 'El mapa no té vista de satèl·lit.',
     seconds: (n) => `${n} segons per ronda.`,
-    noTimer: 'Sense cronòmetre ni classificació.',
+    noTimer: 'Sense cronòmetre.',
   },
   noTimer: 'Sense cronòmetre',
   scorings: {
@@ -115,7 +115,6 @@ export const ca: Texts = {
     difficulty: 'Dificultat',
     all: 'Totes',
     info: 'Bonus',
-    mixHelp: 'L’única amb classificacions',
     modes: {
       guess: {
         label: 'Endevina el lloc per una imatge',
@@ -252,7 +251,8 @@ export const ca: Texts = {
     allTime: 'Des de sempre',
     failed: 'No s’ha pogut carregar la classificació.',
     empty: 'Encara no hi ha puntuacions.',
-    note: 'La millor partida de cada jugador. Només compten les partides amb una mica de tot. Les setmanes comencen el dilluns, UTC.',
+    note: (points) =>
+      `El millor repte de cada jugador, sobre ${points} punts. Les setmanes comencen el dilluns, UTC.`,
     signIn: 'Inicia la sessió des del menú per participar-hi.',
     player: 'Jugador',
     date: 'Data',
@@ -268,6 +268,20 @@ export const ca: Texts = {
     hide: 'Amaga’m',
     stayHidden: 'No hi vull sortir',
     show: (name) => `Mostra’m com a «${name}»`,
+  },
+
+  challenge: {
+    name: 'Repte',
+    menuHelp: 'Un repte per a les classificacions',
+    help: (games, rounds, points) =>
+      `${games} partides de ${rounds} llocs seguides, sobre ${points} punts. Només els reptes compten per a les classificacions.`,
+    game: (n, of) => `Partida ${n} / ${of}`,
+    soFar: (points) => `Repte fins ara: **${points}**`,
+    nextGame: 'Partida següent',
+    leave: 'Vols sortir d’aquest repte?',
+    leaveHelp:
+      'No el podràs continuar després, i no comptarà per a les classificacions.',
+    leaveNow: 'Surt del repte',
   },
 
   clear: {

@@ -7,8 +7,10 @@ import { formatDateTime, formatNumber, t } from './language.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Toggles } from './Toggles.tsx'
 
-function describe({ mode, category, difficulty, timed, scoring }: PastGame) {
+function describe(game: PastGame) {
+  const { mode, category, difficulty, timed, scoring, inChallenge } = game
   return [
+    ...(inChallenge ? [t.challenge.name] : []),
     t.modes[mode],
     categoryLabel(category),
     ...(difficulty ? [t.difficulties[difficulty]] : []),

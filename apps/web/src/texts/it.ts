@@ -62,7 +62,7 @@ export const it: Texts = {
     withoutCountry: 'I nomi sono senza il loro paese.',
     noSatellite: 'La mappa non ha la vista satellite.',
     seconds: (n) => `${n} secondi per turno.`,
-    noTimer: 'Senza cronometro né classifica.',
+    noTimer: 'Senza cronometro.',
   },
   noTimer: 'Senza cronometro',
   scorings: {
@@ -113,7 +113,6 @@ export const it: Texts = {
     difficulty: 'Difficoltà',
     all: 'Tutte',
     info: 'Bonus',
-    mixHelp: 'L’unica con le classifiche',
     modes: {
       guess: {
         label: 'Indovina il luogo da un’immagine',
@@ -250,7 +249,8 @@ export const it: Texts = {
     allTime: 'Da sempre',
     failed: 'Impossibile caricare la classifica.',
     empty: 'Ancora nessun punteggio.',
-    note: 'La migliore partita di ogni giocatore. Contano solo le partite con un po’ di tutto. Le settimane iniziano il lunedì, UTC.',
+    note: (points) =>
+      `La migliore sfida di ogni giocatore, su ${points} punti. Le settimane iniziano il lunedì, UTC.`,
     signIn: 'Accedi dal menu per partecipare.',
     player: 'Giocatore',
     date: 'Data',
@@ -266,6 +266,19 @@ export const it: Texts = {
     hide: 'Nascondimi',
     stayHidden: 'Non comparire',
     show: (name) => `Mostrami come «${name}»`,
+  },
+
+  challenge: {
+    name: 'Sfida',
+    menuHelp: 'Una sfida per le classifiche',
+    help: (games, rounds, points) =>
+      `${games} partite di ${rounds} luoghi di fila, su ${points} punti. Solo le sfide contano per le classifiche.`,
+    game: (n, of) => `Partita ${n} / ${of}`,
+    soFar: (points) => `Sfida finora: **${points}**`,
+    nextGame: 'Prossima partita',
+    leave: 'Uscire da questa sfida?',
+    leaveHelp: 'Non potrai riprenderla, e non conterà per le classifiche.',
+    leaveNow: 'Esci dalla sfida',
   },
 
   clear: {

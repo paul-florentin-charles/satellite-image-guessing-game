@@ -44,16 +44,31 @@ function resultSound(result: RoundResult) {
   return share >= 0.3 ? 'near' : 'far'
 }
 
+/** Where a game stands in its challenge. */
+export interface ChallengeState {
+  /** From 1. */
+  number: number
+  games: number
+  /** Of its finished games. */
+  scores: number[]
+  onFinished: (score: number) => void
+  /** Undefined in the last game. */
+  onNext: (() => void) | undefined
+}
+
 interface Props {
   game: GameStart
   /** What the player chose. The server never confirms it. */
   options: GameOptions
+  /** Leave out for a game on its own. */
+  challenge?: ChallengeState
   onPlayAgain: () => Promise<void>
   onLearn: (ids: string[]) => void
   onExit: () => void
 }
 
-export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
+export function Game(props: Props) {
+  const { game, options, challenge, onPlayAgain, onLearn, onExit } = props
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
@@ -81,7 +96,8 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
     mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
-  const shownTotal = useCountUp(total)
+  const before = challenge?.scores.reduce((sum, s) => sum + s, 0) ?? 0
+  const shownTotal = useCountUp(before + total)
   const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
@@ -171,6 +187,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
   const finish = () => {
     playSound('finish')
     setFinished(true)
+    challenge?.onFinished(total)
   }
 
   // Enter does what the main button does, wherever the focus is.
@@ -196,6 +213,7 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         options={options}
         timed={timed}
         results={results}
+        challenge={challenge}
         onPlayAgain={onPlayAgain}
         onLearn={onLearn}
         onExit={onExit}
@@ -213,7 +231,11 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
         </button>
         <div>
           <span>{t.game.round(round + 1, rounds)}</span>
-          <small className="played-options">{describeOptions(options)}</small>
+          <small className="played-options">
+            {challenge &&
+              `${t.challenge.game(challenge.number, challenge.games)} · `}
+            {describeOptions(options)}
+          </small>
         </div>
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
@@ -318,12 +340,12 @@ export function Game({ game, options, onPlayAgain, onLearn, onExit }: Props) {
       </section>
       <ConfirmDialog
         ref={quitDialog}
-        title={t.game.leave}
+        title={challenge ? t.challenge.leave : t.game.leave}
         cancel={t.game.keepPlaying}
-        confirm={t.game.leaveNow}
+        confirm={challenge ? t.challenge.leaveNow : t.game.leaveNow}
         onConfirm={onExit}
       >
-        {t.game.scoreLost}
+        {challenge ? t.challenge.leaveHelp : t.game.scoreLost}
         {timed && ` ${t.game.clockRuns}`}
       </ConfirmDialog>
     </main>

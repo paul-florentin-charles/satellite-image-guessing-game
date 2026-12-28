@@ -1,4 +1,4 @@
-import { type GameMode, ROUNDS_PER_GAME } from './game.ts'
+import { GAMES_PER_CHALLENGE, type GameMode, ROUNDS_PER_GAME } from './game.ts'
 
 /**
  * New games are mixed: half the accuracy is for being roughly right, half for
@@ -56,6 +56,7 @@ export function scoringOf(version: string): Scoring {
 
 /** What a perfect game gives, whatever its scoring. */
 export const MAX_GAME_SCORE = 1000
+export const MAX_CHALLENGE_SCORE = GAMES_PER_CHALLENGE * MAX_GAME_SCORE
 /** Of the points of a round. The rest is for accuracy. */
 const SPEED_PART = 0.2
 

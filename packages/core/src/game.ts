@@ -42,16 +42,15 @@ export type Category = (typeof CATEGORY_GROUPS)[CategoryGroup][number]
 export const CATEGORIES: readonly Category[] =
   Object.values(CATEGORY_GROUPS).flat()
 
+export const GROUPS = Object.keys(CATEGORY_GROUPS) as CategoryGroup[]
+
 /** What a game can be about: one category, or all those of a group. */
 export type Topic = Category | CategoryGroup
 
 export const isGroup = (topic: Topic): topic is CategoryGroup =>
   topic in CATEGORY_GROUPS
 
-export const TOPICS: readonly Topic[] = [
-  ...(Object.keys(CATEGORY_GROUPS) as CategoryGroup[]),
-  ...CATEGORIES,
-]
+export const TOPICS: readonly Topic[] = [...GROUPS, ...CATEGORIES]
 
 export const categoriesOf = (topic: Topic): readonly Category[] =>
   isGroup(topic) ? CATEGORY_GROUPS[topic] : [topic]
@@ -77,8 +76,8 @@ export const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
 /** Whether each round has a countdown of ROUND_SECONDS. */
 export const isTimed = (difficulty: Difficulty) => difficulty !== 'easy'
 
-/** Easy games are for learning, without competition. */
-export const LEADERBOARD_DIFFICULTIES = DIFFICULTIES.filter(isTimed)
+/** Easy games are for learning: there are no easy challenges. */
+export const CHALLENGE_DIFFICULTIES = DIFFICULTIES.filter(isTimed)
 
 export interface GameOptions {
   /** Leave out to guess places from images. */
@@ -87,6 +86,13 @@ export interface GameOptions {
   category?: Topic
   /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
+}
+
+export const GAMES_PER_CHALLENGE = 5
+
+/** Several games in a row, for the leaderboards. */
+export interface ChallengeOptions extends GameOptions {
+  category: CategoryGroup
 }
 
 /** Places to learn about, picked like those of a game. */
@@ -164,6 +170,8 @@ export interface PastGame extends GameOptions {
   mode: GameMode
   timed: boolean
   scoring: Scoring
+  /** Whether it was one of the games of a challenge. */
+  inChallenge?: true
   /** ISO date and time. */
   startedAt: string
   score: number

@@ -1,31 +1,75 @@
 import {
+  CHALLENGE_DIFFICULTIES,
+  type ChallengeOptions,
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   GAME_MODES,
+  GAMES_PER_CHALLENGE,
   type GameOptions,
+  MAX_CHALLENGE_SCORE,
   ROUNDS_PER_GAME,
 } from '@game/core'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryChoice } from './CategoryChoice.tsx'
 import { Choice } from './Choice.tsx'
+import { GroupChoice } from './GroupChoice.tsx'
 import { InfoTip } from './InfoTip.tsx'
 import { categoryLabel, comboHelp, difficultyHelp } from './labels.ts'
-import { t } from './language.ts'
+import { formatNumber, t } from './language.ts'
 
 const MODE_ICONS = { guess: 'image', find: 'pin' } as const
 
-interface Props {
-  options: GameOptions
-  onChange: (options: GameOptions) => void
+interface Props<T extends GameOptions> {
+  options: T
+  onChange: (options: T) => void
+  /** Asks for the places: one category, or more. */
+  places: ReactNode
+  /** Asks for a challenge, rather than for one game. */
+  challenge?: boolean
   onPlay: () => void
   onClose: () => void
 }
 
+type DialogProps<T extends GameOptions> = Omit<Props<T>, 'places' | 'challenge'>
+
+export const GameDialog = (props: DialogProps<GameOptions>) => (
+  <PlayDialog
+    {...props}
+    places={
+      <CategoryChoice
+        selected={props.options.category}
+        onSelect={(category) => props.onChange({ ...props.options, category })}
+      />
+    }
+  />
+)
+
+export const ChallengeDialog = (props: DialogProps<ChallengeOptions>) => (
+  <PlayDialog
+    {...props}
+    challenge
+    places={
+      <GroupChoice
+        selected={props.options.category}
+        onSelect={(category) => props.onChange({ ...props.options, category })}
+      />
+    }
+  />
+)
+
 /** Asks which places, then which game and how hard. */
-export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
+function PlayDialog<T extends GameOptions>({
+  options,
+  onChange,
+  places,
+  challenge,
+  onPlay,
+  onClose,
+}: Props<T>) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState<'places' | 'game'>('places')
+  const rounds = ROUNDS_PER_GAME * (challenge ? GAMES_PER_CHALLENGE : 1)
   const mode = options.mode ?? 'guess'
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
 
@@ -58,8 +102,15 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
           </h2>
           <small>
             {step === 'places'
-              ? t.playDialog.step(1)
-              : `${t.playDialog.step(2)} · ${categoryLabel(options.category)}`}
+              ? [
+                  ...(challenge ? [t.challenge.name] : []),
+                  t.playDialog.step(1),
+                ].join(' · ')
+              : [
+                  ...(challenge ? [t.challenge.name] : []),
+                  t.playDialog.step(2),
+                  categoryLabel(options.category),
+                ].join(' · ')}
           </small>
         </header>
         {step === 'places' ? (
@@ -70,10 +121,16 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
               setStep('game')
             }}
           >
-            <CategoryChoice
-              selected={options.category}
-              onSelect={(category) => onChange({ ...options, category })}
-            />
+            {challenge && (
+              <p className="challenge-help">
+                {t.challenge.help(
+                  GAMES_PER_CHALLENGE,
+                  ROUNDS_PER_GAME,
+                  formatNumber(MAX_CHALLENGE_SCORE),
+                )}
+              </p>
+            )}
+            {places}
             <div className="actions">
               <button type="button" onClick={onClose}>
                 {t.cancel}
@@ -112,7 +169,7 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
                       {t.playDialog.modes[m].label}
                     </strong>
                     <span id={`mode-${m}-rules`}>
-                      {t.playDialog.modes[m].help(ROUNDS_PER_GAME)}
+                      {t.playDialog.modes[m].help(rounds)}
                     </span>
                   </label>
                   <InfoTip
@@ -126,7 +183,9 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
             </div>
             <Choice
               title={t.playDialog.difficulty}
-              choices={DIFFICULTIES.map((d) => [d, t.difficulties[d]] as const)}
+              choices={(challenge ? CHALLENGE_DIFFICULTIES : DIFFICULTIES).map(
+                (d) => [d, t.difficulties[d]] as const,
+              )}
               selected={difficulty}
               onSelect={(next) => onChange({ ...options, difficulty: next })}
               help={difficultyHelp(difficulty, { ...options, mode })}
