@@ -877,7 +877,8 @@ dialog form,
   gap: 12px;
 }
 
-.menu > small {
+.menu > small,
+.home-credits {
   color: var(--muted);
   text-align: center;
 }
@@ -1271,7 +1272,52 @@ dialog form,
 }
 
 .menu.home {
-  padding-top: max(64px, 14vh);
+  gap: 24px;
+  padding-top: clamp(80px, 17vh, 220px);
+}
+
+.menu.home h1 {
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.home > p {
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.home .play {
+  margin: 12px 0 20px;
+  padding: 16px 72px;
+  border-radius: 32px;
+  font-size: 1.375rem;
+}
+
+.home-start,
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.home .home-start button {
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 10px;
+}
+
+.home-links {
+  margin-top: 8px;
+}
+
+/* At the bottom of the screen, out of the way. */
+.home-credits {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 40px;
 }
 
 .play-dialog {
@@ -1368,6 +1414,28 @@ dialog form,
 @media (max-width: 700px) {
   .game.learn {
     grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
+  }
+
+  .home-start {
+    flex-direction: column;
+    gap: 12px;
+    width: 300px;
+  }
+
+  /* Three equal buttons, with the icon above the name. */
+  .home-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 400px;
+  }
+
+  .home-links button {
+    flex-direction: column;
+    gap: 6px;
+    border-radius: 12px;
+    padding: 12px 2px;
+    font-size: 0.875rem;
   }
 
   .lesson-image > img {

@@ -97,7 +97,7 @@ export function Menu({
           onClose={() => setOpen(false)}
         />
       )}
-      <div className="actions">
+      <div className="home-start">
         <button
           type="button"
           className="with-symbol tutorial-button"
@@ -119,7 +119,7 @@ export function Menu({
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
-      <div className="actions">
+      <nav className="home-links">
         <button
           type="button"
           className="with-symbol games-button"
@@ -148,9 +148,11 @@ export function Menu({
           <ButtonIcon name="trophy" />
           Leaderboards
         </button>
-      </div>
-      <ImageryCredit />
-      <MapCredit />
+      </nav>
+      <footer className="home-credits">
+        <ImageryCredit />
+        <MapCredit />
+      </footer>
     </main>
   )
 }
