@@ -60,9 +60,11 @@ export function History({ onBack }: { onBack: () => void }) {
           ))}
         </div>
       )}
-      <button type="button" className="primary" onClick={onBack}>
-        Menu
-      </button>
+      <div className="actions page-actions">
+        <button type="button" className="primary" onClick={onBack}>
+          Menu
+        </button>
+      </div>
     </main>
   )
 }

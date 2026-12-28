@@ -27,7 +27,7 @@ function Thumbnail({ placeId }: { placeId: string }) {
 export function ResultsTable({ mode, timed, results }: Props) {
   const combo = results.some((r) => r.multiplier !== undefined)
   return (
-    <table>
+    <table className="results">
       <thead>
         <tr>
           <th>Place</th>
@@ -54,7 +54,7 @@ export function ResultsTable({ mode, timed, results }: Props) {
                 </span>
               </div>
             </td>
-            <td>
+            <td data-label="Distance">
               {r.distanceMeters === null
                 ? 'No guess'
                 : r.distanceMeters === 0 && mode === 'find'
@@ -63,12 +63,14 @@ export function ResultsTable({ mode, timed, results }: Props) {
             </td>
             {timed && (
               <>
-                <td>{r.seconds.toFixed(1)} s</td>
-                <td>{r.accuracyPoints.toLocaleString('en')}</td>
-                <td>{r.timeBonus.toLocaleString('en')}</td>
+                <td data-label="Time">{r.seconds.toFixed(1)} s</td>
+                <td data-label="Accuracy">
+                  {r.accuracyPoints.toLocaleString('en')}
+                </td>
+                <td data-label="Speed">{r.timeBonus.toLocaleString('en')}</td>
               </>
             )}
-            {combo && <td>×{r.multiplier}</td>}
+            {combo && <td data-label="Combo">×{r.multiplier}</td>}
             <td>
               <strong>{r.score.toLocaleString('en')}</strong>
             </td>

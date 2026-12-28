@@ -47,9 +47,11 @@ export function Progress({ onBack }: { onBack: () => void }) {
           <AchievementList achievements={data.achievements} />
         </>
       )}
-      <button type="button" className="primary" onClick={onBack}>
-        Menu
-      </button>
+      <div className="actions page-actions">
+        <button type="button" className="primary" onClick={onBack}>
+          Menu
+        </button>
+      </div>
     </main>
   )
 }
@@ -78,9 +80,11 @@ function Statistics({ data }: { data: StatisticsData }) {
         <tbody>
           {data.categories.map((c) => (
             <tr key={c.category}>
-              <td className="with-icon">
-                <CategoryIcon name={c.category} />
-                {CATEGORY_LABELS[c.category]}
+              <td>
+                <div className="with-icon">
+                  <CategoryIcon name={c.category} />
+                  {CATEGORY_LABELS[c.category]}
+                </div>
               </td>
               <td>{c.rounds.toLocaleString('en')}</td>
               <td>{distance(c.averageMeters)}</td>

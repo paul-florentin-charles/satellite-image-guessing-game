@@ -36,6 +36,8 @@ button {
   font: inherit;
   white-space: nowrap;
   cursor: pointer;
+  /* No wait for a second tap. */
+  touch-action: manipulation;
 }
 
 button.primary {
@@ -57,7 +59,8 @@ button:disabled {
 .game {
   display: grid;
   grid-template: auto minmax(0, 1fr) / 1fr 1fr;
-  height: 100vh;
+  /* Without what the browser's own bars cover on a phone. */
+  height: 100dvh;
 }
 
 .game header {
@@ -105,13 +108,14 @@ button:disabled {
 }
 
 .menu .toggles {
-  position: fixed;
+  position: absolute;
   top: 8px;
   right: 16px;
 }
 
 .account {
-  position: fixed;
+  position: absolute;
+  z-index: 2;
   top: 8px;
   left: 16px;
 }
@@ -500,6 +504,11 @@ button:disabled {
   padding: 8px 16px;
 }
 
+/* The score, after the sum it comes from. */
+.game footer [role="status"] strong:last-child {
+  white-space: nowrap;
+}
+
 /* The image becomes a thumbnail floating over a full-width map. */
 .game.small {
   grid-template: auto minmax(0, 1fr) / 1fr;
@@ -680,21 +689,41 @@ dialog form,
 }
 
 .menu {
-  display: grid;
-  /* Never wider than the screen. */
-  grid-template-columns: minmax(0, auto);
-  place-content: center;
-  justify-items: center;
-  gap: 16px;
-  min-height: 100vh;
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-height: 100dvh;
+  /* Starts below the buttons at the top, and does not move while loading. */
+  padding: clamp(64px, 9vh, 104px) 16px 16px;
   box-sizing: border-box;
+}
+
+/* Never wider than the screen. */
+.menu > * {
+  max-width: 100%;
 }
 
 .menu h1,
 .menu > p {
   margin: 0;
   text-align: center;
+  text-wrap: balance;
+}
+
+.menu h1 {
+  /* So that it stays still while the points count up. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stays in sight below a long page. */
+.page-actions {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  align-self: stretch;
+  padding: 12px 0;
+  background: var(--page);
 }
 
 .menu fieldset {
@@ -777,8 +806,9 @@ dialog form,
 
 .history {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  width: min(760px, 92vw);
+  width: 760px;
 }
 
 .history details {
@@ -794,7 +824,7 @@ dialog form,
   cursor: pointer;
 }
 
-.history summary strong {
+.history details > summary strong {
   margin-left: auto;
 }
 
@@ -852,11 +882,12 @@ dialog form,
   text-align: center;
 }
 
-.menu > small a {
+.menu small a {
   color: inherit;
 }
 
 .icon {
+  flex: none;
   width: 22px;
   height: 22px;
   fill: none;
@@ -936,11 +967,16 @@ dialog form,
   text-align: right;
 }
 
+.menu td:not(:first-child) {
+  white-space: nowrap;
+}
+
 .menu table {
   border-collapse: collapse;
 }
 
 .menu tfoot th {
+  white-space: nowrap;
   border-top: 1px solid var(--line);
 }
 
@@ -949,26 +985,236 @@ dialog form,
   text-align: left;
 }
 
+/* A long nickname. */
+.leaderboard td:first-child {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 700px) {
   .game {
     grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
   }
 
+  /* The buttons on a first line, the clock and the points on a second. */
   .game header {
     flex-wrap: wrap;
-    gap: 4px 12px;
+    gap: 6px 12px;
+    padding: 8px 12px;
+  }
+
+  /* Long options are cut, so that the buttons stay on the same line. */
+  .game header > div:not(.toggles) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .played-options {
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu h1 {
+    font-size: 1.75rem;
+  }
+
+  .game header .toggles {
+    margin-left: auto;
+  }
+
+  .game:not(.tutorial) header:has(.combo)::before {
+    flex-basis: 100%;
+    order: 1;
+    content: "";
+  }
+
+  .timer,
+  .combo,
+  .total {
+    order: 2;
+  }
+
+  .timer,
+  .combo {
+    font-size: 1.1rem;
+  }
+
+  .total:empty {
+    display: none;
   }
 
   .prompt {
     flex-basis: 100%;
-    order: 1;
+    order: 3;
   }
 
-  /* The table is too wide for the screen: it scrolls. */
-  .menu table {
+  .tutorial .combo {
+    order: 0;
+  }
+
+  .game header > button {
+    padding: 8px 12px;
+  }
+
+  .game footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .game footer button,
+  .menu .page-actions button {
+    padding: 8px 10px;
+    font-size: 0.9375rem;
+  }
+
+  .game footer .actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  /* On one line or two, the buttons fill it. */
+  .learn footer .actions {
+    flex: 1 1 auto;
+  }
+
+  .game.learn footer button {
+    flex: 1 0 auto;
+  }
+
+  /* Easy to reach with a thumb, below the text. */
+  .game footer [role="status"] {
+    flex: 1;
+  }
+
+  .game footer [role="status"]:has(+ .actions) {
+    flex-basis: 100%;
+  }
+
+  .game footer [role="status"] + .actions {
+    flex: 1;
+  }
+
+  .game footer [role="status"] + .actions button {
+    flex: 1;
+  }
+
+  .view-button {
+    width: 64px;
+    height: 64px;
+  }
+
+  .page-actions {
+    gap: 6px;
+  }
+
+  .menu th,
+  .menu td {
+    padding: 6px 5px;
+    font-size: 0.9rem;
+  }
+
+  /* Each place is a card: its name and score, then the details below. */
+  .results,
+  .results tbody {
     display: block;
-    max-width: 100%;
-    overflow-x: auto;
+    width: 100%;
+  }
+
+  .results thead {
+    display: none;
+  }
+
+  .results tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 4px;
+  }
+
+  .results tr + tr {
+    border-top: 1px solid var(--line);
+  }
+
+  .menu .results td {
+    flex: 1 0 auto;
+    order: 1;
+    padding: 6px 4px 0;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .menu .results td:first-child {
+    flex: 1 0 calc(100% - 76px);
+    order: 0;
+    box-sizing: border-box;
+    max-width: calc(100% - 76px);
+    padding: 0;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .menu .results td:last-child {
+    flex: 0 0 72px;
+    order: 0;
+    box-sizing: border-box;
+    padding: 0;
+    font-size: 1.15rem;
+    text-align: right;
+  }
+
+  .results td[data-label]::before {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    content: attr(data-label);
+  }
+
+  .menu .thumbnail {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Beside the name, it would not fit. */
+  .menu .preview {
+    position: fixed;
+    inset: auto 12px 64px;
+  }
+
+  .menu .preview-card {
+    width: auto;
+  }
+
+  .history .results {
+    box-sizing: border-box;
+    padding: 0 12px;
+  }
+}
+
+/* On an upright tablet too, two wide halves show more than two narrow ones. */
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
+  .game {
+    grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
+  }
+}
+
+/* Tablets, and phones on their side. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .game footer,
+  .game footer .actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .game footer button {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu .page-actions button {
+    padding: 8px 7px;
   }
 }
 
@@ -1025,7 +1271,6 @@ dialog form,
 }
 
 .menu.home {
-  align-content: start;
   padding-top: max(64px, 14vh);
 }
 
@@ -1040,13 +1285,24 @@ dialog form,
 
 .play-step,
 .play-form {
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 20px;
 }
 
 .play-step {
-  padding: 24px;
+  padding: 24px 24px 12px;
+}
+
+/* In sight even when the choices do not fit on the screen. */
+.play-form .actions {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  align-self: stretch;
+  padding: 12px 0;
+  background: var(--surface);
 }
 
 .play-header {
@@ -1111,7 +1367,7 @@ dialog form,
 
 @media (max-width: 700px) {
   .game.learn {
-    grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
+    grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
   }
 
   .lesson-image > img {
@@ -1119,7 +1375,7 @@ dialog form,
   }
 
   .play-step {
-    padding: 16px 12px;
+    padding: 16px 12px 4px;
   }
 
   .modes {

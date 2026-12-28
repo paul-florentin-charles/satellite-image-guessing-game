@@ -83,9 +83,11 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
       ) : (
         me?.canSignIn && <p>Sign in from the menu to join.</p>
       )}
-      <button type="button" className="primary" onClick={onBack}>
-        Menu
-      </button>
+      <div className="actions page-actions">
+        <button type="button" className="primary" onClick={onBack}>
+          Menu
+        </button>
+      </div>
     </main>
   )
 }

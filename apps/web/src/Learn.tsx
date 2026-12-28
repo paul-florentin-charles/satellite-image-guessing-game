@@ -99,7 +99,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
         </tbody>
       </table>
       <ShortImageryCredit />
-      <div className="actions">
+      <div className="actions page-actions">
         <button type="button" onClick={onExit}>
           Menu
         </button>

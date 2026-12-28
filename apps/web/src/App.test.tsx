@@ -805,7 +805,7 @@ test('a game can be followed by a lesson about its places', async () => {
   await click('Next round')
   await playRound()
   await click('See results')
-  await click('Learn about these places')
+  await click('Learn these places')
   expect(api.fetchPlaces).toHaveBeenCalledWith(['place-1', 'place-2'])
   // The place is still there to see without its text.
   await screen.findByText('Could not load the text from Wikipedia.')

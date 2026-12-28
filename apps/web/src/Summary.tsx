@@ -68,7 +68,7 @@ export function Summary({
           <AchievementList achievements={earned} />
         </section>
       )}
-      <div className="actions">
+      <div className="actions page-actions">
         <button type="button" onClick={onExit}>
           Menu
         </button>
@@ -78,7 +78,7 @@ export function Summary({
           onClick={() => onLearn(results.map((r) => r.answer.id))}
         >
           <ButtonIcon name="book" />
-          Learn about these places
+          Learn these places
         </button>
         <button
           type="button"
