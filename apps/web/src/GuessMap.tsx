@@ -156,7 +156,7 @@ export function GuessMap({
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
   const [satellite, setSatellite] = useState(false)
-  /** Borders and labels on top of the satellite view. */
+  /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
   const labelLayers = useRef<{ id: string; names: boolean }[]>([])
@@ -344,10 +344,10 @@ export function GuessMap({
   useEffect(() => {
     if (!map || !styleReady) return
     for (const { id, names } of labelLayers.current) {
-      const shown = (labels || !satellite) && (namesAllowed || !names)
+      const shown = labels && (namesAllowed || !names)
       map.setLayoutProperty(id, 'visibility', shown ? 'visible' : 'none')
     }
-  }, [map, styleReady, satellite, labels, namesAllowed])
+  }, [map, styleReady, labels, namesAllowed])
 
   const otherView = satellite ? 'map' : 'satellite'
   const overlayLabel = `${labels ? 'Hide' : 'Show'} ${namesAllowed ? 'place names and ' : ''}borders`
@@ -355,8 +355,8 @@ export function GuessMap({
   return (
     <div className="map">
       <div className="map-canvas" ref={container} />
-      {satelliteAllowed && (
-        <div className="map-switch">
+      <div className="map-switch">
+        {satelliteAllowed && (
           <button
             type="button"
             className="view-button"
@@ -365,22 +365,20 @@ export function GuessMap({
           >
             <span>{satellite ? 'Map' : 'Satellite'}</span>
           </button>
-          {satellite && (
-            <button
-              type="button"
-              className="icon-button"
-              aria-label={overlayLabel}
-              title={overlayLabel}
-              onClick={() => setLabels(!labels)}
-            >
-              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 4h16v16h-16z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16" />
-                {!labels && <path d="M2 2l20 20" className="icon-slash" />}
-              </svg>
-            </button>
-          )}
-        </div>
-      )}
+        )}
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={overlayLabel}
+          title={overlayLabel}
+          onClick={() => setLabels(!labels)}
+        >
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16v16h-16z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16" />
+            {!labels && <path d="M2 2l20 20" className="icon-slash" />}
+          </svg>
+        </button>
+      </div>
     </div>
   )
 }
