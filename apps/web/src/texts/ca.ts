@@ -24,6 +24,7 @@ export const ca: Texts = {
     monument: 'Monuments famosos',
     'ancient-city': 'Ciutats antigues',
     battle: 'Batalles',
+    disaster: 'Desastres naturals',
     landmark: 'Llocs històrics',
     sea: 'Mars i golfs',
     lake: 'Llacs',

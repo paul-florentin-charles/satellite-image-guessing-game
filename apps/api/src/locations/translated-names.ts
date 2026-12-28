@@ -482,6 +482,100 @@ Ocala National Forest||Bosque nacional de Ocala|Bosc Nacional d'Ocala|Foresta na
 Monongahela National Forest||Bosque nacional de Monongahela|Bosc Nacional de Monongahela|Foresta nazionale di Monongahela
 Iwokrama Forest|||Bosc d'Iwokrama|Foresta di Iwokrama
 Knysna Forest|Forêt de Knysna|Bosque de Knysna|Bosc de Knysna|Foresta di Knysna
+Lisbon earthquake|Séisme de Lisbonne|Terremoto de Lisboa|Terratrèmol de Lisboa|Terremoto di Lisbona
+San Francisco earthquake|Séisme de San Francisco|Terremoto de San Francisco|Terratrèmol de San Francisco|Terremoto di San Francisco
+Messina earthquake|Séisme de Messine|Terremoto de Mesina|Terratrèmol de Messina|Terremoto di Messina
+Yokohama earthquake|Séisme de Yokohama|Terremoto de Yokohama|Terratrèmol de Yokohama|Terremoto di Yokohama
+Valdivia earthquake|Séisme de Valdivia|Terremoto de Valdivia|Terratrèmol de Valdivia|Terremoto di Valdivia
+Anchorage earthquake|Séisme d'Anchorage|Terremoto de Anchorage|Terratrèmol d'Anchorage|Terremoto di Anchorage
+Tangshan earthquake|Séisme de Tangshan|Terremoto de Tangshan|Terratrèmol de Tangshan|Terremoto di Tangshan
+Mexico City earthquake|Séisme de Mexico|Terremoto de Ciudad de México|Terratrèmol de Ciutat de Mèxic|Terremoto di Città del Messico
+Spitak earthquake|Séisme de Spitak|Terremoto de Spitak|Terratrèmol de Spitak|Terremoto di Spitak
+Kobe earthquake|Séisme de Kobe|Terremoto de Kobe|Terratrèmol de Kobe|Terremoto di Kobe
+İzmit earthquake|Séisme d'İzmit|Terremoto de İzmit|Terratrèmol d'İzmit|Terremoto di İzmit
+Bam earthquake|Séisme de Bam|Terremoto de Bam|Terratrèmol de Bam|Terremoto di Bam
+Muzaffarabad earthquake|Séisme de Muzaffarabad|Terremoto de Muzaffarabad|Terratrèmol de Muzaffarabad|Terremoto di Muzaffarabad
+Wenchuan earthquake|Séisme de Wenchuan|Terremoto de Wenchuan|Terratrèmol de Wenchuan|Terremoto di Wenchuan
+L'Aquila earthquake|Séisme de L'Aquila|Terremoto de L'Aquila|Terratrèmol de L'Aquila|Terremoto dell'Aquila
+Port-au-Prince earthquake|Séisme de Port-au-Prince|Terremoto de Puerto Príncipe|Terratrèmol de Port-au-Prince|Terremoto di Port-au-Prince
+Christchurch earthquake|Séisme de Christchurch|Terremoto de Christchurch|Terratrèmol de Christchurch|Terremoto di Christchurch
+Kathmandu earthquake|Séisme de Katmandou|Terremoto de Katmandú|Terratrèmol de Katmandú|Terremoto di Katmandu
+Antakya earthquake|Séisme d'Antakya|Terremoto de Antioquía|Terratrèmol d'Antioquia|Terremoto di Antiochia
+Huaxian earthquake|Séisme de Huaxian|Terremoto de Huaxian|Terratrèmol de Huaxian|Terremoto di Huaxian
+Agadir earthquake|Séisme d'Agadir|Terremoto de Agadir|Terratrèmol d'Agadir|Terremoto di Agadir
+Managua earthquake|Séisme de Managua|Terremoto de Managua|Terratrèmol de Managua|Terremoto di Managua
+Skopje earthquake|Séisme de Skopje|Terremoto de Skopie|Terratrèmol de Skopje|Terremoto di Skopje
+Ashgabat earthquake|Séisme d'Achgabat|Terremoto de Asjabad|Terratrèmol d'Aixgabat|Terremoto di Ashgabat
+Bhuj earthquake|Séisme de Bhuj|Terremoto de Bhuj|Terratrèmol de Bhuj|Terremoto di Bhuj
+Port Royal earthquake|Séisme de Port Royal|Terremoto de Port Royal|Terratrèmol de Port Royal|Terremoto di Port Royal
+Noto earthquake|Séisme de Noto|Terremoto de Noto|Terratrèmol de Noto|Terremoto di Noto
+Amatrice earthquake|Séisme d'Amatrice|Terremoto de Amatrice|Terratrèmol d'Amatrice|Terremoto di Amatrice
+Aleppo earthquake|Séisme d'Alep|Terremoto de Alepo|Terratrèmol d'Alep|Terremoto di Aleppo
+Banda Aceh tsunami|Tsunami de Banda Aceh|Tsunami de Banda Aceh|Tsunami de Banda Aceh|Tsunami di Banda Aceh
+Sendai tsunami|Tsunami de Sendai|Tsunami de Sendai|Tsunami de Sendai|Tsunami di Sendai
+Hilo tsunami|Tsunami de Hilo|Tsunami de Hilo|Tsunami de Hilo|Tsunami di Hilo
+Palu tsunami|Tsunami de Palu|Tsunami de Palu|Tsunami de Palu|Tsunami di Palu
+Aitape tsunami|Tsunami d'Aitape|Tsunami de Aitape|Tsunami d'Aitape|Tsunami di Aitape
+Lituya Bay tsunami|Tsunami de la baie Lituya|Tsunami de la bahía de Lituya|Tsunami de la badia de Lituya|Tsunami della baia di Lituya
+Vesuvius eruption|Éruption du Vésuve|Erupción del Vesubio|Erupció del Vesuvi|Eruzione del Vesuvio
+Krakatoa eruption|Éruption du Krakatoa|Erupción del Krakatoa|Erupció del Krakatoa|Eruzione del Krakatoa
+Tambora eruption|Éruption du Tambora|Erupción del Tambora|Erupció del Tambora|Eruzione del Tambora
+Mount Pelée eruption|Éruption de la montagne Pelée|Erupción del monte Pelée|Erupció del mont Pelée|Eruzione della Pelée
+Armero mudflow|Coulée de boue d'Armero|Avalancha de Armero|Allau de fang d'Armero|Colata di fango di Armero
+Pinatubo eruption|Éruption du Pinatubo|Erupción del Pinatubo|Erupció del Pinatubo|Eruzione del Pinatubo
+Mount St. Helens eruption|Éruption du mont Saint Helens|Erupción del monte Santa Helena|Erupció del mont Saint Helens|Eruzione del monte Saint Helens
+Laki eruption|Éruption du Laki|Erupción del Laki|Erupció del Laki|Eruzione del Laki
+Soufrière Hills eruption|Éruption de la Soufrière de Montserrat|Erupción de Soufrière Hills|Erupció de Soufrière Hills|Eruzione delle Soufrière Hills
+Goma eruption|Éruption de Goma|Erupción de Goma|Erupció de Goma|Eruzione di Goma
+Heimaey eruption|Éruption de Heimaey|Erupción de Heimaey|Erupció de Heimaey|Eruzione di Heimaey
+La Palma eruption|Éruption de La Palma|Erupción de La Palma|Erupció de La Palma|Eruzione di La Palma
+Huaynaputina eruption|Éruption du Huaynaputina|Erupción del Huaynaputina|Erupció del Huaynaputina|Eruzione dello Huaynaputina
+Shimabara eruption|Éruption de Shimabara|Erupción de Shimabara|Erupció de Shimabara|Eruzione di Shimabara
+El Chichón eruption|Éruption d'El Chichón|Erupción de El Chichón|Erupció d'El Chichón|Eruzione di El Chichón
+Lake Nyos disaster|Catastrophe du lac Nyos|Desastre del lago Nyos|Desastre del llac Nyos|Disastro del lago Nyos
+New Orleans flood|Inondation de La Nouvelle-Orléans|Inundación de Nueva Orleans|Inundació de Nova Orleans|Inondazione di New Orleans
+Galveston hurricane|Ouragan de Galveston|Huracán de Galveston|Huracà de Galveston|Uragano di Galveston
+Bhola cyclone|Cyclone de Bhola|Ciclón de Bhola|Cicló de Bhola|Ciclone di Bhola
+Tacloban typhoon|Typhon de Tacloban|Tifón de Tacloban|Tifó de Tacloban|Tifone di Tacloban
+Irrawaddy Delta cyclone|Cyclone du delta de l'Irrawaddy|Ciclón del delta del Irawadi|Cicló del delta de l'Irauadi|Ciclone del delta dell'Irrawaddy
+Darwin cyclone|Cyclone de Darwin|Ciclón de Darwin|Cicló de Darwin|Ciclone di Darwin
+Beira cyclone|Cyclone de Beira|Ciclón de Beira|Cicló de Beira|Ciclone di Beira
+Abaco hurricane|Ouragan d'Abaco|Huracán de Ábaco|Huracà d'Abaco|Uragano di Abaco
+Okeechobee hurricane|Ouragan d'Okeechobee|Huracán de Okeechobee|Huracà d'Okeechobee|Uragano di Okeechobee
+Santo Domingo hurricane|Ouragan de Saint-Domingue|Huracán de Santo Domingo|Huracà de Santo Domingo|Uragano di Santo Domingo
+Tegucigalpa hurricane|Ouragan de Tegucigalpa|Huracán de Tegucigalpa|Huracà de Tegucigalpa|Uragano di Tegucigalpa
+Wuhan flood|Inondation de Wuhan|Inundación de Wuhan|Inundació de Wuhan|Inondazione di Wuhan
+Zhengzhou flood|Inondation de Zhengzhou|Inundación de Zhengzhou|Inundació de Zhengzhou|Inondazione di Zhengzhou
+Johnstown flood|Inondation de Johnstown|Inundación de Johnstown|Inundació de Johnstown|Inondazione di Johnstown
+Greenville flood|Inondation de Greenville|Inundación de Greenville|Inundació de Greenville|Inondazione di Greenville
+Zeeland flood|Inondation de Zélande|Inundación de Zelanda|Inundació de Zelanda|Inondazione della Zelanda
+Florence flood|Inondation de Florence|Inundación de Florencia|Inundació de Florència|Alluvione di Firenze
+Valencia flood|Inondation de Valence|Inundación de Valencia|Inundació de València|Alluvione di Valencia
+Derna flood|Inondation de Derna|Inundación de Derna|Inundació de Derna|Alluvione di Derna
+Ahr Valley flood|Inondation de la vallée de l'Ahr|Inundación del valle del Ahr|Inundació de la vall de l'Ahr|Alluvione della valle dell'Ahr
+Sukkur flood|Inondation de Sukkur|Inundación de Sukkur|Inundació de Sukkur|Inondazione di Sukkur
+Rungholt flood|Inondation de Rungholt|Inundación de Rungholt|Inundació de Rungholt|Inondazione di Rungholt
+Biesbosch flood|Inondation du Biesbosch|Inundación de Biesbosch|Inundació de Biesbosch|Inondazione di Biesbosch
+Vargas mudslides|Coulées de boue de Vargas|Tragedia de Vargas|Tragèdia de Vargas|Tragedia di Vargas
+Vajont landslide|Glissement de terrain du Vajont|Deslizamiento de Vajont|Esllavissada de Vajont|Disastro del Vajont
+Yungay avalanche|Avalanche de Yungay|Alud de Yungay|Allau de Yungay|Valanga di Yungay
+Kedarnath flood|Inondation de Kedarnath|Inundación de Kedarnath|Inundació de Kedarnath|Alluvione di Kedarnath
+Banqiao flood|Inondation de Banqiao|Inundación de Banqiao|Inundació de Banqiao|Inondazione di Banqiao
+Porto Alegre flood|Inondation de Porto Alegre|Inundación de Porto Alegre|Inundació de Porto Alegre|Alluvione di Porto Alegre
+Great Fire of London|Grand incendie de Londres|Gran incendio de Londres|Gran incendi de Londres|Grande incendio di Londra
+Great Chicago Fire|Grand incendie de Chicago|Gran incendio de Chicago|Gran incendi de Chicago|Grande incendio di Chicago
+Great Fire of Rome|Grand incendie de Rome|Gran incendio de Roma|Gran incendi de Roma|Grande incendio di Roma
+Peshtigo fire|Incendie de Peshtigo|Incendio de Peshtigo|Incendi de Peshtigo|Incendio di Peshtigo
+Kinglake bushfire|Incendie de Kinglake|Incendio de Kinglake|Incendi de Kinglake|Incendio di Kinglake
+Paradise wildfire|Incendie de Paradise|Incendio de Paradise|Incendi de Paradise|Incendio di Paradise
+Lahaina wildfire|Incendie de Lahaina|Incendio de Lahaina|Incendi de Lahaina|Incendio di Lahaina
+Mati wildfire|Incendie de Mati|Incendio de Mati|Incendi de Mati|Incendio di Mati
+Fort McMurray wildfire|Incendie de Fort McMurray|Incendio de Fort McMurray|Incendi de Fort McMurray|Incendio di Fort McMurray
+Pedrógão Grande wildfire|Incendie de Pedrógão Grande|Incendio de Pedrógão Grande|Incendi de Pedrógão Grande|Incendio di Pedrógão Grande
+Los Angeles wildfires|Incendies de Los Angeles|Incendios de Los Ángeles|Incendis de Los Angeles|Incendi di Los Angeles
+Mallacoota bushfire|Incendie de Mallacoota|Incendio de Mallacoota|Incendi de Mallacoota|Incendio di Mallacoota
+Dust Bowl|=|=|=|=
+Korem famine|Famine de Korem|Hambruna de Korem|Fam de Korem|Carestia di Korem
 `
 
 /** The same, for what follows the name of some rivers and forests. */

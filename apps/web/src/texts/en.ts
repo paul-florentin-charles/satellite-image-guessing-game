@@ -32,6 +32,7 @@ export const en = {
     monument: 'Famous monuments',
     'ancient-city': 'Ancient cities',
     battle: 'Battles',
+    disaster: 'Natural disasters',
     landmark: 'Historical landmarks',
     sea: 'Seas and gulfs',
     lake: 'Lakes',

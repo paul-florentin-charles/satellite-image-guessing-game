@@ -6,13 +6,15 @@
 
 - geophysical: seas, lakes, rivers, deltas, mountain ranges, peaks, volcanoes, islands, peninsulas, deserts, forests
 - administrative: countries, states and regions, cities
-- geohistorical: monuments, ancient cities, battles, historical landmarks
+- geohistorical: monuments, ancient cities, battles, natural disasters, historical landmarks
 
 Groups only sort the menu. A game still has one category, or all. The first step of the play popup asks for the category alone, the second for the game and the difficulty.
 
 **Countries** are the 193 members and 2 observers of the United Nations. **States and regions** are a choice of first divisions of a country (states, provinces, regions). Their borders come from Natural Earth: its version for ISO country codes, which is close to how the United Nations see borders, and its states and provinces. `BORDER_CHANGES` in `apps/api/scripts/shape-rules.ts` corrects it: Crimea belongs to Ukraine, and Western Sahara is not part of Morocco.
 
 **Ancient cities and battles** were split from the historical landmarks and the monuments, which keep the rest: for example Chernobyl and Botany Bay, or the Eiffel Tower and Stonehenge. Places kept their ids, so an id in `landmark-` or `monument-` may now belong to another category. Always read the category, never the id.
+
+**Natural disasters** (added later) are named after the event, such as "Lisbon earthquake (1755)", because the category mixes earthquakes, eruptions, storms, floods, fires and more. The pin is where people were hit, not at the epicentre, and the zone to find is a disc around it, 60% as wide as the image. Great city fires are included, though not all had natural causes. Nuclear accidents stay with the historical landmarks. Some places are also in another category, such as San Francisco or Krakatoa.
 
 **Why:** one list of so many categories was too long to scan. The choice of countries follows a public list, rather than an opinion of ours.
 

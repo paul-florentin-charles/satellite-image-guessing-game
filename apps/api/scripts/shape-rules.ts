@@ -31,6 +31,8 @@ export const DEFAULT_RADIUS: Partial<
 > = {
   monument: () => 0.5,
   'ancient-city': () => 1,
+  // Around where it struck: nobody drew the limits of most.
+  disaster: (widthKm) => widthKm * 0.3,
   peak: () => 5,
   volcano: () => 10,
 }

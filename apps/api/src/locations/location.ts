@@ -135,6 +135,21 @@ export const PLAIN_IMAGES = new Set([
   'landmark-tunguska-russia',
   'ancient-city-uruk-iraq',
   'ancient-city-harappa-pakistan',
+  'disaster-spitak-earthquake-armenia',
+  'disaster-tangshan-earthquake-china',
+  'disaster-muzaffarabad-earthquake-pakistan',
+  'disaster-wenchuan-earthquake-china',
+  'disaster-huaxian-earthquake-china',
+  'disaster-bhuj-earthquake-india',
+  'disaster-armero-mudflow-colombia',
+  'disaster-lake-nyos-disaster-cameroon',
+  'disaster-johnstown-flood-united-states',
+  'disaster-greenville-flood-united-states',
+  'disaster-peshtigo-fire-united-states',
+  'disaster-kinglake-bushfire-australia',
+  'disaster-paradise-wildfire-united-states',
+  'disaster-dust-bowl-united-states',
+  'disaster-korem-famine-ethiopia',
 ])
 
 const fromImage = (id: string, level: Difficulty): Difficulty =>

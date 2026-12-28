@@ -1,4 +1,302 @@
 {
+  "1138 Aleppo earthquake": {
+    "fr": "Séisme de 1138 à Alep",
+    "es": "Terremoto de Alepo de 1138",
+    "ca": "Terratrèmol d'Alep de 1138",
+    "it": "Terremoto di Aleppo del 1138"
+  },
+  "1556 Shaanxi earthquake": {
+    "fr": "Séisme du 23 janvier 1556 au Shaanxi",
+    "es": "Terremoto de Shaanxi de 1556",
+    "ca": "Terratrèmol de Shaanxi",
+    "it": "Terremoto dello Shaanxi del 1556"
+  },
+  "1692 Jamaica earthquake": {
+    "es": "Terremoto de Jamaica de 1692"
+  },
+  "1693 Sicily earthquake": {
+    "fr": "Séisme du 11 janvier 1693 au Val di Noto",
+    "es": "Terremoto de Sicilia de 1693",
+    "ca": "Terratrèmol de Sicília de 1693",
+    "it": "Terremoto del Val di Noto del 1693"
+  },
+  "1755 Lisbon earthquake": {
+    "fr": "Séisme de 1755 à Lisbonne",
+    "es": "Terremoto de Lisboa de 1755",
+    "ca": "Terratrèmol de Lisboa de 1755",
+    "it": "Terremoto di Lisbona del 1755"
+  },
+  "1792 Unzen landslide and tsunami": {
+    "fr": "Éruption du mont Unzen en 1792",
+    "es": "Terremoto y Tsunami de Unzen de 1792",
+    "it": "Eruzione del Monte Unzen del 1792"
+  },
+  "1815 eruption of Mount Tambora": {
+    "fr": "Éruption du Tambora en 1815",
+    "es": "Erupción del Tambora de 1815",
+    "it": "Eruzione del Tambora del 1815"
+  },
+  "1883 eruption of Krakatoa": {
+    "fr": "Éruption du Krakatoa en 1883",
+    "es": "Erupción del Krakatoa de 1883",
+    "ca": "Erupció del Krakatau de 1883",
+    "it": "Eruzione del Krakatoa del 1883"
+  },
+  "1887 Yellow River flood": {
+    "fr": "Inondations de 1887 en Chine",
+    "ca": "Inundacions de la Xina de 1887",
+    "it": "Alluvione del Fiume Giallo del 1887"
+  },
+  "1900 Galveston hurricane": {
+    "fr": "Ouragan de Galveston",
+    "es": "Huracán de Galveston (1900)",
+    "ca": "Huracà de Galveston (1900)",
+    "it": "Uragano di Galveston del 1900"
+  },
+  "1902 eruption of Mount Pelée": {
+    "fr": "Éruption de la montagne Pelée en 1902",
+    "es": "Erupción del monte Pelée de 1902"
+  },
+  "1906 San Francisco earthquake": {
+    "fr": "Séisme de 1906 à San Francisco",
+    "es": "Terremoto de San Francisco de 1906",
+    "ca": "Terratrèmol de San Francisco de 1906",
+    "it": "Terremoto di San Francisco del 1906"
+  },
+  "1908 Messina earthquake": {
+    "fr": "Séisme du 28 décembre 1908 à Messine",
+    "es": "Terremoto de Mesina de 1908",
+    "it": "Terremoto di Messina del 1908"
+  },
+  "1928 Okeechobee hurricane": {
+    "fr": "Ouragan Okeechobee",
+    "es": "Huracán San Felipe II",
+    "ca": "Huracà d'Okeechobee de 1928",
+    "it": "Uragano Okeechobee"
+  },
+  "1930 San Zenón hurricane": {
+    "es": "Huracán San Zenón de 1930"
+  },
+  "1931 China floods": {
+    "fr": "Inondations de 1931 en Chine",
+    "es": "Inundaciones en China de 1931",
+    "ca": "Inundacions de la Xina de 1931",
+    "it": "Alluvione della Cina del 1931"
+  },
+  "1946 Aleutian Islands earthquake": {
+    "es": "Terremoto de las Islas Aleutianas de 1946",
+    "it": "Terremoto delle Isole Aleutine del 1946"
+  },
+  "1948 Ashgabat earthquake": {
+    "fr": "Séisme de 1948 d'Achgabat",
+    "es": "Terremoto de Asjabad de 1948",
+    "ca": "Terratrèmol d'Aşgabat de 1948",
+    "it": "Terremoto di Aşgabat del 1948"
+  },
+  "1958 Lituya Bay earthquake and megatsunami": {
+    "fr": "Mégatsunami de 1958 de la baie Lituya",
+    "es": "Tsunami de bahía Lituya",
+    "it": "Terremoto della baia di Lituya del 1958"
+  },
+  "1960 Agadir earthquake": {
+    "fr": "Séisme de 1960 à Agadir",
+    "es": "Terremoto de Agadir de 1960",
+    "ca": "Terratrèmol d'Agadir de 1960",
+    "it": "Terremoto di Agadir del 1960"
+  },
+  "1960 Valdivia earthquake": {
+    "fr": "Séisme de 1960 à Valdivia",
+    "es": "Terremoto de Valdivia de 1960",
+    "ca": "Terratrèmol de Xile del 1960",
+    "it": "Terremoto di Valdivia del 1960"
+  },
+  "1963 Skopje earthquake": {
+    "fr": "Séisme de 1963 à Skopje",
+    "es": "Terremoto de Skopie de 1963",
+    "it": "Terremoto di Skopje del 1963"
+  },
+  "1964 Alaska earthquake": {
+    "fr": "Séisme de 1964 en Alaska",
+    "es": "Terremoto de Alaska de 1964",
+    "ca": "Terratrèmol d'Alaska de 1964",
+    "it": "Terremoto dell'Alaska del 1964"
+  },
+  "1966 flood of the Arno": {
+    "fr": "Inondations de 1966 de Florence",
+    "es": "Inundación de Florencia de 1966",
+    "it": "Alluvione di Firenze del 4 novembre 1966"
+  },
+  "1970 Ancash earthquake": {
+    "fr": "Séisme de 1970 à Ancash",
+    "es": "Terremoto de Áncash de 1970",
+    "it": "Terremoto di Ancash del 1970"
+  },
+  "1970 Bhola cyclone": {
+    "fr": "Cyclone de Bhola",
+    "es": "Ciclón Bhola",
+    "ca": "Cicló Bhola de 1970",
+    "it": "Ciclone Bhola"
+  },
+  "1972 Nicaragua earthquake": {
+    "es": "Terremoto de Managua de 1972",
+    "it": "Terremoto di Managua del 1972"
+  },
+  "1975 Banqiao Dam failure": {
+    "fr": "Effondrement du barrage de Banqiao",
+    "es": "Colapso de la presa Banqiao"
+  },
+  "1976 Tangshan earthquake": {
+    "fr": "Séisme de 1976 à Tangshan",
+    "es": "Terremoto de Tangshan",
+    "ca": "Terratrèmol de Tangshan de 1976",
+    "it": "Terremoto di Tangshan del 1976"
+  },
+  "1980 eruption of Mount St. Helens": {
+    "fr": "Éruption du mont Saint Helens en 1980",
+    "es": "Erupción del monte Santa Helena de 1980",
+    "it": "Eruzione del monte Saint Helens del 1980"
+  },
+  "1983–1985 famine in Ethiopia": {
+    "fr": "Famine de 1984-1985 en Éthiopie",
+    "es": "Hambruna de Etiopía de 1983-1985",
+    "it": "Carestia etiope del 1983-1985"
+  },
+  "1985 Mexico City earthquake": {
+    "fr": "Séisme de 1985 à Mexico",
+    "es": "Terremoto de México de 1985",
+    "ca": "Terratrèmol de Mèxic de 1985",
+    "it": "Terremoto del Messico del 1985"
+  },
+  "1988 Armenian earthquake": {
+    "fr": "Séisme de 1988 en Arménie",
+    "es": "Terremoto de Spitak de 1988",
+    "it": "Terremoto dell'Armenia del 1988"
+  },
+  "1991 eruption of Mount Pinatubo": {
+    "it": "Eruzione del Pinatubo del 1991"
+  },
+  "1998 Papua New Guinea earthquake": {
+    "fr": "Séisme de 1998 en Papouasie-Nouvelle-Guinée",
+    "es": "Terremoto de Aitape"
+  },
+  "1999 İzmit earthquake": {
+    "fr": "Séisme de 1999 à Izmit",
+    "es": "Terremoto de İzmit"
+  },
+  "2001 Gujarat earthquake": {
+    "fr": "Séisme de 2001 au Gujarat",
+    "es": "Terremoto de Guyarat de 2001",
+    "it": "Terremoto del Gujarat del 2001"
+  },
+  "2003 Bam earthquake": {
+    "fr": "Séisme de 2003 à Bam",
+    "es": "Terremoto de Bam de 2003",
+    "it": "Terremoto di Bam del 2003"
+  },
+  "2004 Indian Ocean earthquake and tsunami": {
+    "fr": "Séisme et tsunami de 2004 dans l'océan Indien",
+    "es": "Terremoto y tsunami del océano Índico de 2004",
+    "ca": "Tsunami de l'oceà Índic del 2004",
+    "it": "Terremoto e maremoto dell'Oceano Indiano del 2004"
+  },
+  "2005 Kashmir earthquake": {
+    "fr": "Séisme du 8 octobre 2005 au Cachemire",
+    "es": "Terremoto de Cachemira de 2005",
+    "ca": "Terratrèmol del Caixmir de 2005",
+    "it": "Terremoto del Kashmir del 2005"
+  },
+  "2008 Sichuan earthquake": {
+    "fr": "Séisme de 2008 au Sichuan",
+    "es": "Terremoto de Sichuan de 2008",
+    "ca": "Terratrèmol de Sichuan de 2008",
+    "it": "Terremoto del Sichuan del 2008"
+  },
+  "2009 L'Aquila earthquake": {
+    "fr": "Séisme du 6 avril 2009 à L'Aquila",
+    "es": "Terremoto de L'Aquila de 2009",
+    "ca": "Terratrèmol de L'Aquila de 2009",
+    "it": "Terremoto dell'Aquila del 2009"
+  },
+  "2010 Haiti earthquake": {
+    "fr": "Séisme de 2010 en Haïti",
+    "es": "Terremoto de Haití de 2010",
+    "ca": "Terratrèmol d'Haití del 2010",
+    "it": "Terremoto di Haiti del 2010"
+  },
+  "2010 Pakistan floods": {
+    "fr": "Inondations de 2010 au Pakistan",
+    "es": "Inundaciones en Pakistán de 2010",
+    "ca": "Inundacions del Pakistan de 2010",
+    "it": "Alluvione del Pakistan del 2010"
+  },
+  "2011 Christchurch earthquake": {
+    "fr": "Séisme de 2011 en Nouvelle-Zélande",
+    "es": "Terremoto de Christchurch de febrero de 2011",
+    "ca": "Terratrèmol de Christchurch del febrer de 2011",
+    "it": "Terremoto di Christchurch del 2011"
+  },
+  "2011 Tōhoku earthquake and tsunami": {
+    "fr": "Séisme de 2011 de la côte Pacifique du Tōhoku",
+    "es": "Terremoto y tsunami de Japón de 2011",
+    "ca": "Terratrèmol i tsunami del Japó del 2011",
+    "it": "Terremoto e maremoto del Tōhoku del 2011"
+  },
+  "2013 North India floods": {
+    "es": "Inundaciones del norte de India de 2013"
+  },
+  "2016 Fort McMurray wildfire": {
+    "fr": "Incendie de Fort McMurray",
+    "es": "Incendio forestal de Fort McMurray",
+    "ca": "Incendi forestal de Fort McMurray"
+  },
+  "2018 Attica wildfires": {
+    "fr": "Feux de forêt de l'été 2018 en Attique",
+    "es": "Incendios forestales en Ática de 2018",
+    "it": "Incendi dell'Attica del 2018"
+  },
+  "2018 Sulawesi earthquake and tsunami": {
+    "fr": "Séisme de 2018 à Célèbes",
+    "es": "Terremoto de Célebes de 2018",
+    "it": "Terremoto e maremoto di Sulawesi del 2018"
+  },
+  "2019–20 Australian bushfire season": {
+    "fr": "Feux de brousse de 2019-2020 en Australie",
+    "es": "Temporada de incendios forestales de Australia 2019-2020",
+    "ca": "Incendis forestals d'Austràlia (2019-2020)",
+    "it": "Incendi in Australia del 2019-2020"
+  },
+  "2021 Cumbre Vieja volcanic eruption": {
+    "fr": "Éruption volcanique de La Palma de 2021",
+    "es": "Erupción volcánica de La Palma de 2021",
+    "ca": "Erupció volcànica de La Palma de 2021"
+  },
+  "2021 European floods": {
+    "fr": "Inondations de juillet 2021 en Europe",
+    "es": "Inundaciones en Europa Central de 2021",
+    "it": "Alluvioni in Europa del luglio 2021"
+  },
+  "2023 Hawaii wildfires": {
+    "fr": "Feux de forêt de 2023 à Hawaï",
+    "es": "Incendios forestales en Hawái de 2023",
+    "ca": "Incendis de Hawaii de 2023"
+  },
+  "2023 Turkey–Syria earthquakes": {
+    "fr": "Séismes de 2023 en Turquie et Syrie",
+    "es": "Terremotos de Turquía y Siria de 2023",
+    "ca": "Terratrèmols de Turquia, Síria i el Kurdistan del 2023",
+    "it": "Terremoto in Turchia e Siria del 2023"
+  },
+  "2024 Rio Grande do Sul floods": {
+    "fr": "Inondations au Brésil en 2024",
+    "es": "Inundaciones de Río Grande del Sur de 2024",
+    "it": "Alluvione del Rio Grande do Sul del 2024"
+  },
+  "2024 Spanish floods": {
+    "fr": "Inondations de 2024 en Espagne",
+    "es": "Inundaciones de la DANA de 2024 en España",
+    "ca": "Gota freda de 2024 al País Valencià",
+    "it": "Alluvione della Spagna del 2024"
+  },
   "ANZAC Cove": {
     "fr": "Baie Anzac",
     "es": "Cala ANZAC"
@@ -323,6 +621,12 @@
     "ca": "Apalatxes",
     "it": "Appalachi"
   },
+  "April 2015 Nepal earthquake": {
+    "fr": "Séismes de 2015 au Népal",
+    "es": "Terremoto de Nepal de abril de 2015",
+    "ca": "Terratrèmol del Nepal de 2015",
+    "it": "Terremoto del Nepal del 25 aprile 2015"
+  },
   "Apulia": {
     "fr": "Pouilles",
     "es": "Apulia",
@@ -406,6 +710,12 @@
     "ca": "Armènia",
     "it": "Armenia"
   },
+  "Armero tragedy": {
+    "fr": "Éruption du Nevado del Ruiz en 1985",
+    "es": "Tragedia de Armero",
+    "ca": "Tragèdia d'Armero",
+    "it": "Eruzione del Nevado del Ruiz del 1985"
+  },
   "Arnhem Land": {
     "fr": "Terre d'Arnhem",
     "es": "Tierra de Arnhem",
@@ -465,6 +775,11 @@
     "es": "Auckland",
     "ca": "Auckland",
     "it": "Auckland"
+  },
+  "August 2016 Central Italy earthquake": {
+    "fr": "Séisme du 24 août 2016 en Italie",
+    "es": "Terremoto de Italia central de agosto de 2016",
+    "ca": "Terratrèmol d'Itàlia central d'agost de 2016"
   },
   "Australia": {
     "fr": "Australie",
@@ -1175,6 +1490,11 @@
     "ca": "Desert de Black Rock",
     "it": "Deserto Black Rock"
   },
+  "Black Saturday bushfires": {
+    "fr": "Incendies de végétation du Victoria de 2009",
+    "es": "Incendios forestales en Victoria de febrero de 2009",
+    "it": "Incendi del sabato nero"
+  },
   "Black Sea": {
     "fr": "Mer Noire",
     "es": "Mar Negro",
@@ -1448,6 +1768,9 @@
     "es": "Camerún",
     "ca": "Camerun",
     "it": "Camerun"
+  },
+  "Camp Fire (2018)": {
+    "fr": "Camp Fire"
   },
   "Canada": {
     "fr": "Canada",
@@ -1920,6 +2243,22 @@
     "ca": "Cuenca (Equador)",
     "it": "Cuenca (Ecuador)"
   },
+  "Cyclone Idai": {
+    "fr": "Cyclone Idai",
+    "es": "Ciclón Idai",
+    "ca": "Cicló Idai",
+    "it": "Ciclone Idai"
+  },
+  "Cyclone Nargis": {
+    "fr": "Cyclone Nargis",
+    "es": "Ciclón Nargis",
+    "ca": "Cicló Nargis",
+    "it": "Ciclone Nargis"
+  },
+  "Cyclone Tracy": {
+    "fr": "Cyclone Tracy",
+    "it": "Tracy (ciclone)"
+  },
   "Cyprus": {
     "fr": "Chypre (pays)",
     "es": "Chipre",
@@ -2050,6 +2389,10 @@
     "ca": "Departament de Loreto",
     "it": "Regione di Loreto"
   },
+  "Derna dam collapses": {
+    "fr": "Effondrement des barrages de Derna",
+    "it": "Alluvione di Derna del 2023"
+  },
   "Devil's Island": {
     "fr": "Île du Diable",
     "es": "Isla del Diablo",
@@ -2176,6 +2519,12 @@
     "ca": "Evacuació de Dunkerque",
     "it": "Operazione Dynamo"
   },
+  "Dust Bowl": {
+    "fr": "Dust Bowl",
+    "es": "Dust Bowl",
+    "ca": "Dust Bowl",
+    "it": "Dust Bowl"
+  },
   "East China Sea": {
     "fr": "Mer de Chine orientale",
     "es": "Mar de la China Oriental",
@@ -2233,6 +2582,11 @@
     "ca": "Eiger",
     "it": "Eiger"
   },
+  "El Chichón": {
+    "fr": "El Chichón",
+    "es": "El Chichón",
+    "it": "El Chichón"
+  },
   "El Djouf": {
     "fr": "El Djouf",
     "es": "El Djouf"
@@ -2260,6 +2614,12 @@
     "es": "Río Elba",
     "ca": "Elba (riu)",
     "it": "Elba (fiume)"
+  },
+  "Eldfell": {
+    "fr": "Eldfell",
+    "es": "Eldfell",
+    "ca": "Eldfell",
+    "it": "Eldfell"
   },
   "Emi Koussi": {
     "fr": "Emi Koussi",
@@ -2326,6 +2686,12 @@
     "es": "Volcán Erta Ale",
     "ca": "Erta Ale",
     "it": "Erta Ale"
+  },
+  "Eruption of Mount Vesuvius in 79 AD": {
+    "fr": "Éruption du Vésuve en 79",
+    "es": "Erupción del Vesubio en 79",
+    "ca": "Erupció del Vesuvi del 79",
+    "it": "Eruzione del Vesuvio del 79"
   },
   "Espinhaço Mountains": {
     "fr": "Serra do Espinhaço",
@@ -2752,11 +3118,41 @@
     "fr": "Forêt pluviale de Great Bear",
     "ca": "Bosc Humit del Gran Os"
   },
+  "Great Chicago Fire": {
+    "fr": "Grand incendie de Chicago",
+    "es": "Gran incendio de Chicago",
+    "ca": "Gran incendi de Chicago",
+    "it": "Grande incendio di Chicago"
+  },
   "Great Dividing Range": {
     "fr": "Cordillère australienne",
     "es": "Gran Cordillera Divisoria",
     "ca": "Serralades Australianes",
     "it": "Grande Catena Divisoria"
+  },
+  "Great Fire of London": {
+    "fr": "Grand incendie de Londres",
+    "es": "Gran incendio de Londres",
+    "ca": "Gran incendi de Londres",
+    "it": "Grande incendio di Londra"
+  },
+  "Great Fire of Rome": {
+    "fr": "Grand incendie de Rome",
+    "es": "Gran incendio de Roma",
+    "ca": "Gran incendi de Roma",
+    "it": "Grande incendio di Roma"
+  },
+  "Great Kantō Earthquake": {
+    "fr": "Séisme de 1923 du Kantō",
+    "es": "Gran terremoto de Kantō",
+    "ca": "Gran terratrèmol de Kantō",
+    "it": "Grande terremoto del Kantō del 1923"
+  },
+  "Great Mississippi Flood of 1927": {
+    "fr": "Crue du Mississippi de 1927",
+    "es": "Gran inundación del Misisipi de 1927",
+    "ca": "Gran inundació del Mississipi del 1927",
+    "it": "Alluvione del Mississippi del 1927"
   },
   "Great Mosque of Djenné": {
     "fr": "Grande mosquée de Djenné",
@@ -3247,6 +3643,10 @@
     "ca": "Huascarán",
     "it": "Huascarán"
   },
+  "Huaynaputina": {
+    "fr": "Huaynaputina",
+    "es": "Huaynaputina"
+  },
   "Hudson Bay": {
     "fr": "Baie d'Hudson",
     "es": "Bahía de Hudson",
@@ -3270,6 +3670,23 @@
     "es": "Hungría",
     "ca": "Hongria",
     "it": "Ungheria"
+  },
+  "Hurricane Dorian": {
+    "fr": "Ouragan Dorian",
+    "es": "Huracán Dorian",
+    "it": "Uragano Dorian"
+  },
+  "Hurricane Katrina": {
+    "fr": "Ouragan Katrina",
+    "es": "Huracán Katrina",
+    "ca": "Huracà Katrina",
+    "it": "Uragano Katrina"
+  },
+  "Hurricane Mitch": {
+    "fr": "Ouragan Mitch",
+    "es": "Huracán Mitch",
+    "ca": "Huracà Mitch",
+    "it": "Uragano Mitch"
   },
   "Iberian Peninsula": {
     "fr": "Péninsule Ibérique",
@@ -3492,6 +3909,11 @@
     "ca": "Jamestown (Virgínia)",
     "it": "Jamestown (Virginia)"
   },
+  "January 2025 Southern California wildfires": {
+    "fr": "Incendies de 2025 à Los Angeles",
+    "es": "Incendios forestales de California de 2025",
+    "ca": "Incendis forestals de Califòrnia de 2025"
+  },
   "Japan": {
     "fr": "Japon",
     "es": "Japón",
@@ -3516,6 +3938,11 @@
     "ca": "Jerash",
     "it": "Jerash"
   },
+  "Johnstown Flood": {
+    "fr": "Inondation de Johnstown de 1889",
+    "es": "Inundación de Johnstown",
+    "it": "Grande inondazione del 1889"
+  },
   "Jordan": {
     "fr": "Jordanie",
     "es": "Jordania",
@@ -3527,6 +3954,11 @@
     "es": "Provincia de Jujuy",
     "ca": "Jujuy",
     "it": "Provincia di Jujuy"
+  },
+  "June 2017 Portugal wildfires": {
+    "fr": "Incendie de Pedrógão Grande",
+    "es": "Incendio forestal de Portugal de junio de 2017",
+    "it": "Incendio di Pedrógão Grande"
   },
   "Jungfrau": {
     "fr": "Jungfrau",
@@ -3821,6 +4253,12 @@
     "es": "Bosques montanos de Knysna-Amatole",
     "ca": "Boscos Knysna-Amatole",
     "it": "Foreste montane di Knysna-Amatole"
+  },
+  "Kobe earthquake": {
+    "fr": "Séisme de 1995 à Kobe",
+    "es": "Gran terremoto de Hanshin-Awaji",
+    "ca": "Terratrèmol de Kobe",
+    "it": "Terremoto di Kobe del 1995"
   },
   "Kodiak Island": {
     "fr": "Île Kodiak",
@@ -4143,6 +4581,11 @@
     "ca": "Llac Nipigon",
     "it": "Lago Nipigon"
   },
+  "Lake Nyos disaster": {
+    "fr": "Catastrophe du lac Nyos",
+    "es": "Catástrofe del lago Nyos",
+    "it": "Disastro del lago Nyos"
+  },
   "Lake Ohrid": {
     "fr": "Lac d'Ohrid",
     "es": "Lago de Ocrida",
@@ -4267,6 +4710,12 @@
     "es": "Lago Zaysan",
     "ca": "Llac Zaisan",
     "it": "Lago Zajsan"
+  },
+  "Laki": {
+    "fr": "Lakagígar",
+    "es": "Laki",
+    "ca": "Laki",
+    "it": "Laki"
   },
   "Lalibela": {
     "fr": "Lalibela",
@@ -5742,6 +6191,12 @@
     "ca": "Mar del Nord",
     "it": "Mare del Nord"
   },
+  "North Sea flood of 1953": {
+    "fr": "Raz-de-marée de 1953 en mer du Nord",
+    "es": "Inundación del mar del Norte de 1953",
+    "ca": "Inundació dels Països Baixos del 1953",
+    "it": "Inondazione causata dal Mare del Nord nel 1953"
+  },
   "Northern Cape": {
     "fr": "Cap-Nord",
     "es": "Provincia del Cabo Septentrional",
@@ -6214,6 +6669,10 @@
     "ca": "Perú",
     "it": "Perù"
   },
+  "Peshtigo fire": {
+    "fr": "Incendie de Peshtigo",
+    "it": "Incendio di Peshtigo"
+  },
   "Petra": {
     "fr": "Pétra",
     "es": "Petra",
@@ -6673,6 +7132,11 @@
     "es": "Río Rufiji",
     "ca": "Rufiji (riu)",
     "it": "Rufiji"
+  },
+  "Rungholt": {
+    "fr": "Rungholt",
+    "es": "Rungholt",
+    "it": "Rungholt"
   },
   "Russia": {
     "fr": "Russie",
@@ -7348,6 +7812,12 @@
     "ca": "Desert de Sonora",
     "it": "Deserto di Sonora"
   },
+  "Soufrière Hills": {
+    "fr": "La Soufrière (Montserrat)",
+    "es": "Soufrière Hills",
+    "ca": "Soufrière Hills",
+    "it": "Soufrière Hills"
+  },
   "South Africa": {
     "fr": "Afrique du Sud",
     "es": "Sudáfrica",
@@ -7431,6 +7901,11 @@
     "es": "Sri Lanka",
     "ca": "Sri Lanka",
     "it": "Sri Lanka"
+  },
+  "St. Elizabeth's flood (1421)": {
+    "fr": "Raz-de-marée de la Sainte-Élisabeth en 1421",
+    "es": "Inundación de Santa Isabel (1421)",
+    "it": "Inondazione di Santa Elisabetta (1421)"
   },
   "St. Lawrence River": {
     "fr": "Fleuve Saint-Laurent",
@@ -8152,6 +8627,12 @@
     "ca": "Tuvalu",
     "it": "Tuvalu"
   },
+  "Typhoon Haiyan": {
+    "fr": "Typhon Haiyan",
+    "es": "Tifón Haiyan",
+    "ca": "Tifó Haiyan",
+    "it": "Tifone Haiyan"
+  },
   "Tyrol (state)": {
     "fr": "Tyrol (land)",
     "es": "Tirol (estado)",
@@ -8312,6 +8793,11 @@
     "ca": "Uzbekistan",
     "it": "Uzbekistan"
   },
+  "Vajont Dam": {
+    "fr": "Barrage du Vajont",
+    "es": "Presa del Vajont",
+    "it": "Diga del Vajont"
+  },
   "Valais": {
     "fr": "Canton du Valais",
     "es": "Cantón del Valais",
@@ -8364,6 +8850,11 @@
     "es": "Vanuatu",
     "ca": "Vanuatu",
     "it": "Vanuatu"
+  },
+  "Vargas tragedy": {
+    "fr": "Tragédie de Vargas",
+    "es": "Tragedia de Vargas",
+    "it": "Tragedia di Vargas"
   },
   "Vatican City": {
     "fr": "Vatican",

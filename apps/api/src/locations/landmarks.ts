@@ -1,7 +1,7 @@
 import { places } from './location.ts'
 
-/** Where history was made, other than in battle: discoveries, exiles, disasters. With
- * the year in the name when one event made the place famous. */
+/** Where history was made, other than in battle or by nature: discoveries,
+ * exiles, nuclear accidents. With the year in the name when one event made the place famous. */
 export const landmarks = places('landmark', [
   [
     'landmark-bikini-atoll-marshall-islands',

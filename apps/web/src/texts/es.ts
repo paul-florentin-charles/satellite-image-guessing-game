@@ -24,6 +24,7 @@ export const es: Texts = {
     monument: 'Monumentos famosos',
     'ancient-city': 'Ciudades antiguas',
     battle: 'Batallas',
+    disaster: 'Desastres naturales',
     landmark: 'Lugares históricos',
     sea: 'Mares y golfos',
     lake: 'Lagos',

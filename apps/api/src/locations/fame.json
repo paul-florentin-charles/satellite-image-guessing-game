@@ -2414,6 +2414,476 @@
     "dailyReaders": 224,
     "languages": 29
   },
+  "disaster-abaco-hurricane-the-bahamas": {
+    "article": "Hurricane Dorian",
+    "dailyReaders": 183,
+    "languages": 30
+  },
+  "disaster-agadir-earthquake-morocco": {
+    "article": "1960 Agadir earthquake",
+    "dailyReaders": 40,
+    "languages": 29
+  },
+  "disaster-ahr-valley-flood-germany": {
+    "article": "2021 European floods",
+    "dailyReaders": 38,
+    "languages": 47
+  },
+  "disaster-aitape-tsunami-papua-new-guinea": {
+    "article": "1998 Papua New Guinea earthquake",
+    "dailyReaders": 10,
+    "languages": 10
+  },
+  "disaster-aleppo-earthquake-syria": {
+    "article": "1138 Aleppo earthquake",
+    "dailyReaders": 14,
+    "languages": 27
+  },
+  "disaster-amatrice-earthquake-italy": {
+    "article": "August 2016 Central Italy earthquake",
+    "dailyReaders": 40,
+    "languages": 41
+  },
+  "disaster-anchorage-earthquake-united-states": {
+    "article": "1964 Alaska earthquake",
+    "dailyReaders": 583,
+    "languages": 34
+  },
+  "disaster-antakya-earthquake-turkey": {
+    "article": "2023 Turkey–Syria earthquakes",
+    "dailyReaders": 595,
+    "languages": 83
+  },
+  "disaster-armero-mudflow-colombia": {
+    "article": "Armero tragedy",
+    "dailyReaders": 269,
+    "languages": 20
+  },
+  "disaster-ashgabat-earthquake-turkmenistan": {
+    "article": "1948 Ashgabat earthquake",
+    "dailyReaders": 46,
+    "languages": 28
+  },
+  "disaster-bam-earthquake-iran": {
+    "article": "2003 Bam earthquake",
+    "dailyReaders": 62,
+    "languages": 25
+  },
+  "disaster-banda-aceh-tsunami-indonesia": {
+    "article": "2004 Indian Ocean earthquake and tsunami",
+    "dailyReaders": 4277,
+    "languages": 83
+  },
+  "disaster-banqiao-flood-china": {
+    "article": "1975 Banqiao Dam failure",
+    "dailyReaders": 186,
+    "languages": 14
+  },
+  "disaster-beira-cyclone-mozambique": {
+    "article": "Cyclone Idai",
+    "dailyReaders": 45,
+    "languages": 25
+  },
+  "disaster-bhola-cyclone-bangladesh": {
+    "article": "1970 Bhola cyclone",
+    "dailyReaders": 398,
+    "languages": 45
+  },
+  "disaster-bhuj-earthquake-india": {
+    "article": "2001 Gujarat earthquake",
+    "dailyReaders": 253,
+    "languages": 28
+  },
+  "disaster-biesbosch-flood-netherlands": {
+    "article": "St. Elizabeth's flood (1421)",
+    "dailyReaders": 16,
+    "languages": 15
+  },
+  "disaster-christchurch-earthquake-new-zealand": {
+    "article": "2011 Christchurch earthquake",
+    "dailyReaders": 502,
+    "languages": 40
+  },
+  "disaster-darwin-cyclone-australia": {
+    "article": "Cyclone Tracy",
+    "dailyReaders": 182,
+    "languages": 14
+  },
+  "disaster-derna-flood-libya": {
+    "article": "Derna dam collapses",
+    "dailyReaders": 62,
+    "languages": 9
+  },
+  "disaster-dust-bowl-united-states": {
+    "article": "Dust Bowl",
+    "dailyReaders": 1241,
+    "languages": 44
+  },
+  "disaster-el-chichon-eruption-mexico": {
+    "article": "El Chichón",
+    "dailyReaders": 30,
+    "languages": 33
+  },
+  "disaster-florence-flood-italy": {
+    "article": "1966 flood of the Arno",
+    "dailyReaders": 76,
+    "languages": 12
+  },
+  "disaster-fort-mcmurray-wildfire-canada": {
+    "article": "2016 Fort McMurray wildfire",
+    "dailyReaders": 68,
+    "languages": 22
+  },
+  "disaster-galveston-hurricane-united-states": {
+    "article": "1900 Galveston hurricane",
+    "dailyReaders": 527,
+    "languages": 26
+  },
+  "disaster-goma-eruption-dr-congo": {
+    "article": "Mount Nyiragongo",
+    "dailyReaders": 125,
+    "languages": 57
+  },
+  "disaster-great-chicago-fire-united-states": {
+    "article": "Great Chicago Fire",
+    "dailyReaders": 804,
+    "languages": 42
+  },
+  "disaster-great-fire-of-london-united-kingdom": {
+    "article": "Great Fire of London",
+    "dailyReaders": 977,
+    "languages": 72
+  },
+  "disaster-great-fire-of-rome-italy": {
+    "article": "Great Fire of Rome",
+    "dailyReaders": 337,
+    "languages": 56
+  },
+  "disaster-greenville-flood-united-states": {
+    "article": "Great Mississippi Flood of 1927",
+    "dailyReaders": 180,
+    "languages": 15
+  },
+  "disaster-heimaey-eruption-iceland": {
+    "article": "Eldfell",
+    "dailyReaders": 47,
+    "languages": 36
+  },
+  "disaster-hilo-tsunami-united-states": {
+    "article": "1946 Aleutian Islands earthquake",
+    "dailyReaders": 53,
+    "languages": 15
+  },
+  "disaster-huaxian-earthquake-china": {
+    "article": "1556 Shaanxi earthquake",
+    "dailyReaders": 201,
+    "languages": 60
+  },
+  "disaster-huaynaputina-eruption-peru": {
+    "article": "Huaynaputina",
+    "dailyReaders": 47,
+    "languages": 36
+  },
+  "disaster-irrawaddy-delta-cyclone-myanmar": {
+    "article": "Cyclone Nargis",
+    "dailyReaders": 121,
+    "languages": 49
+  },
+  "disaster-izmit-earthquake-turkey": {
+    "article": "1999 İzmit earthquake",
+    "dailyReaders": 77,
+    "languages": 36
+  },
+  "disaster-johnstown-flood-united-states": {
+    "article": "Johnstown Flood",
+    "dailyReaders": 540,
+    "languages": 14
+  },
+  "disaster-kathmandu-earthquake-nepal": {
+    "article": "April 2015 Nepal earthquake",
+    "dailyReaders": 394,
+    "languages": 72
+  },
+  "disaster-kedarnath-flood-india": {
+    "article": "2013 North India floods",
+    "dailyReaders": 94,
+    "languages": 15
+  },
+  "disaster-kinglake-bushfire-australia": {
+    "article": "Black Saturday bushfires",
+    "dailyReaders": 234,
+    "languages": 25
+  },
+  "disaster-kobe-earthquake-japan": {
+    "article": "Kobe earthquake",
+    "dailyReaders": 172,
+    "languages": 47
+  },
+  "disaster-korem-famine-ethiopia": {
+    "article": "1983–1985 famine in Ethiopia",
+    "dailyReaders": 275,
+    "languages": 22
+  },
+  "disaster-krakatoa-eruption-indonesia": {
+    "article": "1883 eruption of Krakatoa",
+    "dailyReaders": 1000,
+    "languages": 32
+  },
+  "disaster-la-palma-eruption-spain": {
+    "article": "2021 Cumbre Vieja volcanic eruption",
+    "dailyReaders": 127,
+    "languages": 18
+  },
+  "disaster-lahaina-wildfire-united-states": {
+    "article": "2023 Hawaii wildfires",
+    "dailyReaders": 369,
+    "languages": 33
+  },
+  "disaster-lake-nyos-disaster-cameroon": {
+    "article": "Lake Nyos disaster",
+    "dailyReaders": 446,
+    "languages": 18
+  },
+  "disaster-laki-eruption-iceland": {
+    "article": "Laki",
+    "dailyReaders": 117,
+    "languages": 51
+  },
+  "disaster-laquila-earthquake-italy": {
+    "article": "2009 L'Aquila earthquake",
+    "dailyReaders": 67,
+    "languages": 38
+  },
+  "disaster-lisbon-earthquake-portugal": {
+    "article": "1755 Lisbon earthquake",
+    "dailyReaders": 557,
+    "languages": 59
+  },
+  "disaster-lituya-bay-tsunami-united-states": {
+    "article": "1958 Lituya Bay earthquake and megatsunami",
+    "dailyReaders": 554,
+    "languages": 20
+  },
+  "disaster-los-angeles-wildfires-united-states": {
+    "article": "January 2025 Southern California wildfires",
+    "dailyReaders": 408,
+    "languages": 42
+  },
+  "disaster-mallacoota-bushfire-australia": {
+    "article": "2019–20 Australian bushfire season",
+    "dailyReaders": 353,
+    "languages": 46
+  },
+  "disaster-managua-earthquake-nicaragua": {
+    "article": "1972 Nicaragua earthquake",
+    "dailyReaders": 41,
+    "languages": 15
+  },
+  "disaster-mati-wildfire-greece": {
+    "article": "2018 Attica wildfires",
+    "dailyReaders": 16,
+    "languages": 26
+  },
+  "disaster-messina-earthquake-italy": {
+    "article": "1908 Messina earthquake",
+    "dailyReaders": 136,
+    "languages": 35
+  },
+  "disaster-mexico-city-earthquake-mexico": {
+    "article": "1985 Mexico City earthquake",
+    "dailyReaders": 215,
+    "languages": 30
+  },
+  "disaster-mount-pelee-eruption-martinique": {
+    "article": "1902 eruption of Mount Pelée",
+    "dailyReaders": 177,
+    "languages": 9
+  },
+  "disaster-mount-st-helens-eruption-united-states": {
+    "article": "1980 eruption of Mount St. Helens",
+    "dailyReaders": 1309,
+    "languages": 27
+  },
+  "disaster-muzaffarabad-earthquake-pakistan": {
+    "article": "2005 Kashmir earthquake",
+    "dailyReaders": 146,
+    "languages": 43
+  },
+  "disaster-new-orleans-flood-united-states": {
+    "article": "Hurricane Katrina",
+    "dailyReaders": 3353,
+    "languages": 72
+  },
+  "disaster-noto-earthquake-italy": {
+    "article": "1693 Sicily earthquake",
+    "dailyReaders": 35,
+    "languages": 19
+  },
+  "disaster-okeechobee-hurricane-united-states": {
+    "article": "1928 Okeechobee hurricane",
+    "dailyReaders": 233,
+    "languages": 19
+  },
+  "disaster-palu-tsunami-indonesia": {
+    "article": "2018 Sulawesi earthquake and tsunami",
+    "dailyReaders": 83,
+    "languages": 33
+  },
+  "disaster-paradise-wildfire-united-states": {
+    "article": "Camp Fire (2018)",
+    "dailyReaders": 515,
+    "languages": 11
+  },
+  "disaster-pedrogao-grande-wildfire-portugal": {
+    "article": "June 2017 Portugal wildfires",
+    "dailyReaders": 11,
+    "languages": 29
+  },
+  "disaster-peshtigo-fire-united-states": {
+    "article": "Peshtigo fire",
+    "dailyReaders": 444,
+    "languages": 10
+  },
+  "disaster-pinatubo-eruption-philippines": {
+    "article": "1991 eruption of Mount Pinatubo",
+    "dailyReaders": 374,
+    "languages": 12
+  },
+  "disaster-port-au-prince-earthquake-haiti": {
+    "article": "2010 Haiti earthquake",
+    "dailyReaders": 727,
+    "languages": 79
+  },
+  "disaster-port-royal-earthquake-jamaica": {
+    "article": "1692 Jamaica earthquake",
+    "dailyReaders": 63,
+    "languages": 10
+  },
+  "disaster-porto-alegre-flood-brazil": {
+    "article": "2024 Rio Grande do Sul floods",
+    "dailyReaders": 35,
+    "languages": 18
+  },
+  "disaster-rungholt-flood-germany": {
+    "article": "Rungholt",
+    "dailyReaders": 32,
+    "languages": 18
+  },
+  "disaster-san-francisco-earthquake-united-states": {
+    "article": "1906 San Francisco earthquake",
+    "dailyReaders": 744,
+    "languages": 50
+  },
+  "disaster-santo-domingo-hurricane-dominican-republic": {
+    "article": "1930 San Zenón hurricane",
+    "dailyReaders": 9,
+    "languages": 4
+  },
+  "disaster-sendai-tsunami-japan": {
+    "article": "2011 Tōhoku earthquake and tsunami",
+    "dailyReaders": 2164,
+    "languages": 91
+  },
+  "disaster-shimabara-eruption-japan": {
+    "article": "1792 Unzen landslide and tsunami",
+    "dailyReaders": 21,
+    "languages": 11
+  },
+  "disaster-skopje-earthquake-north-macedonia": {
+    "article": "1963 Skopje earthquake",
+    "dailyReaders": 45,
+    "languages": 36
+  },
+  "disaster-soufriere-hills-eruption-montserrat": {
+    "article": "Soufrière Hills",
+    "dailyReaders": 107,
+    "languages": 35
+  },
+  "disaster-spitak-earthquake-armenia": {
+    "article": "1988 Armenian earthquake",
+    "dailyReaders": 136,
+    "languages": 42
+  },
+  "disaster-sukkur-flood-pakistan": {
+    "article": "2010 Pakistan floods",
+    "dailyReaders": 23,
+    "languages": 32
+  },
+  "disaster-tacloban-typhoon-philippines": {
+    "article": "Typhoon Haiyan",
+    "dailyReaders": 448,
+    "languages": 60
+  },
+  "disaster-tambora-eruption-indonesia": {
+    "article": "1815 eruption of Mount Tambora",
+    "dailyReaders": 542,
+    "languages": 24
+  },
+  "disaster-tangshan-earthquake-china": {
+    "article": "1976 Tangshan earthquake",
+    "dailyReaders": 294,
+    "languages": 51
+  },
+  "disaster-tegucigalpa-hurricane-honduras": {
+    "article": "Hurricane Mitch",
+    "dailyReaders": 158,
+    "languages": 31
+  },
+  "disaster-vajont-landslide-italy": {
+    "article": "Vajont Dam",
+    "dailyReaders": 304,
+    "languages": 20
+  },
+  "disaster-valdivia-earthquake-chile": {
+    "article": "1960 Valdivia earthquake",
+    "dailyReaders": 1011,
+    "languages": 52
+  },
+  "disaster-valencia-flood-spain": {
+    "article": "2024 Spanish floods",
+    "dailyReaders": 140,
+    "languages": 42
+  },
+  "disaster-vargas-mudslides-venezuela": {
+    "article": "Vargas tragedy",
+    "dailyReaders": 81,
+    "languages": 17
+  },
+  "disaster-vesuvius-eruption-italy": {
+    "article": "Eruption of Mount Vesuvius in 79 AD",
+    "dailyReaders": 805,
+    "languages": 37
+  },
+  "disaster-wenchuan-earthquake-china": {
+    "article": "2008 Sichuan earthquake",
+    "dailyReaders": 274,
+    "languages": 53
+  },
+  "disaster-wuhan-flood-china": {
+    "article": "1931 China floods",
+    "dailyReaders": 348,
+    "languages": 45
+  },
+  "disaster-yokohama-earthquake-japan": {
+    "article": "Great Kantō Earthquake",
+    "dailyReaders": 346,
+    "languages": 49
+  },
+  "disaster-yungay-avalanche-peru": {
+    "article": "1970 Ancash earthquake",
+    "dailyReaders": 55,
+    "languages": 23
+  },
+  "disaster-zeeland-flood-netherlands": {
+    "article": "North Sea flood of 1953",
+    "dailyReaders": 208,
+    "languages": 33
+  },
+  "disaster-zhengzhou-flood-china": {
+    "article": "1887 Yellow River flood",
+    "dailyReaders": 130,
+    "languages": 19
+  },
   "forest-amazon-rainforest-in-rondonia-brazil": {
     "article": "Rondônia",
     "dailyReaders": 125,
