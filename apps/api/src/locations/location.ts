@@ -121,3 +121,11 @@ export function nameToFind({ category, name }: Location): string {
   if (category === 'forest') return name.replace(/ (near|in) .*/, '')
   return name
 }
+
+/**
+ * For very hard games, where the country would help too much. What tells
+ * places apart stays: "Isabela, Galápagos".
+ */
+export const withoutCountry = (name: string): string =>
+  // The last part, or a list such as "Venezuela, Guyana and Brazil".
+  name.replace(/, [^,]*(, [^,]* and [^,]*)?$/, '')

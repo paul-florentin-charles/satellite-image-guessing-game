@@ -271,6 +271,36 @@ test('any stretch of a river to find counts, so none is named', async () => {
   expect(start.json()).toEqual({ placeName: 'Nile' })
 })
 
+test.each([
+  ['very-hard', 'Hamersley Range'],
+  ['hard', 'Hamersley Range, Australia'],
+  [undefined, 'Hamersley Range, Australia'],
+] as const)('a %s game asks for %s', async (difficulty, placeName) => {
+  const range = { ...place('m'), name: 'Hamersley Range, Australia' }
+  const app = createApp({
+    db,
+    pickLocations: () => [range],
+    findPlace: () => range,
+  })
+  const { gameId } = (
+    await app.inject({
+      method: 'POST',
+      url: '/api/games',
+      payload: { mode: 'find', ...(difficulty && { difficulty }) },
+    })
+  ).json<GameStart>()
+  const url = `/api/games/${gameId}/rounds/0`
+  const start = await app.inject({ method: 'POST', url: `${url}/start` })
+  expect(start.json()).toEqual({ placeName })
+  // The answer has it in every case.
+  const guess = await app.inject({
+    method: 'POST',
+    url: `${url}/guess`,
+    payload: { guess: { lat: 0, lon: 0 } },
+  })
+  expect(guess.body).toContain('Hamersley Range, Australia')
+})
+
 test('rejects unknown games and options', async () => {
   const { app } = await startGame()
   const missing = await app.inject({

@@ -45,7 +45,12 @@ import {
 import { bestGames } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
 import { imagePath } from './images.ts'
-import { findLocation, type Location, nameToFind } from './locations/index.ts'
+import {
+  findLocation,
+  type Location,
+  nameToFind,
+  withoutCountry,
+} from './locations/index.ts'
 import { shapes } from './locations/shapes.ts'
 import { lockImage } from './lock-image.ts'
 import {
@@ -280,9 +285,15 @@ export function createApp({
       await startRound(db, gameId, round, new Date(now()))
       const current = game.rounds[round]
       const place = placeOf(current)
+      const name = place && nameToFind(place)
       const start: RoundStart =
         game.mode === 'find'
-          ? { ...(place && { placeName: nameToFind(place) }) }
+          ? {
+              ...(name && {
+                placeName:
+                  game.difficulty === 'very-hard' ? withoutCountry(name) : name,
+              }),
+            }
           : { ...(current?.imageKey && { imageKey: current.imageKey }) }
       return start
     },

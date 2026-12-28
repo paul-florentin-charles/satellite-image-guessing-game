@@ -7,7 +7,7 @@ import {
   type Shape,
 } from '@game/core'
 import { expect, test } from 'vitest'
-import { locations, nameToFind } from './index.ts'
+import { locations, nameToFind, withoutCountry } from './index.ts'
 import { fame, places } from './location.ts'
 import { shapes } from './shapes.ts'
 
@@ -44,6 +44,28 @@ test('famous places and wide images are easier', () => {
   expect(paris?.difficulty.guess).toBe('easy')
   expect(wide?.difficulty.guess).toBe('medium')
   expect(porto?.difficulty.guess).toBe('hard')
+})
+
+test('only the country is left out', () => {
+  expect(withoutCountry('Nuuk, Greenland')).toBe('Nuuk')
+  expect(withoutCountry('Savu Sea')).toBe('Savu Sea')
+  expect(withoutCountry('Isabela, Galápagos, Ecuador')).toBe(
+    'Isabela, Galápagos',
+  )
+  expect(withoutCountry('Mount Roraima, Venezuela, Guyana and Brazil')).toBe(
+    'Mount Roraima',
+  )
+})
+
+test('very hard names are clear without their country', () => {
+  const bare = (l: (typeof locations)[number]) => withoutCountry(nameToFind(l))
+  for (const place of locations) {
+    if (place.difficulty.find !== 'very-hard') continue
+    const others = locations.filter(
+      (l) => bare(l) === bare(place) && nameToFind(l) !== nameToFind(place),
+    )
+    expect(others.map((l) => l.name)).toEqual([])
+  }
 })
 
 test('the image makes no difference to finding a name', () => {
