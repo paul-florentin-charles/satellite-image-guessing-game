@@ -1,3 +1,5 @@
+import type { Coordinates } from './geo.ts'
+
 export interface ImagerySet {
   /** Also the folder name of its puzzle images. */
   id: string
@@ -51,6 +53,33 @@ export const IMAGERY_SETS = {
     commercialUse: false,
   }),
 } satisfies Record<string, ImagerySet>
+
+const EARTH_RADIUS_M = 6378137
+
+/** Address of a square satellite image, centred on a place. */
+export function satelliteImageUrl(
+  { lat, lon, widthKm }: Coordinates & { widthKm: number },
+  sizePx: number,
+): string {
+  const phi = (lat * Math.PI) / 180
+  const x = EARTH_RADIUS_M * ((lon * Math.PI) / 180)
+  const y = EARTH_RADIUS_M * Math.log(Math.tan(Math.PI / 4 + phi / 2))
+  // Web Mercator stretches distances by 1 / cos(latitude).
+  const half = (widthKm * 1000) / Math.cos(phi) / 2
+  const params = new URLSearchParams({
+    service: 'wms',
+    request: 'getmap',
+    version: '1.1.1',
+    layers: IMAGERY.wmsLayer,
+    styles: '',
+    format: 'image/jpeg',
+    srs: 'EPSG:3857',
+    bbox: [x - half, y - half, x + half, y + half].join(','),
+    width: String(sizePx),
+    height: String(sizePx),
+  })
+  return `${IMAGERY.wmsUrl}?${params}`
+}
 
 /** The set in use. After changing it, run: npm run images */
 export const IMAGERY: ImagerySet = IMAGERY_SETS.eox2025

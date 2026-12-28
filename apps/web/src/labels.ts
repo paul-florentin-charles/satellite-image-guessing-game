@@ -4,6 +4,7 @@ import {
   COMBO_MULTIPLIERS,
   type Difficulty,
   type GameMode,
+  type GameOptions,
   type Scoring,
 } from '@game/core'
 
@@ -34,6 +35,20 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   hard: 'Hard',
   'very-hard': 'Very hard',
 }
+
+/** What a game was started with, without its mode. */
+export const describeOptions = ({
+  category,
+  difficulty,
+  timed,
+  mapOnly,
+}: GameOptions) =>
+  [
+    category ? CATEGORY_LABELS[category] : 'Mix of everything',
+    difficulty ? DIFFICULTY_LABELS[difficulty] : 'Mixed difficulty',
+    ...(timed === false ? ['No timer'] : []),
+    ...(mapOnly ? ['Map only'] : []),
+  ].join(' · ')
 
 /** Only the first is still played. */
 export const SCORING_LABELS: Record<Scoring, string> = {

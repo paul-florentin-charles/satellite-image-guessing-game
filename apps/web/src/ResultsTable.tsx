@@ -1,10 +1,35 @@
-import { formatDistance, type GameMode, type PastRound } from '@game/core'
+import {
+  formatDistance,
+  type GameMode,
+  type PastRound,
+  satelliteImageUrl,
+} from '@game/core'
 import { PlaceName } from './PlaceName.tsx'
 
 interface Props {
   mode: GameMode
   timed: boolean
   results: PastRound[]
+}
+
+const THUMBNAIL_PX = 72
+
+/** Straight from the imagery server: the place is no longer a secret. */
+function Thumbnail({ answer }: Pick<PastRound, 'answer'>) {
+  const { lat, lon, widthKm } = answer
+  if (lat === undefined || lon === undefined || widthKm === undefined) {
+    return null
+  }
+  return (
+    <img
+      className="thumbnail"
+      src={satelliteImageUrl({ lat, lon, widthKm }, 2 * THUMBNAIL_PX)}
+      width={THUMBNAIL_PX}
+      height={THUMBNAIL_PX}
+      // The name is right beside it.
+      alt=""
+    />
+  )
 }
 
 export function ResultsTable({ mode, timed, results }: Props) {
@@ -30,7 +55,12 @@ export function ResultsTable({ mode, timed, results }: Props) {
         {results.map((r) => (
           <tr key={r.answer.name}>
             <td>
-              <PlaceName answer={r.answer} />
+              <div className="with-icon">
+                <Thumbnail answer={r.answer} />
+                <span>
+                  <PlaceName answer={r.answer} />
+                </span>
+              </div>
             </td>
             <td>
               {r.distanceMeters === null

@@ -101,7 +101,9 @@ export interface RoundResult extends RoundScore {
 export interface PastRound extends RoundScore {
   distanceMeters: number | null
   seconds: number
-  answer: Pick<RoundResult['answer'], 'name' | 'article'>
+  /** Only the name and article in the history. */
+  answer: Pick<RoundResult['answer'], 'name' | 'article'> &
+    Partial<Pick<RoundResult['answer'], 'lat' | 'lon' | 'widthKm'>>
 }
 
 export interface PastGame extends GameOptions {

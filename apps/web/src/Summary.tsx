@@ -1,18 +1,22 @@
 import {
   type Achievement,
   type GameMode,
+  type GameOptions,
   maxGameScore,
   type RoundResult,
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { fetchProgress } from './api.ts'
+import { ShortImageryCredit } from './ImageryCredit.tsx'
+import { describeOptions } from './labels.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
   gameId: string
   mode: GameMode
+  options: GameOptions
   timed: boolean
   results: RoundResult[]
   onPlayAgain: () => Promise<void>
@@ -22,6 +26,7 @@ interface Props {
 export function Summary({
   gameId,
   mode,
+  options,
   timed,
   results,
   onPlayAgain,
@@ -48,7 +53,9 @@ export function Summary({
       <h1>
         {total.toLocaleString('en')} / {max.toLocaleString('en')} points
       </h1>
+      <small>{describeOptions(options)}</small>
       <ResultsTable mode={mode} timed={timed} results={results} />
+      <ShortImageryCredit />
       {earned.length > 0 && (
         <section className="new-achievements" aria-live="polite">
           <h2>{earned.length > 1 ? 'New achievements' : 'New achievement'}</h2>

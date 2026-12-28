@@ -2,6 +2,7 @@ import {
   type Coordinates,
   comboMultiplier,
   formatDistance,
+  type GameOptions,
   type GameStart,
   maxScore,
   ROUND_SECONDS,
@@ -17,7 +18,7 @@ import {
 } from './api.ts'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
-import { COMBO_HELP } from './labels.ts'
+import { COMBO_HELP, describeOptions } from './labels.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
@@ -38,12 +39,13 @@ const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
 
 interface Props {
   game: GameStart
-  satelliteAllowed: boolean
+  /** What the player chose. The server never confirms it. */
+  options: GameOptions
   onPlayAgain: () => Promise<void>
   onExit: () => void
 }
 
-export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
+export function Game({ game, options, onPlayAgain, onExit }: Props) {
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
@@ -177,6 +179,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       <Summary
         gameId={gameId}
         mode={mode}
+        options={options}
         timed={timed}
         results={results}
         onPlayAgain={onPlayAgain}
@@ -193,9 +196,12 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
         <button type="button" onClick={() => quitDialog.current?.showModal()}>
           Menu
         </button>
-        <span>
-          Round {round + 1} / {rounds}
-        </span>
+        <div>
+          <span>
+            Round {round + 1} / {rounds}
+          </span>
+          <small className="played-options">{describeOptions(options)}</small>
+        </div>
         {timed && (
           <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
         )}
@@ -232,7 +238,7 @@ export function Game({ game, satelliteAllowed, onPlayAgain, onExit }: Props) {
       <section className="guess">
         <GuessMap
           round={round}
-          satelliteAllowed={satelliteAllowed}
+          satelliteAllowed={!options.mapOnly}
           thumbnailShown={small}
           guess={guess}
           answer={result && (result.nearest ?? result.answer)}

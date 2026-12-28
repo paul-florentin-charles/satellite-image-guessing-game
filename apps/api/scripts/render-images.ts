@@ -3,7 +3,7 @@
 // width.
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
-import { IMAGERY } from '@game/core'
+import { IMAGERY, satelliteImageUrl } from '@game/core'
 import { loadEnv } from '../src/env.ts'
 import { imagePath, imagesDir } from '../src/images.ts'
 import { type Location, locations } from '../src/locations/index.ts'
@@ -12,32 +12,17 @@ import { type Location, locations } from '../src/locations/index.ts'
 const METERS_PER_PX = 10
 const MIN_SIZE_PX = 1024
 const MAX_SIZE_PX = 2048
-const EARTH_RADIUS_M = 6378137
 const ATTEMPTS = 3
 
-function imageUrl({ lat, lon, widthKm }: Location): string {
-  const phi = (lat * Math.PI) / 180
-  const x = EARTH_RADIUS_M * ((lon * Math.PI) / 180)
-  const y = EARTH_RADIUS_M * Math.log(Math.tan(Math.PI / 4 + phi / 2))
-  // Web Mercator stretches distances by 1 / cos(latitude).
-  const half = (widthKm * 1000) / Math.cos(phi) / 2
+function imageUrl(location: Location): string {
   const size = Math.min(
     MAX_SIZE_PX,
-    Math.max(MIN_SIZE_PX, Math.round((widthKm * 1000) / METERS_PER_PX)),
+    Math.max(
+      MIN_SIZE_PX,
+      Math.round((location.widthKm * 1000) / METERS_PER_PX),
+    ),
   )
-  const params = new URLSearchParams({
-    service: 'wms',
-    request: 'getmap',
-    version: '1.1.1',
-    layers: IMAGERY.wmsLayer,
-    styles: '',
-    format: 'image/jpeg',
-    srs: 'EPSG:3857',
-    bbox: [x - half, y - half, x + half, y + half].join(','),
-    width: String(size),
-    height: String(size),
-  })
-  return `${IMAGERY.wmsUrl}?${params}`
+  return satelliteImageUrl(location, size)
 }
 
 async function render(location: Location) {

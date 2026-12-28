@@ -68,6 +68,17 @@ button:disabled {
   padding: 8px 16px;
 }
 
+.played-options {
+  display: block;
+  color: var(--muted);
+}
+
+.thumbnail {
+  flex: none;
+  border-radius: 6px;
+  background: var(--line);
+}
+
 .timer {
   font-variant-numeric: tabular-nums;
 }
@@ -649,6 +660,23 @@ dialog form,
 @media (max-width: 700px) {
   .game {
     grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
+  }
+
+  .game header {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .prompt {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  /* The table is too wide for the screen: it scrolls. */
+  .menu table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 }
 

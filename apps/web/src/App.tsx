@@ -58,7 +58,7 @@ export function App() {
       <Game
         key={game.gameId}
         game={game}
-        satelliteAllowed={!options.mapOnly}
+        options={options}
         onPlayAgain={play}
         onExit={() => setGame(undefined)}
       />
