@@ -1,0 +1,54 @@
+# Satellite guessing game
+
+How well do you know the Earth from above? Each game has five rounds, scored on accuracy and speed, in one of two modes:
+
+- **By image**: look at a satellite image, and click on the map where you think it is.
+- **By name**: find a named place on a map without names. A click anywhere within it is perfect.
+
+There are about 1,500 places in 18 categories, from volcanoes to ancient cities, and four difficulties. The game also has a tutorial, lessons about the places, achievements, and leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 24 or later.
+
+```sh
+npm install
+npm run images   # downloads the satellite images (1.2 GB), only needed once
+npm run dev
+```
+
+Then open http://localhost:5173. The database needs no setup: it is created in `apps/api/data` at the first start.
+
+Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api/.env`:
+
+- **Google sign-in** needs two keys. Without them, everyone plays as a guest.
+- **`IMAGES_FOLDER`** keeps the images somewhere else, such as on another drive.
+
+## How to play
+
+1. Press **Play**, and choose a category or a mix of everything.
+2. Choose a mode and a difficulty, then start.
+3. Click on the map to place your guess, and confirm it. Except in easy, you have 60 seconds per round.
+
+Good guesses in a row are worth more and more. The harder the level, the less known the places. The two hardest hide the country in the names, and the very hardest has no satellite view on the map.
+
+## Development
+
+| Command             | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Starts the API (port 3001) and the web app (port 5173) |
+| `npm test`          | Runs the tests                                         |
+| `npm run typecheck` | Checks the types                                       |
+| `npm run lint`      | Checks the style; `npm run format` fixes it            |
+
+- `packages/core`: the rules of the game, shared by the two apps
+- `apps/api`: the server (Fastify, PGlite) and the list of places
+- `apps/web`: the interface (React, MapLibre)
+
+[CLAUDE.md](CLAUDE.md) explains how to add places and which rules the code follows. [docs/decisions](docs/decisions) explains why things are the way they are.
+
+## Credits
+
+- Satellite images: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). **They do not allow commercial use**; [another set](docs/decisions/0007-switchable-imagery.md) does.
+- Map: [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), data from [OpenStreetMap](https://www.openstreetmap.org/copyright). Elevation: [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- Texts about the places: [Wikipedia](https://www.wikipedia.org), CC BY-SA 4.0. Icons: [Tabler Icons](https://tabler.io/icons).

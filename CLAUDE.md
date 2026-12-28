@@ -37,4 +37,5 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - Node 24 runs the TypeScript directly, so there is no API build. Use `.ts`/`.tsx` in relative imports, and no enums, namespaces or parameter properties.
 - No text in the components: they read `t` from `apps/web/src/language.ts`, while rendering and never when a module loads. English, in `texts/en.ts`, sets which texts there are; the types require them in the other languages. See `docs/decisions/0013-languages.md`.
+- `README.md` is for players and newcomers. Update it in the same commit as a change to what it says: modes, categories, levels, languages, setup, commands or credits. Keep it short.
 - Tests sit next to the code as `*.test.ts`.
