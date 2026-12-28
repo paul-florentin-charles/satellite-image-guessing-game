@@ -232,7 +232,7 @@ export const en = {
     result: (distance: string, score: string, max: string) =>
       `**${distance} away: ${score} of ${max} points.**`,
     imageResult: (seconds: number) =>
-      `It was the Italian Peninsula. Closer guesses earn more, and in most games, quicker ones too: you have ${seconds} seconds.`,
+      `It was the Italian Peninsula. Closer guesses earn more, and in most games, quicker ones too: you have up to ${seconds} seconds.`,
     combo: (to: string) => `**Good guesses in a row are worth up to ${to}.**`,
     nameGuess:
       '**The other game gives you a name.** Click anywhere on Madagascar, the large island east of Africa. The buttons on the map switch to the satellite view, and hide the borders.',

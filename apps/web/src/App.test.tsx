@@ -416,6 +416,16 @@ test.each([
   screen.getByText('Place 1')
 })
 
+test.each([
+  ['Hard', '0:45'],
+  ['Very hard', '0:30'],
+  ['Extreme', '0:20'],
+])('rounds of %s games start at %s', async (difficulty, time) => {
+  render(<App />)
+  await startGame({ difficulty })
+  expect((await screen.findByRole('timer')).textContent).toBe(time)
+})
+
 test('ticks during the last 5 seconds, then signals the end', async () => {
   await openGameWithFakeTime()
   const played = (name: string) =>

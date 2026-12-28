@@ -183,6 +183,30 @@ test('a guess sent as time runs out counts, a later one does not', async () => {
   })
 })
 
+test.each([
+  ['medium', 60],
+  ['hard', 45],
+  ['very-hard', 30],
+  ['extreme', 20],
+] as const)(
+  'a round lasts its own time in %s games: %i s',
+  async (difficulty, limit) => {
+    const { clock, post } = await startGame(undefined, { difficulty })
+    await post('0/start')
+    clock.now += (limit + 5) * 1000
+    expect((await post('0/guess', perfect)).json()).toMatchObject({
+      distanceMeters: 0,
+      seconds: limit,
+    })
+    await post('1/start')
+    clock.now += (limit + 6) * 1000
+    expect((await post('1/guess', perfect)).json()).toMatchObject({
+      distanceMeters: null,
+      seconds: limit,
+    })
+  },
+)
+
 test('running out of time without a pin scores 0', async () => {
   const { clock, post } = await startGame()
   await post('0/start')

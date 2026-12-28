@@ -28,7 +28,7 @@ Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api
 
 1. Press **Play**, and choose a category or a mix of everything.
 2. Choose a mode and a difficulty, then start.
-3. Click on the map to place your guess, and confirm it. Except in easy, you have 60 seconds per round.
+3. Click on the map to place your guess, and confirm it. Easy has no timer; then you have 60, 45, 30 or 20 seconds per round, from medium to extreme.
 
 A **Challenge** is up to five games in a row about one group of categories, from easy to extreme. Each takes a number of points to go on to the next: 800, 700, 600, then 500. Only challenges count for the leaderboards.
 

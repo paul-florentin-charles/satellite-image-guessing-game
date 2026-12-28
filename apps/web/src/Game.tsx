@@ -101,6 +101,7 @@ export function Game(props: Props) {
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const shownTotal = useCountUp(total)
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
+  const limit = ROUND_SECONDS[difficulty]
   const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
@@ -153,8 +154,8 @@ export function Game(props: Props) {
     })
 
   useEffect(() => {
-    if (!timed || startedAt === undefined || result) return
-    const left = startedAt + ROUND_SECONDS * 1000 - Date.now()
+    if (limit === undefined || startedAt === undefined || result) return
+    const left = startedAt + limit * 1000 - Date.now()
     const timeouts = [
       setTimeout(() => {
         playSound('timeUp')
@@ -169,7 +170,7 @@ export function Game(props: Props) {
       }
     }
     return () => timeouts.forEach(clearTimeout)
-  }, [timed, startedAt, result])
+  }, [limit, startedAt, result])
 
   // Send whatever is on the map when time runs out. After an error the
   // player can retry with the button.
@@ -240,8 +241,12 @@ export function Game(props: Props) {
             {describeOptions(options)}
           </small>
         </div>
-        {timed && (
-          <Timer startedAt={startedAt} finalSeconds={result?.seconds} />
+        {limit !== undefined && (
+          <Timer
+            seconds={limit}
+            startedAt={startedAt}
+            finalSeconds={result?.seconds}
+          />
         )}
         <strong key={multiplier} className="combo" title={comboHelp(mode)}>
           {formatMultiplier(multiplier)}

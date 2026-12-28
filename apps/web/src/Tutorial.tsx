@@ -2,6 +2,7 @@ import {
   COMBO_MULTIPLIERS,
   type Coordinates,
   comboMultiplier,
+  DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   distanceMeters,
   maxScore,
@@ -83,7 +84,7 @@ export function Tutorial({
   const texts: Record<(typeof STEPS)[number], string> = {
     image: t.tutorial.image,
     'image-guess': t.tutorial.imageGuess,
-    'image-result': `${scored} ${t.tutorial.imageResult(ROUND_SECONDS)}`,
+    'image-result': `${scored} ${t.tutorial.imageResult(ROUND_SECONDS[DEFAULT_DIFFICULTY] ?? 0)}`,
     combo: `${t.tutorial.combo(formatMultiplier(COMBO_MULTIPLIERS.at(-1) ?? 1))} ${comboHelp('guess')}`,
     'name-guess': t.tutorial.nameGuess,
     'name-result': `${meters === 0 ? t.tutorial.perfect : scored} ${t.tutorial.nameResult}`,

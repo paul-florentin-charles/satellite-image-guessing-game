@@ -60,8 +60,11 @@ export const MAX_CHALLENGE_SCORE = GAMES_PER_CHALLENGE * MAX_GAME_SCORE
 /** Of the points of a round. The rest is for accuracy. */
 const SPEED_PART = 0.2
 
-/** Length of a round in a timed game. */
-export const ROUND_SECONDS = 60
+/**
+ * When nothing is left of the time bonus. The same at all levels, also where
+ * rounds are shorter, so that the same guess always gives the same points.
+ */
+export const NO_BONUS_SECONDS = 60
 
 /** Accuracy falls to about 37% at each distance. Several are averaged. */
 const FALLOFFS: Record<Scoring, number[]> = {
@@ -150,7 +153,7 @@ export function scoreGuess(
     return { accuracyPoints: score, timeBonus: 0, score }
   }
   const timeLeft =
-    (ROUND_SECONDS - seconds) / (ROUND_SECONDS - FULL_BONUS_SECONDS)
+    (NO_BONUS_SECONDS - seconds) / (NO_BONUS_SECONDS - FULL_BONUS_SECONDS)
   const speed = Math.min(1, Math.max(0, timeLeft))
   const accuracyPoints = Math.round(points * (1 - SPEED_PART))
   // Not both parts rounded: a perfect round could miss a point.

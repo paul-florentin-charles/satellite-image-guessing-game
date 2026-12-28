@@ -83,8 +83,17 @@ export const COUNTRY_SHOWN: Record<Difficulty, boolean> = {
   extreme: false,
 }
 
-/** Whether each round has a countdown of ROUND_SECONDS. */
-export const isTimed = (difficulty: Difficulty) => difficulty !== 'easy'
+/** How long a round lasts. Without a countdown when undefined. */
+export const ROUND_SECONDS: Record<Difficulty, number | undefined> = {
+  easy: undefined,
+  medium: 60,
+  hard: 45,
+  'very-hard': 30,
+  extreme: 20,
+}
+
+export const isTimed = (difficulty: Difficulty) =>
+  ROUND_SECONDS[difficulty] !== undefined
 
 export interface GameOptions {
   /** Leave out to guess places from images. */

@@ -215,7 +215,7 @@ export const fr: Texts = {
     result: (distance, score, max) =>
       `**À ${distance} : ${score} points sur ${max}.**`,
     imageResult: (seconds) =>
-      `C’était la péninsule italienne. Les réponses plus proches rapportent plus et, dans la plupart des parties, les plus rapides aussi : vous avez ${seconds} secondes.`,
+      `C’était la péninsule italienne. Les réponses plus proches rapportent plus et, dans la plupart des parties, les plus rapides aussi : vous avez jusqu’à ${seconds} secondes.`,
     combo: (to) => `**De bonnes réponses d’affilée rapportent jusqu’à ${to}.**`,
     nameGuess:
       '**L’autre jeu vous donne un nom.** Cliquez n’importe où sur Madagascar, la grande île à l’est de l’Afrique. Les boutons sur la carte passent en vue satellite et masquent les frontières.',

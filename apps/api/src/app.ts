@@ -85,14 +85,18 @@ const GRACE_SECONDS = 5
 const currentRound = (game: Game) =>
   game.rounds.filter((r) => r.guessedAt).length
 
-function secondsBetween(shownAt: Date, end: Date, timed: boolean) {
-  const seconds = (end.getTime() - shownAt.getTime()) / 1000
-  return timed ? Math.min(seconds, ROUND_SECONDS) : seconds
-}
-
 /** How long the player took. */
-const secondsOf = ({ shownAt, guessedAt }: Round, timed: boolean) =>
-  shownAt && guessedAt ? secondsBetween(shownAt, guessedAt, timed) : 0
+const secondsOf = ({ shownAt, guessedAt }: Round) =>
+  shownAt && guessedAt ? (guessedAt.getTime() - shownAt.getTime()) / 1000 : 0
+
+/**
+ * Rounds of timed games never took longer. Before 2026-12-28, all of them
+ * lasted as long, and were saved with the time the guess arrived.
+ */
+const LONGEST_SECONDS = 60
+
+const limitSeconds = (seconds: number, timed: boolean) =>
+  timed ? Math.min(seconds, LONGEST_SECONDS) : seconds
 
 interface AppOptions {
   db: Database
@@ -432,10 +436,12 @@ export function createApp({
       if (!location || !shownAt || round !== currentRound(game)) {
         return reply.code(409).send({ error: 'Not the current round' })
       }
-      const guessedAt = new Date(now())
-      const elapsed = secondsBetween(shownAt, guessedAt, false)
-      const seconds = secondsBetween(shownAt, guessedAt, game.timed)
-      const tooLate = game.timed && elapsed > ROUND_SECONDS + GRACE_SECONDS
+      const limit = game.timed
+        ? (ROUND_SECONDS[game.difficulty ?? DEFAULT_DIFFICULTY] ?? Infinity)
+        : Infinity
+      const elapsed = (now() - shownAt.getTime()) / 1000
+      const tooLate = elapsed > limit + GRACE_SECONDS
+      const seconds = Math.min(elapsed, limit)
       const guess = tooLate ? undefined : request.body.guess
 
       const language = languageOf(request)
@@ -462,7 +468,7 @@ export function createApp({
         ...points,
         guess,
         distanceMeters: meters,
-        guessedAt,
+        guessedAt: new Date(shownAt.getTime() + seconds * 1000),
       })
       // The same guess sent twice at once: only the first one counts.
       if (!saved) return reply.code(409).send({ error: 'Already answered' })
@@ -665,7 +671,7 @@ export function createApp({
         )
         return {
           distanceMeters: round.distanceMeters,
-          seconds: secondsOf(round, game.timed),
+          seconds: limitSeconds(secondsOf(round), game.timed),
           accuracyPoints: round.accuracyPoints ?? 0,
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
@@ -710,9 +716,7 @@ export function createApp({
             widthKm: place.widthKm,
             category: place.category,
             distanceMeters: round.distanceMeters,
-            seconds: game.timed
-              ? Math.min(round.seconds, ROUND_SECONDS)
-              : round.seconds,
+            seconds: limitSeconds(round.seconds, game.timed),
           }
         }),
       }),

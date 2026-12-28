@@ -213,7 +213,7 @@ export const it: Texts = {
     result: (distance, score, max) =>
       `**A ${distance}: ${score} punti su ${max}.**`,
     imageResult: (seconds) =>
-      `Era la penisola italiana. Le risposte più vicine valgono di più e, nella maggior parte delle partite, anche le più rapide: hai ${seconds} secondi.`,
+      `Era la penisola italiana. Le risposte più vicine valgono di più e, nella maggior parte delle partite, anche le più rapide: hai fino a ${seconds} secondi.`,
     combo: (to) => `**Le buone risposte di fila valgono fino a ${to}.**`,
     nameGuess:
       '**L’altro gioco ti dà un nome.** Fai clic in qualsiasi punto del Madagascar, la grande isola a est dell’Africa. I pulsanti sulla mappa passano alla vista satellite e nascondono i confini.',

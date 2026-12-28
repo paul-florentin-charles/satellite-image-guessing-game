@@ -5,7 +5,7 @@
 **Decision:** a game is `ROUNDS_PER_GAME` (5) different places, of one difficulty (decision 8), optionally limited to a category. By default a round lasts `ROUND_SECONDS` (60) and its points have two parts:
 
 - accuracy: 80%. Half is `e^(-distance / 1500 km)`, for being roughly right, and half `e^(-distance / 250 km)`, for being close
-- time bonus: 20%, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor
+- time bonus: 20%, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor. Harder rounds end earlier (decision 8), but on the same curve: the same guess gives the same points at all levels, and saved scores still compare
 
 The points of a round are multiplied by 1, 1.1, 1.2, 1.3 or 1.4, by the number of good guesses just before, without a break. A good guess is a click on the place itself when looking for a name, and otherwise one within 5 km of the centre of the image, or 10% of its width if that is more. A perfect game gives 1,000 points, so the five rounds are worth up to 167, 183, 200, 217 and 233. On the first day, only the 5 km counted (`mixed-3`, now called `mixed-near`), which is hardly possible on a sea 4,000 km wide. Before that, guesses within 1,000 km were good enough (`mixed-2`, now called `mixed-wide`), and before that it also went from 0.6 to 1.4 (`mixed-1`, now `mixed-low`), which felt like a penalty at the start. Those games keep their points and are listed apart; the leaderboards only count the new scoring.
 

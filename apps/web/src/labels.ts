@@ -26,6 +26,7 @@ export function difficultyHelp(
   { mode, category }: Pick<GameOptions, 'mode' | 'category'> = {},
 ) {
   const help = t.difficultyHelp
+  const seconds = ROUND_SECONDS[difficulty]
   return [
     help.places[difficulty],
     ...(mode === 'guess' || category === 'country'
@@ -33,7 +34,7 @@ export function difficultyHelp(
       : [COUNTRY_SHOWN[difficulty] ? help.withCountry : help.withoutCountry]),
     ...(hasSatelliteView(difficulty) ? [] : [help.noSatellite]),
     ...(hasBorders(difficulty) ? [] : [help.noBorders]),
-    isTimed(difficulty) ? help.seconds(ROUND_SECONDS) : help.noTimer,
+    seconds === undefined ? help.noTimer : help.seconds(seconds),
   ].join(' ')
 }
 

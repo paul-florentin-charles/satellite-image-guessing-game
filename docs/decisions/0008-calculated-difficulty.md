@@ -18,13 +18,13 @@ Countries have no such limits, only the ranking: even the least known have over 
 
 A game has one level, medium unless chosen otherwise:
 
-| Level     | Places               | Country, when finding a name | Satellite view of the map | Borders on the map | Timer |
-| --------- | -------------------- | ---------------------------- | ------------------------- | ------------------ | ----- |
-| Easy      | the best known       | yes                          | yes                       | yes                | no    |
-| Medium    | well known           | yes                          | yes                       | yes                | yes   |
-| Hard      | less known           | no                           | yes                       | yes                | yes   |
-| Very hard | few people know them | no                           | no                        | yes                | yes   |
-| Extreme   | hardly anyone does   | no                           | no                        | no, until answered | yes   |
+| Level     | Places               | Country, when finding a name | Satellite view of the map | Borders on the map | Time per round |
+| --------- | -------------------- | ---------------------------- | ------------------------- | ------------------ | -------------- |
+| Easy      | the best known       | yes                          | yes                       | yes                | no limit       |
+| Medium    | well known           | yes                          | yes                       | yes                | 60 s           |
+| Hard      | less known           | no                           | yes                       | yes                | 45 s           |
+| Very hard | few people know them | no                           | no                        | yes                | 30 s           |
+| Extreme   | hardly anyone does   | no                           | no                        | no, until answered | 20 s           |
 
 When a category is too small to have five places in each of the two hardest levels, a game about it takes them from both. That only concerns the historical landmarks.
 
