@@ -120,7 +120,8 @@ const image = () => screen.getByRole<HTMLImageElement>('img')
 async function startGame(mode = 'Guess the place from an image') {
   if (!screen.queryByRole('button', { name: 'Next' })) await click('Play')
   await click('Next')
-  await click(mode)
+  await user.click(screen.getByLabelText(mode))
+  await click('Start')
 }
 
 /** Chooses difficulties and categories, by their labels. */
@@ -790,6 +791,7 @@ test('a lesson shows each place, then asks where they were', async () => {
   await click('Leave lesson')
   await click('Learn places')
   expect(api.fetchLesson).toHaveBeenLastCalledWith({
+    mode: 'guess',
     difficulty: 'medium',
     seen: ['Near', 'Far'],
   })

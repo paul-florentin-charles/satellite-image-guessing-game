@@ -1,9 +1,4 @@
-import {
-  type GameMode,
-  type GameOptions,
-  type Me,
-  ROUNDS_PER_GAME,
-} from '@game/core'
+import { type GameOptions, type Me, ROUNDS_PER_GAME } from '@game/core'
 import { useState } from 'react'
 import { AccountMenu } from './AccountMenu.tsx'
 import { ButtonIcon } from './ButtonIcon.tsx'
@@ -17,7 +12,7 @@ import { Toggles } from './Toggles.tsx'
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
-  onPlay: (mode: GameMode) => void
+  onPlay: () => void
   onLearn: () => void
   onTutorial: () => void
   onShowHistory: () => void
@@ -95,9 +90,9 @@ export function Menu({
         <PlayDialog
           options={options}
           onChange={onChange}
-          onPlay={(mode) => {
+          onPlay={() => {
             setOpen(false)
-            onPlay(mode)
+            onPlay()
           }}
           onClose={() => setOpen(false)}
         />

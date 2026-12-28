@@ -172,46 +172,28 @@ button:disabled {
 .modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
-.mode {
+/* Radio buttons that look like cards. */
+.menu .mode {
+  position: relative;
   display: grid;
   grid-template-rows: auto auto 1fr;
   gap: 8px;
+  align-items: start;
   justify-items: center;
-  padding: 16px 24px;
-  border: 0;
+  border: 2px solid var(--line);
   border-radius: 12px;
-  background: none;
-  white-space: normal;
-}
-
-/* A line between the two games. */
-.mode + .mode {
-  border-left: 1px solid var(--line);
-  border-radius: 0 12px 12px 0;
-}
-
-.mode:first-child {
-  border-radius: 12px 0 0 12px;
-}
-
-.mode:hover,
-.mode:focus-visible {
-  background: light-dark(#eff6ff, #263145);
+  padding: 16px 20px;
+  text-align: center;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
 }
 
 .mode strong {
-  color: var(--accent);
   font-size: 1.1rem;
-}
-
-.mode-start {
-  margin-top: 4px;
-  padding: 6px 24px;
-  border-radius: 20px;
-  background: var(--guess);
-  color: #fff;
 }
 
 .mode-combo {
@@ -762,7 +744,8 @@ dialog form,
     border-color 0.15s;
 }
 
-.chip:hover {
+.chip:hover,
+.menu .mode:hover {
   border-color: var(--accent);
 }
 
@@ -772,12 +755,19 @@ dialog form,
   color: #fff;
 }
 
+.menu .mode:has(:checked) {
+  border-color: var(--guess);
+  background: light-dark(#eff6ff, #1e3a6b);
+}
+
+.menu .mode:has(:focus-visible),
 .chip:has(:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* Still there for the keyboard and screen readers. */
+.mode input,
 .chip input {
   position: absolute;
   inset: 0;
@@ -1136,18 +1126,8 @@ dialog form,
     grid-template-columns: 1fr;
   }
 
-  .mode {
-    padding: 14px 8px;
-  }
-
-  .mode + .mode {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-    border-radius: 0 0 12px 12px;
-  }
-
-  .mode:first-child {
-    border-radius: 12px 12px 0 0;
+  .menu .mode {
+    padding: 12px;
   }
 }
 

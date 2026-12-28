@@ -38,15 +38,15 @@ const MODES: Record<
 interface Props {
   options: GameOptions
   onChange: (options: GameOptions) => void
-  onPlay: (mode: GameMode) => void
+  onPlay: () => void
   onClose: () => void
 }
 
-/** Asks which places, then which game. Choosing the game starts it. */
+/** Asks which places, then which game. */
 export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const title = useRef<HTMLHeadingElement>(null)
   const [step, setStep] = useState<'places' | 'game'>('places')
+  const mode = options.mode ?? 'guess'
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
 
   useEffect(() => {
@@ -54,11 +54,10 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
     if (!dialog.current?.open) dialog.current?.showModal()
   }, [])
 
-  function goTo(next: typeof step) {
-    setStep(next)
-    // The button that had the focus is about to disappear.
-    title.current?.focus()
-  }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each step starts from its first choice, so that Enter goes on
+  useEffect(() => {
+    dialog.current?.querySelector<HTMLInputElement>(':checked')?.focus()
+  }, [step])
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: the Escape key already closes it
@@ -74,7 +73,7 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
     >
       <div className="play-step">
         <header className="play-header">
-          <h2 id="play-title" className="play-title" ref={title} tabIndex={-1}>
+          <h2 id="play-title" className="play-title">
             {step === 'places' ? 'Which places?' : 'Which game?'}
           </h2>
           <small>
@@ -88,7 +87,7 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
             className="play-form appear"
             onSubmit={(event) => {
               event.preventDefault()
-              goTo('game')
+              setStep('game')
             }}
           >
             <Choice
@@ -135,31 +134,42 @@ export function PlayDialog({ options, onChange, onPlay, onClose }: Props) {
             </div>
           </form>
         ) : (
-          <>
-            <div className="modes appear">
-              {GAME_MODES.map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  className="mode"
-                  aria-labelledby={`mode-${mode}`}
-                  aria-describedby={`mode-${mode}-help`}
-                  onClick={() => onPlay(mode)}
-                >
-                  <ButtonIcon name={MODES[mode].icon} />
-                  <strong id={`mode-${mode}`}>{MODES[mode].label}</strong>
-                  <span id={`mode-${mode}-help`}>
-                    {MODES[mode].help}
-                    <small className="mode-combo">{COMBO_HELP[mode]}</small>
+          <form
+            className="play-form appear"
+            onSubmit={(event) => {
+              event.preventDefault()
+              onPlay()
+            }}
+          >
+            <div className="modes" role="radiogroup" aria-label="Game">
+              {GAME_MODES.map((m) => (
+                <label key={m} className="mode">
+                  <input
+                    type="radio"
+                    name="Game"
+                    checked={mode === m}
+                    onChange={() => onChange({ ...options, mode: m })}
+                    aria-labelledby={`mode-${m}`}
+                    aria-describedby={`mode-${m}-help`}
+                  />
+                  <ButtonIcon name={MODES[m].icon} />
+                  <strong id={`mode-${m}`}>{MODES[m].label}</strong>
+                  <span id={`mode-${m}-help`}>
+                    {MODES[m].help}
+                    <small className="mode-combo">{COMBO_HELP[m]}</small>
                   </span>
-                  <span className="mode-start">Start</span>
-                </button>
+                </label>
               ))}
             </div>
-            <button type="button" onClick={() => goTo('places')}>
-              Back
-            </button>
-          </>
+            <div className="actions">
+              <button type="button" onClick={() => setStep('places')}>
+                Back
+              </button>
+              <button type="submit" className="primary">
+                Start
+              </button>
+            </div>
+          </form>
         )}
       </div>
     </dialog>
