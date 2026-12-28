@@ -13,8 +13,8 @@ export const GAME_MODES = ['guess', 'find'] as const
 export type GameMode = (typeof GAME_MODES)[number]
 
 /**
- * In menu order. Each needs at least ROUNDS_PER_GAME places per difficulty,
- * which a test in apps/api checks.
+ * In menu order. Each needs at least ROUNDS_PER_GAME places per difficulty
+ * of each mode, which a test in apps/api checks.
  */
 export const CATEGORIES = [
   'city',
@@ -34,7 +34,7 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number]
 
-export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
+export const DIFFICULTIES = ['easy', 'medium', 'hard', 'very-hard'] as const
 
 export type Difficulty = (typeof DIFFICULTIES)[number]
 

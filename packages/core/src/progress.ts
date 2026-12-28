@@ -218,9 +218,22 @@ const RULES: Rule[] = [
   {
     id: 'hard-15000',
     name: 'Off the beaten track',
-    description: 'Score 15,000 points in a hard game',
+    description: 'Score 15,000 points in a hard or very hard game',
     goal: 15_000,
-    count: (games) => bestMain(games.filter((g) => g.difficulty === 'hard')),
+    count: (games) =>
+      bestMain(
+        games.filter(
+          (g) => g.difficulty === 'hard' || g.difficulty === 'very-hard',
+        ),
+      ),
+  },
+  {
+    id: 'very-hard-15000',
+    name: 'Terra incognita',
+    description: 'Score 15,000 points in a very hard game',
+    goal: 15_000,
+    count: (games) =>
+      bestMain(games.filter((g) => g.difficulty === 'very-hard')),
   },
   {
     id: 'map-only-15000',

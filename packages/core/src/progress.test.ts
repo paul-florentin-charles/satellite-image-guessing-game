@@ -95,6 +95,12 @@ test('scores count for the kind of game they were made in', () => {
   // Earned before the scoring changed, so it stays.
   expect(earned([game({ score, scoring: 'classic' })])).toContain('score-15000')
   expect(earned([game({ score, difficulty: 'hard' })])).toContain('hard-15000')
+  expect(earned([game({ score, difficulty: 'very-hard' })])).toEqual(
+    expect.arrayContaining(['hard-15000', 'very-hard-15000']),
+  )
+  expect(earned([game({ score, difficulty: 'hard' })])).not.toContain(
+    'very-hard-15000',
+  )
   expect(earned([game({ score, mapOnly: true })])).toContain('map-only-15000')
   expect(earned([game({ score, mapOnly: true, mode: 'find' })])).not.toContain(
     'map-only-15000',

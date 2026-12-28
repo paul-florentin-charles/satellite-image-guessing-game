@@ -24,6 +24,7 @@ function pickRandom(pool: Location[], count: number): Location[] {
  * player has seen them all, the ones seen longest ago come back.
  */
 export function pickLocations({
+  mode = 'guess',
   category,
   difficulty,
   seen = [],
@@ -31,7 +32,7 @@ export function pickLocations({
   const matching = locations.filter(
     (l) =>
       (!category || l.category === category) &&
-      (!difficulty || l.difficulty === difficulty),
+      (!difficulty || l.difficulty[mode] === difficulty),
   )
   const seenAt = new Map(seen.map((id, index) => [id, index]))
   const picked = pickRandom(

@@ -1,10 +1,12 @@
 import {
   type Category,
   type Coordinates,
-  DIFFICULTIES,
   type Difficulty,
+  type GameMode,
+  shapeLength,
 } from '@game/core'
 import fameData from './fame.json' with { type: 'json' }
+import { shapes } from './shapes.ts'
 
 export interface Location extends Coordinates {
   /**
@@ -16,7 +18,8 @@ export interface Location extends Coordinates {
   /** Title of its English Wikipedia article. */
   article: string
   category: Category
-  difficulty: Difficulty
+  /** Per mode: a wide image does not help to find a name on the map. */
+  difficulty: Record<GameMode, Difficulty>
   /** Ground width of the image. */
   widthKm: number
 }
@@ -34,15 +37,40 @@ export const fame: Record<string, Fame | undefined> = fameData
 
 /**
  * Higher is easier. Twice the readers, or twice the languages, counts as
- * much as an image four times as wide.
+ * much as being four times as large.
  */
-function easiness(id: string, widthKm: number): number {
+function easiness(id: string, sizeKm: number): number {
   const { dailyReaders = 0, languages = 0 } = fame[id] ?? {}
   return (
     Math.log2(dailyReaders + 1) +
     Math.log2(languages + 1) +
-    Math.log2(widthKm) / 2
+    Math.log2(sizeKm) / 2
   )
+}
+
+/** The part of each category that is this hard, or easier. */
+const UP_TO: [Difficulty, number][] = [
+  ['easy', 0.3],
+  ['medium', 0.6],
+  ['hard', 0.8],
+  ['very-hard', 1],
+]
+
+/** The difficulty of each id, from how much easier than others it is. */
+function rank(easiness: Map<string, number>): Map<string, Difficulty> {
+  const sorted = [...easiness].sort(([, a], [, b]) => b - a)
+  return new Map(
+    sorted.map(([id], index) => {
+      const level = UP_TO.find(([, part]) => index / sorted.length < part)
+      return [id, level?.[0] ?? 'very-hard']
+    }),
+  )
+}
+
+function placeKm(id: string): number {
+  const shape = shapes[id]
+  // A new place has no shape yet.
+  return Math.max(1, shape ? shapeLength(shape) / 1000 : 0)
 }
 
 /** The coordinates are where the pin goes: the centre of the image. */
@@ -58,22 +86,30 @@ type Row = [
 ]
 
 /**
- * The difficulty is relative to the category: its easiest third is easy, and
- * so on. This way every category has places for each difficulty.
+ * The difficulty is relative to the category, so that each one has places for
+ * every difficulty. The two hardest levels are smaller, to keep out places
+ * that many people know.
  */
 export function places(category: Category, rows: Row[]): Location[] {
-  return rows
-    .map(([id, name, lat, lon, widthKm, ownArticle]) => {
-      const article = ownArticle ?? fame[id]?.article ?? name
-      return { id, name, article, category, lat, lon, widthKm }
-    })
-    .sort((a, b) => easiness(b.id, b.widthKm) - easiness(a.id, a.widthKm))
-    .map((place, rank) => ({
-      ...place,
-      difficulty: DIFFICULTIES[
-        Math.floor((rank / rows.length) * DIFFICULTIES.length)
-      ] as Difficulty,
-    }))
+  const guess = rank(
+    new Map(rows.map(([id, , , , widthKm]) => [id, easiness(id, widthKm)])),
+  )
+  const find = rank(
+    new Map(rows.map(([id]) => [id, easiness(id, placeKm(id))])),
+  )
+  return rows.map(([id, name, lat, lon, widthKm, ownArticle]) => ({
+    id,
+    name,
+    article: ownArticle ?? fame[id]?.article ?? name,
+    category,
+    lat,
+    lon,
+    widthKm,
+    difficulty: {
+      guess: guess.get(id) ?? 'very-hard',
+      find: find.get(id) ?? 'very-hard',
+    },
+  }))
 }
 
 /**

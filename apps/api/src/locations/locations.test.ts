@@ -1,12 +1,13 @@
 import {
   CATEGORIES,
   DIFFICULTIES,
+  GAME_MODES,
   nearestInShape,
   ROUNDS_PER_GAME,
   type Shape,
 } from '@game/core'
 import { expect, test } from 'vitest'
-import { locations } from './index.ts'
+import { locations, nameToFind } from './index.ts'
 import { fame, places } from './location.ts'
 import { shapes } from './shapes.ts'
 
@@ -35,22 +36,47 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
 })
 
 test('famous places and wide images are easier', () => {
-  const [first, second, third] = places('city', [
+  const [porto, paris, wide] = places('city', [
     ['city-porto-portugal', 'Porto, Portugal', 0, 0, 16],
     ['city-paris-france', 'Paris, France', 0, 0, 12],
-    ['city-porto-portugal', 'Porto, Portugal', 0, 0, 100],
+    ['city-bordeaux-france', 'Bordeaux, France', 0, 0, 1000],
   ])
-  expect(first).toMatchObject({ name: 'Paris, France', difficulty: 'easy' })
-  expect(second).toMatchObject({ widthKm: 100, difficulty: 'medium' })
-  expect(third).toMatchObject({ widthKm: 16, difficulty: 'hard' })
+  expect(paris?.difficulty.guess).toBe('easy')
+  expect(wide?.difficulty.guess).toBe('medium')
+  expect(porto?.difficulty.guess).toBe('hard')
 })
 
-test.each(CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d] as const)))(
-  'there are enough places for a %s game on %s',
-  (category, difficulty) => {
-    const matching = locations.filter(
-      (l) => l.category === category && l.difficulty === difficulty,
+test('the image makes no difference to finding a name', () => {
+  const [small, wide] = [8, 5000].map((widthKm) =>
+    places('city', [
+      ['city-porto-portugal', 'Porto, Portugal', 0, 0, widthKm],
+      ['city-bordeaux-france', 'Bordeaux, France', 0, 0, 100],
+    ]).map((l) => l.difficulty.find),
+  )
+  expect(small).toEqual(wide)
+})
+
+test('large places are easier to find by name', () => {
+  const levels = locations.filter((l) => l.category === 'sea')
+  const order = (id: string) =>
+    DIFFICULTIES.indexOf(
+      levels.find((l) => l.id === id)?.difficulty.find ?? 'easy',
     )
-    expect(matching.length).toBeGreaterThanOrEqual(ROUNDS_PER_GAME)
+  expect(order('sea-mediterranean-sea')).toBeLessThan(order('sea-gulf-of-suez'))
+})
+
+test.each(
+  GAME_MODES.flatMap((m) =>
+    CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d, m] as const)),
+  ),
+)(
+  'there are enough places for a %s game on %s in %s mode',
+  (category, difficulty, mode) => {
+    const matching = locations.filter(
+      (l) => l.category === category && l.difficulty[mode] === difficulty,
+    )
+    expect(new Set(matching.map(nameToFind)).size).toBeGreaterThanOrEqual(
+      ROUNDS_PER_GAME,
+    )
   },
 )

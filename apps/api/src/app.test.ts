@@ -2,6 +2,7 @@ import { webcrypto } from 'node:crypto'
 import {
   CATEGORIES,
   DIFFICULTIES,
+  GAME_MODES,
   type GameOptions,
   type GameStart,
   type PastGame,
@@ -22,7 +23,7 @@ const place = (id: string): Location => ({
   name: 'Secret Place',
   article: 'Secret Article',
   category: 'desert',
-  difficulty: 'easy',
+  difficulty: { guess: 'easy', find: 'easy' },
   lat: 12.345,
   lon: 67.891,
   widthKm: 10,
@@ -288,7 +289,7 @@ test('rejects unknown games and options', async () => {
 test('places already seen come back only after all the others', () => {
   const options = { category: 'city', difficulty: 'easy' } as const
   const total = locations.filter(
-    (l) => l.category === 'city' && l.difficulty === 'easy',
+    (l) => l.category === 'city' && l.difficulty.guess === 'easy',
   ).length
   const seen: string[] = []
   while (seen.length + ROUNDS_PER_GAME <= total) {
@@ -317,17 +318,24 @@ test('a game never asks for the same river or forest twice', () => {
   }
 })
 
-const options: GameOptions[] = [undefined, ...CATEGORIES].flatMap((category) =>
-  [undefined, ...DIFFICULTIES].map((difficulty) => ({
-    ...(category && { category }),
-    ...(difficulty && { difficulty }),
-  })),
+const options = GAME_MODES.flatMap((mode) =>
+  [undefined, ...CATEGORIES].flatMap((category) =>
+    [undefined, ...DIFFICULTIES].map((difficulty) => ({
+      mode,
+      ...(category && { category }),
+      ...(difficulty && { difficulty }),
+    })),
+  ),
 )
 
 test.each(options)('picks different matching places for %o', (option) => {
   const picked = pickLocations(option)
   expect(new Set(picked.map((l) => l.id)).size).toBe(ROUNDS_PER_GAME)
-  for (const l of picked) expect(l).toMatchObject(option)
+  const { mode, category, difficulty } = option
+  for (const l of picked) {
+    if (category) expect(l.category).toBe(category)
+    if (difficulty) expect(l.difficulty[mode]).toBe(difficulty)
+  }
 })
 
 /** Plays whole games as one browser would, keeping its cookies. */
@@ -496,19 +504,15 @@ test('of two guesses at once, only one counts', async () => {
 })
 
 test('a database error does not reveal the answer', async () => {
-  const own = await openDatabase()
   const app = createApp({
-    db: own.db,
+    db,
     pickLocations: () => [place('secret-1')],
     findPlace: place,
   })
-  await own.db.execute(sql`drop table ${roundTable}`)
-  const response = await app.inject({
-    method: 'POST',
-    url: '/api/games',
-    payload: {},
-  })
+  await db.execute(sql`alter table ${roundTable} rename to away`)
+  const response = await app
+    .inject({ method: 'POST', url: '/api/games', payload: {} })
+    .finally(() => db.execute(sql`alter table away rename to ${roundTable}`))
   expect(response.statusCode).toBe(500)
   expect(response.body).not.toMatch(leak)
-  await own.close()
 })

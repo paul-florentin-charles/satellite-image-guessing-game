@@ -477,12 +477,15 @@ dialog::backdrop {
 dialog form,
 .actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
 }
 
 .menu {
   display: grid;
+  /* Never wider than the screen. */
+  grid-template-columns: minmax(0, auto);
   place-content: center;
   justify-items: center;
   gap: 16px;

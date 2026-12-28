@@ -5,7 +5,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 ## Commands
 
 - `npm run images`: download missing puzzle images. Needed after cloning or adding a location; add `-- --force` after changing one.
-- `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it.
+- `npm run fame`: measure how well known new places are, on Wikipedia. The difficulty is calculated from it, and from the shapes.
 - `npm run shapes`: work out the ground each place covers, for the "find" mode. Needed after adding or moving a place.
 - `npm run migration -- --name what-changes`: write a migration after changing `apps/api/src/db/schema.ts`. The API applies it when it starts. Never edit or regenerate one that has been committed.
 - `npm run dev`: API on port 3001, web on port 5173.
@@ -23,7 +23,7 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 - A place is one line in its category's file: `['id', 'Name, Country', lat, lon, widthKm]`, plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame` and `npm run shapes`, and look at the new image, in `apps/api/images` or the `IMAGES_FOLDER` of `apps/api/.env`, in the folder of the set in use: right place, not cloudy, at least 8 km wide. Cities, forests, rivers, and deltas unknown to Natural Earth also need their outline in `apps/api/scripts/shape-rules.ts`.
 - The id is permanent: names can change, ids never, because players' histories refer to them. For the same reason, do not remove a place. New ids look like `city-porto-portugal`.
-- New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/labels.ts`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 15 places, 5 per difficulty.
+- New category: add it to `CATEGORIES` in `packages/core/src/game.ts` and `CATEGORY_LABELS` in `apps/web/src/labels.ts`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 25 places: 5 per difficulty, in both modes.
 
 ## Hard rules
 

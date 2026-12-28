@@ -200,6 +200,7 @@ export function createApp({
       )
       if (cookies.length > 0) reply.header('set-cookie', cookies)
       const locations = pickLocations({
+        mode,
         ...(category && { category }),
         ...(difficulty && { difficulty }),
         seen: await seenPlaces(db, playerId, mode),

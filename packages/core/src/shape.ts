@@ -116,6 +116,22 @@ export function nearestInShape(
 export const shapePoints = (shape: Shape): Position[] =>
   (shape.type === 'area' ? shape.polygons.flat() : shape.lines).flat()
 
+/** How far apart its ends are, at least nearly. */
+export function shapeLength(shape: Shape): number {
+  const points = shapePoints(shape).map(([lon, lat]) => ({ lat, lon }))
+  const farthest = (from: Coordinates) => {
+    let best = { point: from, meters: 0 }
+    for (const point of points) {
+      const meters = distanceMeters(from, point)
+      if (meters > best.meters) best = { point, meters }
+    }
+    return best
+  }
+  const [first] = points
+  const length = first ? farthest(farthest(first).point).meters : 0
+  return shape.type === 'line' ? length + 2000 * shape.marginKm : length
+}
+
 /** The outline of a disc, to draw it. */
 export function discOutline(
   [lon, lat]: Position,

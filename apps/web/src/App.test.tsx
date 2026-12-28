@@ -564,7 +564,7 @@ test('shows statistics per mode, and achievements', async () => {
   await click('Your progress')
   await screen.findByText('12,345')
   screen.getByText('Seas and gulfs')
-  screen.getByText('Achievements: 1 of 20')
+  screen.getByText('Achievements: 1 of 21')
   screen.getByText('Earned on Dec 27, 2026')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
