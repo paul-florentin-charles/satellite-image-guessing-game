@@ -8,13 +8,16 @@ import {
   type GameMode,
   type GameOptions,
   hasSatelliteView,
+  isGroup,
   isTimed,
   ROUND_SECONDS,
 } from '@game/core'
 import { formatMultiplier, t } from './language.ts'
 
-export const categoryLabel = (category: GameOptions['category']) =>
-  category ? t.categories[category] : t.mix
+export function categoryLabel(category: GameOptions['category']) {
+  if (!category) return t.mix
+  return isGroup(category) ? t.groups[category] : t.categories[category]
+}
 
 /** What a level consists of, in one mode or in both. */
 export function difficultyHelp(

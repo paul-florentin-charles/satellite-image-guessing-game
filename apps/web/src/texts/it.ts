@@ -111,6 +111,8 @@ export const it: Texts = {
     category: 'Categoria',
     mode: 'Gioco',
     difficulty: 'Difficoltà',
+    all: 'Tutte',
+    info: 'Come funziona',
     mixHelp: 'L’unica con le classifiche',
     modes: {
       guess: {

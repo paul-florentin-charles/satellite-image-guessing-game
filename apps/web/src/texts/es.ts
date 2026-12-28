@@ -113,6 +113,8 @@ export const es: Texts = {
     category: 'Categoría',
     mode: 'Juego',
     difficulty: 'Dificultad',
+    all: 'Todas',
+    info: 'Cómo funciona',
     mixHelp: 'La única con clasificaciones',
     modes: {
       guess: {

@@ -4,7 +4,13 @@ import type { Category } from '@game/core'
  * Line icons on a 24 x 24 grid. From Tabler Icons (icons/LICENSE-tabler),
  * except river, mountain, peninsula and delta, which are drawn to match.
  */
-const PATHS: Record<Category | 'mix', string[]> = {
+const PATHS: Record<Category | 'mix' | 'group', string[]> = {
+  group: [
+    'M4 4h6v6h-6z',
+    'M14 4h6v6h-6z',
+    'M4 14h6v6h-6z',
+    'M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+  ],
   mix: [
     'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0',
     'M3.6 9h16.8',
@@ -105,7 +111,7 @@ const PATHS: Record<Category | 'mix', string[]> = {
   ],
 }
 
-export function CategoryIcon({ name }: { name: Category | 'mix' }) {
+export function CategoryIcon({ name }: { name: Category | 'mix' | 'group' }) {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
       {PATHS[name].map((d) => (

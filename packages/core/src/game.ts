@@ -42,6 +42,20 @@ export type Category = (typeof CATEGORY_GROUPS)[CategoryGroup][number]
 export const CATEGORIES: readonly Category[] =
   Object.values(CATEGORY_GROUPS).flat()
 
+/** What a game can be about: one category, or all those of a group. */
+export type Topic = Category | CategoryGroup
+
+export const isGroup = (topic: Topic): topic is CategoryGroup =>
+  topic in CATEGORY_GROUPS
+
+export const TOPICS: readonly Topic[] = [
+  ...(Object.keys(CATEGORY_GROUPS) as CategoryGroup[]),
+  ...CATEGORIES,
+]
+
+export const categoriesOf = (topic: Topic): readonly Category[] =>
+  isGroup(topic) ? CATEGORY_GROUPS[topic] : [topic]
+
 export const DIFFICULTIES = ['easy', 'medium', 'hard', 'very-hard'] as const
 
 export type Difficulty = (typeof DIFFICULTIES)[number]
@@ -70,7 +84,7 @@ export interface GameOptions {
   /** Leave out to guess places from images. */
   mode?: GameMode
   /** Leave out to mix all categories. */
-  category?: Category
+  category?: Topic
   /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
 }

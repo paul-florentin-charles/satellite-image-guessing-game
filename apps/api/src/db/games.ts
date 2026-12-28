@@ -1,9 +1,9 @@
 import type {
-  Category,
   Coordinates,
   Difficulty,
   GameMode,
   RoundScore,
+  Topic,
 } from '@game/core'
 import {
   and,
@@ -26,7 +26,7 @@ export type Game = typeof game.$inferSelect & { rounds: Round[] }
 interface NewGame {
   playerId: string
   mode: GameMode
-  category?: Category | undefined
+  category?: Topic | undefined
   difficulty?: Difficulty | undefined
   timed: boolean
   mapOnly: boolean

@@ -3,6 +3,8 @@ import {
   type Category,
   type Difficulty,
   type GameMode,
+  isGroup,
+  type Topic,
 } from './game.ts'
 import {
   COMBO_MULTIPLIERS,
@@ -16,7 +18,7 @@ import {
 export interface PlayedGame {
   id: string
   mode: GameMode
-  category?: Category
+  category?: Topic
   difficulty?: Difficulty
   timed: boolean
   scoring: Scoring
@@ -83,6 +85,14 @@ interface Rule extends Omit<Achievement, 'count' | 'earned'> {
 
 const distinct = (values: unknown[]) => new Set(values).size
 
+/** Mixes do not count: neither all, nor those of a group. */
+const categoriesPlayed = (games: PlayedGame[]) =>
+  distinct(
+    games.flatMap(({ category }) =>
+      category && !isGroup(category) ? category : [],
+    ),
+  )
+
 const roundsOf = (games: PlayedGame[], mode?: GameMode) =>
   games.filter((g) => !mode || g.mode === mode).flatMap((g) => g.rounds)
 
@@ -146,13 +156,13 @@ const RULES: Rule[] = [
   {
     id: 'categories-5',
     goal: 5,
-    count: (games) => distinct(games.flatMap((g) => g.category ?? [])),
+    count: categoriesPlayed,
   },
   {
     // Not "every category": there will be more of them.
     id: 'categories-13',
     goal: 13,
-    count: (games) => distinct(games.flatMap((g) => g.category ?? [])),
+    count: categoriesPlayed,
   },
   {
     id: 'places-100',

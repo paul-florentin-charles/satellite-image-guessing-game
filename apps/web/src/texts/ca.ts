@@ -113,6 +113,8 @@ export const ca: Texts = {
     category: 'Categoria',
     mode: 'Joc',
     difficulty: 'Dificultat',
+    all: 'Totes',
+    info: 'Com funciona',
     mixHelp: 'L’única amb classificacions',
     modes: {
       guess: {

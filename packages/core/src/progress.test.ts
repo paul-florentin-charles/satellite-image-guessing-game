@@ -117,6 +117,8 @@ test('the same place or category counts once', () => {
     game({ category: 'lake', rounds: [round(same), round(same)] }),
     game({ category: 'lake', rounds: [round(same)] }),
     game({ rounds: [round()] }),
+    // Of several categories.
+    game({ category: 'geophysical', rounds: [] }),
   ]
   expect(find(games, 'places-100')?.count).toBe(2)
   expect(find(games, 'categories-5')?.count).toBe(1)

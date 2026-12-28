@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
 import {
-  CATEGORIES,
   type ComboRound,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
@@ -37,6 +36,7 @@ import {
   type Shape,
   scoreRound,
   scoringOf,
+  TOPICS,
 } from '@game/core'
 import Fastify, { type FastifyError, type FastifyRequest } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
@@ -109,7 +109,7 @@ const startSchema = {
     type: 'object',
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
-      category: { type: 'string', enum: CATEGORIES },
+      category: { type: 'string', enum: TOPICS },
       difficulty: { type: 'string', enum: DIFFICULTIES },
     },
   },

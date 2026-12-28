@@ -1,4 +1,4 @@
-import type { Category, Difficulty, GameMode } from '@game/core'
+import type { Difficulty, GameMode, Topic } from '@game/core'
 import {
   boolean,
   doublePrecision,
@@ -92,7 +92,7 @@ export const game = pgTable(
     playerId: userId(),
     mode: text().$type<GameMode>().notNull(),
     /** Null for a mix. */
-    category: text().$type<Category>(),
+    category: text().$type<Topic>(),
     difficulty: text().$type<Difficulty>(),
     timed: boolean().notNull(),
     /** As reported by the browser, so not proof. */

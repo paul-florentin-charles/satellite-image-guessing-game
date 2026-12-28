@@ -125,6 +125,9 @@ export const en = {
     category: 'Category',
     mode: 'Game',
     difficulty: 'Difficulty',
+    /** Categories of a group. */
+    all: 'All',
+    info: 'How it works',
     mixHelp: 'The only one with leaderboards',
     modes: {
       guess: {

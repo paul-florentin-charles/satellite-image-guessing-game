@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { type GameOptions, ROUNDS_PER_GAME } from '@game/core'
+import { categoriesOf, type GameOptions, ROUNDS_PER_GAME } from '@game/core'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 
 export interface PickRequest extends GameOptions {
@@ -29,9 +29,10 @@ export function pickLocations({
   difficulty,
   seen = [],
 }: PickRequest): Location[] {
+  const categories = category && categoriesOf(category)
   const matching = locations.filter(
     (l) =>
-      (!category || l.category === category) &&
+      (!categories || categories.includes(l.category)) &&
       (!difficulty || l.difficulty[mode] === difficulty),
   )
   const seenAt = new Map(seen.map((id, index) => [id, index]))

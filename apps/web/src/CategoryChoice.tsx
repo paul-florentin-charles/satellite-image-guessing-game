@@ -1,4 +1,9 @@
-import { CATEGORY_GROUPS, type Category, type CategoryGroup } from '@game/core'
+import {
+  CATEGORY_GROUPS,
+  type Category,
+  type CategoryGroup,
+  type Topic,
+} from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Chip } from './Choice.tsx'
 import { categoryLabel } from './labels.ts'
@@ -11,8 +16,8 @@ const GROUPS = Object.entries(CATEGORY_GROUPS) as [
 
 interface Props {
   /** Undefined for a mix of everything. */
-  selected: Category | undefined
-  onSelect: (category: Category | undefined) => void
+  selected: Topic | undefined
+  onSelect: (category: Topic | undefined) => void
 }
 
 export function CategoryChoice({ selected, onSelect }: Props) {
@@ -39,6 +44,13 @@ export function CategoryChoice({ selected, onSelect }: Props) {
       {GROUPS.map(([group, categories]) => (
         <fieldset key={group} className="category-group">
           <legend>{t.groups[group]}</legend>
+          <Chip
+            name="Category"
+            label={t.playDialog.all}
+            icon={<CategoryIcon name="group" />}
+            checked={selected === group}
+            onSelect={() => onSelect(group)}
+          />
           {categories.map(chip)}
         </fieldset>
       ))}

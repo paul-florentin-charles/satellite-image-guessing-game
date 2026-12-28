@@ -17,6 +17,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -871,4 +872,17 @@ test('the language can be changed, and is remembered', async () => {
   await click('Langue')
   await click('English')
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
+})
+
+test('a game can mix the categories of one group', async () => {
+  render(<App />)
+  await click('Play')
+  const group = await screen.findByRole('group', { name: 'Geohistorical' })
+  await user.click(within(group).getByLabelText('All'))
+  await click('Next')
+  screen.getByText('Step 2 of 2 · Geohistorical')
+  await click('Start')
+  expect(api.createGame).toHaveBeenCalledWith(
+    expect.objectContaining({ category: 'geohistorical' }),
+  )
 })

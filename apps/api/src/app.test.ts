@@ -1,6 +1,6 @@
 import { webcrypto } from 'node:crypto'
 import {
-  CATEGORIES,
+  categoriesOf,
   DIFFICULTIES,
   GAME_MODES,
   type GameOptions,
@@ -9,6 +9,7 @@ import {
   type Progress,
   type RevealedPlace,
   ROUNDS_PER_GAME,
+  TOPICS,
   TUTORIAL_PLACES,
 } from '@game/core'
 import { eq, sql } from 'drizzle-orm'
@@ -420,7 +421,7 @@ test('a game never asks for the same river or forest twice', () => {
 })
 
 const options = GAME_MODES.flatMap((mode) =>
-  [undefined, ...CATEGORIES].flatMap((category) =>
+  [undefined, ...TOPICS].flatMap((category) =>
     [undefined, ...DIFFICULTIES].map((difficulty) => ({
       mode,
       ...(category && { category }),
@@ -434,7 +435,7 @@ test.each(options)('picks different matching places for %o', (option) => {
   expect(new Set(picked.map((l) => l.id)).size).toBe(ROUNDS_PER_GAME)
   const { mode, category, difficulty } = option
   for (const l of picked) {
-    if (category) expect(l.category).toBe(category)
+    if (category) expect(categoriesOf(category)).toContain(l.category)
     if (difficulty) expect(l.difficulty[mode]).toBe(difficulty)
   }
 })
