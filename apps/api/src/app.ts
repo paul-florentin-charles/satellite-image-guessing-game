@@ -44,6 +44,7 @@ import {
   findGame,
   finishedGames,
   type Game,
+  gamesForStatistics,
   type Round,
   saveGuess,
   seenPlaces,
@@ -225,7 +226,7 @@ export function createApp({
     return reply.code(500).send({ error: 'Something went wrong' })
   })
 
-  const placeOf = (round: Round | undefined) =>
+  const placeOf = (round: Pick<Round, 'placeId'> | undefined) =>
     round && findPlace(round.placeId)
 
   const comboRound = (round: Round): ComboRound => ({
@@ -596,7 +597,7 @@ export function createApp({
   // Only finished games count, so this tells nothing about places to come.
   app.get('/api/progress', async (request): Promise<Progress> => {
     const { playerId } = await auth.findPlayer(request.headers)
-    const games = playerId ? await finishedGames(db, playerId) : []
+    const games = playerId ? await gamesForStatistics(db, playerId) : []
     const played = games.map(
       (game): PlayedGame => ({
         id: game.id,
@@ -616,14 +617,14 @@ export function createApp({
             widthKm: place.widthKm,
             category: place.category,
             distanceMeters: round.distanceMeters,
-            seconds: secondsOf(round, game.timed),
+            seconds: game.timed
+              ? Math.min(round.seconds, ROUND_SECONDS)
+              : round.seconds,
           }
         }),
       }),
     )
-    return progress(
-      played.sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)),
-    )
+    return progress(played)
   })
 
   return app

@@ -173,17 +173,56 @@ export async function moveGames(db: Database, from: string, to: string) {
   await db.update(game).set({ playerId: to }).where(eq(game.playerId, from))
 }
 
+const isFinishedBy = (playerId: string) =>
+  and(eq(game.playerId, playerId), isNotNull(game.finishedAt))
+
 /** Finished games, the latest first. */
 export async function finishedGames(
   db: Database,
   playerId: string,
-  /** Leave out for all of them. */
-  limit?: number,
+  limit: number,
 ): Promise<Game[]> {
-  const query = db
+  const games = await db
     .select()
     .from(game)
-    .where(and(eq(game.playerId, playerId), isNotNull(game.finishedAt)))
+    .where(isFinishedBy(playerId))
     .orderBy(desc(game.startedAt))
-  return withRounds(db, await (limit ? query.limit(limit) : query))
+    .limit(limit)
+  return withRounds(db, games)
+}
+
+type RoundForStatistics = [
+  placeId: string,
+  distanceMeters: number | null,
+  seconds: number,
+]
+
+/**
+ * All finished games, the first finished first. There can be thousands, so
+ * only with what statistics need, and the rounds of a game in one row: that
+ * takes a third less time than a row for each.
+ */
+export async function gamesForStatistics(db: Database, playerId: string) {
+  const rows = await db
+    .select({
+      game,
+      rounds: sql<RoundForStatistics[]>`json_agg(json_build_array(
+        ${round.placeId},
+        ${round.distanceMeters},
+        coalesce(extract(epoch from ${round.guessedAt} - ${round.shownAt}), 0)
+      ) order by ${round.number})`,
+    })
+    .from(game)
+    .innerJoin(round, eq(round.gameId, game.id))
+    .where(isFinishedBy(playerId))
+    .groupBy(game.id)
+    .orderBy(asc(game.finishedAt))
+  return rows.map(({ game, rounds }) => ({
+    ...game,
+    rounds: rounds.map(([placeId, distanceMeters, seconds]) => ({
+      placeId,
+      distanceMeters,
+      seconds,
+    })),
+  }))
 }
