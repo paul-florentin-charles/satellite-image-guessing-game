@@ -2,7 +2,7 @@ import { webcrypto } from 'node:crypto'
 import {
   CHALLENGE_LEVELS,
   categoriesOf,
-  GAME_DIFFICULTIES,
+  DIFFICULTIES,
   GAME_MODES,
   type GameOptions,
   type GameStart,
@@ -21,7 +21,7 @@ import { openDatabase } from './db/database.ts'
 import { game as gameTable, round as roundTable } from './db/schema.ts'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 import type { PickRequest } from './pick-locations.ts'
-import { fitsLevel, pickChallenge, pickLocations } from './pick-locations.ts'
+import { pickChallenge, pickLocations } from './pick-locations.ts'
 
 const place = (id: string): Location => ({
   id,
@@ -424,7 +424,7 @@ test('a game never asks for the same river or forest twice', () => {
 
 const options = GAME_MODES.flatMap((mode) =>
   [undefined, ...TOPICS].flatMap((category) =>
-    [undefined, ...GAME_DIFFICULTIES].map((difficulty) => ({
+    [undefined, ...DIFFICULTIES].map((difficulty) => ({
       mode,
       ...(category && { category }),
       ...(difficulty && { difficulty }),
@@ -438,7 +438,13 @@ test.each(options)('picks different matching places for %o', (option) => {
   const { mode, category, difficulty } = option
   for (const l of picked) {
     if (category) expect(categoriesOf(category)).toContain(l.category)
-    if (difficulty) expect(fitsLevel(l, mode, difficulty)).toBe(true)
+    if (!difficulty) continue
+    // Only this category is too small for the two hardest levels.
+    const allowed =
+      category === 'landmark' && ['very-hard', 'extreme'].includes(difficulty)
+        ? ['very-hard', 'extreme']
+        : [difficulty]
+    expect(allowed).toContain(l.difficulty[mode])
   }
 })
 

@@ -2,14 +2,13 @@ import {
   CATEGORIES,
   COUNTRY_SHOWN,
   DIFFICULTIES,
-  GAME_DIFFICULTIES,
   GAME_MODES,
   nearestInShape,
   ROUNDS_PER_GAME,
   type Shape,
 } from '@game/core'
 import { expect, test } from 'vitest'
-import { fitsLevel } from '../pick-locations.ts'
+import { placesOfLevel } from '../pick-locations.ts'
 import { COUNTRIES } from './countries.ts'
 import { locations, nameToFind, prompt, withoutCountry } from './index.ts'
 import { fame, PLAIN_IMAGES, places } from './location.ts'
@@ -152,13 +151,15 @@ test('large places are easier to find by name', () => {
 
 test.each(
   GAME_MODES.flatMap((m) =>
-    CATEGORIES.flatMap((c) => GAME_DIFFICULTIES.map((d) => [c, d, m] as const)),
+    CATEGORIES.flatMap((c) => DIFFICULTIES.map((d) => [c, d, m] as const)),
   ),
 )(
   'there are enough places for a %s game on %s in %s mode',
   (category, difficulty, mode) => {
-    const matching = locations.filter(
-      (l) => l.category === category && fitsLevel(l, mode, difficulty),
+    const matching = placesOfLevel(
+      locations.filter((l) => l.category === category),
+      mode,
+      difficulty,
     )
     expect(new Set(matching.map(nameToFind)).size).toBeGreaterThanOrEqual(
       ROUNDS_PER_GAME,

@@ -65,12 +65,6 @@ export const DIFFICULTIES = [
 
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
-/**
- * Those to choose from. Extreme is the end of a challenge; on its own, a very
- * hard game has its places too.
- */
-export const GAME_DIFFICULTIES = DIFFICULTIES.filter((d) => d !== 'extreme')
-
 export const DEFAULT_DIFFICULTY: Difficulty = 'medium'
 
 /** Whether the map to guess on can also show satellite images. */

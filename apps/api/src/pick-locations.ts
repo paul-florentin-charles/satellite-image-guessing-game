@@ -27,14 +27,23 @@ function pickRandom(pool: Location[], count: number): Location[] {
   return picked
 }
 
-/** On its own, a very hard game also has the extreme places. */
-export const fitsLevel = (
-  place: Location,
+const HARDEST: Difficulty[] = ['very-hard', 'extreme']
+
+/**
+ * The places of a level. In a small category, each of the two hardest levels
+ * may have too few for a game: they then share theirs.
+ */
+export function placesOfLevel(
+  places: Location[],
   mode: GameMode,
   difficulty: Difficulty,
-) =>
-  place.difficulty[mode] === difficulty ||
-  (difficulty === 'very-hard' && place.difficulty[mode] === 'extreme')
+): Location[] {
+  const own = places.filter((l) => l.difficulty[mode] === difficulty)
+  const isEnough = new Set(own.map(nameToFind)).size >= ROUNDS_PER_GAME
+  return isEnough || !HARDEST.includes(difficulty)
+    ? own
+    : places.filter((l) => HARDEST.includes(l.difficulty[mode]))
+}
 
 /**
  * Different random places for one game. New places come first; once the
@@ -70,12 +79,11 @@ export function pickLocations({
   seen = [],
 }: PickRequest): Location[] {
   const categories = category && categoriesOf(category)
+  const matching = locations.filter(
+    (l) => !categories || categories.includes(l.category),
+  )
   return pickFrom(
-    locations.filter(
-      (l) =>
-        (!categories || categories.includes(l.category)) &&
-        (!difficulty || fitsLevel(l, mode, difficulty)),
-    ),
+    difficulty ? placesOfLevel(matching, mode, difficulty) : matching,
     seen,
   )
 }

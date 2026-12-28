@@ -1,8 +1,8 @@
 import {
   type ChallengeOptions,
   DEFAULT_DIFFICULTY,
+  DIFFICULTIES,
   type Difficulty,
-  GAME_DIFFICULTIES,
   GAME_MODES,
   GAMES_PER_CHALLENGE,
   type GameOptions,
@@ -187,7 +187,7 @@ function PlayDialog<T extends GameOptions>({
             ) : (
               <Choice<Difficulty>
                 title={t.playDialog.difficulty}
-                choices={GAME_DIFFICULTIES.map(
+                choices={DIFFICULTIES.map(
                   (d) => [d, t.difficulties[d]] as const,
                 )}
                 selected={difficulty}

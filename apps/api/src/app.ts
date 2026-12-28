@@ -6,8 +6,8 @@ import {
   type ComboRound,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
+  DIFFICULTIES,
   distanceMeters,
-  GAME_DIFFICULTIES,
   GAME_MODES,
   type GameMode,
   type GameOptions,
@@ -116,7 +116,7 @@ const startSchema = {
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: TOPICS },
-      difficulty: { type: 'string', enum: GAME_DIFFICULTIES },
+      difficulty: { type: 'string', enum: DIFFICULTIES },
     },
   },
 }

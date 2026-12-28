@@ -394,6 +394,7 @@ test('without a timer there is no clock or speed bonus', async () => {
 test.each([
   ['Hard', 'true'],
   ['Very hard', 'false'],
+  ['Extreme', 'false'],
 ])('satellite view in "%s" games: %s', async (label, allowed) => {
   render(<App />)
   await startGame({ difficulty: label })

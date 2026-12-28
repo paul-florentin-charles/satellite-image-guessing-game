@@ -9,7 +9,7 @@
 
 Fame decides most: being ten times as large counts for less than twice the readers, or twice the languages. A place has two difficulties, one per mode.
 
-Each category is then ranked: the easiest 30% are easy, the next 30% medium, the next 20% hard the next 10% very hard and the last 10% extreme. Limits in daily readers, the same for all categories, correct this:
+Each category is then ranked: the easiest 30% are easy, the next 30% medium, the next 20% hard, the next 10% very hard and the last 10% extreme. Limits in daily readers, the same for all categories, correct this:
 
 - from 300, never very hard; from 700, never harder than medium
 - below 200, never easy; below 50, at least hard
@@ -26,7 +26,7 @@ A game has one level, medium unless chosen otherwise:
 | Very hard | few people know them | no                           | no                        | yes                | yes   |
 | Extreme   | hardly anyone does   | no                           | no                        | no, until answered | yes   |
 
-Extreme only exists as the last game of a challenge (decision 14): some categories have too few such places for a game of their own. A very hard game on its own picks from both hardest levels.
+When a category is too small to have five places in each of the two hardest levels, a game about it takes them from both. That only concerns the historical landmarks.
 
 A mix of all levels was the default until 2026-12-28. It went away when the levels got their own rules.
 
