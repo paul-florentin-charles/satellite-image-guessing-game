@@ -39,6 +39,7 @@ const SHAPE_COLOR = '#15803d'
 
 /** The longest: MapLibre skips flights for those who want less motion. */
 const FLIGHT_MS = 4500
+const RECENTER_MS = 1200
 const GLOBE_WAIT_MS = 2000
 const PATH_MS = 450
 
@@ -147,10 +148,10 @@ interface Props {
   namesAllowed: boolean
   onGuess: ((guess: Coordinates) => void) | undefined
   /**
-   * To learn instead of guess: flies over a globe to the answer, or back out
-   * to see where in the world it is.
+   * To learn instead of guess: flies over a globe to each new answer. Another
+   * number flies back to the same one.
    */
-  flight?: 'place' | 'world'
+  flight?: number
   /** Next to the pin of the answer. */
   answerLabel?: string
 }
@@ -173,6 +174,7 @@ export function GuessMap({
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
   const [globeReady, setGlobeReady] = useState(false)
+  const flownTo = useRef<Coordinates>(undefined)
   const [satellite, setSatellite] = useState(globe)
   /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
@@ -277,21 +279,21 @@ export function GuessMap({
   }, [map, styleReady, globe])
 
   useEffect(() => {
-    if (!map || !globeReady || !flight || !answer) return
-    if (flight === 'world') {
-      map.flyTo({
-        center: [answer.lon, answer.lat],
-        zoom: WORLD.zoom,
-        duration: FLIGHT_MS / 2,
-      })
-      return
-    }
+    if (!map || !globeReady || flight === undefined || !answer) return
+    const recentering = flownTo.current === answer
+    flownTo.current = answer
     // The image shows more than a small place.
     const bounds =
       shape && shapeLength(shape) > widthKm * 1000
         ? shapeBounds(shape, answer.lon)
         : imageBounds(answer, widthKm)
-    map.fitBounds(bounds, { padding: 60, duration: FLIGHT_MS })
+    map.fitBounds(bounds, {
+      padding: 60,
+      duration: recentering ? RECENTER_MS : FLIGHT_MS,
+      // North up again, if the player turned the map.
+      bearing: 0,
+      pitch: 0,
+    })
   }, [map, globeReady, flight, answer, shape, widthKm])
 
   useEffect(() => {

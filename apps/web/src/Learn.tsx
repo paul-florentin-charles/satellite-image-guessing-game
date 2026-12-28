@@ -137,7 +137,7 @@ interface TourProps {
 
 function Tour({ places, onQuiz, onExit }: TourProps) {
   const [index, setIndex] = useState(0)
-  const [flight, setFlight] = useState<'place' | 'world'>('place')
+  const [flight, setFlight] = useState(0)
   const place = places[index] as RevealedPlace
   const next = places[index + 1]
 
@@ -148,7 +148,6 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
 
   function goTo(other: number) {
     playSound('click')
-    setFlight('place')
     setIndex(other)
   }
 
@@ -180,13 +179,15 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
           flight={flight}
         />
         <footer>
-          <button
-            type="button"
-            onClick={() => setFlight(flight === 'place' ? 'world' : 'place')}
-          >
-            {flight === 'place' ? 'Zoom out' : 'Fly back in'}
+          <button type="button" onClick={() => setFlight(flight + 1)}>
+            Recenter
           </button>
           <div className="actions">
+            {!next && (
+              <button type="button" onClick={onExit}>
+                Back to menu
+              </button>
+            )}
             {index > 0 && (
               <button type="button" onClick={() => goTo(index - 1)}>
                 Back
