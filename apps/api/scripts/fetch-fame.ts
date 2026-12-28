@@ -10,8 +10,8 @@ import { type Location, locations } from '../src/locations/index.ts'
 import type { Fame } from '../src/locations/location.ts'
 
 /**
- * For places whose article is not simply their name up to the first comma
- * or "at".
+ * For places whose article is not simply their name up to the first comma,
+ * year or "at".
  * Deltas and estuaries use their river, unless their own
  * article is well read: few are.
  */
@@ -291,7 +291,7 @@ async function get<T>(
 }
 
 const articleOf = ({ id, name }: Location) =>
-  ARTICLES[id] ?? name.replace(/(,| at ).*/, '')
+  ARTICLES[id] ?? name.replace(/(,| at | \((AD )?\d).*/, '')
 
 function median(values: number[]): number {
   const sorted = values.toSorted((a, b) => a - b)

@@ -72,6 +72,7 @@ test('how well known a place is limits its difficulty', () => {
 })
 
 test('only the country is left out', () => {
+  expect(withoutCountry('Waterloo (1815), Belgium')).toBe('Waterloo (1815)')
   expect(withoutCountry('Nuuk, Greenland')).toBe('Nuuk')
   expect(withoutCountry('Savu Sea')).toBe('Savu Sea')
   expect(withoutCountry('Isabela, Galápagos, Ecuador')).toBe(
