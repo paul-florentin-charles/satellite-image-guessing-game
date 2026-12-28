@@ -22,6 +22,28 @@ import {
 import { hasSeenTutorial } from './memory.ts'
 import { Toggles } from './Toggles.tsx'
 
+// From Tabler Icons (icons/LICENSE-tabler).
+const HELP = [
+  'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+  'M12 17l0 .01',
+  'M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4',
+]
+const BOOK = [
+  'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0',
+  'M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0',
+  'M3 6l0 13',
+  'M12 6l0 13',
+  'M21 6l0 13',
+]
+
+const ButtonIcon = ({ paths }: { paths: string[] }) => (
+  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    {paths.map((d) => (
+      <path key={d} d={d} />
+    ))}
+  </svg>
+)
+
 const MODES: Record<GameMode, { label: string; help: string }> = {
   guess: {
     label: 'Guess the place from an image',
@@ -118,15 +140,23 @@ export function Menu({
         {loading ? 'Loading…' : 'Play'}
       </button>
       <div className="actions">
-        <button type="button" onClick={onTutorial} disabled={loading}>
+        <button
+          type="button"
+          className="with-symbol tutorial-button"
+          onClick={onTutorial}
+          disabled={loading}
+        >
+          <ButtonIcon paths={HELP} />
           {hasSeenTutorial() ? 'How to play' : 'New here? See how to play'}
         </button>
         <button
           type="button"
+          className="with-symbol learn-button"
           onClick={onLearn}
           disabled={loading}
           title="Discover places of the chosen category and difficulty"
         >
+          <ButtonIcon paths={BOOK} />
           Learn places
         </button>
       </div>

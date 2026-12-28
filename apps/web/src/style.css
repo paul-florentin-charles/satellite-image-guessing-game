@@ -691,6 +691,29 @@ dialog form,
   stroke-linejoin: round;
 }
 
+/* Amber to get help, green to learn; blue stays for playing. */
+.with-symbol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.with-symbol .icon {
+  stroke: currentColor;
+}
+
+.tutorial-button {
+  border-color: currentColor;
+  background: light-dark(#fffbeb, #2b2210);
+  color: light-dark(#92400e, #fbbf24);
+}
+
+.learn-button {
+  border-color: currentColor;
+  background: light-dark(#f0fdf4, #10271a);
+  color: light-dark(#166534, #4ade80);
+}
+
 /* Struck through: a gap on both sides keeps the bar readable on the icon. */
 .icon-slash {
   paint-order: stroke;
