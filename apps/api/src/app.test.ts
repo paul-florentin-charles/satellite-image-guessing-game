@@ -153,10 +153,10 @@ test('times a round from its start, which cannot be reset', async () => {
   expect(guess.json()).toMatchObject({
     distanceMeters: 0,
     seconds: 35,
-    accuracyPoints: 2400,
-    timeBonus: 300,
-    score: 2700,
-    multiplier: 0.6,
+    accuracyPoints: 4000,
+    timeBonus: 500,
+    score: 4500,
+    multiplier: 1,
     answer: { name: 'Secret Place', article: 'Secret Article' },
   })
 })
@@ -167,7 +167,7 @@ test('a guess sent as time runs out counts, a later one does not', async () => {
   clock.now += 61_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
     seconds: 60,
-    score: 2400,
+    score: 4000,
   })
   await post('1/start')
   clock.now += 66_000
@@ -192,9 +192,9 @@ test('without a timer, slow guesses can still score everything', async () => {
   await post('0/start')
   clock.now += 600_000
   expect((await post('0/guess', perfect)).json()).toMatchObject({
-    accuracyPoints: 3000,
+    accuracyPoints: 5000,
     timeBonus: 0,
-    score: 3000,
+    score: 5000,
   })
 })
 
@@ -233,7 +233,7 @@ test('anywhere on the place to find is perfect', async () => {
   expect((await post('0/guess', { guess: inside })).json()).toMatchObject({
     distanceMeters: 0,
     nearest: inside,
-    score: 3000,
+    score: 5000,
     answer: { shape: { marginKm: 100 } },
   })
   await post('1/start')
@@ -460,9 +460,9 @@ test('good guesses raise the points round after round', async () => {
     scores.push([multiplier, score])
   }
   expect(scores).toEqual([
-    [0.6, 3000],
-    [0.8, 4000],
     [1, 5000],
+    [1.1, 5500],
+    [1.2, 6000],
   ])
 })
 
@@ -471,7 +471,12 @@ test('older games keep the scoring they were played with', async () => {
   await player.playGame({})
   const [recent] = await player.history()
   expect(recent?.scoring).toBe('mixed')
-  expect(recent?.rounds[0]?.multiplier).toBe(0.6)
+  expect(recent?.rounds[0]?.multiplier).toBe(1)
+  await db
+    .update(gameTable)
+    .set({ scoring: 'mixed-1' })
+    .where(eq(gameTable.id, recent?.id ?? ''))
+  expect((await player.history())[0]?.rounds[0]?.multiplier).toBe(0.6)
   await db
     .update(gameTable)
     .set({ scoring: 'distance-time-1' })

@@ -4,6 +4,7 @@ import {
   COMBO_METERS,
   comboMultiplier,
   MAX_ROUND_SCORE,
+  maxGameScore,
   maxScore,
   SCORING_VERSIONS,
   SCORINGS,
@@ -26,9 +27,10 @@ function play(scoring: Scoring, distances: (number | null)[], seconds = 5) {
 const total = (rounds: { score: number }[]) =>
   rounds.reduce((sum, r) => sum + r.score, 0)
 
-test.each(SCORINGS)('a perfect %s game gives the same maximum', (scoring) => {
+test.each(SCORINGS)('a perfect %s game gives the maximum', (scoring) => {
   const rounds = play(scoring, Array(ROUNDS_PER_GAME).fill(0))
-  expect(total(rounds)).toBe(ROUNDS_PER_GAME * MAX_ROUND_SCORE)
+  expect(total(rounds)).toBe(maxGameScore(ROUNDS_PER_GAME, scoring))
+  expect(total(rounds)).toBe(scoring === 'mixed' ? 30_000 : 25_000)
   for (const round of rounds) expect(round.score).toBe(maxScore(round))
 })
 
@@ -60,19 +62,21 @@ test('mixed is halfway between classic and precision', () => {
   }
 })
 
-test.each(['mixed', 'combo'] as const)(
+test.each([
+  ['mixed', [1, 1.1, 1.2, 1.3, 1.4]],
+  ['mixed-low', [0.6, 0.8, 1, 1.2, 1.4]],
+  ['combo', [0.6, 0.8, 1, 1.2, 1.4]],
+] as const)(
   '%s grows with good guesses and starts over after a bad one',
-  (scoring) => {
+  (scoring, [a, b, c, d, e]) => {
     const far = COMBO_METERS + 1
     const multipliers = (distances: (number | null)[]) =>
       play(scoring, distances).map((r) => r.multiplier)
-    expect(multipliers([0, COMBO_METERS, 0, 0, 0])).toEqual([
-      0.6, 0.8, 1, 1.2, 1.4,
-    ])
-    expect(multipliers([0, 0, far, 0, 0])).toEqual([0.6, 0.8, 1, 0.6, 0.8])
-    expect(multipliers([0, null, 0, 0, 0])).toEqual([0.6, 0.8, 0.6, 0.8, 1])
+    expect(multipliers([0, COMBO_METERS, 0, 0, 0])).toEqual([a, b, c, d, e])
+    expect(multipliers([0, 0, far, 0, 0])).toEqual([a, b, c, a, b])
+    expect(multipliers([0, null, 0, 0, 0])).toEqual([a, b, a, b, c])
     // It stops growing, should games ever get longer.
-    expect(comboMultiplier(Array(20).fill(0))).toBe(1.4)
+    expect(comboMultiplier(Array(20).fill(0), scoring)).toBe(e)
   },
 )
 

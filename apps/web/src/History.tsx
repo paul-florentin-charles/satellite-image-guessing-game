@@ -1,4 +1,4 @@
-import { MAX_ROUND_SCORE, type PastGame } from '@game/core'
+import { maxGameScore, type PastGame } from '@game/core'
 import { useEffect, useState } from 'react'
 import { fetchHistory } from './api.ts'
 import {
@@ -49,7 +49,10 @@ export function History({ onBack }: { onBack: () => void }) {
                 <span>{describe(game)}</span>
                 <strong>
                   {game.score.toLocaleString('en')} /{' '}
-                  {(game.rounds.length * MAX_ROUND_SCORE).toLocaleString('en')}
+                  {maxGameScore(
+                    game.rounds.length,
+                    game.scoring,
+                  ).toLocaleString('en')}
                 </strong>
               </summary>
               <ResultsTable

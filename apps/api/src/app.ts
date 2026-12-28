@@ -9,7 +9,6 @@ import {
   type GameOptions,
   type GameStart,
   type GuessRequest,
-  hasCombos,
   LEADERBOARD_PERIODS,
   type LeaderboardEntry,
   type LeaderboardPeriod,
@@ -470,17 +469,17 @@ export function createApp({
           name: round.placeId,
           article: round.placeId,
         }
+        const multiplier = comboMultiplier(
+          game.rounds.slice(0, i).map((r) => r.distanceMeters),
+          scoringOf(game.scoring),
+        )
         return {
           distanceMeters: round.distanceMeters,
           seconds: secondsOf(round, game.timed),
           accuracyPoints: round.accuracyPoints ?? 0,
           timeBonus: round.timeBonus ?? 0,
           score: round.score ?? 0,
-          ...(hasCombos(scoringOf(game.scoring)) && {
-            multiplier: comboMultiplier(
-              game.rounds.slice(0, i).map((r) => r.distanceMeters),
-            ),
-          }),
+          ...(multiplier !== undefined && { multiplier }),
           answer: { name, article },
         }
       }),

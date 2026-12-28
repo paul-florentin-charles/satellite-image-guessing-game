@@ -7,7 +7,7 @@
 - accuracy: up to 4,000. Half is `e^(-distance / 1500 km)`, for being roughly right, and half `e^(-distance / 250 km)`, for being close
 - time bonus: up to 1,000, full for the first 10 seconds, then falling to 0 at 60 seconds, multiplied by the same accuracy factor
 
-The points of a round are multiplied by 0.6, 0.8, 1, 1.2 or 1.4, by the number of guesses within 1,000 km just before, without a break. A perfect game averages 1, so it gives 25,000.
+The points of a round are multiplied by 1, 1.1, 1.2, 1.3 or 1.4, by the number of guesses within 1,000 km just before, without a break. A perfect game gives 30,000. For the first day (`mixed-1`, now called `mixed-low`) it went from 0.6 to 1.4, which felt like a penalty at the start. Those games keep their points and are listed apart; the leaderboards only count the new scoring.
 
 This mixes three scorings that players could choose between for a day: classic (only the first half of the accuracy), precision (only the second half) and combo (classic with the multiplier). One scoring keeps the menu short and all scores comparable. Games saved with the old ones keep their points, and their best scores are listed apart. Averages in the statistics are calculated again in the current scoring, without the multiplier, so that all games compare.
 

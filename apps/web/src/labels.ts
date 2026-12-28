@@ -38,6 +38,7 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 /** Only the first is still played. */
 export const SCORING_LABELS: Record<Scoring, string> = {
   mixed: 'Current scoring',
+  'mixed-low': 'First mixed scoring',
   classic: 'Classic scoring',
   precision: 'Precision scoring',
   combo: 'Combo scoring',

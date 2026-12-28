@@ -257,7 +257,7 @@ test('plays a whole game, adding up the score', async () => {
 
   await playRound()
   await click('See results')
-  await screen.findByText('2,000 / 10,000 points')
+  await screen.findByText('2,000 / 10,500 points')
   screen.getByText('Place 1')
   screen.getByText('Place 2')
 
@@ -564,7 +564,7 @@ test('shows statistics per mode, and achievements', async () => {
   await click('Your progress')
   await screen.findByText('12,345')
   screen.getByText('Seas and gulfs')
-  screen.getByText('Achievements: 1 of 21')
+  screen.getByText('Achievements: 1 of 22')
   screen.getByText('Earned on Dec 27, 2026')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
@@ -588,19 +588,19 @@ test('a game shows what each round counts for', async () => {
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => ({
     ...result(round),
     distanceMeters: 1000,
-    multiplier: round === 0 ? 0.6 : 0.8,
+    multiplier: round === 0 ? 1 : 1.1,
   }))
   render(<App />)
   screen.getByText(/A miss starts over/)
   await click('Play')
-  await screen.findByText('×0.6')
+  await screen.findByText('×1')
   await click('map')
   await click('Guess')
-  await screen.findByText('1,000 / 3,000')
+  await screen.findByText('1,000 / 5,000')
   // It belongs to the round on screen until the next one starts.
-  screen.getByText('×0.6')
+  screen.getByText('×1')
   await click('Next round')
-  await screen.findByText('×0.8')
+  await screen.findByText('×1.1')
 })
 
 test('lists the finished games', async () => {

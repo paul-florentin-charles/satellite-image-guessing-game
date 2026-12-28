@@ -1,9 +1,10 @@
-import type {
-  GameOptions,
-  GameStart,
-  LeaderboardEntry,
-  Me,
-  PastGame,
+import {
+  type GameOptions,
+  type GameStart,
+  type LeaderboardEntry,
+  type Me,
+  type PastGame,
+  SCORING_VERSIONS,
 } from '@game/core'
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -252,7 +253,7 @@ test('players below the top still see their own rank', async () => {
       mode: 'guess' as const,
       timed: true,
       mapOnly: false,
-      scoring: 'mixed-1',
+      scoring: SCORING_VERSIONS.mixed,
       startedAt: new Date(NOW),
       finishedAt: new Date(NOW),
       score: 1000 + i,

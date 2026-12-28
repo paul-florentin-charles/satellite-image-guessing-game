@@ -1,7 +1,7 @@
 import {
   type Achievement,
   type GameMode,
-  MAX_ROUND_SCORE,
+  maxGameScore,
   type RoundResult,
 } from '@game/core'
 import { useEffect, useState } from 'react'
@@ -40,7 +40,7 @@ export function Summary({
   }, [gameId])
 
   const total = results.reduce((sum, r) => sum + r.score, 0)
-  const max = results.length * MAX_ROUND_SCORE
+  const max = maxGameScore(results.length)
 
   return (
     <main className="menu">

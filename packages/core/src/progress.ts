@@ -71,9 +71,11 @@ const bestScore = (games: PlayedGame[]) =>
 const withScoring = (games: PlayedGame[], scoring: Scoring) =>
   games.filter((g) => g.scoring === scoring)
 
-/** Of games in the current scoring, or in the easier one before it. */
+/** Of games in the current scoring, or in what came before it. */
 const bestMain = (games: PlayedGame[]) =>
-  bestScore([...withScoring(games, 'mixed'), ...withScoring(games, 'classic')])
+  bestScore(
+    games.filter((g) => ['mixed', 'mixed-low', 'classic'].includes(g.scoring)),
+  )
 
 /** The longest combo built up before a round, so one that paid off. */
 const longestCombo = (games: PlayedGame[]) =>
@@ -213,6 +215,13 @@ const RULES: Rule[] = [
     name: 'Cartographer',
     description: 'Score 22,500 points in a game',
     goal: 22_500,
+    count: bestMain,
+  },
+  {
+    id: 'score-27500',
+    name: 'Human satellite',
+    description: 'Score 27,500 points in a game',
+    goal: 27_500,
     count: bestMain,
   },
   {

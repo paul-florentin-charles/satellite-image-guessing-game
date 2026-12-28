@@ -2,12 +2,18 @@
  * New games are mixed: half the accuracy is for being roughly right, half for
  * being close, and good guesses in a row raise the points. The others are what
  * it replaced, for the games saved with them:
+ * mixed-low: the same, but starting below the full points.
  * classic: only the first half.
  * precision: only the second half.
  * combo: classic, with the points that rise.
- * A perfect game gives the same total in all of them.
  */
-export const SCORINGS = ['mixed', 'classic', 'precision', 'combo'] as const
+export const SCORINGS = [
+  'mixed',
+  'mixed-low',
+  'classic',
+  'precision',
+  'combo',
+] as const
 
 export type Scoring = (typeof SCORINGS)[number]
 
@@ -16,14 +22,16 @@ export type Scoring = (typeof SCORINGS)[number]
  * a new version, and keep the old one in SCORING_OF.
  */
 export const SCORING_VERSIONS: Record<Scoring, string> = {
-  mixed: 'mixed-1',
+  mixed: 'mixed-2',
+  'mixed-low': 'mixed-1',
   classic: 'distance-time-1',
   precision: 'precision-1',
   combo: 'combo-1',
 }
 
 const SCORING_OF: Record<string, Scoring | undefined> = {
-  'mixed-1': 'mixed',
+  'mixed-2': 'mixed',
+  'mixed-1': 'mixed-low',
   'distance-time-1': 'classic',
   'precision-1': 'precision',
   'combo-1': 'combo',
@@ -44,6 +52,7 @@ export const ROUND_SECONDS = 60
 /** Accuracy falls to about 37% at each distance. Several are averaged. */
 const FALLOFFS: Record<Scoring, number[]> = {
   mixed: [1_500_000, 250_000],
+  'mixed-low': [1_500_000, 250_000],
   classic: [1_500_000],
   precision: [250_000],
   combo: [1_500_000],
@@ -52,8 +61,16 @@ const FULL_BONUS_SECONDS = 10
 
 /** What a combo needs from every guess. */
 export const COMBO_METERS = 1_000_000
-/** By number of good guesses just before. Averages 1 over a perfect game. */
-export const COMBO_MULTIPLIERS = [0.6, 0.8, 1, 1.2, 1.4] as const
+/** By number of good guesses just before. */
+export const COMBO_MULTIPLIERS = [1, 1.1, 1.2, 1.3, 1.4]
+const LOW_MULTIPLIERS = [0.6, 0.8, 1, 1.2, 1.4]
+const MULTIPLIERS: Record<Scoring, number[] | undefined> = {
+  mixed: COMBO_MULTIPLIERS,
+  'mixed-low': LOW_MULTIPLIERS,
+  classic: undefined,
+  precision: undefined,
+  combo: LOW_MULTIPLIERS,
+}
 
 export interface RoundScore {
   accuracyPoints: number
@@ -101,13 +118,19 @@ export function comboLength(distances: Distance[]): number {
 }
 
 export const hasCombos = (scoring: Scoring) =>
-  scoring === 'mixed' || scoring === 'combo'
+  MULTIPLIERS[scoring] !== undefined
 
-/** What the next round counts for, after rounds with these distances. */
-export const comboMultiplier = (previous: Distance[]): number =>
-  COMBO_MULTIPLIERS[
-    Math.min(comboLength(previous), COMBO_MULTIPLIERS.length - 1)
-  ] ?? 1
+/**
+ * What the next round counts for, after rounds with these distances.
+ * Undefined in games without combos.
+ */
+export function comboMultiplier(
+  previous: Distance[],
+  scoring: Scoring = 'mixed',
+): number | undefined {
+  const multipliers = MULTIPLIERS[scoring]
+  return multipliers?.[Math.min(comboLength(previous), multipliers.length - 1)]
+}
 
 interface RoundToScore {
   distanceMeters: Distance
@@ -121,7 +144,7 @@ export function scoreRound(
   scoring: Scoring,
   { distanceMeters, seconds, previous }: RoundToScore,
 ): RoundScore {
-  const multiplier = hasCombos(scoring) ? comboMultiplier(previous) : undefined
+  const multiplier = comboMultiplier(previous, scoring)
   const points =
     distanceMeters === null
       ? { accuracyPoints: 0, timeBonus: 0, score: 0 }
@@ -132,3 +155,11 @@ export function scoreRound(
 /** The most points a round can give. */
 export const maxScore = ({ multiplier = 1 }: Pick<RoundScore, 'multiplier'>) =>
   Math.round(MAX_ROUND_SCORE * multiplier)
+
+/** What a perfect game gives. */
+export const maxGameScore = (rounds: number, scoring: Scoring = 'mixed') =>
+  Array.from({ length: rounds }, (_, round) =>
+    maxScore({
+      multiplier: comboMultiplier(Array(round).fill(0), scoring) ?? 1,
+    }),
+  ).reduce((sum, score) => sum + score, 0)
