@@ -12,6 +12,8 @@ export interface VisitedStop extends Coordinates {
   imageUrl: string
   shape: Shape
   widthKm: number
+  /** Of the route it is on. */
+  color: string
 }
 
 const MARGIN_PX = 8
@@ -72,6 +74,7 @@ export function addStopPin(
   const pin = element('button', String(number))
   pin.type = 'button'
   pin.className = current ? 'stop-pin current' : 'stop-pin'
+  pin.style.setProperty('--route', stop.color)
   if (current) pin.append(' ', element('span', stop.name.replace(/,.*/, '')))
   const marker = new Marker({ element: pin })
     .setLngLat([stop.lon, stop.lat])

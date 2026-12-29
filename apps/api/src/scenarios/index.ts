@@ -56,13 +56,23 @@ function shapeOf(id: string, stop: StopData): Shape {
   return shape
 }
 
+/** With the point where it starts. */
+function routeTo(scenario: ScenarioData, key: string): ScenarioStop['route'] {
+  const keys = Object.keys(scenario.stops)
+  const stop = scenario.stops[key]
+  const from =
+    stop?.from === undefined ? keys[keys.indexOf(key) - 1] : stop.from
+  const start = from && scenario.stops[from]
+  return stop && start ? [[start.lon, start.lat], ...stop.route] : []
+}
+
 export function findScenario(
   id: string,
   language: Language,
 ): Scenario | undefined {
   const scenario = scenarios.find((s) => s.id === id)
   if (!scenario) return
-  const { title, intro, ending, stops } = scenario.texts[language]
+  const { title, intro, ending, stops, travellers } = scenario.texts[language]
   return {
     id,
     title,
@@ -73,10 +83,11 @@ export function findScenario(
     view: scenario.view,
     foundKm: scenario.foundKm,
     ...(scenario.hasSounds && { hasSounds: true }),
+    ...(travellers && { travellers }),
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {
       const texts = stops[key]
       if (!texts) return []
-      const { lat, lon, widthKm, articles, route } = stop
+      const { lat, lon, widthKm, articles, traveller } = stop
       const article = articles[language]
       const placed: ScenarioStop = {
         ...texts,
@@ -88,7 +99,8 @@ export function findScenario(
         article: article ?? articles.en,
         articleLanguage: article ? language : 'en',
         sources: sourcesIn(stop.sources, language),
-        route,
+        ...(traveller !== undefined && { traveller }),
+        route: routeTo(scenario, key),
       }
       return [placed]
     }),

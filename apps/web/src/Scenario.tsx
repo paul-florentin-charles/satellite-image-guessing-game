@@ -9,7 +9,7 @@ import {
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
-import { GuessMap } from './GuessMap.tsx'
+import { GuessMap, type Leg } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
@@ -23,6 +23,7 @@ import {
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
+import { RouteLine } from './RouteLine.tsx'
 import { Screen } from './Screen.tsx'
 import { playBackground, playSound, preloadBackground } from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
@@ -41,14 +42,19 @@ interface Miss extends Coordinates {
 /** Short enough to look smooth while it is drawn. */
 const LEG_SEGMENTS = 12
 
+/**
+ * One for each traveller. They also differ in lightness, for those who see
+ * colors differently, and stand out from the green of the answer.
+ */
+const ROUTE_COLORS = ['#b45309', '#7c3aed', '#0b3954', '#57534e'] as const
+
+const colorOf = ({ traveller = 0 }: ScenarioStop) =>
+  ROUTE_COLORS[traveller] ?? ROUTE_COLORS[0]
+
 /** The way to a stop, around the land in between. */
-function legTo(stop: ScenarioStop, previous: ScenarioStop | undefined) {
-  if (!previous) return [stop]
-  const points = [
-    previous,
-    ...stop.route.map(([lon, lat]) => ({ lat, lon })),
-    stop,
-  ]
+function legTo(stop: ScenarioStop) {
+  if (stop.route.length === 0) return []
+  const points = [...stop.route.map(([lon, lat]) => ({ lat, lon })), stop]
   return points
     .slice(1)
     .flatMap((point, i) =>
@@ -60,7 +66,7 @@ const soundUrl = (name: string) => `/sounds/${name}.mp3`
 
 /** Tells a story from place to place. The player finds each on the map. */
 export function Scenario({ scenario, onExit }: Props) {
-  const { stops, view } = scenario
+  const { stops, view, travellers } = scenario
   const [stage, setStage] = useState<'intro' | 'stops' | 'ending'>('intro')
   const [answers, setAnswers] = useState<StopAnswer[]>(() =>
     scenarioAnswers(scenario.id).slice(0, stops.length),
@@ -82,20 +88,27 @@ export function Scenario({ scenario, onExit }: Props) {
   const guessing = stage === 'stops' && !answer
   const resuming = stage === 'intro' && answers.length > 0
 
-  const route = useMemo(
+  const route = useMemo<Leg[]>(
     () =>
       stops
         .slice(0, answers.length)
-        .flatMap((reached, i) => legTo(reached, stops[i - 1])),
+        .map((reached) => ({ color: colorOf(reached), path: legTo(reached) })),
     [stops, answers.length],
   )
   const visited = useMemo(
     () =>
-      stops
-        .slice(0, answers.length)
-        .map((s) => ({ ...s, imageUrl: placeImageUrl(s.id, 'thumbnail') })),
+      stops.slice(0, answers.length).map((s) => ({
+        ...s,
+        imageUrl: placeImageUrl(s.id, 'thumbnail'),
+        color: colorOf(s),
+      })),
     [stops, answers.length],
   )
+  /** Only those whose journey has begun. */
+  const legend = travellers?.flatMap((name, traveller) => {
+    const first = visited.find((s) => s.traveller === traveller)
+    return first ? [{ name, color: first.color }] : []
+  })
   const firstMiss = misses[0]
   const missLabel =
     firstMiss && t.away(formatDistance(firstMiss.distanceMeters))
@@ -175,6 +188,19 @@ export function Scenario({ scenario, onExit }: Props) {
         ? t.scenario.firstTry
         : t.scenario.secondTry
 
+  /** Whose journey a stop belongs to. */
+  function traveller(of: ScenarioStop) {
+    const name = travellers?.[of.traveller ?? -1]
+    return (
+      name && (
+        <p className="traveller">
+          <RouteLine color={colorOf(of)} />
+          {name}
+        </p>
+      )
+    )
+  }
+
   function text() {
     if (stage === 'intro') {
       return (
@@ -194,8 +220,10 @@ export function Scenario({ scenario, onExit }: Props) {
           <ol className="scenario-stops">
             {stops.map((s, i) => {
               const given = answers[i]
+              const begins = s.traveller !== stops[i - 1]?.traveller
               return (
                 <li key={s.id} className="scenario-stop">
+                  {begins && traveller(s)}
                   <Thumbnail placeId={s.id} size={56} />
                   <span>
                     <strong>
@@ -217,6 +245,7 @@ export function Scenario({ scenario, onExit }: Props) {
       <>
         <StopImage key={stop.id} stop={stop} revealed={!!answer} />
         <div key={`${stop.id}-${!!answer}`} className="lesson-text appear">
+          {traveller(stop)}
           <h2>{stop.title}</h2>
           <p className="lesson-facts">{stop.source}</p>
           {answer ? (
@@ -310,6 +339,7 @@ export function Scenario({ scenario, onExit }: Props) {
           view={view}
           route={route}
           visited={visited}
+          legend={legend}
           arrived={stage === 'stops' && !!answer}
           missed={missed}
         />

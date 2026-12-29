@@ -24,6 +24,7 @@ import { formatNumber, t, useLanguage } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
 import { CROSS } from './Puzzle.tsx'
+import { RouteLine } from './RouteLine.tsx'
 import { addStopPin, onDoubleClick, type VisitedStop } from './stop-pin.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
@@ -150,6 +151,29 @@ const lineData = (path: Coordinates[]) => ({
   },
 })
 
+/** A part of a route. */
+export interface Leg {
+  color: string
+  path: Coordinates[]
+}
+
+const routeLength = (route: Leg[]) =>
+  route.reduce((sum, { path }) => sum + path.length, 0)
+
+/** The first points of a route, in lines of their own colors. */
+function routeData(route: Leg[], points: number) {
+  let left = points
+  const features = route.flatMap(({ color, path }) => {
+    const drawn = path.slice(0, Math.max(0, left))
+    left -= path.length
+    // A line needs two points.
+    if (drawn.length < 2) return []
+    return [{ ...lineData(drawn), properties: { color } }]
+  })
+  // Where two of them share a way, the first stays on top.
+  return { type: 'FeatureCollection' as const, features: features.reverse() }
+}
+
 /** Discs are drawn as polygons, so that they keep their size on the ground. */
 function shapeData(shape: Shape | undefined) {
   const feature = <T,>(geometry: T) => ({
@@ -267,8 +291,10 @@ interface Props {
   answerLabel?: string
   /** Shown at the start of each round, instead of the world. */
   view?: [west: number, south: number, east: number, north: number]
-  /** A line to follow, drawn on from where it ended before. */
-  route?: Coordinates[]
+  /** Lines to follow, drawn on from where they ended before. */
+  route?: Leg[]
+  /** Whose routes they are, if there are several. */
+  legend?: { name: string; color: string }[] | undefined
   /** Numbered along the route. With them, there is no other pin of the answer. */
   visited?: VisitedStop[]
   /** The last one visited is that of this round. */
@@ -293,6 +319,7 @@ export function GuessMap({
   answerLabel,
   view,
   route,
+  legend,
   visited,
   arrived = false,
   missed,
@@ -457,7 +484,10 @@ export function GuessMap({
           'line-opacity': 0.8,
         },
       })
-      instance.addSource('route', { type: 'geojson', data: lineData([]) })
+      instance.addSource('route', {
+        type: 'geojson',
+        data: routeData([], 0),
+      })
       instance.addLayer({
         id: 'route-edge',
         type: 'line',
@@ -470,7 +500,7 @@ export function GuessMap({
         type: 'line',
         source: 'route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#b45309', 'line-width': 3 },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3 },
       })
       instance.addSource('path', { type: 'geojson', data: lineData([]) })
       instance.addLayer({
@@ -756,12 +786,12 @@ export function GuessMap({
   useEffect(() => {
     if (!map || !styleReady || !route) return
     const source = map.getSource<GeoJSONSource>('route')
-    const from = Math.min(routeDrawn.current, route.length)
+    const length = routeLength(route)
+    const from = Math.min(routeDrawn.current, length)
     return animate(ROUTE_MS, (progress) => {
-      const drawn = Math.ceil(from + (route.length - from) * progress)
+      const drawn = Math.ceil(from + (length - from) * progress)
       routeDrawn.current = drawn
-      // A line needs two points.
-      source?.setData(lineData(drawn > 1 ? route.slice(0, drawn) : []))
+      source?.setData(routeData(route, drawn))
     })
   }, [map, styleReady, route])
 
@@ -872,6 +902,16 @@ export function GuessMap({
         </p>
       ) : (
         !(globe ? globeReady : styleReady) && <Loading over="parent" />
+      )}
+      {legend && legend.length > 0 && (
+        <ul className="route-legend" aria-label={t.scenario.routes}>
+          {legend.map(({ name, color }) => (
+            <li key={name} className="legend-entry">
+              <RouteLine color={color} />
+              {name}
+            </li>
+          ))}
+        </ul>
       )}
       <div className="map-switch">
         {satelliteAllowed && (

@@ -48,7 +48,12 @@ export interface ScenarioStop extends Coordinates {
   place: string
   /** Of the story and of its place. */
   sources: Source[]
-  /** From the previous stop, around the land in between. */
+  /** Index in the travellers of the scenario, if it has any. */
+  traveller?: number
+  /**
+   * The way there, around the land in between, with the point it starts from.
+   * Empty where a journey begins.
+   */
   route: Position[]
 }
 
@@ -69,6 +74,8 @@ export interface Scenario {
   foundKm: number
   /** One for each stop, one for the intro and one for the ending. */
   hasSounds?: true
+  /** By name, if several made journeys of their own. */
+  travellers?: string[]
   stops: ScenarioStop[]
 }
 

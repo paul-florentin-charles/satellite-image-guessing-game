@@ -20,6 +20,7 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
   if (!scenario || !english) throw new Error('missing')
   const [west, south, east, north] = scenario.view
   expect(scenario.stops).toHaveLength(english.stops.length)
+  expect(scenario.travellers?.length).toBe(english.travellers?.length)
 
   scenario.stops.forEach((stop, i) => {
     const original = english.stops[i]
@@ -46,6 +47,16 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
       expect(clues).not.toContain(name)
     }
   })
+})
+
+test('each traveller to Vinland has a route of their own', () => {
+  const stops = findScenario('vinland', 'en')?.stops ?? []
+  const starts = stops.filter((stop) => stop.route.length === 0)
+  expect(starts.map((stop) => stop.title)).toEqual(['Jæren', 'Eyrar'])
+  // Leif sets out from his father's farm, not from where Bjarni arrived.
+  const home = stops.find((stop) => stop.title === 'Brattahlíð')
+  const leif = stops.find((stop) => stop.traveller === 2)
+  expect(leif?.route[0]).toEqual([home?.lon, home?.lat])
 })
 
 test('a scenario with sounds has one for each of its parts', () => {

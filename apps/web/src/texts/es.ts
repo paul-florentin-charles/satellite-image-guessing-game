@@ -294,6 +294,7 @@ export const es: Texts = {
     unfold: 'Ampliar el texto',
     completed: 'Completado',
     sources: 'Fuentes:',
+    routes: 'Rutas',
     howItWorks: (km) =>
       `Lee la historia y encuentra cada lugar en el mapa. Tienes **dos intentos**, con una pista después del primero. Vale una respuesta a menos de **${km} km**.`,
     begin: 'Empezar el viaje',

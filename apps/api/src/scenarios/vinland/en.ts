@@ -15,6 +15,12 @@ export const en: ScenarioTexts<VinlandStop> = {
     'For a long time the sagas were all there was, and many took Vinland for a legend. Then, in 1960, a villager, George Decker, showed the grassy mounds near his home to the Norwegian explorer Helge Ingstad. With his wife, the archaeologist Anne Stine Ingstad, he dug up the houses you have found.',
     'They are still the only certain trace of Norse houses in America outside Greenland. Everything else, from the grapes to the graves, is still being looked for.',
   ],
+  travellers: [
+    'Erik the Red',
+    'Bjarni Herjólfsson',
+    'Leif Erikson',
+    'Those who followed',
+  ],
   stops: {
     jaeren: {
       name: 'Jæren, Norway',

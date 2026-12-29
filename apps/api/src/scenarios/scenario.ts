@@ -1,14 +1,23 @@
 import type { Coordinates, Language, Scenario, ScenarioStop } from '@game/core'
 import type { SourceData } from './sources.ts'
 
+type Articles = { en: string } & Partial<Record<Language, string>>
+
 /** What does not depend on the language. */
 export type StopData = Coordinates & {
   widthKm: number
   /** Titles of its Wikipedia articles, where there is one. */
-  articles: { en: string } & Partial<Record<Language, string>>
+  articles: Articles
   sources: SourceData[]
-  /** Only for the first stop, there is none. */
+  /** Around the land since the stop before. */
   route: ScenarioStop['route']
+  /**
+   * The stop where the way there starts, if not the one before. Null if there
+   * is no way there, because a journey begins.
+   */
+  from?: string | null
+  /** Index in the travellers of the texts. */
+  traveller?: number
 } & (
     | { radiusKm: number }
     /**
@@ -37,6 +46,8 @@ export interface ScenarioTexts<Stop extends string = string> {
   summary: string
   intro: string[]
   ending: string[]
+  /** If several people made journeys of their own. */
+  travellers?: string[]
   stops: Record<Stop, StopTexts>
 }
 

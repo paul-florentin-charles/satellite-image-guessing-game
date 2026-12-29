@@ -15,6 +15,12 @@ export const ca: ScenarioTexts<VinlandStop> = {
     'Durant molt de temps només hi havia les sagues, i molts creien que Vinland era una llegenda. Aleshores, el 1960, un veí, George Decker, va ensenyar els monticles d’herba que hi havia prop de casa seva a l’explorador noruec Helge Ingstad. Amb la seva dona, l’arqueòloga Anne Stine Ingstad, va desenterrar les cases que has trobat.',
     'Encara són les úniques restes segures de cases víkings a Amèrica, fora de Groenlàndia. Tota la resta, dels raïms a les tombes, encara es busca.',
   ],
+  travellers: [
+    'Eric el Roig',
+    'Bjarni Herjólfsson',
+    'Leif Eriksson',
+    'Els que van venir després',
+  ],
   stops: {
     jaeren: {
       name: 'Jæren, Noruega',

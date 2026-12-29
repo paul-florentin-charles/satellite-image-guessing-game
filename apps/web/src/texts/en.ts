@@ -312,6 +312,7 @@ export const en = {
     unfold: 'Enlarge the text',
     completed: 'Completed',
     sources: 'Sources:',
+    routes: 'Routes',
     howItWorks: (km: number) =>
       `Read the story, then find each place on the map. You have **two tries**, with a hint after the first. A guess within **${km} km** counts.`,
     begin: 'Begin the journey',

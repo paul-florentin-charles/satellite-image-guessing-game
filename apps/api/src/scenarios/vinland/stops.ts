@@ -7,6 +7,7 @@ import { english, erikSaga, greenlanders, wikipedia } from '../sources.ts'
  */
 export const stops = {
   jaeren: {
+    traveller: 0,
     lat: 58.72,
     lon: 5.6,
     widthKm: 40,
@@ -26,6 +27,7 @@ export const stops = {
     route: [],
   },
   haukadalur: {
+    traveller: 0,
     lat: 65.0592,
     lon: -21.5389,
     widthKm: 12,
@@ -55,6 +57,7 @@ export const stops = {
     ],
   },
   snaefellsjokull: {
+    traveller: 0,
     lat: 64.8,
     lon: -23.7833,
     widthKm: 24,
@@ -83,6 +86,7 @@ export const stops = {
     ],
   },
   gunnbjorn: {
+    traveller: 0,
     lat: 65.614,
     lon: -37.631,
     widthKm: 60,
@@ -118,6 +122,7 @@ export const stops = {
     ],
   },
   brattahlid: {
+    traveller: 0,
     lat: 61.1522,
     lon: -45.515,
     widthKm: 16,
@@ -160,6 +165,8 @@ export const stops = {
     ],
   },
   eyrarbakki: {
+    traveller: 1,
+    from: null,
     lat: 63.8642,
     lon: -21.15,
     widthKm: 14,
@@ -177,18 +184,10 @@ export const stops = {
       }),
       wikipedia({ en: 'Eyrarbakki', fr: 'Eyrarbakki', es: 'Eyrarbakki' }),
     ],
-    route: [
-      [-46.05, 60.93],
-      [-46.4, 60.79],
-      [-47, 60.5],
-      [-45.6, 59.9],
-      [-43.6, 59.55],
-      [-40, 60.3],
-      [-32, 62.1],
-      [-25, 63.4],
-    ],
+    route: [],
   },
   newfoundland: {
+    traveller: 1,
     lat: 48.7,
     lon: -53.9,
     widthKm: 90,
@@ -224,6 +223,7 @@ export const stops = {
     ],
   },
   herjolfsnes: {
+    traveller: 1,
     lat: 59.9939,
     lon: -44.7199,
     widthKm: 12,
@@ -263,6 +263,9 @@ export const stops = {
     ],
   },
   nidaros: {
+    traveller: 2,
+    // His father's farm, where he lives, and goes back to before the next stop.
+    from: 'brattahlid',
     lat: 63.4297,
     lon: 10.3933,
     widthKm: 14,
@@ -295,8 +298,12 @@ export const stops = {
       }),
     ],
     route: [
-      [-44.4, 59.5],
-      [-40, 58.6],
+      [-46.05, 60.93],
+      [-46.4, 60.79],
+      [-47, 60.5],
+      [-46.9, 59.8],
+      [-45, 58.9],
+      [-40, 58.3],
       [-30, 57.7],
       [-15, 57.2],
       [-8.6, 57.9],
@@ -313,6 +320,7 @@ export const stops = {
     ],
   },
   helluland: {
+    traveller: 2,
     lat: 66.6,
     lon: -62.6,
     widthKm: 90,
@@ -345,14 +353,23 @@ export const stops = {
       [-5, 60.9],
       [-15, 60.7],
       [-30, 60],
-      [-43, 59.1],
-      [-47.5, 60.1],
-      [-51, 62],
+      [-43, 59.2],
+      [-46.2, 59.85],
+      [-47, 60.5],
+      [-46.4, 60.79],
+      [-46.05, 60.93],
+      [-45.515, 61.1522],
+      [-46.05, 60.93],
+      [-46.4, 60.79],
+      [-47, 60.5],
+      [-49, 60.6],
+      [-51.5, 62.2],
       [-56, 65],
       [-61, 66.7],
     ],
   },
   markland: {
+    traveller: 2,
     lat: 53.94,
     lon: -57.13,
     widthKm: 50,
@@ -393,6 +410,7 @@ export const stops = {
     ],
   },
   'leifs-houses': {
+    traveller: 2,
     lat: 51.5964,
     lon: -55.5333,
     widthKm: 10,
@@ -423,6 +441,7 @@ export const stops = {
     ],
   },
   grapes: {
+    traveller: 2,
     lat: 47.1167,
     lon: -65.1667,
     widthKm: 60,
@@ -453,6 +472,7 @@ export const stops = {
     ],
   },
   hvalsey: {
+    traveller: 3,
     lat: 60.8287,
     lon: -45.7817,
     widthKm: 8,
