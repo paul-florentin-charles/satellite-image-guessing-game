@@ -9,6 +9,7 @@ import {
   type Shape,
   scoreGuess,
   shortestPath,
+  smoothPath,
 } from './index.ts'
 
 test('one degree along the equator matches the WGS84 radius', () => {
@@ -32,6 +33,30 @@ test('the path handles identical points', () => {
   const a = { lat: 10, lon: 20 }
   expect(distanceMeters(a, a)).toBe(0)
   expect(shortestPath(a, a).at(-1)?.lon).toBeCloseTo(20, 6)
+})
+
+test('a smooth path goes through its points without corners', () => {
+  const points = [
+    { lat: 60, lon: 0 },
+    { lat: 60, lon: 10 },
+    { lat: 60, lon: 10 },
+    { lat: 65, lon: 10 },
+  ]
+  const path = smoothPath(points)
+  for (const { lat, lon } of points) {
+    const nearest = Math.min(
+      ...path.map((p) => Math.hypot(p.lat - lat, p.lon - lon)),
+    )
+    expect(nearest).toBeCloseTo(0, 6)
+  }
+  const turns = path.slice(2).map((c, i) => {
+    const [a, b] = path.slice(i) as [typeof c, typeof c]
+    const before = Math.atan2(b.lat - a.lat, b.lon - a.lon)
+    return Math.abs(Math.atan2(c.lat - b.lat, c.lon - b.lon) - before)
+  })
+  // Of a corner of 90 degrees.
+  expect(Math.max(...turns)).toBeLessThan(Math.PI / 9)
+  expect(smoothPath(points.slice(0, 1))).toHaveLength(1)
 })
 
 test('formats tenths of a km from 1 km up and metres below', () => {

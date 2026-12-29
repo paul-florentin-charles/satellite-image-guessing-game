@@ -6,7 +6,7 @@ import {
   type Scenario as ScenarioData,
   type ScenarioStop,
   type Source,
-  shortestPath,
+  smoothPath,
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
@@ -40,9 +40,6 @@ interface Miss extends Coordinates {
   distanceMeters: number
 }
 
-/** Short enough to look smooth while it is drawn. */
-const LEG_SEGMENTS = 12
-
 /**
  * One for each traveller. They also differ in lightness, for those who see
  * colors differently, and stand out from the green of the answer.
@@ -55,12 +52,7 @@ const colorOf = ({ traveller = 0 }: ScenarioStop) =>
 /** The way to a stop, around the land in between. */
 function legTo(stop: ScenarioStop) {
   if (stop.route.length === 0) return []
-  const points = [...stop.route.map(([lon, lat]) => ({ lat, lon })), stop]
-  return points
-    .slice(1)
-    .flatMap((point, i) =>
-      shortestPath(points[i] as Coordinates, point, LEG_SEGMENTS),
-    )
+  return smoothPath([...stop.route.map(([lon, lat]) => ({ lat, lon })), stop])
 }
 
 const soundUrl = (name: string) => `/sounds/${name}.mp3`
