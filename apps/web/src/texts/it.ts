@@ -288,6 +288,8 @@ export const it: Texts = {
     help: 'Segui una storia di luogo in luogo e trova ciascuno sulla mappa',
     stops: (n) => `${n} luoghi da trovare`,
     inProgress: (n, of) => `In corso: tappa ${n} / ${of}`,
+    fold: 'Riduci il testo',
+    unfold: 'Ingrandisci il testo',
     completed: 'Completato',
     sources: 'Fonti:',
     howItWorks:

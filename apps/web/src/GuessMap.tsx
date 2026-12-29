@@ -329,6 +329,8 @@ export function GuessMap({
       style: 'https://tiles.openfreemap.org/styles/liberty',
       ...WORLD,
       attributionControl: { compact: true },
+      // Done below instead.
+      trackResize: false,
       locale: {
         'Map.Title': t.map.label,
         'AttributionControl.ToggleAttribution': t.map.credits,
@@ -479,7 +481,15 @@ export function GuessMap({
       setStyleReady(true)
     })
     setMap(instance)
+    // Drawn again before the browser paints, so that the map neither flickers
+    // nor lags behind while the text next to it folds.
+    const resizing = new ResizeObserver(() => {
+      instance.resize()
+      if (instance.isStyleLoaded()) instance.redraw()
+    })
+    resizing.observe(container.current)
     return () => {
+      resizing.disconnect()
       setStyleReady(false)
       routeDrawn.current = 0
       viewShown.current = false

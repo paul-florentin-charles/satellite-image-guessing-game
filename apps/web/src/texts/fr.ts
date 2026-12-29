@@ -291,6 +291,8 @@ export const fr: Texts = {
     help: 'Suivez une histoire de lieu en lieu, et trouvez chacun d’eux sur la carte',
     stops: (n) => `${n} lieux à trouver`,
     inProgress: (n, of) => `En cours : étape ${n} / ${of}`,
+    fold: 'Réduire le texte',
+    unfold: 'Agrandir le texte',
     completed: 'Terminé',
     sources: 'Sources :',
     howItWorks:

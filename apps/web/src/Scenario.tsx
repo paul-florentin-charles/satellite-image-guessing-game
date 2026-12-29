@@ -8,6 +8,7 @@ import {
   shortestPath,
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
@@ -68,6 +69,8 @@ export function Scenario({ scenario, onExit }: Props) {
   /** Wrong guesses at this stop, which stay on the map. */
   const [misses, setMisses] = useState<Miss[]>([])
   const [recentered, setRecentered] = useState(0)
+  /** The text is narrow, to leave more room for the map. */
+  const [folded, setFolded] = useState(false)
   const article = useRef<HTMLElement>(null)
   const mainButton = useMainButton()
 
@@ -244,7 +247,11 @@ export function Scenario({ scenario, onExit }: Props) {
   }
 
   return (
-    <Screen className="game learn scenario" title={scenario.title} titleHidden>
+    <Screen
+      className={`game learn scenario ${folded ? 'folded' : ''}`}
+      title={scenario.title}
+      titleHidden
+    >
       <header>
         {stage === 'stops' ? (
           <LeaveButton texts={t.scenario} onLeave={onExit} />
@@ -266,6 +273,15 @@ export function Scenario({ scenario, onExit }: Props) {
       <article ref={article} className="lesson" tabIndex={-1}>
         {text()}
       </article>
+      <button
+        type="button"
+        className="fold-button"
+        aria-label={folded ? t.scenario.unfold : t.scenario.fold}
+        title={folded ? t.scenario.unfold : t.scenario.fold}
+        onClick={() => setFolded(!folded)}
+      >
+        <ButtonIcon name="down" />
+      </button>
       <section className="guess">
         <GuessMap
           round={stage === 'ending' ? stops.length : index}

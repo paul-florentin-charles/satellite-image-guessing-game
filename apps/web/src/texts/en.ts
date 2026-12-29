@@ -308,6 +308,8 @@ export const en = {
     help: 'Follow a story from place to place, and find each one on the map',
     stops: (n: number) => `${n} places to find`,
     inProgress: (n: number, of: number) => `In progress: stop ${n} / ${of}`,
+    fold: 'Shrink the text',
+    unfold: 'Enlarge the text',
     completed: 'Completed',
     sources: 'Sources:',
     howItWorks:

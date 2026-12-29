@@ -1008,6 +1008,8 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Start')
   await click('Continue at stop 2')
   screen.getByText('Find Far')
+  await click('Shrink the text')
+  await click('Enlarge the text')
   await click('map')
   await click('Check')
   screen.getByText(/Hint for Far/)

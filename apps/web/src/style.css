@@ -1845,10 +1845,6 @@ dialog form,
   background: light-dark(#eef3fb, #1c2431);
 }
 
-.game.scenario .lesson + .guess {
-  border: 0;
-}
-
 /* The real place, apart from the story. */
 .scenario-place {
   margin-top: 16px;
@@ -2105,6 +2101,16 @@ dialog form,
 
 /* Only for those who did not ask their system for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  .game.learn.scenario {
+    transition:
+      grid-template-columns 0.35s ease,
+      grid-template-rows 0.35s ease;
+  }
+
+  .scenario .lesson-image > img {
+    transition: height 0.35s ease;
+  }
+
   .step-help {
     transition:
       grid-template-rows 0.3s ease,
@@ -2279,5 +2285,112 @@ dialog form,
   .stop-pin,
   .view-button {
     forced-color-adjust: none;
+  }
+}
+
+/* Only lengths can change smoothly, not fractions. */
+.game.learn.scenario {
+  grid-template: auto minmax(0, 1fr) / max(300px, 40%) minmax(0, 1fr);
+}
+
+.game.scenario.folded {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+/* On the edge between the text and the map. */
+.fold-button {
+  z-index: 2;
+  display: grid;
+  grid-area: 2 / 2;
+  place-items: center;
+  place-self: center start;
+  width: 26px;
+  height: 56px;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  padding: 0;
+}
+
+.fold-button svg {
+  transform: rotate(90deg);
+}
+
+.folded .fold-button svg {
+  transform: rotate(-90deg);
+}
+
+.scenario > section {
+  grid-area: 2 / 2;
+}
+
+.folded .lesson-image > img {
+  height: 130px;
+}
+
+.folded .lesson-text {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+}
+
+.folded .lesson-text h2 {
+  font-size: 1.1rem;
+}
+
+.folded .scenario-stop {
+  grid-template-columns: auto 1fr;
+}
+
+.folded .scenario-stop > small {
+  grid-column: 2;
+}
+
+@media (max-width: 700px) {
+  .game.learn.scenario {
+    grid-template: auto 51dvh minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  /* The image, with the text to scroll beside it. */
+  .game.scenario.folded {
+    grid-template-rows: auto 104px minmax(0, 1fr);
+  }
+
+  .folded .lesson {
+    display: flex;
+  }
+
+  .folded .lesson-image {
+    flex: none;
+    width: 104px;
+  }
+
+  .folded .lesson-image > img {
+    height: 104px;
+  }
+
+  .folded .lesson-text {
+    flex: 1;
+    align-self: start;
+  }
+
+  .scenario > section {
+    grid-area: 3 / 1;
+  }
+
+  .fold-button {
+    grid-area: 3 / 1;
+    place-self: start center;
+    width: 56px;
+    height: 26px;
+    border: 1px solid light-dark(#9ca3af, #5b6576);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .fold-button svg {
+    transform: rotate(180deg);
+  }
+
+  .folded .fold-button svg {
+    transform: none;
   }
 }
