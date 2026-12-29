@@ -97,10 +97,13 @@ export function Scenario({ scenario, onExit }: Props) {
       })),
     [stops, answers.length],
   )
-  /** Only those whose journey has begun. */
+  /** Only those whose journey has begun, and who made one. */
   const legend = travellers?.flatMap((name, traveller) => {
     const first = visited.find((s) => s.traveller === traveller)
-    return first ? [{ name, color: first.color }] : []
+    const travels = stops.some(
+      (s) => s.traveller === traveller && s.route.length > 0,
+    )
+    return first && travels ? [{ name, color: first.color }] : []
   })
   const firstMiss = misses[0]
   const missLabel =

@@ -197,10 +197,30 @@ export const ca: ScenarioTexts<VinlandStop> = {
       hint: 'Avui és la tercera ciutat de Noruega, a la riba sud d’un fiord ample, uns 390 km al nord d’Oslo.',
       outcome: [
         'El rei parla a Leif de la seva fe, i Leif i la seva tripulació es bategen. Segons una de les sagues, Olaf l’envia després a casa per convertir Groenlàndia. Alguns historiadors ho dubten.',
-        'Bjarni també ha estat a Noruega, i ha parlat de les terres que va veure. La gent troba que li va faltar curiositat. A Groenlàndia tothom parla ara d’explorar. Leif va a veure Bjarni i li compra el vaixell.',
+        'Bjarni també ha estat a Noruega, i ha parlat de les terres que va veure. La gent troba que li va faltar curiositat.',
       ],
       place:
         'Segur: Nidaros és el nom antic de Trondheim. La seva gran catedral es va construir més tard, sobre la tomba d’un altre rei Olaf.',
+    },
+    homecoming: {
+      name: 'Qassiarsuk, Groenlàndia',
+      title: 'De tornada amb el seu pare',
+      source: 'Cap a l’any 1000',
+      summary:
+        'Leif torna a casa, compra el vaixell de Bjarni i demana al seu pare que dirigeixi el viatge. Una caiguda del cavall deixa Eric a casa.',
+      story: [
+        'Leif torna a casa del seu pare i hi porta la nova fe. Segons una de les sagues, molts l’adopten, la seva mare Thjodhild entre els primers. Eric no té pressa per deixar els seus vells déus.',
+        'A Groenlàndia tothom parla ara d’explorar. Leif va a veure Bjarni, li compra el vaixell i reuneix una tripulació de 35 homes.',
+      ],
+      quest:
+        '**Torna a trobar la granja del seu pare a Groenlàndia**: ja hi has estat, amb Eric.',
+      hint: 'És l’etapa 5, al fons d’un llarg fiord del sud-oest de Groenlàndia.',
+      outcome: [
+        'Leif demana al seu pare que dirigeixi el viatge. Eric se sent massa vell, però cedeix. Ja a prop del vaixell, el seu cavall ensopega, i ell cau i es fa mal al peu. «No estic destinat a trobar més terres que aquesta», diu, i torna a casa.',
+        'L’altra saga situa la caiguda abans d’un viatge posterior. Eric acaba d’amagar un cofre d’or i plata quan cau del cavall i es trenca les costelles. En dona la culpa al tresor amagat, i fa dir a la seva dona que el vagi a buscar.',
+      ],
+      place:
+        'Gairebé segur, com abans: és la mateixa granja, vista des de més amunt. Des d’aquí, el fiord porta a mar obert i a les terres de l’oest.',
     },
     helluland: {
       name: 'Illa de Baffin, Canadà',
@@ -209,8 +229,8 @@ export const ca: ScenarioTexts<VinlandStop> = {
       summary:
         'Leif segueix la ruta de Bjarni al revés. La seva primera terra és tota roca i glaceres: l’anomena «terra de les pedres planes».',
       story: [
-        'Leif demana al seu pare que dirigeixi el viatge. Eric se sent massa vell, però cedeix. De camí al vaixell, el seu cavall ensopega i ell cau. «No estic destinat a trobar més terres que aquesta», diu, i torna a casa.',
-        'Així que Leif salpa amb 35 homes. Fa la ruta de Bjarni en sentit contrari, i arriba primer a la terra que Bjarni va veure l’última.',
+        'Leif deixa la granja del seu pare amb 35 homes, en el mateix vaixell que va portar Bjarni al llarg de les costes desconegudes.',
+        'Fa la ruta de Bjarni en sentit contrari, i arriba primer a la terra que Bjarni va veure l’última.',
       ],
       quest:
         '**Troba Helluland**, una illa enorme de roca i gel, a l’altra banda del mar, a l’oest de Groenlàndia.',

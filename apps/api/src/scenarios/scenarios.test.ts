@@ -69,7 +69,11 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
 test('each traveller to Vinland has a route of their own', () => {
   const stops = findScenario('vinland', 'en')?.stops ?? []
   const starts = stops.filter((stop) => stop.route.length === 0)
-  expect(starts.map((stop) => stop.title)).toEqual(['Jæren', 'Eyrar'])
+  expect(starts.map((stop) => stop.title)).toEqual([
+    'Jæren',
+    'Eyrar',
+    'Hvalsey',
+  ])
   // Leif sets out from his father's farm, not from where Bjarni arrived.
   const home = stops.find((stop) => stop.title === 'Brattahlíð')
   const leif = stops.find((stop) => stop.traveller === 2)

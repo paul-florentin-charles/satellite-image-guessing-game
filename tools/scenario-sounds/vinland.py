@@ -285,6 +285,42 @@ def nidaros():
     ]
 
 
+def hooves(at, seconds, layer, pan):
+    """The even four beats of an Icelandic horse, passing from side to side."""
+    for i in range(int(seconds / 0.17)):
+        share = i * 0.17 / seconds
+        near = np.sin(np.pi * min(share, 0.75))
+        strength = (0.9, 0.55, 0.75, 0.5)[i % 4] * (0.25 + 0.75 * near)
+        layer.add(drum(150 + 25 * (i % 2), 0.09, strength, 0.8), at + i * 0.17, pan=pan * (1 - 2 * share))
+    return layer
+
+
+def homecoming():
+    """The tune of the sea comes home to the farm. A ride breaks off."""
+    unit = LOOP_SECONDS / 64
+    lyre = Layer()
+    for i in range(4):
+        lyre.play(steps("D3+A3 2, D4 1, F4 1, C3+G3 2, E4 2, A2+E3 2, C4 1, E4 1, D3+A3 2, A3 2", unit), i * 10, ring=3.5)
+    pipe = Layer().add(syrinx(steps(SEA, unit)), 0, pan=-0.25)
+    fiddle = Layer().add(bowed(steps(SEA, unit), 0.5, "D3"), 20, pan=0.25)
+    ride = hooves(9, 7, Layer(), -0.8)
+    hooves(28, 5, ride, 0.8)
+    # The fall.
+    ride.add(drum(60, 0.8, 0.9, 0.3), 33.3, pan=-0.6)
+    farm = once(Layer(), "cow2", ((4, 0.7),))
+    once(farm, "sheep2", ((21, -0.6),), gain=1.6)
+    return [
+        background("brook", 12, level=-38),
+        background("shore", 30, level=-41, seconds=50),
+        lyre.echo(2, 0.35).at_level(-28),
+        pipe.echo(2.4, 0.4).at_level(-29),
+        fiddle.echo(2.6, 0.45).at_level(-30),
+        ride.echo(1.2, 0.2).at_level(-36),
+        farm.echo(3, 0.45).at_level(-40),
+        held(["D3", "A3"], -41),
+    ]
+
+
 def helluland():
     fiddle = Layer()
     bare = "A3 5, G3 1, E3 4, - 2, D3 3, E3 1, G3 2, E3 5, - 2"
@@ -419,6 +455,7 @@ TRACKS = {
     "newfoundland": newfoundland,
     "herjolfsnes": herjolfsnes,
     "nidaros": nidaros,
+    "homecoming": homecoming,
     "helluland": helluland,
     "markland": markland,
     "leifs-houses": leifs_houses,

@@ -197,10 +197,30 @@ export const en: ScenarioTexts<VinlandStop> = {
       hint: 'It is Norway’s third city today, on the south side of a wide fjord, about 390 km north of Oslo.',
       outcome: [
         'The king speaks to Leif of his faith, and Leif and his crew are baptised. According to one saga, Olaf then sends him home to make Greenland Christian. Some historians doubt that.',
-        'Bjarni has been in Norway too, and told of the lands he saw. People find that he lacked curiosity. In Greenland everybody now talks of exploring. Leif goes to Bjarni, and buys his ship.',
+        'Bjarni has been in Norway too, and told of the lands he saw. People find that he lacked curiosity.',
       ],
       place:
         'Certain: Nidaros is the old name of Trondheim. Its great cathedral was built later, over the grave of another King Olaf.',
+    },
+    homecoming: {
+      name: 'Qassiarsuk, Greenland',
+      title: 'Back to his father',
+      source: 'About 1000',
+      summary:
+        'Leif comes home, buys Bjarni’s ship and asks his father to lead the voyage. A fall from his horse keeps Erik at home.',
+      story: [
+        'Leif sails home to his father, and brings the new faith with him. According to one saga many people take it up, his mother Thjodhild among the first. Erik is in no hurry to give up his old gods.',
+        'In Greenland everybody now talks of exploring. Leif goes to Bjarni, buys his ship, and gathers a crew of 35.',
+      ],
+      quest:
+        '**Find his father’s farm in Greenland again**: you have been there before, with Erik.',
+      hint: 'It is stop 5, at the head of a long fjord in the south-west of Greenland.',
+      outcome: [
+        'Leif asks his father to lead the voyage. Erik feels too old, but gives in. Close to the ship his horse stumbles, and he falls and hurts his foot. “I am not meant to find more lands than this one,” he says, and goes home.',
+        'The other saga puts the fall before a later voyage. Erik has just hidden a chest of gold and silver when he falls from his horse and breaks his ribs. He blames the hidden treasure, and sends his wife word to fetch it.',
+      ],
+      place:
+        'Almost certain, as before: it is the same farm, seen from higher up. The fjord leads from here to the open sea, and to the lands in the west.',
     },
     helluland: {
       name: 'Baffin Island, Canada',
@@ -209,8 +229,8 @@ export const en: ScenarioTexts<VinlandStop> = {
       summary:
         'Leif follows Bjarni’s route backwards. His first land is all rock and glaciers: he names it “land of flat stones”.',
       story: [
-        'Leif asks his father to lead the voyage. Erik feels too old, but gives in. On the way to the ship his horse stumbles and he falls. “I am not meant to find more lands than this one,” he says, and rides home.',
-        'So Leif sails with 35 men. He takes Bjarni’s route the other way round, and comes first to the land that Bjarni saw last.',
+        'Leif leaves his father’s farm with 35 men, on the very ship that carried Bjarni past the unknown coasts.',
+        'He takes Bjarni’s route the other way round, and comes first to the land that Bjarni saw last.',
       ],
       quest:
         '**Find Helluland**, a huge island of rock and ice, across the sea to the west of Greenland.',

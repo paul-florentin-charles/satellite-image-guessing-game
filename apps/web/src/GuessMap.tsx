@@ -798,9 +798,15 @@ export function GuessMap({
   useEffect(() => {
     if (!map || !visited) return
     const removals = visited.map((stop, i) =>
-      addStopPin(map, stop, i + 1, arrived && i === visited.length - 1, () =>
-        zoomTo(map, stop.lon, stop, stop.shape, stop.widthKm),
-      ),
+      addStopPin(map, stop, {
+        number: i + 1,
+        current: arrived && i === visited.length - 1,
+        // Above those of earlier visits to the same place.
+        shift: visited.slice(0, i).filter((s) => isSamePoint(s, stop)).length,
+        onZoom: () => zoomTo(map, stop.lon, stop, stop.shape, stop.widthKm),
+        // The story may come back to it.
+        onPick: () => placeGuess.current?.({ lat: stop.lat, lon: stop.lon }),
+      }),
     )
     return () => {
       for (const remove of removals) remove()

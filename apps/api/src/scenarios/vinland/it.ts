@@ -197,10 +197,30 @@ export const it: ScenarioTexts<VinlandStop> = {
       hint: 'Oggi è la terza città della Norvegia, sulla riva sud di un ampio fiordo, circa 390 km a nord di Oslo.',
       outcome: [
         'Il re parla a Leif della sua fede, e Leif e il suo equipaggio si fanno battezzare. Secondo una delle saghe, Olaf lo rimanda poi a casa per convertire la Groenlandia. Alcuni storici ne dubitano.',
-        'Anche Bjarni è stato in Norvegia, e ha parlato delle terre che vide. La gente trova che gli sia mancata la curiosità. In Groenlandia tutti parlano ormai di esplorare. Leif va da Bjarni e compra la sua nave.',
+        'Anche Bjarni è stato in Norvegia, e ha parlato delle terre che vide. La gente trova che gli sia mancata la curiosità.',
       ],
       place:
         'Certo: Nidaros è l’antico nome di Trondheim. La sua grande cattedrale fu costruita più tardi, sulla tomba di un altro re Olaf.',
+    },
+    homecoming: {
+      name: 'Qassiarsuk, Groenlandia',
+      title: 'Ritorno dal padre',
+      source: 'Verso il 1000',
+      summary:
+        'Leif torna a casa, compra la nave di Bjarni e chiede al padre di guidare il viaggio. Una caduta da cavallo trattiene Erik a casa.',
+      story: [
+        'Leif torna a casa dal padre e porta con sé la nuova fede. Secondo una delle saghe molti la abbracciano, sua madre Thjodhild tra i primi. Erik non ha fretta di lasciare i suoi antichi dèi.',
+        'In Groenlandia tutti parlano ormai di esplorare. Leif va da Bjarni, compra la sua nave e raduna un equipaggio di 35 uomini.',
+      ],
+      quest:
+        '**Ritrova la fattoria di suo padre in Groenlandia**: ci sei già stato, con Erik.',
+      hint: 'È la tappa 5, in fondo a un lungo fiordo nel sud-ovest della Groenlandia.',
+      outcome: [
+        'Leif chiede al padre di guidare il viaggio. Erik si sente troppo vecchio, ma cede. Ormai vicino alla nave, il suo cavallo inciampa, e lui cade e si ferisce a un piede. «Non sono destinato a trovare altre terre oltre a questa» dice, e torna a casa.',
+        'L’altra saga colloca la caduta prima di un viaggio successivo. Erik ha appena nascosto uno scrigno d’oro e d’argento quando cade da cavallo e si rompe le costole. Dà la colpa al tesoro nascosto, e manda a dire alla moglie di andare a prenderlo.',
+      ],
+      place:
+        'Quasi certo, come prima: è la stessa fattoria, vista da più in alto. Da qui il fiordo porta al mare aperto e alle terre dell’ovest.',
     },
     helluland: {
       name: 'Isola di Baffin, Canada',
@@ -209,8 +229,8 @@ export const it: ScenarioTexts<VinlandStop> = {
       summary:
         'Leif segue la rotta di Bjarni al contrario. La sua prima terra è tutta roccia e ghiacciai: la chiama «terra delle pietre piatte».',
       story: [
-        'Leif chiede al padre di guidare il viaggio. Erik si sente troppo vecchio, ma cede. Andando alla nave, il suo cavallo inciampa e lui cade. «Non sono destinato a trovare altre terre oltre a questa» dice, e torna a casa.',
-        'Così Leif salpa con 35 uomini. Fa la rotta di Bjarni nel senso opposto, e arriva prima alla terra che Bjarni vide per ultima.',
+        'Leif lascia la fattoria del padre con 35 uomini, sulla stessa nave che portò Bjarni lungo le coste sconosciute.',
+        'Fa la rotta di Bjarni nel senso opposto, e arriva prima alla terra che Bjarni vide per ultima.',
       ],
       quest:
         '**Trova l’Helluland**, un’isola enorme di roccia e ghiaccio, al di là del mare, a ovest della Groenlandia.',

@@ -17,6 +17,8 @@ export interface VisitedStop extends Coordinates {
 }
 
 const MARGIN_PX = 8
+/** So that two pins touch. */
+const SHIFT_PX = 26
 const DOUBLE_TAP_MS = 350
 /** Enough to cross the gap between the pin and its card. */
 const CLOSE_MS = 200
@@ -60,6 +62,16 @@ function createCard({ title, name, summary, imageUrl }: VisitedStop) {
   return card
 }
 
+interface PinOptions {
+  number: number
+  /** The last one reached. */
+  current: boolean
+  /** How many pins to move up. */
+  shift: number
+  onZoom: () => void
+  onPick: () => void
+}
+
 /**
  * Tells about its place on hover, focus or tap. Returns how to remove it.
  * The last one reached stands out, with its name.
@@ -67,16 +79,14 @@ function createCard({ title, name, summary, imageUrl }: VisitedStop) {
 export function addStopPin(
   map: MapLibreMap,
   stop: VisitedStop,
-  number: number,
-  current: boolean,
-  onZoom: () => void,
+  { number, current, shift, onZoom, onPick }: PinOptions,
 ) {
   const pin = element('button', String(number))
   pin.type = 'button'
   pin.className = current ? 'stop-pin current' : 'stop-pin'
   pin.style.setProperty('--route', stop.color)
   if (current) pin.append(' ', element('span', stop.name.replace(/,.*/, '')))
-  const marker = new Marker({ element: pin })
+  const marker = new Marker({ element: pin, offset: [0, -shift * SHIFT_PX] })
     .setLngLat([stop.lon, stop.lat])
     .addTo(map)
   // It starts with what it shows, for those who say it to press it.
@@ -139,10 +149,11 @@ export function addStopPin(
   // The mouse must not give it the focus, which would keep the card open.
   pin.addEventListener('mousedown', (event) => event.preventDefault())
   pin.addEventListener('click', (event) => {
-    // Not a guess: it may be the first half of a double click.
+    // The map would take the spot under the pointer.
     event.stopPropagation()
     // From the keyboard.
     if (event.detail === 0) onZoom()
+    else onPick()
     if (!touched) return
     // Safari does not focus buttons. Tapping elsewhere takes the focus away.
     pin.focus()
