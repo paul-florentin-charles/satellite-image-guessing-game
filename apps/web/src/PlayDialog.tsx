@@ -10,17 +10,14 @@ import {
   ROUNDS_PER_GAME,
 } from '@game/core'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryChoice } from './CategoryChoice.tsx'
 import { ChallengeLevels } from './ChallengeLevels.tsx'
 import { Choice } from './Choice.tsx'
+import { GameChoice } from './GameChoice.tsx'
 import { GroupChoice } from './GroupChoice.tsx'
-import { InfoTip } from './InfoTip.tsx'
-import { categoryLabel, comboHelp, difficultyHelp } from './labels.ts'
+import { categoryLabel, difficultyHelp } from './labels.ts'
 import { formatNumber, t } from './language.ts'
 import { hasTimeLimits } from './time-limits.ts'
-
-const MODE_ICONS = { guess: 'image', find: 'pin' } as const
 
 interface Props<T extends GameOptions> {
   options: T
@@ -156,31 +153,13 @@ function PlayDialog<T extends GameOptions>({
               aria-label={t.playDialog.mode}
             >
               {GAME_MODES.map((m) => (
-                <div key={m} className="mode-card">
-                  <label className="mode">
-                    <input
-                      type="radio"
-                      name="Game"
-                      checked={mode === m}
-                      onChange={() => onChange({ ...options, mode: m })}
-                      aria-labelledby={`mode-${m}`}
-                      aria-describedby={`mode-${m}-rules mode-${m}-combo`}
-                    />
-                    <ButtonIcon name={MODE_ICONS[m]} />
-                    <strong id={`mode-${m}`}>
-                      {t.playDialog.modes[m].label}
-                    </strong>
-                    <span id={`mode-${m}-rules`}>
-                      {t.playDialog.modes[m].help(rounds)}
-                    </span>
-                  </label>
-                  <InfoTip
-                    id={`mode-${m}-combo`}
-                    label={`${t.playDialog.info}: ${t.playDialog.modes[m].label}`}
-                  >
-                    {comboHelp(m)}
-                  </InfoTip>
-                </div>
+                <GameChoice
+                  key={m}
+                  mode={m}
+                  rounds={rounds}
+                  checked={mode === m}
+                  onSelect={() => onChange({ ...options, mode: m })}
+                />
               ))}
             </div>
             {challenge ? (

@@ -430,23 +430,19 @@ button:disabled {
   margin-top: 16px;
 }
 
-/* The "i" lies over a corner of the card. */
-.mode-card {
-  position: relative;
+/* Its "i" lies over a corner. */
+.game-choice {
   display: grid;
 }
 
-.mode-card > * {
+.game-choice > * {
   grid-area: 1 / 1;
-}
-
-.info-tip {
-  place-self: start end;
 }
 
 .info-button {
   position: relative;
   display: flex;
+  place-self: start end;
   border: 0;
   padding: 10px;
   background: none;
@@ -490,7 +486,7 @@ button:disabled {
   justify-items: center;
   border: 2px solid var(--line);
   border-radius: 12px;
-  padding: 20px 36px;
+  padding: 20px;
   text-align: center;
   transition:
     background-color 0.15s,
@@ -503,6 +499,13 @@ button:disabled {
 
 .mode strong {
   font-size: 1.1rem;
+}
+
+.game-choice strong {
+  /* Clear of the "i", also when it takes several lines. */
+  padding-inline: 12px;
+  font-size: 1.25rem;
+  text-wrap: balance;
 }
 
 .listing {
@@ -2292,7 +2295,7 @@ dialog form,
   }
 
   .menu .mode {
-    padding: 14px 32px;
+    padding: 14px 16px;
   }
 }
 
