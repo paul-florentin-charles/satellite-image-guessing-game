@@ -18,6 +18,7 @@ import { GroupChoice } from './GroupChoice.tsx'
 import { InfoTip } from './InfoTip.tsx'
 import { categoryLabel, comboHelp, difficultyHelp } from './labels.ts'
 import { formatNumber, t } from './language.ts'
+import { hasTimeLimits } from './time-limits.ts'
 
 const MODE_ICONS = { guess: 'image', find: 'pin' } as const
 
@@ -192,7 +193,11 @@ function PlayDialog<T extends GameOptions>({
                 )}
                 selected={difficulty}
                 onSelect={(next) => onChange({ ...options, difficulty: next })}
-                help={difficultyHelp(difficulty, { ...options, mode })}
+                help={difficultyHelp(difficulty, {
+                  ...options,
+                  mode,
+                  timed: hasTimeLimits(),
+                })}
               />
             )}
             <div className="actions">

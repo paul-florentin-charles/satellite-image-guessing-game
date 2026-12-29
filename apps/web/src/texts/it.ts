@@ -309,6 +309,7 @@ export const it: Texts = {
 
   challenge: {
     name: 'Sfida',
+    notRanked: 'Senza limiti di tempo, una sfida non conta per le classifiche.',
     menuHelp: 'Una sfida per le classifiche',
     help: (games, rounds, points) =>
       `${games} partite di ${rounds} luoghi, sempre più difficili. Con troppo pochi punti in una, la sfida finisce. Solo le sfide contano per le classifiche, su ${points} punti.`,
@@ -351,6 +352,8 @@ export const it: Texts = {
     dark: 'Passa al tema scuro',
     mute: 'Disattiva i suoni',
     unmute: 'Attiva i suoni',
+    timeLimitsOff: 'Togli i limiti di tempo',
+    timeLimitsOn: 'Attiva i limiti di tempo',
   },
   credits: {
     images: 'Immagini satellitari:',

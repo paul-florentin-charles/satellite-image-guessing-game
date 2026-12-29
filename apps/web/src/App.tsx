@@ -30,6 +30,7 @@ import { learnedPlaces, rememberLearned, rememberTutorial } from './memory.ts'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
 import { playSound } from './sounds.ts'
+import { withTimeLimits } from './time-limits.ts'
 
 const loadMapScreens = () => import('./map-screens.ts')
 
@@ -116,7 +117,7 @@ export function App() {
 
   const play = () =>
     open(async () => {
-      const next = await createGame(options)
+      const next = await createGame(withTimeLimits(options))
       // Load the first image now, so the game never opens on a black screen.
       if (next.imageUrls[0]) await preloadImage(next.imageUrls[0])
       return () => setGame(next)
@@ -124,7 +125,7 @@ export function App() {
 
   const playChallenge = () =>
     open(async () => {
-      const games = await createChallenge(challengeOptions)
+      const games = await createChallenge(withTimeLimits(challengeOptions))
       const firstImage = games[0]?.imageUrls[0]
       if (firstImage) await preloadImage(firstImage)
       return () => setChallenge(games)

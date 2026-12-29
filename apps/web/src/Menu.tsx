@@ -64,7 +64,7 @@ export function Menu({
   const [open, setOpen] = useState<'game' | 'challenge' | 'scenario'>()
   return (
     <Screen className="menu home" title={t.title} isHome>
-      <Toggles withLanguage />
+      <Toggles inMenu />
       {me && (me.name !== undefined || me.canSignIn) && (
         <div className="account">
           {me.name !== undefined ? (

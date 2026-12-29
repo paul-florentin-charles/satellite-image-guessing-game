@@ -9,6 +9,7 @@
 - **Keyboard:** the arrow keys move the map below a cross, + and − zoom, and the space bar puts the pin on the cross. Enter presses the main button of each screen (`useMainButton.ts`). A mouse click works as before.
 - **Screens:** each is a `Screen`, which names the tab and takes the focus, because no new page is loaded.
 - **Screen readers:** they hear where the cross is, the result, and once that 10 seconds are left. The names of countries are not told, as they would give answers away.
+- **Time limits:** a button in the menu turns them off for all levels, and is remembered. Such a challenge is played and saved like any other, but does not count for the leaderboards, where all must have had the same time.
 - **Seeing:** text has a contrast of at least 4.5, and more when the system asks for it. The page works at 400% zoom, which is like a screen 320 pixels wide. Animations stop when the system asks for less motion.
 
 **Checks:** a test runs axe on the main screens. It cannot see colours, sizes or the map, so look at those in a browser, and play a round with the keyboard only, after changing them.

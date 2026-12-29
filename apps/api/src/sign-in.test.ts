@@ -350,6 +350,8 @@ test('ranks the best challenge of each player, per group and mode', async () => 
   await ada.play()
   await db.update(gameTable).set({ score: 999 })
   await ada.challenge(999, {}, 4)
+  // Nor one without time limits.
+  await ada.challenge(999, { timed: false })
   await ada.change({ listed: true })
   const grace = await rival('Grace', 920)
   await grace.change({ listed: true })

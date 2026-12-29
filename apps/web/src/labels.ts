@@ -23,10 +23,14 @@ export function categoryLabel(category: GameOptions['category']) {
 /** What a level consists of, in one mode or in both. */
 export function difficultyHelp(
   difficulty: Difficulty,
-  { mode, category }: Pick<GameOptions, 'mode' | 'category'> = {},
+  {
+    mode,
+    category,
+    timed = true,
+  }: Pick<GameOptions, 'mode' | 'category' | 'timed'> = {},
 ) {
   const help = t.difficultyHelp
-  const seconds = ROUND_SECONDS[difficulty]
+  const seconds = timed ? ROUND_SECONDS[difficulty] : undefined
   return [
     help.places[difficulty],
     ...(mode === 'guess' || category === 'country'
@@ -42,11 +46,12 @@ export function difficultyHelp(
 export const describeOptions = ({
   category,
   difficulty = DEFAULT_DIFFICULTY,
+  timed = isTimed(difficulty),
 }: GameOptions) =>
   [
     categoryLabel(category),
     t.difficulties[difficulty],
-    ...(isTimed(difficulty) ? [] : [t.noTimer]),
+    ...(timed ? [] : [t.noTimer]),
   ].join(' · ')
 
 export function comboHelp(mode: GameMode) {

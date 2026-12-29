@@ -122,6 +122,7 @@ const startSchema = {
       mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: TOPICS },
       difficulty: { type: 'string', enum: DIFFICULTIES },
+      timed: { type: 'boolean' },
     },
   },
 }
@@ -133,6 +134,7 @@ const challengeSchema = {
     properties: {
       mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: GROUPS },
+      timed: { type: 'boolean' },
     },
   },
 }
@@ -295,7 +297,7 @@ export function createApp({
         category,
         difficulty = DEFAULT_DIFFICULTY,
       } = request.body
-      const timed = isTimed(difficulty)
+      const timed = isTimed(difficulty) && request.body.timed !== false
       const { playerId, cookies } = await auth.findOrCreatePlayer(
         request.headers,
       )
@@ -338,7 +340,7 @@ export function createApp({
       )
       const games = CHALLENGE_LEVELS.map(({ difficulty }, i) => ({
         difficulty,
-        timed: isTimed(difficulty),
+        timed: isTimed(difficulty) && request.body.timed !== false,
         mapOnly: !hasSatelliteView(difficulty),
         placeIds: (places[i] ?? []).map((l) => l.id),
       }))

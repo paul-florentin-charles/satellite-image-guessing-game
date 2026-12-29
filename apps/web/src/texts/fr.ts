@@ -312,6 +312,8 @@ export const fr: Texts = {
 
   challenge: {
     name: 'Défi',
+    notRanked:
+      'Sans limites de temps, un défi ne compte pas pour les classements.',
     menuHelp: 'Un défi pour les classements',
     help: (games, rounds, points) =>
       `${games} parties de ${rounds} lieux, de plus en plus difficiles. Trop peu de points dans l’une, et le défi s’arrête. Seuls les défis comptent pour les classements, sur ${points} points.`,
@@ -356,6 +358,8 @@ export const fr: Texts = {
     dark: 'Passer au thème sombre',
     mute: 'Couper le son',
     unmute: 'Activer le son',
+    timeLimitsOff: 'Désactiver les limites de temps',
+    timeLimitsOn: 'Activer les limites de temps',
   },
   credits: {
     images: 'Images satellite :',

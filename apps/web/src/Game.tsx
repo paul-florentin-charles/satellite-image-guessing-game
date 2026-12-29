@@ -103,7 +103,7 @@ export function Game(props: Props) {
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const shownTotal = useCountUp(total)
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
-  const limit = ROUND_SECONDS[difficulty]
+  const limit = timed ? ROUND_SECONDS[difficulty] : undefined
   const isLast = round === rounds - 1
 
   async function run(action: () => Promise<void>) {
@@ -235,7 +235,7 @@ export function Game(props: Props) {
           <small className="played-options">
             {challenge &&
               `${t.challenge.game(challenge.number, challenge.games)} · `}
-            {describeOptions(options)}
+            {describeOptions({ ...options, timed })}
           </small>
         </div>
         {limit !== undefined && (

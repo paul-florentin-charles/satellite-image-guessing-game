@@ -311,6 +311,8 @@ export const ca: Texts = {
 
   challenge: {
     name: 'Repte',
+    notRanked:
+      'Sense límits de temps, un repte no compta per a les classificacions.',
     menuHelp: 'Un repte per a les classificacions',
     help: (games, rounds, points) =>
       `${games} partides de ${rounds} llocs, cada vegada més difícils. Amb massa pocs punts en una, el repte s’acaba. Només els reptes compten per a les classificacions, sobre ${points} punts.`,
@@ -355,6 +357,8 @@ export const ca: Texts = {
     dark: 'Canvia al tema fosc',
     mute: 'Silencia',
     unmute: 'Activa el so',
+    timeLimitsOff: 'Treu els límits de temps',
+    timeLimitsOn: 'Activa els límits de temps',
   },
   credits: {
     images: 'Imatges de satèl·lit:',

@@ -89,7 +89,7 @@ beforeEach(() => {
   vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
     mode: options.mode ?? 'guess',
-    timed: isTimed(options.difficulty ?? 'medium'),
+    timed: isTimed(options.difficulty ?? 'medium') && options.timed !== false,
     rounds: 2,
     imageUrls: options.mode === 'find' ? [] : ['/image-1', '/image-2'],
   }))
@@ -449,6 +449,30 @@ test('stops ticking once the guess is sent', async () => {
   await act(async () => vi.advanceTimersByTime(60_000))
   expect(sounds.playSound).not.toHaveBeenCalledWith('tick')
   expect(sounds.playSound).not.toHaveBeenCalledWith('timeUp')
+})
+
+test('time limits can be turned off, and that is remembered', async () => {
+  render(<App />)
+  await click('Turn time limits off')
+  cleanup()
+  render(<App />)
+  await startGame({ difficulty: 'Extreme' })
+  await screen.findByText(/Extreme · No timer/)
+  expect(api.createGame).toHaveBeenCalledWith({
+    mode: 'guess',
+    difficulty: 'extreme',
+    timed: false,
+  })
+  expect(screen.queryByRole('timer')).toBeNull()
+  cleanup()
+  render(<App />)
+  await click('Challenge')
+  await click('Next')
+  screen.getByText(/does not count for the leaderboards/)
+  cleanup()
+  render(<App />)
+  await click('Turn time limits on')
+  button('Turn time limits off')
 })
 
 test('a screen names the tab, and takes the focus when it opens', async () => {

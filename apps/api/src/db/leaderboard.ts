@@ -8,11 +8,13 @@ import {
   isNotNull,
   isNull,
   lte,
+  ne,
+  notExists,
   or,
   sql,
 } from 'drizzle-orm'
 import type { Database } from './database.ts'
-import { challenge, user } from './schema.ts'
+import { challenge, game, user } from './schema.ts'
 
 interface Request {
   mode: GameMode
@@ -54,6 +56,20 @@ export async function bestChallenges(
         eq(challenge.scoring, SCORING_VERSIONS.mixed),
         isNotNull(challenge.finishedAt),
         since && gte(challenge.finishedAt, since),
+        // Those without time limits cannot be compared. The easy game never
+        // has one.
+        notExists(
+          db
+            .select({ id: game.id })
+            .from(game)
+            .where(
+              and(
+                eq(game.challengeId, challenge.id),
+                ne(game.difficulty, 'easy'),
+                eq(game.timed, false),
+              ),
+            ),
+        ),
       ),
     )
     .orderBy(

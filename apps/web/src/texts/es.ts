@@ -311,6 +311,8 @@ export const es: Texts = {
 
   challenge: {
     name: 'Desafío',
+    notRanked:
+      'Sin límites de tiempo, un desafío no cuenta para las clasificaciones.',
     menuHelp: 'Un desafío para las clasificaciones',
     help: (games, rounds, points) =>
       `${games} partidas de ${rounds} lugares, cada vez más difíciles. Con muy pocos puntos en una, el desafío termina. Solo los desafíos cuentan para las clasificaciones, sobre ${points} puntos.`,
@@ -355,6 +357,8 @@ export const es: Texts = {
     dark: 'Cambiar al tema oscuro',
     mute: 'Silenciar',
     unmute: 'Activar el sonido',
+    timeLimitsOff: 'Quitar los límites de tiempo',
+    timeLimitsOn: 'Activar los límites de tiempo',
   },
   credits: {
     images: 'Imágenes de satélite:',

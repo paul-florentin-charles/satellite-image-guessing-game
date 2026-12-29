@@ -102,6 +102,8 @@ export interface GameOptions {
   category?: Topic
   /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
+  /** False to play without time limits, whatever the difficulty. */
+  timed?: boolean
 }
 
 /**

@@ -229,6 +229,17 @@ test('without a timer, slow guesses can still score everything', async () => {
   })
 })
 
+test('time limits can be turned off for any level', async () => {
+  const { clock, game, post } = await startGame(undefined, {
+    difficulty: 'extreme',
+    timed: false,
+  })
+  expect(game.timed).toBe(false)
+  await post('0/start')
+  clock.now += 600_000
+  expect((await post('0/guess', perfect)).json().distanceMeters).toBe(0)
+})
+
 test('rounds must be started, played in order and guessed once', async () => {
   const { post } = await startGame()
   expect((await post('0/guess', perfect)).statusCode).toBe(409)

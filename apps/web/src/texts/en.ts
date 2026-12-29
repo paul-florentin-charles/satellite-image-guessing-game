@@ -329,6 +329,8 @@ export const en = {
 
   challenge: {
     name: 'Challenge',
+    notRanked:
+      'Without time limits, a challenge does not count for the leaderboards.',
     menuHelp: 'A challenge for the leaderboards',
     help: (games: number, rounds: number, points: string) =>
       `${games} games of ${rounds} places, each harder than the one before. With too few points in one, the challenge ends. Only challenges count for the leaderboards, out of ${points} points.`,
@@ -371,6 +373,8 @@ export const en = {
     dark: 'Switch to dark theme',
     mute: 'Mute sounds',
     unmute: 'Unmute sounds',
+    timeLimitsOff: 'Turn time limits off',
+    timeLimitsOn: 'Turn time limits on',
   },
   credits: {
     images: 'Satellite images:',
