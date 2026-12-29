@@ -1740,12 +1740,7 @@ dialog form,
 }
 
 .game footer.coach {
-  border-top: 3px solid var(--accent);
   min-height: 104px;
-}
-
-.game.scenario footer.coach {
-  border: 0;
 }
 
 .coach p {
