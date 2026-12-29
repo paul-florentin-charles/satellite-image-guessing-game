@@ -113,7 +113,7 @@ export const es: ScenarioTexts<AlexanderStop> = {
         'El camino a Asia Menor está abierto. Sardes se rinde; Mileto y Halicarnaso caen tras un asedio.',
       ],
       place:
-        'Bastante seguro: el Gránico es el actual río Biga. Se discute dónde lucharon exactamente, porque el río puede haberse movido.',
+        'Casi seguro: el Gránico es el actual río Biga. Se discute dónde lucharon exactamente, porque el río puede haberse movido.',
     },
     gordion: {
       name: 'Yassıhüyük, Turquía',
@@ -152,7 +152,7 @@ export const es: ScenarioTexts<AlexanderStop> = {
         'Más tarde, Darío le ofrece tierras y dinero a cambio de la paz. Alejandro se niega.',
       ],
       place:
-        'La llanura es segura, el río no: los ejércitos estaban a ambos lados del Pínaro, que es el actual Deli o el Payas, a unos 10 km uno del otro.',
+        'La llanura es casi segura, el río no: los ejércitos estaban a ambos lados del Pínaro, que es el actual Deli o el Payas, a unos 10 km uno del otro.',
     },
     tyre: {
       name: 'Tiro, Líbano',
@@ -222,7 +222,7 @@ export const es: ScenarioTexts<AlexanderStop> = {
         'Alejandro encuentra un hueco en el enorme ejército de Darío. El Imperio persa es suyo.',
       story: [
         'Darío ha reunido un nuevo ejército de todo su imperio, con carros que llevan cuchillas en las ruedas y 15 elefantes. Esta vez elige una gran llanura, y la hace allanar para los carros.',
-        'Los autores antiguos hablan de un millón de hombres. Seguro que son demasiados, pero los 47 000 de Alejandro están en clara desventaja.',
+        'Los autores antiguos hablan de un millón de hombres. Casi seguro que son demasiados, pero los 47 000 de Alejandro están en clara desventaja.',
       ],
       quest:
         '**Encuentra la llanura de Gaugamela**, más allá del Tigris, cerca de las ruinas de Nínive.',
@@ -291,7 +291,7 @@ export const es: ScenarioTexts<AlexanderStop> = {
         'Gana, pero enferma por el agua en mal estado. La rebelión lo retendrá dos años en esta región.',
       ],
       place:
-        'Bastante seguro: estaba en Juyand o muy cerca, en la orilla sur del río.',
+        'Casi seguro: estaba en Juyand o muy cerca, en la orilla sur del río.',
     },
     maracanda: {
       name: 'Samarcanda, Uzbekistán',

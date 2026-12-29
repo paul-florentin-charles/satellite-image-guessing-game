@@ -52,7 +52,7 @@ export const es: ScenarioTexts<OdysseyStop> = {
         'Algo bueno sale de todo ello: Marón, un sacerdote a quien Ulises perdonó la vida, le ha dado un vino muy fuerte. Ese vino lo salvará.',
       ],
       place:
-        'Bastante seguro: Estrabón cita Ísmaro como ciudad de los cícones, cerca de Maronea, que debería su nombre a Marón. No se conoce el lugar exacto.',
+        'Probable: Estrabón cita Ísmaro como ciudad de los cícones, cerca de Maronea, que debería su nombre a Marón. No se conoce el lugar exacto.',
     },
     'lotus-eaters': {
       name: 'Yerba, Túnez',

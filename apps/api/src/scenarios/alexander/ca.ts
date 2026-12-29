@@ -113,7 +113,7 @@ export const ca: ScenarioTexts<AlexanderStop> = {
         'El camí de l’Àsia Menor és obert. Sardes es rendeix; Milet i Halicarnàs cauen després d’un setge.',
       ],
       place:
-        'Força segur: el Granic és l’actual riu Biga. Es discuteix on van lluitar exactament, perquè el riu pot haver canviat de lloc.',
+        'Gairebé segur: el Granic és l’actual riu Biga. Es discuteix on van lluitar exactament, perquè el riu pot haver canviat de lloc.',
     },
     gordion: {
       name: 'Yassıhüyük, Turquia',
@@ -152,7 +152,7 @@ export const ca: ScenarioTexts<AlexanderStop> = {
         'Més tard, Darios li ofereix terres i diners a canvi de la pau. Alexandre s’hi nega.',
       ],
       place:
-        'La plana és segura, el riu no: els exèrcits eren a banda i banda del Pínar, que és l’actual Deli o bé el Payas, a uns 10 km l’un de l’altre.',
+        'La plana és gairebé segura, el riu no: els exèrcits eren a banda i banda del Pínar, que és l’actual Deli o bé el Payas, a uns 10 km l’un de l’altre.',
     },
     tyre: {
       name: 'Tir, Líban',
@@ -221,7 +221,7 @@ export const ca: ScenarioTexts<AlexanderStop> = {
         'Alexandre troba una escletxa en l’enorme exèrcit de Darios. L’Imperi persa és seu.',
       story: [
         'Darios ha aplegat un nou exèrcit de tot el seu imperi, amb carros que porten fulles tallants a les rodes i 15 elefants. Aquesta vegada tria una gran plana, i la fa aplanar per als carros.',
-        'Els autors antics parlen d’un milió d’homes. Segur que en són massa, però els 47.000 d’Alexandre són clarament menys.',
+        'Els autors antics parlen d’un milió d’homes. Gairebé segur que en són massa, però els 47.000 d’Alexandre són clarament menys.',
       ],
       quest:
         '**Troba la plana de Gaugamela**, més enllà del Tigris, a prop de les ruïnes de Nínive.',
@@ -289,7 +289,8 @@ export const ca: ScenarioTexts<AlexanderStop> = {
         'Les muralles són dretes en vint dies. Els escites disparen des de l’altra riba i se’n burlen, així que ell travessa sobre flotadors plens de fenc, com una vegada al Danubi, cobert per les catapultes.',
         'Guanya, però emmalalteix per l’aigua en mal estat. La revolta el retindrà dos anys en aquesta regió.',
       ],
-      place: 'Força segur: era a Khujand o molt a prop, a la riba sud del riu.',
+      place:
+        'Gairebé segur: era a Khujand o molt a prop, a la riba sud del riu.',
     },
     maracanda: {
       name: 'Samarcanda, Uzbekistan',

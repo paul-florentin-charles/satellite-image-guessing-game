@@ -113,7 +113,7 @@ export const it: ScenarioTexts<AlexanderStop> = {
         'La via dell’Asia Minore è aperta. Sardi si arrende; Mileto e Alicarnasso cadono dopo un assedio.',
       ],
       place:
-        'Abbastanza sicuro: il Granico è l’odierno fiume Biga. Si discute dove abbiano combattuto esattamente, perché il fiume può essersi spostato.',
+        'Quasi certo: il Granico è l’odierno fiume Biga. Si discute dove abbiano combattuto esattamente, perché il fiume può essersi spostato.',
     },
     gordion: {
       name: 'Yassıhüyük, Turchia',
@@ -152,7 +152,7 @@ export const it: ScenarioTexts<AlexanderStop> = {
         'Più tardi Dario gli offre terre e denaro in cambio della pace. Alessandro rifiuta.',
       ],
       place:
-        'La pianura è sicura, il fiume no: gli eserciti stavano ai due lati del Pinaro, che è l’odierno Deli oppure il Payas, a circa 10 km l’uno dall’altro.',
+        'La pianura è quasi certa, il fiume no: gli eserciti stavano ai due lati del Pinaro, che è l’odierno Deli oppure il Payas, a circa 10 km l’uno dall’altro.',
     },
     tyre: {
       name: 'Tiro, Libano',
@@ -222,7 +222,7 @@ export const it: ScenarioTexts<AlexanderStop> = {
         'Alessandro trova un varco nell’enorme esercito di Dario. L’Impero persiano è suo.',
       story: [
         'Dario ha radunato un nuovo esercito da tutto il suo impero, con carri che hanno lame alle ruote e 15 elefanti. Questa volta sceglie una vasta pianura, e la fa spianare per i carri.',
-        'Gli autori antichi parlano di un milione di uomini. Sono di certo troppi, ma i 47.000 di Alessandro sono chiaramente in minoranza.',
+        'Gli autori antichi parlano di un milione di uomini. Sono quasi certamente troppi, ma i 47.000 di Alessandro sono chiaramente in minoranza.',
       ],
       quest:
         '**Trova la pianura di Gaugamela**, oltre il Tigri, vicino alle rovine di Ninive.',
@@ -291,7 +291,7 @@ export const it: ScenarioTexts<AlexanderStop> = {
         'Vince, ma si ammala per l’acqua cattiva. La rivolta lo tratterrà due anni in questa regione.',
       ],
       place:
-        'Abbastanza sicuro: era a Khujand o molto vicino, sulla riva sud del fiume.',
+        'Quasi certo: era a Khujand o molto vicino, sulla riva sud del fiume.',
     },
     maracanda: {
       name: 'Samarcanda, Uzbekistan',

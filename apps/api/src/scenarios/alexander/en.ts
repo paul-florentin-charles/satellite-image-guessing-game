@@ -113,7 +113,7 @@ export const en: ScenarioTexts<AlexanderStop> = {
         'The way into Asia Minor is open. Sardis surrenders; Miletus and Halicarnassus are taken by siege.',
       ],
       place:
-        'Quite sure: the Granicus is today’s Biga River. Where exactly they fought is debated, since the river may have moved.',
+        'Almost certain: the Granicus is today’s Biga River. Where exactly they fought is debated, since the river may have moved.',
     },
     gordion: {
       name: 'Yassıhüyük, Turkey',
@@ -152,7 +152,7 @@ export const en: ScenarioTexts<AlexanderStop> = {
         'Darius later offers him land and money for peace. Alexander refuses.',
       ],
       place:
-        'The plain is sure, the river is not: the armies stood on either side of the Pinarus, which is either today’s Deli or the Payas, some 10 km apart.',
+        'The plain is almost certain, the river is not: the armies stood on either side of the Pinarus, which is either today’s Deli or the Payas, some 10 km apart.',
     },
     tyre: {
       name: 'Tyre, Lebanon',
@@ -222,7 +222,7 @@ export const en: ScenarioTexts<AlexanderStop> = {
         'Alexander finds a gap in the huge army of Darius. The Persian Empire is his.',
       story: [
         'Darius has gathered a new army from all over his empire, with chariots that have blades on their wheels, and 15 elephants. This time he chooses a wide plain, and has it levelled for the chariots.',
-        'Ancient authors speak of a million men. That is surely far too many, but Alexander’s 47,000 are clearly outnumbered.',
+        'Ancient authors speak of a million men. That is almost certainly far too many, but Alexander’s 47,000 are clearly outnumbered.',
       ],
       quest:
         '**Find the plain of Gaugamela**, beyond the Tigris, near the ruins of Nineveh.',
@@ -291,7 +291,7 @@ export const en: ScenarioTexts<AlexanderStop> = {
         'He wins, but falls ill from bad water. The revolt will keep him in this region for two years.',
       ],
       place:
-        'Quite sure: it was at or near Khujand, on the south bank of the river.',
+        'Almost certain: it was at or near Khujand, on the south bank of the river.',
     },
     maracanda: {
       name: 'Samarkand, Uzbekistan',

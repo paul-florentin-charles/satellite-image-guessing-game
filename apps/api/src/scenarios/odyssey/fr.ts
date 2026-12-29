@@ -52,7 +52,7 @@ export const fr: ScenarioTexts<OdysseyStop> = {
         'Une bonne chose en ressort : Maron, un prêtre qu’Ulysse a épargné, lui a donné un vin très fort. Ce vin lui sauvera la vie.',
       ],
       place:
-        'Assez sûr : Strabon cite Ismaros comme une ville des Cicones, près de Maronée, qui devrait son nom à Maron. L’emplacement exact est inconnu.',
+        'Vraisemblable : Strabon cite Ismaros comme une ville des Cicones, près de Maronée, qui devrait son nom à Maron. L’emplacement exact est inconnu.',
     },
     'lotus-eaters': {
       name: 'Djerba, Tunisie',

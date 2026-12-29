@@ -113,7 +113,7 @@ export const fr: ScenarioTexts<AlexanderStop> = {
         'La route de l’Asie Mineure est ouverte. Sardes se rend ; Milet et Halicarnasse sont prises après un siège.',
       ],
       place:
-        'Assez sûr : le Granique est l’actuelle rivière Biga. L’endroit exact du combat est discuté, car son cours a pu changer.',
+        'Presque certain : le Granique est l’actuelle rivière Biga. L’endroit exact du combat est discuté, car son cours a pu changer.',
     },
     gordion: {
       name: 'Yassıhüyük, Turquie',
@@ -152,7 +152,7 @@ export const fr: ScenarioTexts<AlexanderStop> = {
         'Plus tard, Darius lui offre des terres et de l’argent contre la paix. Alexandre refuse.',
       ],
       place:
-        'La plaine est sûre, pas la rivière : les armées se tenaient de part et d’autre du Pinaros, qui est soit l’actuel Deli, soit le Payas, à une dizaine de kilomètres l’un de l’autre.',
+        'La plaine est presque certaine, pas la rivière : les armées se tenaient de part et d’autre du Pinaros, qui est soit l’actuel Deli, soit le Payas, à une dizaine de kilomètres l’un de l’autre.',
     },
     tyre: {
       name: 'Tyr, Liban',
@@ -222,7 +222,7 @@ export const fr: ScenarioTexts<AlexanderStop> = {
         'Alexandre trouve une brèche dans l’immense armée de Darius. L’Empire perse est à lui.',
       story: [
         'Darius a rassemblé une nouvelle armée venue de tout son empire, avec des chars aux roues armées de faux, et 15 éléphants. Cette fois, il choisit une vaste plaine, et la fait aplanir pour les chars.',
-        'Les auteurs antiques parlent d’un million d’hommes. C’est sûrement bien trop, mais les 47 000 d’Alexandre sont nettement moins nombreux.',
+        'Les auteurs antiques parlent d’un million d’hommes. C’est presque certainement bien trop, mais les 47 000 d’Alexandre sont nettement moins nombreux.',
       ],
       quest:
         '**Trouvez la plaine de Gaugamèles**, au-delà du Tigre, près des ruines de Ninive.',
@@ -291,7 +291,7 @@ export const fr: ScenarioTexts<AlexanderStop> = {
         'Il gagne, mais l’eau de la région le rend malade. La révolte va le retenir ici deux ans.',
       ],
       place:
-        'Assez sûr : elle était à Khodjent ou tout près, sur la rive sud du fleuve.',
+        'Presque certain : elle était à Khodjent ou tout près, sur la rive sud du fleuve.',
     },
     maracanda: {
       name: 'Samarcande, Ouzbékistan',

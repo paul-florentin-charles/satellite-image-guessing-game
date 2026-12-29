@@ -52,7 +52,7 @@ export const it: ScenarioTexts<OdysseyStop> = {
         'Ne viene una cosa buona: Marone, un sacerdote risparmiato da Ulisse, gli ha dato un vino fortissimo. Quel vino gli salverà la vita.',
       ],
       place:
-        'Abbastanza sicuro: Strabone cita Ismaro come città dei Ciconi, vicino a Maronea, che dovrebbe il suo nome a Marone. Il punto esatto non è noto.',
+        'Probabile: Strabone cita Ismaro come città dei Ciconi, vicino a Maronea, che dovrebbe il suo nome a Marone. Il punto esatto non è noto.',
     },
     'lotus-eaters': {
       name: 'Gerba, Tunisia',

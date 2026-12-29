@@ -52,7 +52,7 @@ export const ca: ScenarioTexts<OdysseyStop> = {
         'En surt una cosa bona: Maró, un sacerdot a qui Ulisses va perdonar la vida, li ha donat un vi molt fort. Aquest vi el salvarà.',
       ],
       place:
-        'Força segur: Estrabó cita Ísmar com a ciutat dels cícons, a prop de Maronea, que deuria el nom a Maró. No se’n coneix el lloc exacte.',
+        'Probable: Estrabó cita Ísmar com a ciutat dels cícons, a prop de Maronea, que deuria el nom a Maró. No se’n coneix el lloc exacte.',
     },
     'lotus-eaters': {
       name: 'Gerba, Tunísia',

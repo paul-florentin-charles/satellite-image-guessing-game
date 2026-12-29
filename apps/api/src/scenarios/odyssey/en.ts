@@ -52,7 +52,7 @@ export const en: ScenarioTexts<OdysseyStop> = {
         'One good thing comes of it: Maron, a priest whom Odysseus spared, has given him a very strong wine. It will save his life.',
       ],
       place:
-        'Fairly sure: Strabo names Ismaros as a city of the Cicones, near Maroneia, a town said to be named after Maron. The exact site is not known.',
+        'Likely: Strabo names Ismaros as a city of the Cicones, near Maroneia, a town said to be named after Maron. The exact site is not known.',
     },
     'lotus-eaters': {
       name: 'Djerba, Tunisia',
