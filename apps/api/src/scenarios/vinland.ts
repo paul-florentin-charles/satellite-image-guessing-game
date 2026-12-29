@@ -13,6 +13,7 @@ export const vinland: ScenarioData<VinlandStop> = {
   view: [-78, 45, 14, 70],
   // About as wide as the map of Alexander.
   foundKm: 80,
+  hasSounds: true,
   introSources: [
     wikipedia({
       en: 'Saga of the Greenlanders',

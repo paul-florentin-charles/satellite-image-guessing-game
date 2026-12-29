@@ -187,6 +187,55 @@ def syrinx(notes, strength=0.7):
     return fade((tone / 1.3 + 0.45 * air) * level * strength, 0.05, 0.15)
 
 
+def flute(notes, strength=0.7):
+    """A small flute of bone, as found in Birka: pure, breathy, a bit unsteady."""
+    pitch, level = gliding(notes, 0.045)
+    size = len(pitch)
+    time = np.arange(size) / RATE
+    pitch = pitch * (1 + 0.005 * np.sin(2 * np.pi * 4.6 * time) + drift(size, 5, 0.0025))
+    tone = harmonics(pitch, [(1, 1), (2, 0.28), (3, 0.09), (4, 0.03)])
+    middle = float(np.median(pitch))
+    air = band(random.normal(size=size), middle * 1.5, middle * 5)
+    air /= np.abs(air).max() + 1e-9
+    return fade((tone / 1.3 + 0.2 * air) * level * strength, 0.04, 0.12)
+
+
+def lur(notes, strength=0.8):
+    """A long wooden horn. It has no holes: write only D3, A3, D4, F#4 and A4."""
+    pitch, level = gliding(notes, 0.07)
+    size = len(pitch)
+    pitch = pitch * (1 + drift(size, 4, 0.002))
+    # Louder is brighter, as with all horns.
+    swell = band(level, None, 3, 1)
+    low = harmonics(pitch, [(h, h**-1.6) for h in range(1, 9)])
+    bright = harmonics(pitch, [(h, h**-0.7) for h in range(1, 16)])
+    horn = low * (1 - 0.5 * swell) + 0.5 * bright * swell**2
+    horn = band(horn, 90, 3200)
+    air = band(random.normal(size=size), 300, 2500)
+    return fade((horn / (np.abs(horn).max() + 1e-9) + 0.012 * air) * level * strength, 0.08, 0.25)
+
+
+def bowed(notes, strength=0.7, under=None):
+    """A lyre of horsehair played with a bow. One string can sound under it."""
+    pitch, level = gliding(notes, 0.05)
+    size = len(pitch)
+
+    def string(pitch):
+        pitch = pitch * (1 + drift(size, 7, 0.0022))
+        top = 9000 / pitch.max()
+        saw = harmonics(pitch, [(h, h**-0.85) for h in range(1, int(min(28, top)))])
+        body = 0.5 * saw + band(saw, 260, 520) + 0.8 * band(saw, 900, 1500)
+        scrape = band(random.normal(size=size), 1200, 5000) * (0.05 + drift(size, 14, 0.015))
+        return body / (np.abs(body).max() + 1e-9) + scrape
+
+    sound = string(pitch) * level
+    if under:
+        sound = sound + 0.45 * string(np.full(size, hz(under))) * np.maximum(level, 0.35)
+    # The bow turns around about once a second.
+    stroke = 0.82 + 0.18 * np.abs(np.sin(np.pi * np.arange(size) / RATE * 0.9))
+    return fade(band(sound, None, 5500) * stroke * strength, 0.06, 0.2)
+
+
 def drum(low=70, seconds=0.9, strength=1.0, skin=0.25):
     """A frame drum, or a very large one when it is low."""
     time = np.arange(int(seconds * RATE)) / RATE
@@ -323,6 +372,24 @@ def background(name, start=0.0, level=-30, blend=3.0, **options):
     for i in range(count):
         layer.add(piece, i * step / RATE)
     return layer.at_level(level)
+
+
+# To write music down
+
+
+def steps(text, unit):
+    """ "D4 1, F4+A4 2, - 1": notes or chords with their length in units."""
+    line = []
+    for part in text.split(","):
+        note, length = part.split()
+        line.append(
+            (None if note == "-" else note.replace("+", " "), float(length) * unit)
+        )
+    return line
+
+
+def held(notes, level, bright=500, echo=2.5):
+    return Layer().add(drone(notes, bright=bright)).echo(echo, 0.3).at_level(level)
 
 
 def write(path, layers, level=-23.0):

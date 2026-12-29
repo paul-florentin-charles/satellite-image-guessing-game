@@ -7,29 +7,15 @@ from synth import (
     Layer,
     aulos,
     background,
-    drone,
     drum,
     fade,
+    held,
     recording,
+    steps,
     syrinx,
     voice,
     write,
 )
-
-
-def steps(text, unit):
-    """ "D4 1, F4+A4 2, - 1": notes or chords with their length in units."""
-    line = []
-    for part in text.split(","):
-        note, length = part.split()
-        line.append(
-            (None if note == "-" else note.replace("+", " "), float(length) * unit)
-        )
-    return line
-
-
-def held(notes, level, bright=500, echo=2.5):
-    return Layer().add(drone(notes, bright=bright)).echo(echo, 0.3).at_level(level)
 
 
 # The Seikilos epitaph, from the 1st or 2nd century: the oldest song that

@@ -2,8 +2,11 @@
 
 Python scripts that compose and mix one loop for each part of a scenario, into `apps/web/public/sounds`. You only need them to change a sound: the finished files are in the repository.
 
-- `synth.py`: the instruments (lyre, aulos, pan pipes, drums, voices) and the mixing. All computed, so the music is our own.
+- `synth.py`: the instruments (lyre, bowed lyre, aulos, pan pipes, flute, horn, drums, voices) and the mixing. All computed, so the music is our own.
 - `odyssey.py`: the melodies and the mix of each stop. The ending is after the Seikilos epitaph, the oldest song that survives whole (1st or 2nd century).
+- `vinland.py`: the same for the road to Vinland. No tune of the Viking Age survives. The opening, the last wedding and the ending are after _Drømde mik en drøm i nat_, the oldest known song of the Nordic countries (Codex Runicus, about 1300): its pitches are as [written there](https://en.wikipedia.org/wiki/Dr%C3%B8mde_mik_en_dr%C3%B8m_i_nat), without lengths, so the rhythm is ours. The other tunes are our own.
+  - After [finds of the time](https://viking.no/who-were-the-vikings/everyday-life/music/musical-instruments): the lyre, the bone flute (Birka), the pan pipes (York; Brattahlíð uses only their five notes) and the wooden horn (Oseberg).
+  - Later or uncertain: the bowed lyre and the singing in fifths are medieval, and no drum of the Vikings has been found.
 
 ## Recordings
 
@@ -41,6 +44,16 @@ All from [BigSoundBank](https://bigsoundbank.com/licenses.html), by Joseph Sardi
 | `goats`    | [0821](https://bigsoundbank.com/small-herd-of-goats-s0821.html)         |
 | `cicadas`  | [1779](https://bigsoundbank.com/sun-and-heat-1-s1779.html)              |
 | `whisper`  | [3255](https://bigsoundbank.com/whisper-1-s3255.html)                   |
+| `anvil`    | [3589](https://bigsoundbank.com/anvil-1-s3589.html)                     |
+| `bell`     | [0830](https://bigsoundbank.com/1-church-bell-s0830.html)               |
+| `crow`     | [3461](https://bigsoundbank.com/carrion-crow-1-s3461.html)              |
+| `ice1`     | [2205](https://bigsoundbank.com/cracking-ice-1-s2205.html)              |
+| `ice3`     | [2207](https://bigsoundbank.com/cracking-ice-3-s2207.html)              |
+| `rope`     | [3417](https://bigsoundbank.com/rope-s3417.html)                        |
+| `gulls`    | [2573](https://bigsoundbank.com/gulls-on-the-harbor-s2573.html)         |
+| `cow1`     | [2382](https://bigsoundbank.com/cow-moos-2-s2382.html)                  |
+| `cow2`     | [2384](https://bigsoundbank.com/cow-moos-4-s2384.html)                  |
+| `trees`    | [1450](https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html)     |
 
 ## Use
 
