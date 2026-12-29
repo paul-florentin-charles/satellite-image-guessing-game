@@ -590,6 +590,13 @@ button:disabled {
   min-height: 0;
 }
 
+/* Sets the map apart from what is beside or above it. */
+.puzzle + .guess,
+.lesson + .guess {
+  border: 0 solid var(--divider, var(--line));
+  border-left-width: 2px;
+}
+
 .map {
   position: relative;
   flex: 1;
@@ -661,6 +668,10 @@ button:disabled {
 .small .puzzle,
 .small .guess {
   grid-area: 2 / 1;
+}
+
+.small .puzzle + .guess {
+  border: 0;
 }
 
 .small .puzzle {
@@ -1365,6 +1376,10 @@ dialog form,
   .game {
     grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / 1fr;
   }
+
+  .game:not(.small) .puzzle + .guess {
+    border-width: 2px 0 0;
+  }
 }
 
 /* Tablets, and phones on their side. */
@@ -1564,6 +1579,15 @@ dialog form,
   max-width: 68ch;
 }
 
+/* As the line above the instructions. */
+.scenario {
+  --divider: var(--accent);
+}
+
+.scenario .lesson + .guess {
+  border-left-width: 3px;
+}
+
 /* The real place, apart from the story. */
 .scenario-place {
   margin-top: 16px;
@@ -1749,6 +1773,14 @@ dialog form,
 @media (max-width: 700px) {
   .game.learn {
     grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
+  }
+
+  .game .lesson + .guess {
+    border-width: 2px 0 0;
+  }
+
+  .game:not(.small) .puzzle + .guess {
+    border-width: 2px 0 0;
   }
 
   .home .play {
