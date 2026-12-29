@@ -278,7 +278,7 @@ export function Scenario({ scenario, onExit }: Props) {
             </p>
           </div>
           <div className="actions">
-            {stage !== 'intro' && !guessing && (
+            {stage !== 'intro' && (
               <button
                 type="button"
                 onClick={() => setRecentered(recentered + 1)}

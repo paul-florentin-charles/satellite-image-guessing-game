@@ -1,5 +1,6 @@
-import type { Coordinates } from '@game/core'
+import type { Coordinates, Shape } from '@game/core'
 import { type Map as MapLibreMap, Marker, Popup } from 'maplibre-gl'
+import { t } from './language.ts'
 
 /** A place already reached, numbered along the route. */
 export interface VisitedStop extends Coordinates {
@@ -9,9 +10,28 @@ export interface VisitedStop extends Coordinates {
   name: string
   summary: string
   imageUrl: string
+  shape: Shape
+  widthKm: number
 }
 
 const MARGIN_PX = 8
+const DOUBLE_TAP_MS = 350
+
+/** With a mouse or a finger, for which browsers send no double click here. */
+export function onDoubleClick(pin: HTMLElement, action: () => void) {
+  pin.addEventListener('dblclick', (event) => {
+    // The map would zoom in one more step.
+    event.stopPropagation()
+    action()
+  })
+  let lastTap = Number.NEGATIVE_INFINITY
+  pin.addEventListener('touchend', (event) => {
+    const isDouble = event.timeStamp - lastTap < DOUBLE_TAP_MS
+    lastTap = isDouble ? Number.NEGATIVE_INFINITY : event.timeStamp
+    // Once the map has started its own zoom, to replace it.
+    if (isDouble) setTimeout(action)
+  })
+}
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
   const created = document.createElement(tag)
@@ -27,7 +47,12 @@ function createCard({ title, name, summary, imageUrl }: VisitedStop) {
   image.alt = ''
   const heading = element('div')
   heading.append(element('strong', title), element('small', name))
-  card.append(image, heading, element('p', summary))
+  card.append(
+    image,
+    heading,
+    element('p', summary),
+    element('small', t.map.zoom),
+  )
   return card
 }
 
@@ -40,6 +65,7 @@ export function addStopPin(
   stop: VisitedStop,
   number: number,
   current: boolean,
+  onZoom: () => void,
 ) {
   const pin = element('button', String(number))
   pin.type = 'button'
@@ -78,10 +104,20 @@ export function addStopPin(
   })
   pin.addEventListener('focus', open)
   pin.addEventListener('blur', close)
+  let panning: ReturnType<typeof setTimeout> | undefined
+  onDoubleClick(pin, () => {
+    clearTimeout(panning)
+    // Closes the card, which the next tap can open again.
+    pin.blur()
+    close()
+    onZoom()
+  })
   pin.addEventListener('click', (event) => {
-    // With a mouse, a click is a guess, as anywhere on the map.
-    if (!touched) return
+    // Not a guess: it may be the first half of a double click.
     event.stopPropagation()
+    // From the keyboard.
+    if (event.detail === 0) onZoom()
+    if (!touched) return
     // Safari does not focus buttons. Tapping elsewhere takes the focus away.
     pin.focus()
     // On a small map, the card may not fit below or above the pin.
@@ -90,10 +126,12 @@ export function addStopPin(
     if (!card) return
     const below = card.bottom + MARGIN_PX - box.bottom
     const above = box.top + MARGIN_PX - card.top
-    if (below > 0) map.panBy([0, below])
-    else if (above > 0) map.panBy([0, -above])
+    const pan = below > 0 ? below : above > 0 ? -above : 0
+    // The pin must stay in place for a second tap.
+    if (pan) panning = setTimeout(() => map.panBy([0, pan]), DOUBLE_TAP_MS)
   })
   return () => {
+    clearTimeout(panning)
     close()
     marker.remove()
   }

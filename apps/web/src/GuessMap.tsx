@@ -23,7 +23,7 @@ import { Loading } from './Loading.tsx'
 import { language, t } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
-import { addStopPin, type VisitedStop } from './stop-pin.ts'
+import { addStopPin, onDoubleClick, type VisitedStop } from './stop-pin.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
 // no borders or labels.
@@ -204,7 +204,20 @@ function createPin(kind: 'guess' | 'answer' | 'missed', label: string) {
 const isSamePoint = (a: Coordinates, b: Coordinates) =>
   a.lat === b.lat && a.lon === b.lon
 
-/** Zooms to the whole place, or to what its image showed. */
+/** Shows the whole place, or what its image showed. */
+function zoomTo(
+  map: MapLibreMap,
+  lon: number,
+  place: Coordinates,
+  shape: Shape | undefined,
+  widthKm: number,
+) {
+  const bounds = shape
+    ? shapeBounds(shape, lon)
+    : imageBounds({ ...place, lon }, widthKm)
+  map.fitBounds(bounds, { padding: shape ? 60 : 0, duration: 1000 })
+}
+
 function zoomOnDoubleClick(
   map: MapLibreMap,
   pin: HTMLElement,
@@ -215,14 +228,7 @@ function zoomOnDoubleClick(
 ) {
   pin.classList.add('zoomable')
   pin.title = t.map.zoom
-  pin.addEventListener('dblclick', (event) => {
-    // The map would zoom in one more step.
-    event.stopPropagation()
-    const bounds = shape
-      ? shapeBounds(shape, lon)
-      : imageBounds({ ...place, lon }, widthKm)
-    map.fitBounds(bounds, { padding: shape ? 60 : 0, duration: 1000 })
-  })
+  onDoubleClick(pin, () => zoomTo(map, lon, place, shape, widthKm))
 }
 
 /** Matches the thumbnail's width in style.css. */
@@ -648,7 +654,9 @@ export function GuessMap({
   useEffect(() => {
     if (!map || !visited) return
     const removals = visited.map((stop, i) =>
-      addStopPin(map, stop, i + 1, arrived && i === visited.length - 1),
+      addStopPin(map, stop, i + 1, arrived && i === visited.length - 1, () =>
+        zoomTo(map, stop.lon, stop, stop.shape, stop.widthKm),
+      ),
     )
     return () => {
       for (const remove of removals) remove()

@@ -1683,7 +1683,8 @@ dialog form,
   color: var(--muted);
 }
 
-.stop-card p {
+.stop-card > p,
+.stop-card > small {
   grid-column: 1 / -1;
   margin: 0;
 }
@@ -1691,7 +1692,7 @@ dialog form,
 .stop-pin {
   box-sizing: border-box;
   padding: 0;
-  cursor: help;
+  cursor: zoom-in;
   width: 22px;
   height: 22px;
   border: 2px solid #fff;
@@ -1745,6 +1746,14 @@ dialog form,
 
 .coach p {
   margin: 4px 0 0;
+}
+
+/* The text wraps instead. */
+@media (min-width: 701px) {
+  .scenario .coach .actions {
+    flex: none;
+    flex-wrap: nowrap;
+  }
 }
 
 .coach-step {
