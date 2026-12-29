@@ -290,6 +290,7 @@ export function GuessMap({
   const routeDrawn = useRef(0)
   const viewShown = useRef(false)
   const flownTo = useRef<Coordinates>(undefined)
+  const lastRecentered = useRef(recentered)
   const [satellite, setSatellite] = useState(globe)
   /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
@@ -463,7 +464,7 @@ export function GuessMap({
   useEffect(() => {
     if (!map || globe) return
     // Shows the answer instead, below.
-    if (view && answer) return
+    if (answer) return
     map.stop()
     if (!view) {
       map.jumpTo({ ...WORLD, bearing: 0, pitch: 0 })
@@ -576,11 +577,10 @@ export function GuessMap({
     }
   }, [map, missed])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: recentering does it again
   useEffect(() => {
+    const recentering = lastRecentered.current !== recentered
+    lastRecentered.current = recentered
     if (!map || !answer || globe) return
-    const recentering = flownTo.current === answer
-    flownTo.current = answer
     if (view && shape && recentering) {
       map.fitBounds(shapeBounds(shape, answer.lon), {
         padding: 60,
@@ -605,9 +605,9 @@ export function GuessMap({
       padding: { top: 90, right: 90, bottom: 90, left },
       // With a route, keeps part of it in sight.
       maxZoom: view ? 7 : guess ? 12 : 4,
-      // The default flight takes over a second on long distances.
-      linear: true,
-      duration: 350,
+      // At once after a guess, gently when the player asks for it.
+      linear: !recentering,
+      duration: recentering ? RECENTER_MS : 350,
       bearing: 0,
       pitch: 0,
     })
