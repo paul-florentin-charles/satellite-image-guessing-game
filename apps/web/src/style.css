@@ -1165,6 +1165,12 @@ dialog form,
   stroke-width: 1.5;
 }
 
+.completed .icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentcolor;
+}
+
 /* Struck through: a gap on both sides keeps the bar readable on the icon. */
 .icon-slash {
   paint-order: stroke;
@@ -1605,6 +1611,20 @@ dialog form,
 .scenarios small,
 .scenario-sources {
   color: var(--muted);
+}
+
+.scenario-facts,
+.completed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.completed {
+  gap: 4px;
+  color: light-dark(#15803d, #4ade80);
+  font-weight: 600;
 }
 
 .scenario .lesson-text {

@@ -14,6 +14,7 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
 import { language as currentLanguage, formatDistance, t } from './language.ts'
+import { rememberCompleted } from './memory.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -123,6 +124,7 @@ export function Scenario({ scenario, onExit }: Props) {
   function goOn() {
     if (!next) {
       playSound('finish')
+      rememberCompleted(scenario.id)
       setStage('ending')
     } else {
       playSound('click')

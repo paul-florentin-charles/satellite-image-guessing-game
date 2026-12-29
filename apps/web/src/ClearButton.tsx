@@ -3,7 +3,7 @@ import { clearHistory } from './api.ts'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { forgetData } from './data.ts'
 import { t } from './language.ts'
-import { forgetLearned } from './memory.ts'
+import { forgetProgress } from './memory.ts'
 import { RichText } from './RichText.tsx'
 
 /** Deletes all games of the player, after a warning. */
@@ -15,7 +15,7 @@ export function ClearButton({ onCleared }: { onCleared: () => void }) {
     setState('busy')
     try {
       await clearHistory()
-      forgetLearned()
+      forgetProgress()
       forgetData()
       onCleared()
     } catch {

@@ -278,6 +278,7 @@ export const ca: Texts = {
     choose: 'Quina història?',
     help: 'Segueix una història de lloc en lloc i troba cadascun al mapa',
     stops: (n) => `${n} llocs per trobar`,
+    completed: 'Completat',
     sources: 'Fonts:',
     howItWorks:
       'Llegeix la història i troba cada lloc al mapa. Tens **dos intents**, amb una pista després del primer.',

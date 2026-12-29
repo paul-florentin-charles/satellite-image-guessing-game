@@ -1,8 +1,10 @@
 import type { ScenarioSummary } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
 import { fetchScenarios } from './api.ts'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
+import { completedScenarios } from './memory.ts'
 
 interface Props {
   onStart: (scenarioId: string) => void
@@ -15,6 +17,7 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
   const [scenarios, setScenarios] = useState<ScenarioSummary[]>()
   const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<string>()
+  const completed = completedScenarios()
   const chosen = selected ?? scenarios?.[0]?.id
 
   useEffect(() => {
@@ -74,7 +77,15 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
                   />
                   <strong>{title}</strong>
                   <span>{summary}</span>
-                  <small>{t.scenario.stops(stopCount)}</small>
+                  <small className="scenario-facts">
+                    {t.scenario.stops(stopCount)}
+                    {completed.includes(id) && (
+                      <span className="completed">
+                        <ButtonIcon name="check" />
+                        {t.scenario.completed}
+                      </span>
+                    )}
+                  </small>
                 </label>
               ))}
             </div>

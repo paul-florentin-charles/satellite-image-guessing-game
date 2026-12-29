@@ -296,6 +296,7 @@ export const en = {
     choose: 'Which story?',
     help: 'Follow a story from place to place, and find each one on the map',
     stops: (n: number) => `${n} places to find`,
+    completed: 'Completed',
     sources: 'Sources:',
     howItWorks:
       'Read the story, then find each place on the map. You have **two tries**, with a hint after the first.',

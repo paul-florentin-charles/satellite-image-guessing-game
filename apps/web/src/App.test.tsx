@@ -911,6 +911,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   render(<App />)
   await click('Scenarios')
   await screen.findByText('A tale')
+  expect(screen.queryByText('Completed')).toBeNull()
   await click('Start')
   await screen.findByText('Once upon a time')
   await click('Begin the journey')
@@ -933,7 +934,8 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   screen.getByText('First try')
   screen.getByText('Shown')
   await click('Back to menu')
-  screen.getByText('Scenarios')
+  await click('Scenarios')
+  await screen.findByText('Completed')
 })
 
 test('the tutorial leads through both games, then back to the menu', async () => {
