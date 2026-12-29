@@ -134,6 +134,7 @@ const EDGES: {
 /** The longest: MapLibre skips flights for those who want less motion. */
 const FLIGHT_MS = 4500
 const RECENTER_MS = 1200
+const NORTH_MS = 600
 const GLOBE_WAIT_MS = 2000
 const PATH_MS = 450
 const ROUTE_MS = 1600
@@ -313,6 +314,7 @@ export function GuessMap({
   const [position, setPosition] = useState('')
   const hintId = useId()
   const placeGuess = useRef(onGuess)
+  const compass = useRef<SVGSVGElement>(null)
   /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
@@ -609,6 +611,16 @@ export function GuessMap({
     }
   }, [map, canGuess, hintId])
 
+  // The needle follows the map at every frame, so React does not draw it.
+  useEffect(() => {
+    if (!map) return
+    const subscription = map.on('rotate', () => {
+      if (!compass.current) return
+      compass.current.style.transform = `rotate(${-map.getBearing()}deg)`
+    })
+    return () => subscription.unsubscribe()
+  }, [map])
+
   useEffect(() => {
     placeGuess.current = onGuess
   }, [onGuess])
@@ -845,6 +857,23 @@ export function GuessMap({
             </svg>
           </button>
         )}
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={t.map.north}
+          title={t.map.north}
+          onClick={() => map?.resetNorthPitch({ duration: NORTH_MS })}
+        >
+          <svg
+            ref={compass}
+            className="icon compass"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M12 2l4 10h-8z" className="needle-north" />
+            <path d="M12 22l4 -10h-8z" />
+          </svg>
+        </button>
         {/* For those who cannot pinch, scroll or drag. */}
         <div className="zoom-buttons">
           {(['zoomIn', 'zoomOut'] as const).map((zoom) => (

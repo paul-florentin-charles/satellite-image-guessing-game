@@ -166,6 +166,7 @@ export const it: Texts = {
     map: 'Mappa',
     satellite: 'Satellite',
     hideBorders: 'Nascondi i confini',
+    north: 'Riporta il nord in alto',
     showBorders: 'Mostra i confini',
     hideAll: 'Nascondi nomi e confini',
     showAll: 'Mostra nomi e confini',

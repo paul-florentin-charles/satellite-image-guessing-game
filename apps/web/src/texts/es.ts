@@ -168,6 +168,7 @@ export const es: Texts = {
     map: 'Mapa',
     satellite: 'Satélite',
     hideBorders: 'Ocultar fronteras',
+    north: 'Volver a poner el norte arriba',
     showBorders: 'Mostrar fronteras',
     hideAll: 'Ocultar nombres y fronteras',
     showAll: 'Mostrar nombres y fronteras',

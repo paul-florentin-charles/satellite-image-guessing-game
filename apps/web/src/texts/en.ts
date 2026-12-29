@@ -182,6 +182,7 @@ export const en = {
     map: 'Map',
     satellite: 'Satellite',
     hideBorders: 'Hide borders',
+    north: 'Turn north up',
     showBorders: 'Show borders',
     hideAll: 'Hide place names and borders',
     showAll: 'Show place names and borders',

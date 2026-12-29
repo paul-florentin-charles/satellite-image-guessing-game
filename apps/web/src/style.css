@@ -704,6 +704,11 @@ button:disabled {
   border-radius: 0 0 6px 6px;
 }
 
+.needle-north {
+  fill: #dc2626;
+  stroke: #dc2626;
+}
+
 .map-canvas .maplibregl-canvas:focus-visible {
   outline-offset: -3px;
 }

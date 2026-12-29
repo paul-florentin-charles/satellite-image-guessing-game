@@ -168,6 +168,7 @@ export const ca: Texts = {
     map: 'Mapa',
     satellite: 'Satèl·lit',
     hideBorders: 'Amaga les fronteres',
+    north: 'Torna a posar el nord a dalt',
     showBorders: 'Mostra les fronteres',
     hideAll: 'Amaga els noms i les fronteres',
     showAll: 'Mostra els noms i les fronteres',
