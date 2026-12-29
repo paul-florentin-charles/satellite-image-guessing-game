@@ -305,7 +305,7 @@ export const en = {
   scenario: {
     menu: 'Scenarios',
     choose: 'Which story?',
-    help: 'Follow a story from place to place, and find each one on the map',
+    help: 'Follow a story across the map',
     stops: (n: number) => `${n} places to find`,
     inProgress: (n: number, of: number) => `In progress: stop ${n} / ${of}`,
     fold: 'Shrink the text',
@@ -347,7 +347,7 @@ export const en = {
     lastRule: 'Nothing more to reach: **every point counts** for your total.',
     notRanked:
       'Without time limits, a challenge does not count for the leaderboards.',
-    menuHelp: 'A challenge for the leaderboards',
+    menuHelp: 'Five games, harder each time',
     help: (games: number, rounds: number, points: string) =>
       `${games} games of ${rounds} places, each harder than the one before. With too few points in one, the challenge ends. Only challenges count for the leaderboards, out of ${points} points.`,
     game: (n: number, of: number) => `Game ${n} / ${of}`,

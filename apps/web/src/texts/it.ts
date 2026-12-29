@@ -285,7 +285,7 @@ export const it: Texts = {
   scenario: {
     menu: 'Scenari',
     choose: 'Quale storia?',
-    help: 'Segui una storia di luogo in luogo e trova ciascuno sulla mappa',
+    help: 'Segui una storia sulla mappa',
     stops: (n) => `${n} luoghi da trovare`,
     inProgress: (n, of) => `In corso: tappa ${n} / ${of}`,
     fold: 'Riduci il testo',
@@ -327,7 +327,7 @@ export const it: Texts = {
       `Ottieni almeno **${points}** punti su ${max} per passare a **${next}**. Con meno, la sfida finisce qui.`,
     lastRule: 'Non c’è più un minimo: **ogni punto conta** per il tuo totale.',
     notRanked: 'Senza limiti di tempo, una sfida non conta per le classifiche.',
-    menuHelp: 'Una sfida per le classifiche',
+    menuHelp: 'Cinque partite, sempre più difficili',
     help: (games, rounds, points) =>
       `${games} partite di ${rounds} luoghi, sempre più difficili. Con troppo pochi punti in una, la sfida finisce. Solo le sfide contano per le classifiche, su ${points} punti.`,
     game: (n, of) => `Partita ${n} / ${of}`,

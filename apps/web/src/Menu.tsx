@@ -11,6 +11,7 @@ import { historyData, prefetch, progressData } from './data.ts'
 import { ImageryCredit, MapCredit } from './ImageryCredit.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { t } from './language.ts'
+import { ModeCard } from './ModeCard.tsx'
 import { hasSeenTutorial } from './memory.ts'
 import { ChallengeDialog, GameDialog } from './PlayDialog.tsx'
 import { ScenarioDialog } from './ScenarioDialog.tsx'
@@ -104,28 +105,20 @@ export function Menu({
         >
           {loading ? t.loading : t.play}
         </button>
-        <button
-          type="button"
-          className="with-symbol play challenge-button"
-          aria-haspopup="dialog"
+        <ModeCard
+          kind="challenge"
+          name={t.challenge.name}
+          about={t.challenge.menuHelp}
           onClick={() => setOpen('challenge')}
           disabled={loading}
-          title={t.challenge.menuHelp}
-        >
-          <ButtonIcon name="target" />
-          {t.challenge.name}
-        </button>
-        <button
-          type="button"
-          className="with-symbol play scenario-button"
-          aria-haspopup="dialog"
+        />
+        <ModeCard
+          kind="scenario"
+          name={t.scenario.menu}
+          about={t.scenario.help}
           onClick={() => setOpen('scenario')}
           disabled={loading}
-          title={t.scenario.help}
-        >
-          <ButtonIcon name="route" />
-          {t.scenario.menu}
-        </button>
+        />
       </div>
       {open === 'game' && (
         <GameDialog

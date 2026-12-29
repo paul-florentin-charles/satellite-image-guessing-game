@@ -287,7 +287,7 @@ export const es: Texts = {
   scenario: {
     menu: 'Escenarios',
     choose: '¿Qué historia?',
-    help: 'Sigue una historia de lugar en lugar y encuentra cada uno en el mapa',
+    help: 'Sigue una historia por el mapa',
     stops: (n) => `${n} lugares por encontrar`,
     inProgress: (n, of) => `En curso: etapa ${n} / ${of}`,
     fold: 'Reducir el texto',
@@ -329,7 +329,7 @@ export const es: Texts = {
     lastRule: 'Ya no hay un mínimo: **cada punto cuenta** para tu total.',
     notRanked:
       'Sin límites de tiempo, un desafío no cuenta para las clasificaciones.',
-    menuHelp: 'Un desafío para las clasificaciones',
+    menuHelp: 'Cinco partidas, cada vez más duras',
     help: (games, rounds, points) =>
       `${games} partidas de ${rounds} lugares, cada vez más difíciles. Con muy pocos puntos en una, el desafío termina. Solo los desafíos cuentan para las clasificaciones, sobre ${points} puntos.`,
     game: (n, of) => `Partida ${n} / ${of}`,

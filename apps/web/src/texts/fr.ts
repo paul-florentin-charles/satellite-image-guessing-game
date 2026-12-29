@@ -288,7 +288,7 @@ export const fr: Texts = {
   scenario: {
     menu: 'Scénarios',
     choose: 'Quelle histoire ?',
-    help: 'Suivez une histoire de lieu en lieu, et trouvez chacun d’eux sur la carte',
+    help: 'Suivez une histoire sur la carte',
     stops: (n) => `${n} lieux à trouver`,
     inProgress: (n, of) => `En cours : étape ${n} / ${of}`,
     fold: 'Réduire le texte',
@@ -333,7 +333,7 @@ export const fr: Texts = {
       'Plus de minimum à atteindre : **chaque point compte** pour votre total.',
     notRanked:
       'Sans limites de temps, un défi ne compte pas pour les classements.',
-    menuHelp: 'Un défi pour les classements',
+    menuHelp: 'Cinq parties, à chaque fois plus dur',
     help: (games, rounds, points) =>
       `${games} parties de ${rounds} lieux, de plus en plus difficiles. Trop peu de points dans l’une, et le défi s’arrête. Seuls les défis comptent pour les classements, sur ${points} points.`,
     game: (n, of) => `Partie ${n} / ${of}`,

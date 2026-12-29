@@ -287,7 +287,7 @@ export const ca: Texts = {
   scenario: {
     menu: 'Escenaris',
     choose: 'Quina història?',
-    help: 'Segueix una història de lloc en lloc i troba cadascun al mapa',
+    help: 'Segueix una història pel mapa',
     stops: (n) => `${n} llocs per trobar`,
     inProgress: (n, of) => `En curs: etapa ${n} / ${of}`,
     fold: 'Redueix el text',
@@ -329,7 +329,7 @@ export const ca: Texts = {
     lastRule: 'Ja no hi ha cap mínim: **cada punt compta** per al teu total.',
     notRanked:
       'Sense límits de temps, un repte no compta per a les classificacions.',
-    menuHelp: 'Un repte per a les classificacions',
+    menuHelp: 'Cinc partides, cada cop més dures',
     help: (games, rounds, points) =>
       `${games} partides de ${rounds} llocs, cada vegada més difícils. Amb massa pocs punts en una, el repte s’acaba. Només els reptes compten per a les classificacions, sobre ${points} punts.`,
     game: (n, of) => `Partida ${n} / ${of}`,

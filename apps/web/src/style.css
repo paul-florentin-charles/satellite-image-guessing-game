@@ -1309,6 +1309,12 @@ dialog form,
   gap: 8px;
 }
 
+.mode-icon .icon {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+}
+
 .with-symbol .icon {
   stroke: currentColor;
 }
@@ -1711,16 +1717,97 @@ dialog form,
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 20px 16px;
   margin: 12px 0 20px;
 }
 
+/* Alone on its line, above the two others. */
 .home .play {
-  justify-content: center;
-  min-width: 220px;
+  flex: 0 0 auto;
+  margin: 0 max(0px, 50% - 160px);
+  min-width: 320px;
   padding: 16px 32px;
   border-radius: 32px;
   font-size: 1.375rem;
+}
+
+/* White text on dark colors, the same in both themes. */
+.mode-card {
+  --art: #fff;
+  position: relative;
+  display: flex;
+  flex: 0 1 330px;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  padding: 20px;
+  color: #fff;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+.challenge-button {
+  background: linear-gradient(120deg, #7f1d4e, #be2a3b 55%, #c2410c);
+}
+
+.scenario-button {
+  background: linear-gradient(120deg, #1e2a5e, #115e6b 55%, #0f766e);
+}
+
+.mode-art {
+  position: absolute;
+  top: 50%;
+  right: -18px;
+  width: 132px;
+  height: 132px;
+  fill: none;
+  stroke: var(--art);
+  stroke-width: 3;
+  opacity: 0.3;
+  /* Fainter behind the text. */
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 25%) 25%, #000 75%);
+  transform: translateY(-50%);
+}
+
+.scenario-button .mode-art {
+  right: 4px;
+  width: 104px;
+  height: 104px;
+}
+
+.mode-art .way {
+  stroke-dasharray: 3 3;
+}
+
+.mode-art .mark {
+  fill: var(--art);
+  stroke: none;
+}
+
+.mode-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 18%);
+}
+
+.mode-text {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.mode-name {
+  font-size: 1.3125rem;
 }
 
 .home-start,
@@ -2151,9 +2238,15 @@ dialog form,
   }
 
   .home .play {
-    min-width: 0;
+    min-width: min(320px, 100%);
+    margin: 0;
     padding: 14px 24px;
     font-size: 1.25rem;
+  }
+
+  .mode-card {
+    flex: 0 1 320px;
+    padding: 14px 16px;
   }
 
   /* As wide as the longest text, which depends on the language. */
@@ -2205,6 +2298,51 @@ dialog form,
 
 /* Only for those who did not ask their system for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  .mode-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .mode-card:hover:enabled {
+    box-shadow: 0 10px 24px rgb(0 0 0 / 28%);
+    transform: translateY(-3px);
+  }
+
+  .mode-card:active:enabled {
+    transform: none;
+  }
+
+  .mode-art {
+    transition: opacity 0.2s ease;
+  }
+
+  .mode-card:hover .mode-art {
+    opacity: 0.45;
+  }
+
+  .challenge-button:hover circle {
+    transform-origin: center;
+    animation: ripple 1.6s ease-in-out infinite;
+  }
+
+  /* From the inside out. */
+  .challenge-button:hover circle:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .challenge-button:hover circle:nth-child(2) {
+    animation-delay: 0.24s;
+  }
+
+  .challenge-button:hover circle:nth-child(1) {
+    animation-delay: 0.36s;
+  }
+
+  .scenario-button:hover .way {
+    animation: travel 1.2s linear infinite;
+  }
+
   .game.learn.scenario {
     transition:
       grid-template-columns 0.35s ease,
@@ -2306,6 +2444,18 @@ dialog form,
   }
 }
 
+@keyframes ripple {
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
 @keyframes appear {
   from {
     opacity: 0;
@@ -2380,6 +2530,11 @@ dialog form,
 
 /* Windows replaces all colors with a few: what they told needs a line. */
 @media (forced-colors: active) {
+  .mode-card {
+    --art: ButtonText;
+    border: 2px solid ButtonText;
+  }
+
   .chip:has(:checked),
   .menu .mode:has(:checked) {
     outline: 3px solid Highlight;
