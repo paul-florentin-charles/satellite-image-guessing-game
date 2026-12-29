@@ -14,6 +14,8 @@ export interface ScenarioSummary {
 export interface Source {
   label: string
   url: string
+  /** Of the page: English if there is none in the player's language. */
+  language: Language
 }
 
 /** One place of the story, which the player has to find. */

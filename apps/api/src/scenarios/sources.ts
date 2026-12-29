@@ -1,4 +1,4 @@
-import type { Language, Source } from '@game/core'
+import { LANGUAGES, type Language, type Source } from '@game/core'
 
 /** As they are called in each language. Titles of modern works stay as is. */
 const WORKS = {
@@ -53,49 +53,115 @@ const WORKS = {
   },
 } satisfies Record<string, Record<Language, string>>
 
-export interface SourceData {
-  work: keyof typeof WORKS
+interface Page {
   /** Such as book and lines. */
   part?: string
   url: string
 }
 
-export const sourceIn = (
-  { work, part, url }: SourceData,
-  language: Language,
-): Source => ({
-  label: part ? `${WORKS[work][language]}, ${part}` : WORKS[work][language],
-  url,
-})
+export interface SourceData {
+  work: keyof typeof WORKS
+  /** English is for the languages that have no page of their own. */
+  pages: { en: Page } & Partial<Record<Language, Page>>
+}
 
-/** Lines of the Greek text. The page has the whole book in English. */
-export const odysseyBook = (book: number, lines?: string): SourceData => ({
-  work: 'odyssey',
-  part: lines ? `${book}.${lines}` : `${book}`,
-  url: `https://www.theoi.com/Text/HomerOdyssey${book}.html`,
-})
+export function sourceIn(
+  { work, pages }: SourceData,
+  language: Language,
+): Source {
+  const page = pages[language]
+  const { part, url } = page ?? pages.en
+  const name = WORKS[work][language]
+  return {
+    label: part ? `${name}, ${part}` : name,
+    url,
+    language: page ? language : 'en',
+  }
+}
+
+/** A page that only exists in English. */
+export const english = (
+  work: SourceData['work'],
+  url: string,
+  part?: string,
+): SourceData => ({ work, pages: { en: { part, url } } })
+
+const wikiUrl = (site: string, title: string) =>
+  `https://${site}.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_')).replaceAll('%2F', '/')}`
+
+/** In the languages that have the page. */
+type Titles = { en: string } & Partial<Record<Language, string>>
+
+function pagesFor(
+  titles: Titles,
+  pageIn: (language: Language, title: string) => Page,
+) {
+  const pages: SourceData['pages'] = { en: pageIn('en', titles.en) }
+  for (const language of LANGUAGES) {
+    const title = titles[language]
+    if (title) pages[language] = pageIn(language, title)
+  }
+  return pages
+}
+
+const ROMAN =
+  'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV'.split(
+    ' ',
+  )
+
+/**
+ * Translations on Wikisource that have all the books. There is none in
+ * Catalan. The English and Spanish ones show the lines of the Greek text, the
+ * Italian one has its own, a few lines off, and the French one has none.
+ */
+const ODYSSEYS: Titles = {
+  en: 'The Odyssey (Butler)/Book ',
+  fr: 'L’Odyssée/Traduction Leconte de Lisle/',
+  es: 'La Odisea (Luis Segalá y Estalella)/Canto ',
+  it: 'Odissea (Romagnoli)/Canto ',
+}
+
+/** Lines of the Greek text. The page has the whole book. */
+export function odysseyBook(book: number, lines?: string): SourceData {
+  const part = lines ? `${book}.${lines}` : `${book}`
+  const pageIn = (language: Language, title: string): Page => ({
+    part,
+    url: wikiUrl(
+      `${language}.wikisource`,
+      title + (language === 'fr' ? book : ROMAN[book - 1]),
+    ),
+  })
+  return { work: 'odyssey', pages: pagesFor(ODYSSEYS, pageIn) }
+}
 
 /** The page is a file of the site's edition, holding several chapters. */
-export const strabo = (part: string, page: string): SourceData => ({
-  work: 'strabo',
-  part,
-  url: `https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/${page}*.html`,
-})
+export const strabo = (part: string, page: string) =>
+  english(
+    'strabo',
+    `https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/${page}*.html`,
+    part,
+  )
 
-export const herodotus = (part: string, page: string): SourceData => ({
-  work: 'herodotus',
-  part,
-  url: `https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/${page}*.html`,
-})
+export const herodotus = (part: string, page: string) =>
+  english(
+    'herodotus',
+    `https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/${page}*.html`,
+    part,
+  )
 
-export const thucydides = (part: string): SourceData => ({
-  work: 'thucydides',
-  part,
-  url: 'https://www.gutenberg.org/ebooks/7142',
-})
+export const thucydides = (part: string) =>
+  english('thucydides', 'https://www.gutenberg.org/ebooks/7142', part)
 
-export const wikipedia = (title: string): SourceData => ({
-  work: 'wikipedia',
-  part: `“${title}”`,
-  url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`,
+export function wikipedia(titles: Titles): SourceData {
+  const pageIn = (language: Language, title: string): Page => ({
+    part: `“${title}”`,
+    url: wikiUrl(`${language}.wikipedia`, title),
+  })
+  return { work: 'wikipedia', pages: pagesFor(titles, pageIn) }
+}
+
+/** Used by several parts of the Odyssey. */
+export const odysseyGeography = wikipedia({
+  en: 'Geography of the Odyssey',
+  it: "Geografia dell'Odissea",
 })

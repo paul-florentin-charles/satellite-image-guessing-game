@@ -1,4 +1,4 @@
-import { LANGUAGES, nearestInShape } from '@game/core'
+import { LANGUAGES, type Language, nearestInShape } from '@game/core'
 import { expect, test } from 'vitest'
 import { findLocation } from '../locations/index.ts'
 import { findScenario, scenarioStops, scenarioSummaries } from './index.ts'
@@ -26,6 +26,9 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
     expect(stop.outcome).toHaveLength(original?.outcome.length ?? 0)
     expect(stop.quest.split('**'), stop.id).toHaveLength(3)
     expect(stop.sources.length, stop.id).toBeGreaterThan(1)
+    for (const source of stop.sources) {
+      expect([language, 'en']).toContain(source.language)
+    }
     expect(nearestInShape(stop, stop.shape).distanceMeters).toBe(0)
     for (const [lon, lat] of [[stop.lon, stop.lat] as const, ...stop.route]) {
       expect(lon).toBeGreaterThan(west)
@@ -40,4 +43,19 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
       expect(clues).not.toContain(name)
     }
   })
+})
+
+test('sources are in the language of the player, or else in English', () => {
+  const pages = (language: Language) => {
+    const [troy, ismaros] = findScenario('odyssey', language)?.stops ?? []
+    return [troy?.sources[0]?.url, ismaros?.sources.at(-1)?.url]
+  }
+  expect(pages('es')).toEqual([
+    'https://es.wikisource.org/wiki/La_Odisea_(Luis_Segal%C3%A1_y_Estalella)/Canto_VIII',
+    'https://es.wikipedia.org/wiki/Mar%C3%B3n_(mitolog%C3%ADa)',
+  ])
+  expect(pages('ca')).toEqual([
+    'https://en.wikisource.org/wiki/The_Odyssey_(Butler)/Book_VIII',
+    'https://ca.wikipedia.org/wiki/Mar%C3%B3',
+  ])
 })

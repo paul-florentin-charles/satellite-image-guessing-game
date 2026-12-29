@@ -857,7 +857,13 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     title,
     source: 'Book 1',
     summary: `${title} in short`,
-    sources: [{ label: `Source of ${title}`, url: 'https://example.org' }],
+    sources: [
+      {
+        label: `Source of ${title}`,
+        url: 'https://example.org',
+        language: 'en' as const,
+      },
+    ],
     story: [`Story of ${title}`],
     quest: `Find ${title}`,
     hint: `Hint for ${title}`,

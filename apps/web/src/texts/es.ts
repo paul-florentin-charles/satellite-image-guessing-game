@@ -278,7 +278,7 @@ export const es: Texts = {
     choose: '¿Qué historia?',
     help: 'Sigue una historia de lugar en lugar y encuentra cada uno en el mapa',
     stops: (n) => `${n} lugares por encontrar`,
-    sources: 'Fuentes (en inglés):',
+    sources: 'Fuentes:',
     howItWorks:
       'Lee la historia y encuentra cada lugar en el mapa. Tienes **dos intentos**, con una pista después del primero.',
     begin: 'Empezar el viaje',

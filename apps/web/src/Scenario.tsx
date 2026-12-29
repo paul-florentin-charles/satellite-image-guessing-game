@@ -13,7 +13,7 @@ import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
-import { formatDistance, t } from './language.ts'
+import { language as currentLanguage, formatDistance, t } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -325,16 +325,23 @@ export function Scenario({ scenario, onExit }: Props) {
 const Paragraphs = ({ texts }: { texts: string[] }) =>
   texts.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
 
-/** Other sites, so that anyone can check. */
+/** Other sites, so that anyone can check. Marked if in another language. */
 const Sources = ({ sources }: { sources: Source[] }) => (
   <small className="scenario-sources">
     {t.scenario.sources}{' '}
-    {sources.map(({ label, url }, i) => (
+    {sources.map(({ label, url, language }, i) => (
       <span key={label}>
         {i > 0 && ' · '}
-        <a className="source-link" href={url} target="_blank" rel="noreferrer">
+        <a
+          className="source-link"
+          href={url}
+          hrefLang={language}
+          target="_blank"
+          rel="noreferrer"
+        >
           {label}
         </a>
+        {language !== currentLanguage && ` (${language})`}
       </span>
     ))}
   </small>

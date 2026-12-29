@@ -9,7 +9,7 @@
 - `route` holds points at sea or on roads between two stops, so that ships do not cross land.
 - Islands have their outline from OpenStreetMap. All other stops are discs.
 
-**About the Odyssey:** its places are a tradition, not a fact, and each stop says so. Most identifications are ancient (Thucydides, Callimachus, Polybius, Strabo). Bonifacio is modern (Ernle Bradford, _Ulysses Found_). The texts are our own, not quotes from a translation. Each stop links to its sources, which were read before writing about them: the lines of the poem, and who placed it there. They are in English.
+**About the Odyssey:** its places are a tradition, not a fact, and each stop says so. Most identifications are ancient (Thucydides, Callimachus, Polybius, Strabo). Bonifacio is modern (Ernle Bradford, _Ulysses Found_). The texts are our own, not quotes from a translation. Each stop links to its sources, which were read before writing about them: the lines of the poem, and who placed it there. The poem and the Wikipedia articles are linked in the player's language where that exists, or else in English, which the page marks. The poem is read on Wikisource, in translations that have all the books; there is none in Catalan. The line numbers are those of the Greek text: the English and Spanish translations show them, the Italian one is a few lines off, and the French one has none.
 
 **Open:**
 

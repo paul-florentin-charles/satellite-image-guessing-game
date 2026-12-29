@@ -1,7 +1,9 @@
 import type { StopData } from '../scenario.ts'
 import {
+  english,
   herodotus,
   odysseyBook,
+  odysseyGeography,
   strabo,
   thucydides,
   wikipedia,
@@ -26,7 +28,7 @@ export const stops = {
     },
     sources: [
       odysseyBook(8, '499–520'),
-      { work: 'heritage', url: 'https://whc.unesco.org/en/list/849' },
+      english('heritage', 'https://whc.unesco.org/en/list/849'),
     ],
     route: [],
   },
@@ -45,7 +47,13 @@ export const stops = {
       odysseyBook(9, '39–61'),
       odysseyBook(9, '196–211'),
       strabo('7, fr. 43', '7Fragments'),
-      wikipedia('Maron (mythology)'),
+      wikipedia({
+        en: 'Maron (mythology)',
+        fr: 'Maron (mythologie)',
+        es: 'Marón (mitología)',
+        ca: 'Maró',
+        it: 'Marone (mitologia)',
+      }),
     ],
     route: [
       [26.1, 40],
@@ -148,10 +156,10 @@ export const stops = {
       odysseyBook(10, '77–132'),
       thucydides('6.2'),
       strabo('1.2.9', '1B1'),
-      {
-        work: 'bradford',
-        url: 'https://www.acsu.buffalo.edu/~peradott/Journey%20of%20Odysseus/zb_Bradford.htm',
-      },
+      english(
+        'bradford',
+        'https://www.acsu.buffalo.edu/~peradott/Journey%20of%20Odysseus/zb_Bradford.htm',
+      ),
     ],
     route: [
       [14.3, 38.6],
@@ -251,7 +259,7 @@ export const stops = {
       odysseyBook(5, '55–268'),
       odysseyBook(12, '447–450'),
       strabo('7.3.6', '7C'),
-      wikipedia('Geography of the Odyssey'),
+      odysseyGeography,
     ],
     route: [
       [15.6, 38.1],
@@ -303,7 +311,7 @@ export const stops = {
       odysseyBook(21),
       odysseyBook(22),
       odysseyBook(23, '177–232'),
-      wikipedia("Homer's Ithaca"),
+      wikipedia({ en: "Homer's Ithaca" }),
     ],
     route: [
       [19.6, 39.3],

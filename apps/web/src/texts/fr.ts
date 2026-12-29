@@ -279,7 +279,7 @@ export const fr: Texts = {
     choose: 'Quelle histoire ?',
     help: 'Suivez une histoire de lieu en lieu, et trouvez chacun d’eux sur la carte',
     stops: (n) => `${n} lieux à trouver`,
-    sources: 'Sources (en anglais) :',
+    sources: 'Sources :',
     howItWorks:
       'Lisez l’histoire, puis trouvez chaque lieu sur la carte. Vous avez **deux essais**, avec un indice après le premier.',
     begin: 'Commencer le voyage',
