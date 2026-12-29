@@ -26,6 +26,8 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
     expect(stop.outcome).toHaveLength(original?.outcome.length ?? 0)
     expect(stop.quest.split('**'), stop.id).toHaveLength(3)
     expect(stop.sources.length, stop.id).toBeGreaterThan(1)
+    const labels = stop.sources.map((source) => source.label)
+    expect(new Set(labels).size, stop.id).toBe(labels.length)
     for (const source of stop.sources) {
       expect([language, 'en']).toContain(source.language)
     }

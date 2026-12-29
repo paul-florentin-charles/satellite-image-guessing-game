@@ -62,11 +62,13 @@ export interface Scenario {
   endingSources: Source[]
   /** The part of the world where it happens. */
   view: [west: number, south: number, east: number, north: number]
+  /**
+   * Close enough to go on with the story: many places are vague, and it is
+   * harder to aim on a map that shows more.
+   */
+  foundKm: number
   stops: ScenarioStop[]
 }
-
-/** Close enough to go on with the story: many of its places are vague. */
-export const FOUND_METERS = 60_000
 
 /** Then the place is shown. */
 export const ATTEMPTS_PER_STOP = 2

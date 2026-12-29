@@ -43,6 +43,7 @@ export interface ScenarioTexts<Stop extends string = string> {
 export interface ScenarioData<Stop extends string = string> {
   id: string
   view: Scenario['view']
+  foundKm: Scenario['foundKm']
   introSources: SourceData[]
   endingSources: SourceData[]
   /** In order. */

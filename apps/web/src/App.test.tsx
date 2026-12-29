@@ -982,6 +982,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     ending: ['Ever after'],
     endingSources: [],
     view: [0, 0, 10, 10],
+    foundKm: 60,
     // Clicking the map means latitude 1, longitude 2.
     stops: [stop('Near', 1), stop('Far', 40)],
   })

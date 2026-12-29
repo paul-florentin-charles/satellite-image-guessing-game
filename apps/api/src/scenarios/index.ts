@@ -6,15 +6,16 @@ import type {
   ScenarioSummary,
   Shape,
 } from '@game/core'
+import { alexander } from './alexander.ts'
 import { odyssey } from './odyssey.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import shapesData from './shapes.json' with { type: 'json' }
-import { sourceIn } from './sources.ts'
+import { sourcesIn } from './sources.ts'
 
 /** Written by: npm run scenario-shapes */
 const outlines = shapesData as unknown as Record<string, Shape | undefined>
 
-const scenarios: ScenarioData[] = [odyssey]
+const scenarios: ScenarioData[] = [odyssey, alexander]
 
 export interface PicturedStop extends Coordinates {
   id: string
@@ -65,10 +66,11 @@ export function findScenario(
     id,
     title,
     intro,
-    introSources: scenario.introSources.map((s) => sourceIn(s, language)),
+    introSources: sourcesIn(scenario.introSources, language),
     ending,
-    endingSources: scenario.endingSources.map((s) => sourceIn(s, language)),
+    endingSources: sourcesIn(scenario.endingSources, language),
     view: scenario.view,
+    foundKm: scenario.foundKm,
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {
       const texts = stops[key]
       if (!texts) return []
@@ -83,7 +85,7 @@ export function findScenario(
         shape: shapeOf(stopId(id, key), stop),
         article: article ?? articles.en,
         articleLanguage: article ? language : 'en',
-        sources: stop.sources.map((s) => sourceIn(s, language)),
+        sources: sourcesIn(stop.sources, language),
         route,
       }
       return [placed]

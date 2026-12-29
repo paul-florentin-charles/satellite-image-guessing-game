@@ -1,7 +1,6 @@
 import {
   ATTEMPTS_PER_STOP,
   type Coordinates,
-  FOUND_METERS,
   nearestInShape,
   type Scenario as ScenarioData,
   type ScenarioStop,
@@ -116,7 +115,7 @@ export function Scenario({ scenario, onExit }: Props) {
   function check() {
     if (!guess) return
     const { nearest, distanceMeters } = nearestInShape(guess, stop.shape)
-    const found = distanceMeters <= FOUND_METERS
+    const found = distanceMeters <= scenario.foundKm * 1000
     playSound(distanceMeters === 0 ? 'bullseye' : found ? 'near' : 'far')
     if (!found && misses.length + 1 < ATTEMPTS_PER_STOP) {
       setMisses([...misses, { ...guess, distanceMeters }])

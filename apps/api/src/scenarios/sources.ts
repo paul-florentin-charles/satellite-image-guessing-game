@@ -30,6 +30,20 @@ const WORKS = {
     ca: 'Tucídides, La guerra del Peloponès',
     it: 'Tucidide, La guerra del Peloponneso',
   },
+  arrian: {
+    en: 'Arrian, Anabasis of Alexander',
+    fr: 'Arrien, Anabase',
+    es: 'Arriano, Anábasis de Alejandro',
+    ca: 'Arrià, Anàbasi d’Alexandre',
+    it: 'Arriano, Anabasi di Alessandro',
+  },
+  plutarch: {
+    en: 'Plutarch, Life of Alexander',
+    fr: 'Plutarque, Vie d’Alexandre',
+    es: 'Plutarco, Vida de Alejandro',
+    ca: 'Plutarc, Vida d’Alexandre',
+    it: 'Plutarco, Vita di Alessandro',
+  },
   heritage: {
     en: 'UNESCO World Heritage',
     fr: 'Patrimoine mondial de l’UNESCO',
@@ -65,10 +79,7 @@ export interface SourceData {
   pages: { en: Page } & Partial<Record<Language, Page>>
 }
 
-export function sourceIn(
-  { work, pages }: SourceData,
-  language: Language,
-): Source {
+function sourceIn({ work, pages }: SourceData, language: Language): Source {
   const page = pages[language]
   const { part, url } = page ?? pages.en
   const name = WORKS[work][language]
@@ -77,6 +88,14 @@ export function sourceIn(
     url,
     language: page ? language : 'en',
   }
+}
+
+/** Once each: two parts of a book can be on one page in some languages. */
+export function sourcesIn(sources: SourceData[], language: Language) {
+  const found = sources.map((source) => sourceIn(source, language))
+  return found.filter(
+    ({ label }, i) => found.findIndex((s) => s.label === label) === i,
+  )
 }
 
 /** A page that only exists in English. */
@@ -105,7 +124,7 @@ function pagesFor(
 }
 
 const ROMAN =
-  'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV'.split(
+  'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX'.split(
     ' ',
   )
 
@@ -158,6 +177,69 @@ export function wikipedia(titles: Titles): SourceData {
     url: wikiUrl(`${language}.wikipedia`, title),
   })
   return { work: 'wikipedia', pages: pagesFor(titles, pageIn) }
+}
+
+/**
+ * On Wikisource. The page is that of the first chapter. The French
+ * translation has other chapters, so it gets the whole book.
+ */
+export const arrian = (
+  book: number,
+  chapter: number,
+  last?: number,
+): SourceData => ({
+  work: 'arrian',
+  pages: {
+    en: {
+      part: `${book}.${chapter}${last ? `–${last}` : ''}`,
+      url: wikiUrl(
+        'en.wikisource',
+        `The Anabasis of Alexander/Book ${ROMAN[book - 1]}/Chapter ${ROMAN[chapter - 1]}`,
+      ),
+    },
+    fr: {
+      part: `livre ${book}`,
+      url: wikiUrl(
+        'fr.wikisource',
+        `Bibliothèque historique et militaire/Expéditions d’Alexandre/Livre ${ROMAN[book - 1]}`,
+      ),
+    },
+  },
+})
+
+/** The chapters each page of the English edition ends with. */
+const PLUTARCH_PAGES = [
+  [24, 3],
+  [33, 4],
+  [43, 5],
+  [61, 8],
+  [65, 9],
+  [77, 10],
+] as const
+
+/** The French translation has other chapters, so it gets no number. */
+export function plutarch(chapter: number, last?: number): SourceData {
+  const part = `${chapter}${last ? `–${last}` : ''}`
+  const page = PLUTARCH_PAGES.find(([end]) => chapter <= end)?.[1]
+  return {
+    work: 'plutarch',
+    pages: {
+      en: {
+        part,
+        url: `https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/${page}.html`,
+      },
+      fr: {
+        url: wikiUrl(
+          'fr.wikisource',
+          'Les Vies des hommes illustres/Vie d’Alexandre',
+        ),
+      },
+      es: {
+        part,
+        url: `${wikiUrl('es.wikisource', 'Vidas paralelas/Alejandro')}#${chapter}`,
+      },
+    },
+  }
 }
 
 /** Used by several parts of the Odyssey. */
