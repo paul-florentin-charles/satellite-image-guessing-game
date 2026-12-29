@@ -593,7 +593,7 @@ button:disabled {
 /* Sets the map apart from what is beside or above it. */
 .puzzle + .guess,
 .lesson + .guess {
-  border: 0 solid var(--divider, var(--line));
+  border: 0 solid var(--line);
   border-left-width: 2px;
 }
 
@@ -1579,13 +1579,13 @@ dialog form,
   max-width: 68ch;
 }
 
-/* As the line above the instructions. */
-.scenario {
-  --divider: var(--accent);
+/* Its color sets the story apart, without lines. */
+.scenario .lesson {
+  background: light-dark(#eef3fb, #1c2431);
 }
 
-.scenario .lesson + .guess {
-  border-left-width: 3px;
+.game.scenario .lesson + .guess {
+  border: 0;
 }
 
 /* The real place, apart from the story. */
@@ -1742,6 +1742,10 @@ dialog form,
 .game footer.coach {
   border-top: 3px solid var(--accent);
   min-height: 104px;
+}
+
+.game.scenario footer.coach {
+  border: 0;
 }
 
 .coach p {
