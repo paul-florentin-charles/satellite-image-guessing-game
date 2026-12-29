@@ -1189,6 +1189,46 @@
     "dailyReaders": 394,
     "languages": 60
   },
+  "city-abidjan-ivory-coast": {
+    "article": "Abidjan",
+    "dailyReaders": 534,
+    "languages": 141
+  },
+  "city-abu-dhabi-united-arab-emirates": {
+    "article": "Abu Dhabi",
+    "dailyReaders": 1757,
+    "languages": 167
+  },
+  "city-abuja-nigeria": {
+    "article": "Abuja",
+    "dailyReaders": 681,
+    "languages": 184
+  },
+  "city-acapulco-mexico": {
+    "article": "Acapulco",
+    "dailyReaders": 404,
+    "languages": 94
+  },
+  "city-accra-ghana": {
+    "article": "Accra",
+    "dailyReaders": 669,
+    "languages": 182
+  },
+  "city-addis-ababa-ethiopia": {
+    "article": "Addis Ababa",
+    "dailyReaders": 1340,
+    "languages": 174
+  },
+  "city-adelaide-australia": {
+    "article": "Adelaide",
+    "dailyReaders": 1269,
+    "languages": 141
+  },
+  "city-aden-yemen": {
+    "article": "Aden",
+    "dailyReaders": 721,
+    "languages": 102
+  },
   "city-agadez-niger": {
     "article": "Agadez",
     "dailyReaders": 93,
@@ -1199,10 +1239,30 @@
     "dailyReaders": 101,
     "languages": 76
   },
+  "city-alexandria-egypt": {
+    "article": "Alexandria",
+    "dailyReaders": 1589,
+    "languages": 153
+  },
+  "city-algiers-algeria": {
+    "article": "Algiers",
+    "dailyReaders": 804,
+    "languages": 190
+  },
   "city-alice-springs-australia": {
     "article": "Alice Springs",
     "dailyReaders": 652,
     "languages": 72
+  },
+  "city-almaty-kazakhstan": {
+    "article": "Almaty",
+    "dailyReaders": 1127,
+    "languages": 136
+  },
+  "city-amman-jordan": {
+    "article": "Amman",
+    "dailyReaders": 673,
+    "languages": 172
   },
   "city-amsterdam-netherlands": {
     "article": "Amsterdam",
@@ -1214,10 +1274,40 @@
     "dailyReaders": 1835,
     "languages": 126
   },
+  "city-ankara-turkey": {
+    "article": "Ankara",
+    "dailyReaders": 1037,
+    "languages": 216
+  },
+  "city-antalya-turkey": {
+    "article": "Antalya",
+    "dailyReaders": 559,
+    "languages": 115
+  },
   "city-antananarivo-madagascar": {
     "article": "Antananarivo",
     "dailyReaders": 502,
     "languages": 149
+  },
+  "city-antofagasta-chile": {
+    "article": "Antofagasta",
+    "dailyReaders": 148,
+    "languages": 111
+  },
+  "city-antwerp-belgium": {
+    "article": "Antwerp",
+    "dailyReaders": 998,
+    "languages": 142
+  },
+  "city-arequipa-peru": {
+    "article": "Arequipa",
+    "dailyReaders": 206,
+    "languages": 95
+  },
+  "city-arkhangelsk-russia": {
+    "article": "Arkhangelsk",
+    "dailyReaders": 504,
+    "languages": 101
   },
   "city-ashgabat-turkmenistan": {
     "article": "Ashgabat",
@@ -1234,15 +1324,50 @@
     "dailyReaders": 1059,
     "languages": 197
   },
+  "city-asuncion-paraguay": {
+    "article": "Asunción",
+    "dailyReaders": 453,
+    "languages": 158
+  },
+  "city-aswan-egypt": {
+    "article": "Aswan",
+    "dailyReaders": 298,
+    "languages": 85
+  },
   "city-athens-greece": {
     "article": "Athens",
     "dailyReaders": 1743,
     "languages": 238
   },
+  "city-atlanta-united-states": {
+    "article": "Atlanta",
+    "dailyReaders": 2823,
+    "languages": 181
+  },
   "city-auckland-new-zealand": {
     "article": "Auckland",
     "dailyReaders": 1506,
     "languages": 136
+  },
+  "city-baghdad-iraq": {
+    "article": "Baghdad",
+    "dailyReaders": 1270,
+    "languages": 212
+  },
+  "city-baku-azerbaijan": {
+    "article": "Baku",
+    "dailyReaders": 1349,
+    "languages": 221
+  },
+  "city-bamako-mali": {
+    "article": "Bamako",
+    "dailyReaders": 368,
+    "languages": 161
+  },
+  "city-bandar-abbas-iran": {
+    "article": "Bandar Abbas",
+    "dailyReaders": 169,
+    "languages": 77
   },
   "city-bangkok-thailand": {
     "article": "Bangkok",
@@ -1259,6 +1384,66 @@
     "dailyReaders": 2143,
     "languages": 202
   },
+  "city-bariloche-argentina": {
+    "article": "Bariloche",
+    "dailyReaders": 262,
+    "languages": 51
+  },
+  "city-basel-switzerland": {
+    "article": "Basel",
+    "dailyReaders": 737,
+    "languages": 127
+  },
+  "city-basra-iraq": {
+    "article": "Basra",
+    "dailyReaders": 358,
+    "languages": 99
+  },
+  "city-batumi-georgia": {
+    "article": "Batumi",
+    "dailyReaders": 354,
+    "languages": 106
+  },
+  "city-beijing-china": {
+    "article": "Beijing",
+    "dailyReaders": 2545,
+    "languages": 260
+  },
+  "city-beira-mozambique": {
+    "article": "Beira, Mozambique",
+    "dailyReaders": 77,
+    "languages": 56
+  },
+  "city-beirut-lebanon": {
+    "article": "Beirut",
+    "dailyReaders": 1121,
+    "languages": 184
+  },
+  "city-belem-brazil": {
+    "article": "Belém",
+    "dailyReaders": 270,
+    "languages": 99
+  },
+  "city-belfast-united-kingdom": {
+    "article": "Belfast",
+    "dailyReaders": 1372,
+    "languages": 140
+  },
+  "city-belgrade-serbia": {
+    "article": "Belgrade",
+    "dailyReaders": 1614,
+    "languages": 197
+  },
+  "city-bengaluru-india": {
+    "article": "Bengaluru",
+    "dailyReaders": 2042,
+    "languages": 148
+  },
+  "city-benghazi-libya": {
+    "article": "Benghazi",
+    "dailyReaders": 441,
+    "languages": 95
+  },
   "city-bergen-norway": {
     "article": "Bergen",
     "dailyReaders": 619,
@@ -1269,15 +1454,45 @@
     "dailyReaders": 4412,
     "languages": 270
   },
+  "city-bern-switzerland": {
+    "article": "Bern",
+    "dailyReaders": 743,
+    "languages": 177
+  },
+  "city-bilbao-spain": {
+    "article": "Bilbao",
+    "dailyReaders": 759,
+    "languages": 127
+  },
+  "city-birmingham-united-kingdom": {
+    "article": "Birmingham",
+    "dailyReaders": 2012,
+    "languages": 144
+  },
   "city-bishkek-kyrgyzstan": {
     "article": "Bishkek",
     "dailyReaders": 629,
     "languages": 169
   },
+  "city-bloemfontein-south-africa": {
+    "article": "Bloemfontein",
+    "dailyReaders": 843,
+    "languages": 131
+  },
   "city-bobo-dioulasso-burkina-faso": {
     "article": "Bobo-Dioulasso",
     "dailyReaders": 59,
     "languages": 58
+  },
+  "city-bogota-colombia": {
+    "article": "Bogotá",
+    "dailyReaders": 1141,
+    "languages": 257
+  },
+  "city-bologna-italy": {
+    "article": "Bologna",
+    "dailyReaders": 1186,
+    "languages": 140
   },
   "city-bordeaux-france": {
     "article": "Bordeaux",
@@ -1294,6 +1509,46 @@
     "dailyReaders": 1080,
     "languages": 203
   },
+  "city-bratislava-slovakia": {
+    "article": "Bratislava",
+    "dailyReaders": 1350,
+    "languages": 194
+  },
+  "city-brazzaville-republic-of-the-congo": {
+    "article": "Brazzaville",
+    "dailyReaders": 441,
+    "languages": 157
+  },
+  "city-bremen-germany": {
+    "article": "Bremen",
+    "dailyReaders": 608,
+    "languages": 144
+  },
+  "city-brest-france": {
+    "article": "Brest, France",
+    "dailyReaders": 272,
+    "languages": 107
+  },
+  "city-brisbane-australia": {
+    "article": "Brisbane",
+    "dailyReaders": 1469,
+    "languages": 149
+  },
+  "city-broome-australia": {
+    "article": "Broome, Western Australia",
+    "dailyReaders": 196,
+    "languages": 39
+  },
+  "city-bruges-belgium": {
+    "article": "Bruges",
+    "dailyReaders": 813,
+    "languages": 100
+  },
+  "city-bucharest-romania": {
+    "article": "Bucharest",
+    "dailyReaders": 1201,
+    "languages": 200
+  },
   "city-budapest-hungary": {
     "article": "Budapest",
     "dailyReaders": 2261,
@@ -1304,25 +1559,110 @@
     "dailyReaders": 1870,
     "languages": 231
   },
+  "city-bukhara-uzbekistan": {
+    "article": "Bukhara",
+    "dailyReaders": 511,
+    "languages": 111
+  },
+  "city-bulawayo-zimbabwe": {
+    "article": "Bulawayo",
+    "dailyReaders": 229,
+    "languages": 76
+  },
+  "city-busan-south-korea": {
+    "article": "Busan",
+    "dailyReaders": 871,
+    "languages": 127
+  },
+  "city-cagliari-italy": {
+    "article": "Cagliari",
+    "dailyReaders": 330,
+    "languages": 114
+  },
+  "city-cairns-australia": {
+    "article": "Cairns",
+    "dailyReaders": 446,
+    "languages": 72
+  },
   "city-cairo-egypt": {
     "article": "Cairo",
     "dailyReaders": 1720,
     "languages": 230
+  },
+  "city-calgary-canada": {
+    "article": "Calgary",
+    "dailyReaders": 1529,
+    "languages": 127
+  },
+  "city-cali-colombia": {
+    "article": "Cali",
+    "dailyReaders": 348,
+    "languages": 103
+  },
+  "city-canberra-australia": {
+    "article": "Canberra",
+    "dailyReaders": 1708,
+    "languages": 187
+  },
+  "city-cancun-mexico": {
+    "article": "Cancún",
+    "dailyReaders": 776,
+    "languages": 92
   },
   "city-cape-town-south-africa": {
     "article": "Cape Town",
     "dailyReaders": 1898,
     "languages": 196
   },
+  "city-caracas-venezuela": {
+    "article": "Caracas",
+    "dailyReaders": 594,
+    "languages": 186
+  },
+  "city-cardiff-united-kingdom": {
+    "article": "Cardiff",
+    "dailyReaders": 1215,
+    "languages": 141
+  },
   "city-cartagena-colombia": {
     "article": "Cartagena, Colombia",
     "dailyReaders": 654,
     "languages": 105
   },
+  "city-casablanca-morocco": {
+    "article": "Casablanca",
+    "dailyReaders": 1398,
+    "languages": 133
+  },
+  "city-cayenne-french-guiana": {
+    "article": "Cayenne",
+    "dailyReaders": 285,
+    "languages": 114
+  },
+  "city-cebu-city-philippines": {
+    "article": "Cebu City",
+    "dailyReaders": 391,
+    "languages": 77
+  },
   "city-chandigarh-india": {
     "article": "Chandigarh",
     "dailyReaders": 984,
     "languages": 115
+  },
+  "city-chengdu-china": {
+    "article": "Chengdu",
+    "dailyReaders": 1232,
+    "languages": 115
+  },
+  "city-chennai-india": {
+    "article": "Chennai",
+    "dailyReaders": 1778,
+    "languages": 142
+  },
+  "city-chiang-mai-thailand": {
+    "article": "Chiang Mai",
+    "dailyReaders": 759,
+    "languages": 77
   },
   "city-chicago-united-states": {
     "article": "Chicago",
@@ -1334,60 +1674,355 @@
     "dailyReaders": 182,
     "languages": 85
   },
+  "city-churchill-canada": {
+    "article": "Churchill, Manitoba",
+    "dailyReaders": 456,
+    "languages": 37
+  },
+  "city-cologne-germany": {
+    "article": "Cologne",
+    "dailyReaders": 1566,
+    "languages": 158
+  },
+  "city-colombo-sri-lanka": {
+    "article": "Colombo",
+    "dailyReaders": 804,
+    "languages": 136
+  },
+  "city-comodoro-rivadavia-argentina": {
+    "article": "Comodoro Rivadavia",
+    "dailyReaders": 87,
+    "languages": 51
+  },
+  "city-conakry-guinea": {
+    "article": "Conakry",
+    "dailyReaders": 338,
+    "languages": 148
+  },
+  "city-constanta-romania": {
+    "article": "Constanța",
+    "dailyReaders": 324,
+    "languages": 96
+  },
+  "city-constantine-algeria": {
+    "article": "Constantine, Algeria",
+    "dailyReaders": 240,
+    "languages": 84
+  },
   "city-copenhagen-denmark": {
     "article": "Copenhagen",
     "dailyReaders": 1800,
     "languages": 207
+  },
+  "city-cordoba-argentina": {
+    "article": "Córdoba, Argentina",
+    "dailyReaders": 281,
+    "languages": 95
+  },
+  "city-cork-ireland": {
+    "article": "Cork (city)",
+    "dailyReaders": 817,
+    "languages": 103
   },
   "city-cuenca-ecuador": {
     "article": "Cuenca, Ecuador",
     "dailyReaders": 159,
     "languages": 69
   },
+  "city-curitiba-brazil": {
+    "article": "Curitiba",
+    "dailyReaders": 383,
+    "languages": 242
+  },
+  "city-cusco-peru": {
+    "article": "Cusco",
+    "dailyReaders": 666,
+    "languages": 101
+  },
+  "city-da-nang-vietnam": {
+    "article": "Da Nang",
+    "dailyReaders": 688,
+    "languages": 125
+  },
   "city-dakar-senegal": {
     "article": "Dakar",
     "dailyReaders": 828,
     "languages": 155
+  },
+  "city-dallas-united-states": {
+    "article": "Dallas",
+    "dailyReaders": 1930,
+    "languages": 155
+  },
+  "city-damascus-syria": {
+    "article": "Damascus",
+    "dailyReaders": 1380,
+    "languages": 207
+  },
+  "city-dar-es-salaam-tanzania": {
+    "article": "Dar es Salaam",
+    "dailyReaders": 859,
+    "languages": 128
   },
   "city-darwin-australia": {
     "article": "Darwin, Northern Territory",
     "dailyReaders": 846,
     "languages": 119
   },
+  "city-davao-city-philippines": {
+    "article": "Davao City",
+    "dailyReaders": 437,
+    "languages": 78
+  },
+  "city-delhi-india": {
+    "article": "Delhi",
+    "dailyReaders": 1978,
+    "languages": 176
+  },
+  "city-denver-united-states": {
+    "article": "Denver",
+    "dailyReaders": 1898,
+    "languages": 164
+  },
+  "city-detroit-united-states": {
+    "article": "Detroit",
+    "dailyReaders": 2423,
+    "languages": 152
+  },
+  "city-dhaka-bangladesh": {
+    "article": "Dhaka",
+    "dailyReaders": 1665,
+    "languages": 203
+  },
   "city-doha-qatar": {
     "article": "Doha",
     "dailyReaders": 907,
     "languages": 169
+  },
+  "city-douala-cameroon": {
+    "article": "Douala",
+    "dailyReaders": 277,
+    "languages": 94
+  },
+  "city-dresden-germany": {
+    "article": "Dresden",
+    "dailyReaders": 1042,
+    "languages": 155
   },
   "city-dubai-united-arab-emirates": {
     "article": "Dubai",
     "dailyReaders": 2912,
     "languages": 184
   },
+  "city-dublin-ireland": {
+    "article": "Dublin",
+    "dailyReaders": 1892,
+    "languages": 205
+  },
+  "city-dubrovnik-croatia": {
+    "article": "Dubrovnik",
+    "dailyReaders": 541,
+    "languages": 104
+  },
   "city-duluth-united-states": {
     "article": "Duluth, Minnesota",
     "dailyReaders": 704,
     "languages": 81
+  },
+  "city-dunedin-new-zealand": {
+    "article": "Dunedin",
+    "dailyReaders": 527,
+    "languages": 80
+  },
+  "city-durban-south-africa": {
+    "article": "Durban",
+    "dailyReaders": 856,
+    "languages": 122
+  },
+  "city-dushanbe-tajikistan": {
+    "article": "Dushanbe",
+    "dailyReaders": 463,
+    "languages": 162
+  },
+  "city-edinburgh-united-kingdom": {
+    "article": "Edinburgh",
+    "dailyReaders": 2502,
+    "languages": 167
+  },
+  "city-edmonton-canada": {
+    "article": "Edmonton",
+    "dailyReaders": 1424,
+    "languages": 119
+  },
+  "city-el-paso-united-states": {
+    "article": "El Paso, Texas",
+    "dailyReaders": 1153,
+    "languages": 108
   },
   "city-encarnacion-paraguay": {
     "article": "Encarnación, Paraguay",
     "dailyReaders": 51,
     "languages": 50
   },
+  "city-erbil-iraq": {
+    "article": "Erbil",
+    "dailyReaders": 426,
+    "languages": 96
+  },
+  "city-fairbanks-united-states": {
+    "article": "Fairbanks, Alaska",
+    "dailyReaders": 991,
+    "languages": 90
+  },
+  "city-fez-morocco": {
+    "article": "Fez, Morocco",
+    "dailyReaders": 391,
+    "languages": 110
+  },
+  "city-florence-italy": {
+    "article": "Florence",
+    "dailyReaders": 1365,
+    "languages": 183
+  },
+  "city-fortaleza-brazil": {
+    "article": "Fortaleza",
+    "dailyReaders": 303,
+    "languages": 111
+  },
+  "city-frankfurt-germany": {
+    "article": "Frankfurt",
+    "dailyReaders": 1351,
+    "languages": 179
+  },
+  "city-freetown-sierra-leone": {
+    "article": "Freetown",
+    "dailyReaders": 343,
+    "languages": 144
+  },
+  "city-fukuoka-japan": {
+    "article": "Fukuoka",
+    "dailyReaders": 729,
+    "languages": 113
+  },
+  "city-gaborone-botswana": {
+    "article": "Gaborone",
+    "dailyReaders": 378,
+    "languages": 149
+  },
+  "city-galway-ireland": {
+    "article": "Galway",
+    "dailyReaders": 597,
+    "languages": 86
+  },
   "city-gao-mali": {
     "article": "Gao",
     "dailyReaders": 137,
     "languages": 63
+  },
+  "city-garoua-cameroon": {
+    "article": "Garoua",
+    "dailyReaders": 31,
+    "languages": 49
+  },
+  "city-gdansk-poland": {
+    "article": "Gdańsk",
+    "dailyReaders": 1429,
+    "languages": 144
   },
   "city-geneva-switzerland": {
     "article": "Geneva",
     "dailyReaders": 1250,
     "languages": 169
   },
+  "city-genoa-italy": {
+    "article": "Genoa",
+    "dailyReaders": 1063,
+    "languages": 151
+  },
+  "city-georgetown-guyana": {
+    "article": "Georgetown, Guyana",
+    "dailyReaders": 626,
+    "languages": 136
+  },
+  "city-glasgow-united-kingdom": {
+    "article": "Glasgow",
+    "dailyReaders": 1683,
+    "languages": 150
+  },
   "city-golmud-china": {
     "article": "Golmud",
     "dailyReaders": 44,
     "languages": 38
+  },
+  "city-goma-dr-congo": {
+    "article": "Goma",
+    "dailyReaders": 185,
+    "languages": 66
+  },
+  "city-gothenburg-sweden": {
+    "article": "Gothenburg",
+    "dailyReaders": 948,
+    "languages": 138
+  },
+  "city-gqeberha-south-africa": {
+    "article": "Gqeberha",
+    "dailyReaders": 627,
+    "languages": 92
+  },
+  "city-groningen-netherlands": {
+    "article": "Groningen",
+    "dailyReaders": 266,
+    "languages": 102
+  },
+  "city-guadalajara-mexico": {
+    "article": "Guadalajara",
+    "dailyReaders": 953,
+    "languages": 170
+  },
+  "city-guangzhou-china": {
+    "article": "Guangzhou",
+    "dailyReaders": 2422,
+    "languages": 147
+  },
+  "city-guatemala-city-guatemala": {
+    "article": "Guatemala City",
+    "dailyReaders": 473,
+    "languages": 139
+  },
+  "city-guayaquil-ecuador": {
+    "article": "Guayaquil",
+    "dailyReaders": 436,
+    "languages": 101
+  },
+  "city-haifa-israel": {
+    "article": "Haifa",
+    "dailyReaders": 895,
+    "languages": 115
+  },
+  "city-halifax-canada": {
+    "article": "Halifax, Nova Scotia",
+    "dailyReaders": 1323,
+    "languages": 107
+  },
+  "city-hamburg-germany": {
+    "article": "Hamburg",
+    "dailyReaders": 1628,
+    "languages": 194
+  },
+  "city-hanoi-vietnam": {
+    "article": "Hanoi",
+    "dailyReaders": 1432,
+    "languages": 179
+  },
+  "city-harare-zimbabwe": {
+    "article": "Harare",
+    "dailyReaders": 738,
+    "languages": 157
+  },
+  "city-harbin-china": {
+    "article": "Harbin",
+    "dailyReaders": 1048,
+    "languages": 113
   },
   "city-havana-cuba": {
     "article": "Havana",
@@ -1399,65 +2034,320 @@
     "dailyReaders": 1386,
     "languages": 255
   },
+  "city-herat-afghanistan": {
+    "article": "Herat",
+    "dailyReaders": 369,
+    "languages": 95
+  },
+  "city-ho-chi-minh-city-vietnam": {
+    "article": "Ho Chi Minh City",
+    "dailyReaders": 2120,
+    "languages": 235
+  },
+  "city-hobart-australia": {
+    "article": "Hobart",
+    "dailyReaders": 708,
+    "languages": 121
+  },
   "city-hong-kong-china": {
     "article": "Hong Kong",
     "dailyReaders": 7136,
     "languages": 250
+  },
+  "city-honolulu-united-states": {
+    "article": "Honolulu",
+    "dailyReaders": 1548,
+    "languages": 173
   },
   "city-hotan-china": {
     "article": "Hotan",
     "dailyReaders": 112,
     "languages": 54
   },
+  "city-houston-united-states": {
+    "article": "Houston",
+    "dailyReaders": 2277,
+    "languages": 166
+  },
+  "city-hyderabad-india": {
+    "article": "Hyderabad",
+    "dailyReaders": 1943,
+    "languages": 133
+  },
   "city-invercargill-new-zealand": {
     "article": "Invercargill",
     "dailyReaders": 274,
     "languages": 58
+  },
+  "city-iqaluit-canada": {
+    "article": "Iqaluit",
+    "dailyReaders": 1198,
+    "languages": 87
+  },
+  "city-iquique-chile": {
+    "article": "Iquique",
+    "dailyReaders": 84,
+    "languages": 87
   },
   "city-iquitos-peru": {
     "article": "Iquitos",
     "dailyReaders": 210,
     "languages": 62
   },
+  "city-irkutsk-russia": {
+    "article": "Irkutsk",
+    "dailyReaders": 444,
+    "languages": 112
+  },
+  "city-isfahan-iran": {
+    "article": "Isfahan",
+    "dailyReaders": 497,
+    "languages": 125
+  },
+  "city-islamabad-pakistan": {
+    "article": "Islamabad",
+    "dailyReaders": 976,
+    "languages": 178
+  },
   "city-istanbul-turkey": {
     "article": "Istanbul",
     "dailyReaders": 2948,
     "languages": 234
+  },
+  "city-izmir-turkey": {
+    "article": "İzmir",
+    "dailyReaders": 572,
+    "languages": 144
+  },
+  "city-jaipur-india": {
+    "article": "Jaipur",
+    "dailyReaders": 824,
+    "languages": 129
+  },
+  "city-jakarta-indonesia": {
+    "article": "Jakarta",
+    "dailyReaders": 2630,
+    "languages": 223
+  },
+  "city-jayapura-indonesia": {
+    "article": "Jayapura",
+    "dailyReaders": 274,
+    "languages": 68
+  },
+  "city-jeddah-saudi-arabia": {
+    "article": "Jeddah",
+    "dailyReaders": 768,
+    "languages": 144
+  },
+  "city-johannesburg-south-africa": {
+    "article": "Johannesburg",
+    "dailyReaders": 1586,
+    "languages": 163
+  },
+  "city-kabul-afghanistan": {
+    "article": "Kabul",
+    "dailyReaders": 872,
+    "languages": 193
+  },
+  "city-kampala-uganda": {
+    "article": "Kampala",
+    "dailyReaders": 897,
+    "languages": 163
+  },
+  "city-kano-nigeria": {
+    "article": "Kano (city)",
+    "dailyReaders": 272,
+    "languages": 83
+  },
+  "city-kaohsiung-taiwan": {
+    "article": "Kaohsiung",
+    "dailyReaders": 513,
+    "languages": 89
+  },
+  "city-karachi-pakistan": {
+    "article": "Karachi",
+    "dailyReaders": 1644,
+    "languages": 184
   },
   "city-karaganda-kazakhstan": {
     "article": "Karaganda",
     "dailyReaders": 129,
     "languages": 96
   },
+  "city-kashgar-china": {
+    "article": "Kashgar",
+    "dailyReaders": 417,
+    "languages": 83
+  },
+  "city-kathmandu-nepal": {
+    "article": "Kathmandu",
+    "dailyReaders": 1054,
+    "languages": 174
+  },
+  "city-kazan-russia": {
+    "article": "Kazan",
+    "dailyReaders": 957,
+    "languages": 145
+  },
+  "city-key-west-united-states": {
+    "article": "Key West",
+    "dailyReaders": 926,
+    "languages": 73
+  },
+  "city-khartoum-sudan": {
+    "article": "Khartoum",
+    "dailyReaders": 649,
+    "languages": 164
+  },
   "city-khujand-tajikistan": {
     "article": "Khujand",
     "dailyReaders": 113,
     "languages": 75
+  },
+  "city-kigali-rwanda": {
+    "article": "Kigali",
+    "dailyReaders": 453,
+    "languages": 152
+  },
+  "city-kingston-jamaica": {
+    "article": "Kingston, Jamaica",
+    "dailyReaders": 604,
+    "languages": 143
+  },
+  "city-kinshasa-dr-congo": {
+    "article": "Kinshasa",
+    "dailyReaders": 1352,
+    "languages": 185
   },
   "city-kisangani-dr-congo": {
     "article": "Kisangani",
     "dailyReaders": 167,
     "languages": 65
   },
+  "city-kisumu-kenya": {
+    "article": "Kisumu",
+    "dailyReaders": 99,
+    "languages": 62
+  },
+  "city-kolkata-india": {
+    "article": "Kolkata",
+    "dailyReaders": 1709,
+    "languages": 180
+  },
+  "city-krakow-poland": {
+    "article": "Kraków",
+    "dailyReaders": 1344,
+    "languages": 155
+  },
+  "city-kuala-lumpur-malaysia": {
+    "article": "Kuala Lumpur",
+    "dailyReaders": 1881,
+    "languages": 188
+  },
+  "city-kuching-malaysia": {
+    "article": "Kuching",
+    "dailyReaders": 289,
+    "languages": 73
+  },
+  "city-kumasi-ghana": {
+    "article": "Kumasi",
+    "dailyReaders": 201,
+    "languages": 89
+  },
+  "city-kunming-china": {
+    "article": "Kunming",
+    "dailyReaders": 505,
+    "languages": 97
+  },
   "city-kupang-indonesia": {
     "article": "Kupang",
     "dailyReaders": 102,
     "languages": 73
+  },
+  "city-kuwait-city-kuwait": {
+    "article": "Kuwait City",
+    "dailyReaders": 374,
+    "languages": 153
+  },
+  "city-kyiv-ukraine": {
+    "article": "Kyiv",
+    "dailyReaders": 1364,
+    "languages": 233
+  },
+  "city-kyoto-japan": {
+    "article": "Kyoto",
+    "dailyReaders": 1607,
+    "languages": 231
   },
   "city-la-paz-bolivia": {
     "article": "La Paz",
     "dailyReaders": 735,
     "languages": 141
   },
+  "city-lagos-nigeria": {
+    "article": "Lagos",
+    "dailyReaders": 1560,
+    "languages": 171
+  },
+  "city-lahore-pakistan": {
+    "article": "Lahore",
+    "dailyReaders": 1227,
+    "languages": 126
+  },
   "city-las-vegas-united-states": {
     "article": "Las Vegas",
     "dailyReaders": 2444,
     "languages": 169
   },
+  "city-leh-india": {
+    "article": "Leh",
+    "dailyReaders": 285,
+    "languages": 70
+  },
+  "city-leticia-colombia": {
+    "article": "Leticia, Amazonas",
+    "dailyReaders": 50,
+    "languages": 55
+  },
+  "city-lhasa-china": {
+    "article": "Lhasa",
+    "dailyReaders": 490,
+    "languages": 34
+  },
+  "city-libreville-gabon": {
+    "article": "Libreville",
+    "dailyReaders": 241,
+    "languages": 149
+  },
+  "city-liege-belgium": {
+    "article": "Liège",
+    "dailyReaders": 423,
+    "languages": 107
+  },
+  "city-lille-france": {
+    "article": "Lille",
+    "dailyReaders": 564,
+    "languages": 143
+  },
+  "city-lima-peru": {
+    "article": "Lima",
+    "dailyReaders": 1082,
+    "languages": 194
+  },
   "city-lisbon-portugal": {
     "article": "Lisbon",
     "dailyReaders": 1950,
     "languages": 224
+  },
+  "city-liverpool-united-kingdom": {
+    "article": "Liverpool",
+    "dailyReaders": 1868,
+    "languages": 154
+  },
+  "city-ljubljana-slovenia": {
+    "article": "Ljubljana",
+    "dailyReaders": 1123,
+    "languages": 179
   },
   "city-london-united-kingdom": {
     "article": "London",
@@ -1469,6 +2359,16 @@
     "dailyReaders": 6434,
     "languages": 233
   },
+  "city-luanda-angola": {
+    "article": "Luanda",
+    "dailyReaders": 611,
+    "languages": 166
+  },
+  "city-lubango-angola": {
+    "article": "Lubango",
+    "dailyReaders": 45,
+    "languages": 59
+  },
   "city-lubumbashi-dr-congo": {
     "article": "Lubumbashi",
     "dailyReaders": 228,
@@ -1479,10 +2379,25 @@
     "dailyReaders": 151,
     "languages": 82
   },
+  "city-lusaka-zambia": {
+    "article": "Lusaka",
+    "dailyReaders": 312,
+    "languages": 150
+  },
+  "city-lviv-ukraine": {
+    "article": "Lviv",
+    "dailyReaders": 791,
+    "languages": 153
+  },
   "city-lyon-france": {
     "article": "Lyon",
     "dailyReaders": 1034,
     "languages": 165
+  },
+  "city-macau-china": {
+    "article": "Macau",
+    "dailyReaders": 3617,
+    "languages": 200
   },
   "city-madrid-spain": {
     "article": "Madrid",
@@ -1494,10 +2409,55 @@
     "dailyReaders": 298,
     "languages": 97
   },
+  "city-maiduguri-nigeria": {
+    "article": "Maiduguri",
+    "dailyReaders": 81,
+    "languages": 65
+  },
+  "city-makassar-indonesia": {
+    "article": "Makassar",
+    "dailyReaders": 218,
+    "languages": 88
+  },
+  "city-malaga-spain": {
+    "article": "Málaga",
+    "dailyReaders": 944,
+    "languages": 129
+  },
+  "city-malmo-sweden": {
+    "article": "Malmö",
+    "dailyReaders": 566,
+    "languages": 127
+  },
   "city-manaus-brazil": {
     "article": "Manaus",
     "dailyReaders": 571,
     "languages": 115
+  },
+  "city-manchester-united-kingdom": {
+    "article": "Manchester",
+    "dailyReaders": 2027,
+    "languages": 149
+  },
+  "city-mandalay-myanmar": {
+    "article": "Mandalay",
+    "dailyReaders": 226,
+    "languages": 87
+  },
+  "city-manila-philippines": {
+    "article": "Manila",
+    "dailyReaders": 1506,
+    "languages": 189
+  },
+  "city-maputo-mozambique": {
+    "article": "Maputo",
+    "dailyReaders": 372,
+    "languages": 150
+  },
+  "city-maracaibo-venezuela": {
+    "article": "Maracaibo",
+    "dailyReaders": 161,
+    "languages": 85
   },
   "city-marrakesh-morocco": {
     "article": "Marrakesh",
@@ -1509,10 +2469,35 @@
     "dailyReaders": 1178,
     "languages": 162
   },
+  "city-medan-indonesia": {
+    "article": "Medan",
+    "dailyReaders": 217,
+    "languages": 98
+  },
+  "city-medellin-colombia": {
+    "article": "Medellín",
+    "dailyReaders": 823,
+    "languages": 136
+  },
+  "city-mekelle-ethiopia": {
+    "article": "Mekelle",
+    "dailyReaders": 73,
+    "languages": 64
+  },
   "city-melbourne-australia": {
     "article": "Melbourne",
     "dailyReaders": 2434,
     "languages": 178
+  },
+  "city-mendoza-argentina": {
+    "article": "Mendoza, Argentina",
+    "dailyReaders": 260,
+    "languages": 83
+  },
+  "city-merida-mexico": {
+    "article": "Mérida, Yucatán",
+    "dailyReaders": 462,
+    "languages": 78
   },
   "city-mexico-city-mexico": {
     "article": "Mexico City",
@@ -1523,6 +2508,51 @@
     "article": "Miami",
     "dailyReaders": 3516,
     "languages": 173
+  },
+  "city-milan-italy": {
+    "article": "Milan",
+    "dailyReaders": 1673,
+    "languages": 190
+  },
+  "city-minneapolis-united-states": {
+    "article": "Minneapolis",
+    "dailyReaders": 1802,
+    "languages": 131
+  },
+  "city-minsk-belarus": {
+    "article": "Minsk",
+    "dailyReaders": 944,
+    "languages": 199
+  },
+  "city-mogadishu-somalia": {
+    "article": "Mogadishu",
+    "dailyReaders": 878,
+    "languages": 151
+  },
+  "city-mombasa-kenya": {
+    "article": "Mombasa",
+    "dailyReaders": 563,
+    "languages": 106
+  },
+  "city-monrovia-liberia": {
+    "article": "Monrovia",
+    "dailyReaders": 521,
+    "languages": 150
+  },
+  "city-monterrey-mexico": {
+    "article": "Monterrey",
+    "dailyReaders": 690,
+    "languages": 110
+  },
+  "city-montevideo-uruguay": {
+    "article": "Montevideo",
+    "dailyReaders": 777,
+    "languages": 181
+  },
+  "city-montpellier-france": {
+    "article": "Montpellier",
+    "dailyReaders": 446,
+    "languages": 131
   },
   "city-montreal-canada": {
     "article": "Montreal",
@@ -1539,15 +2569,45 @@
     "dailyReaders": 2960,
     "languages": 201
   },
+  "city-munich-germany": {
+    "article": "Munich",
+    "dailyReaders": 1830,
+    "languages": 201
+  },
+  "city-murmansk-russia": {
+    "article": "Murmansk",
+    "dailyReaders": 704,
+    "languages": 104
+  },
+  "city-muscat-oman": {
+    "article": "Muscat",
+    "dailyReaders": 678,
+    "languages": 144
+  },
   "city-mwanza-tanzania": {
     "article": "Mwanza",
     "dailyReaders": 47,
     "languages": 61
   },
+  "city-naha-japan": {
+    "article": "Naha",
+    "dailyReaders": 219,
+    "languages": 77
+  },
+  "city-nairobi-kenya": {
+    "article": "Nairobi",
+    "dailyReaders": 1080,
+    "languages": 211
+  },
   "city-nampula-mozambique": {
     "article": "Nampula",
     "dailyReaders": 44,
     "languages": 52
+  },
+  "city-nantes-france": {
+    "article": "Nantes",
+    "dailyReaders": 489,
+    "languages": 138
   },
   "city-naples-italy": {
     "article": "Naples",
@@ -1559,6 +2619,11 @@
     "dailyReaders": 324,
     "languages": 149
   },
+  "city-ndola-zambia": {
+    "article": "Ndola",
+    "dailyReaders": 51,
+    "languages": 56
+  },
   "city-new-orleans-united-states": {
     "article": "New Orleans",
     "dailyReaders": 2572,
@@ -1568,6 +2633,16 @@
     "article": "New York City",
     "dailyReaders": 10508,
     "languages": 265
+  },
+  "city-niamey-niger": {
+    "article": "Niamey",
+    "dailyReaders": 248,
+    "languages": 149
+  },
+  "city-nice-france": {
+    "article": "Nice",
+    "dailyReaders": 873,
+    "languages": 146
   },
   "city-norilsk-russia": {
     "article": "Norilsk",
@@ -1584,15 +2659,60 @@
     "dailyReaders": 253,
     "languages": 90
   },
+  "city-novosibirsk-russia": {
+    "article": "Novosibirsk",
+    "dailyReaders": 998,
+    "languages": 142
+  },
+  "city-nukus-uzbekistan": {
+    "article": "Nukus",
+    "dailyReaders": 87,
+    "languages": 80
+  },
   "city-nuuk-greenland": {
     "article": "Nuuk",
     "dailyReaders": 750,
     "languages": 132
   },
+  "city-odesa-ukraine": {
+    "article": "Odesa",
+    "dailyReaders": 873,
+    "languages": 152
+  },
+  "city-omsk-russia": {
+    "article": "Omsk",
+    "dailyReaders": 423,
+    "languages": 122
+  },
+  "city-oran-algeria": {
+    "article": "Oran",
+    "dailyReaders": 343,
+    "languages": 105
+  },
+  "city-osaka-japan": {
+    "article": "Osaka",
+    "dailyReaders": 1348,
+    "languages": 175
+  },
   "city-osh-kyrgyzstan": {
     "article": "Osh",
     "dailyReaders": 119,
     "languages": 89
+  },
+  "city-oslo-norway": {
+    "article": "Oslo",
+    "dailyReaders": 1325,
+    "languages": 212
+  },
+  "city-ottawa-canada": {
+    "article": "Ottawa",
+    "dailyReaders": 1762,
+    "languages": 205
+  },
+  "city-ouagadougou-burkina-faso": {
+    "article": "Ouagadougou",
+    "dailyReaders": 547,
+    "languages": 153
   },
   "city-oulu-finland": {
     "article": "Oulu",
@@ -1603,6 +2723,26 @@
     "article": "Pakse",
     "dailyReaders": 43,
     "languages": 52
+  },
+  "city-palermo-italy": {
+    "article": "Palermo",
+    "dailyReaders": 888,
+    "languages": 151
+  },
+  "city-palma-spain": {
+    "article": "Palma de Mallorca",
+    "dailyReaders": 454,
+    "languages": 104
+  },
+  "city-panama-city-panama": {
+    "article": "Panama City",
+    "dailyReaders": 642,
+    "languages": 140
+  },
+  "city-paramaribo-suriname": {
+    "article": "Paramaribo",
+    "dailyReaders": 391,
+    "languages": 144
   },
   "city-paris-france": {
     "article": "Paris",
@@ -1619,6 +2759,36 @@
     "dailyReaders": 366,
     "languages": 90
   },
+  "city-philadelphia-united-states": {
+    "article": "Philadelphia",
+    "dailyReaders": 3185,
+    "languages": 181
+  },
+  "city-phnom-penh-cambodia": {
+    "article": "Phnom Penh",
+    "dailyReaders": 898,
+    "languages": 161
+  },
+  "city-phoenix-united-states": {
+    "article": "Phoenix, Arizona",
+    "dailyReaders": 1977,
+    "languages": 165
+  },
+  "city-pittsburgh-united-states": {
+    "article": "Pittsburgh",
+    "dailyReaders": 1996,
+    "languages": 125
+  },
+  "city-plymouth-united-kingdom": {
+    "article": "Plymouth",
+    "dailyReaders": 596,
+    "languages": 103
+  },
+  "city-pokhara-nepal": {
+    "article": "Pokhara",
+    "dailyReaders": 251,
+    "languages": 69
+  },
   "city-port-moresby-papua-new-guinea": {
     "article": "Port Moresby",
     "dailyReaders": 657,
@@ -1628,6 +2798,16 @@
     "article": "Port Sudan",
     "dailyReaders": 104,
     "languages": 60
+  },
+  "city-portland-united-states": {
+    "article": "Portland, Oregon",
+    "dailyReaders": 2109,
+    "languages": 124
+  },
+  "city-porto-alegre-brazil": {
+    "article": "Porto Alegre",
+    "dailyReaders": 406,
+    "languages": 111
   },
   "city-porto-portugal": {
     "article": "Porto",
@@ -1639,6 +2819,11 @@
     "dailyReaders": 2805,
     "languages": 223
   },
+  "city-pretoria-south-africa": {
+    "article": "Pretoria",
+    "dailyReaders": 1187,
+    "languages": 170
+  },
   "city-puerto-montt-chile": {
     "article": "Puerto Montt",
     "dailyReaders": 117,
@@ -1649,35 +2834,160 @@
     "dailyReaders": 377,
     "languages": 90
   },
+  "city-pyongyang-north-korea": {
+    "article": "Pyongyang",
+    "dailyReaders": 1374,
+    "languages": 176
+  },
+  "city-quebec-city-canada": {
+    "article": "Quebec City",
+    "dailyReaders": 1059,
+    "languages": 131
+  },
+  "city-queenstown-new-zealand": {
+    "article": "Queenstown, New Zealand",
+    "dailyReaders": 527,
+    "languages": 42
+  },
+  "city-quito-ecuador": {
+    "article": "Quito",
+    "dailyReaders": 651,
+    "languages": 159
+  },
+  "city-recife-brazil": {
+    "article": "Recife",
+    "dailyReaders": 368,
+    "languages": 109
+  },
   "city-reykjavik-iceland": {
     "article": "Reykjavík",
     "dailyReaders": 1418,
     "languages": 191
+  },
+  "city-riga-latvia": {
+    "article": "Riga",
+    "dailyReaders": 1024,
+    "languages": 198
+  },
+  "city-rio-branco-brazil": {
+    "article": "Rio Branco, Acre",
+    "dailyReaders": 63,
+    "languages": 78
   },
   "city-rio-de-janeiro-brazil": {
     "article": "Rio de Janeiro",
     "dailyReaders": 1823,
     "languages": 263
   },
+  "city-riyadh-saudi-arabia": {
+    "article": "Riyadh",
+    "dailyReaders": 1376,
+    "languages": 171
+  },
   "city-rome-italy": {
     "article": "Rome",
     "dailyReaders": 2997,
     "languages": 273
+  },
+  "city-rotterdam-netherlands": {
+    "article": "Rotterdam",
+    "dailyReaders": 756,
+    "languages": 145
+  },
+  "city-sabha-libya": {
+    "article": "Sabha, Libya",
+    "dailyReaders": 62,
+    "languages": 47
   },
   "city-saint-petersburg-russia": {
     "article": "Saint Petersburg",
     "dailyReaders": 2660,
     "languages": 226
   },
+  "city-salalah-oman": {
+    "article": "Salalah",
+    "dailyReaders": 142,
+    "languages": 56
+  },
+  "city-salt-lake-city-united-states": {
+    "article": "Salt Lake City",
+    "dailyReaders": 1688,
+    "languages": 142
+  },
+  "city-salta-argentina": {
+    "article": "Salta",
+    "dailyReaders": 115,
+    "languages": 70
+  },
+  "city-salvador-brazil": {
+    "article": "Salvador, Bahia",
+    "dailyReaders": 470,
+    "languages": 121
+  },
+  "city-samarkand-uzbekistan": {
+    "article": "Samarkand",
+    "dailyReaders": 1048,
+    "languages": 128
+  },
+  "city-san-diego-united-states": {
+    "article": "San Diego",
+    "dailyReaders": 1757,
+    "languages": 144
+  },
   "city-san-francisco-united-states": {
     "article": "San Francisco",
     "dailyReaders": 3356,
     "languages": 198
   },
+  "city-san-jose-costa-rica": {
+    "article": "San José, Costa Rica",
+    "dailyReaders": 435,
+    "languages": 138
+  },
+  "city-san-juan-puerto-rico": {
+    "article": "San Juan, Puerto Rico",
+    "dailyReaders": 958,
+    "languages": 104
+  },
+  "city-sanaa-yemen": {
+    "article": "Sanaa",
+    "dailyReaders": 626,
+    "languages": 151
+  },
+  "city-santa-cruz-de-la-sierra-bolivia": {
+    "article": "Santa Cruz de la Sierra",
+    "dailyReaders": 327,
+    "languages": 81
+  },
   "city-santarem-brazil": {
     "article": "Santarém, Pará",
     "dailyReaders": 37,
     "languages": 44
+  },
+  "city-santiago-chile": {
+    "article": "Santiago",
+    "dailyReaders": 1075,
+    "languages": 251
+  },
+  "city-santo-domingo-dominican-republic": {
+    "article": "Santo Domingo",
+    "dailyReaders": 799,
+    "languages": 135
+  },
+  "city-sao-paulo-brazil": {
+    "article": "São Paulo",
+    "dailyReaders": 1848,
+    "languages": 225
+  },
+  "city-sapporo-japan": {
+    "article": "Sapporo",
+    "dailyReaders": 889,
+    "languages": 142
+  },
+  "city-sarajevo-bosnia-and-herzegovina": {
+    "article": "Sarajevo",
+    "dailyReaders": 1285,
+    "languages": 184
   },
   "city-seattle-united-states": {
     "article": "Seattle",
@@ -1694,6 +3004,11 @@
     "dailyReaders": 2234,
     "languages": 222
   },
+  "city-seville-spain": {
+    "article": "Seville",
+    "dailyReaders": 1333,
+    "languages": 155
+  },
   "city-sfax-tunisia": {
     "article": "Sfax",
     "dailyReaders": 119,
@@ -1704,15 +3019,70 @@
     "dailyReaders": 2850,
     "languages": 212
   },
+  "city-shenzhen-china": {
+    "article": "Shenzhen",
+    "dailyReaders": 2019,
+    "languages": 123
+  },
+  "city-shiraz-iran": {
+    "article": "Shiraz",
+    "dailyReaders": 292,
+    "languages": 110
+  },
+  "city-siem-reap-cambodia": {
+    "article": "Siem Reap",
+    "dailyReaders": 354,
+    "languages": 67
+  },
   "city-singapore": {
     "article": "Singapore",
     "dailyReaders": 8924,
     "languages": 271
   },
+  "city-sofia-bulgaria": {
+    "article": "Sofia",
+    "dailyReaders": 1053,
+    "languages": 201
+  },
+  "city-split-croatia": {
+    "article": "Split, Croatia",
+    "dailyReaders": 564,
+    "languages": 97
+  },
+  "city-srinagar-india": {
+    "article": "Srinagar",
+    "dailyReaders": 481,
+    "languages": 89
+  },
+  "city-st-johns-canada": {
+    "article": "St. John's, Newfoundland and Labrador",
+    "dailyReaders": 911,
+    "languages": 89
+  },
+  "city-st-louis-united-states": {
+    "article": "St. Louis",
+    "dailyReaders": 2085,
+    "languages": 127
+  },
+  "city-stavanger-norway": {
+    "article": "Stavanger",
+    "dailyReaders": 308,
+    "languages": 97
+  },
   "city-stockholm-sweden": {
     "article": "Stockholm",
     "dailyReaders": 1737,
     "languages": 239
+  },
+  "city-strasbourg-france": {
+    "article": "Strasbourg",
+    "dailyReaders": 1425,
+    "languages": 156
+  },
+  "city-surabaya-indonesia": {
+    "article": "Surabaya",
+    "dailyReaders": 330,
+    "languages": 110
   },
   "city-suva-fiji": {
     "article": "Suva",
@@ -1724,30 +3094,90 @@
     "dailyReaders": 2484,
     "languages": 225
   },
+  "city-tabriz-iran": {
+    "article": "Tabriz",
+    "dailyReaders": 377,
+    "languages": 118
+  },
   "city-tacna-peru": {
     "article": "Tacna",
     "dailyReaders": 44,
     "languages": 55
+  },
+  "city-taipei-taiwan": {
+    "article": "Taipei",
+    "dailyReaders": 1698,
+    "languages": 173
+  },
+  "city-tallinn-estonia": {
+    "article": "Tallinn",
+    "dailyReaders": 1659,
+    "languages": 206
   },
   "city-tamanrasset-algeria": {
     "article": "Tamanrasset",
     "dailyReaders": 119,
     "languages": 53
   },
+  "city-tampere-finland": {
+    "article": "Tampere",
+    "dailyReaders": 368,
+    "languages": 147
+  },
+  "city-tangier-morocco": {
+    "article": "Tangier",
+    "dailyReaders": 680,
+    "languages": 107
+  },
+  "city-tashkent-uzbekistan": {
+    "article": "Tashkent",
+    "dailyReaders": 1219,
+    "languages": 174
+  },
+  "city-tbilisi-georgia": {
+    "article": "Tbilisi",
+    "dailyReaders": 1321,
+    "languages": 202
+  },
+  "city-tehran-iran": {
+    "article": "Tehran",
+    "dailyReaders": 1179,
+    "languages": 209
+  },
   "city-tel-aviv-israel": {
     "article": "Tel Aviv",
     "dailyReaders": 1972,
     "languages": 161
+  },
+  "city-the-hague-netherlands": {
+    "article": "The Hague",
+    "dailyReaders": 1752,
+    "languages": 151
   },
   "city-thessaloniki-greece": {
     "article": "Thessaloniki",
     "dailyReaders": 1295,
     "languages": 135
   },
+  "city-thimphu-bhutan": {
+    "article": "Thimphu",
+    "dailyReaders": 382,
+    "languages": 155
+  },
   "city-thunder-bay-canada": {
     "article": "Thunder Bay",
     "dailyReaders": 430,
     "languages": 59
+  },
+  "city-tijuana-mexico": {
+    "article": "Tijuana",
+    "dailyReaders": 789,
+    "languages": 104
+  },
+  "city-tirana-albania": {
+    "article": "Tirana",
+    "dailyReaders": 720,
+    "languages": 257
   },
   "city-toamasina-madagascar": {
     "article": "Toamasina",
@@ -1764,20 +3194,50 @@
     "dailyReaders": 3305,
     "languages": 188
   },
+  "city-toulouse-france": {
+    "article": "Toulouse",
+    "dailyReaders": 785,
+    "languages": 152
+  },
   "city-townsville-australia": {
     "article": "Townsville",
     "dailyReaders": 295,
     "languages": 65
+  },
+  "city-trabzon-turkey": {
+    "article": "Trabzon",
+    "dailyReaders": 495,
+    "languages": 108
   },
   "city-trieste-italy": {
     "article": "Trieste",
     "dailyReaders": 908,
     "languages": 118
   },
+  "city-tripoli-libya": {
+    "article": "Tripoli, Libya",
+    "dailyReaders": 667,
+    "languages": 166
+  },
   "city-tromso-norway": {
     "article": "Tromsø",
     "dailyReaders": 700,
     "languages": 18
+  },
+  "city-trondheim-norway": {
+    "article": "Trondheim",
+    "dailyReaders": 480,
+    "languages": 109
+  },
+  "city-tunis-tunisia": {
+    "article": "Tunis",
+    "dailyReaders": 574,
+    "languages": 160
+  },
+  "city-turin-italy": {
+    "article": "Turin",
+    "dailyReaders": 1172,
+    "languages": 155
   },
   "city-ulaanbaatar-mongolia": {
     "article": "Ulaanbaatar",
@@ -1789,10 +3249,25 @@
     "dailyReaders": 202,
     "languages": 90
   },
+  "city-umea-sweden": {
+    "article": "Umeå",
+    "dailyReaders": 210,
+    "languages": 91
+  },
+  "city-urumqi-china": {
+    "article": "Ürümqi",
+    "dailyReaders": 694,
+    "languages": 109
+  },
   "city-ushuaia-argentina": {
     "article": "Ushuaia",
     "dailyReaders": 635,
     "languages": 85
+  },
+  "city-valencia-spain": {
+    "article": "Valencia",
+    "dailyReaders": 1119,
+    "languages": 144
   },
   "city-valparaiso-chile": {
     "article": "Valparaíso",
@@ -1803,6 +3278,11 @@
     "article": "Vancouver",
     "dailyReaders": 2459,
     "languages": 157
+  },
+  "city-varanasi-india": {
+    "article": "Varanasi",
+    "dailyReaders": 1228,
+    "languages": 116
   },
   "city-venice-italy": {
     "article": "Venice",
@@ -1819,15 +3299,30 @@
     "dailyReaders": 529,
     "languages": 156
   },
+  "city-vilnius-lithuania": {
+    "article": "Vilnius",
+    "dailyReaders": 1056,
+    "languages": 200
+  },
   "city-vladivostok-russia": {
     "article": "Vladivostok",
     "dailyReaders": 1211,
     "languages": 137
   },
+  "city-warsaw-poland": {
+    "article": "Warsaw",
+    "dailyReaders": 1806,
+    "languages": 246
+  },
   "city-washington-d-c-united-states": {
     "article": "Washington, D.C.",
     "dailyReaders": 5916,
     "languages": 250
+  },
+  "city-wellington-new-zealand": {
+    "article": "Wellington",
+    "dailyReaders": 1180,
+    "languages": 165
   },
   "city-whitehorse-canada": {
     "article": "Whitehorse",
@@ -1839,10 +3334,40 @@
     "dailyReaders": 565,
     "languages": 155
   },
+  "city-winnipeg-canada": {
+    "article": "Winnipeg",
+    "dailyReaders": 1340,
+    "languages": 114
+  },
+  "city-wroclaw-poland": {
+    "article": "Wrocław",
+    "dailyReaders": 1180,
+    "languages": 132
+  },
+  "city-xian-china": {
+    "article": "Xi'an",
+    "dailyReaders": 1094,
+    "languages": 121
+  },
   "city-yakutsk-russia": {
     "article": "Yakutsk",
     "dailyReaders": 2014,
     "languages": 112
+  },
+  "city-yangon-myanmar": {
+    "article": "Yangon",
+    "dailyReaders": 670,
+    "languages": 133
+  },
+  "city-yaounde-cameroon": {
+    "article": "Yaoundé",
+    "dailyReaders": 315,
+    "languages": 152
+  },
+  "city-yekaterinburg-russia": {
+    "article": "Yekaterinburg",
+    "dailyReaders": 997,
+    "languages": 131
   },
   "city-yellowknife-canada": {
     "article": "Yellowknife",
@@ -1854,15 +3379,35 @@
     "dailyReaders": 938,
     "languages": 194
   },
+  "city-zagreb-croatia": {
+    "article": "Zagreb",
+    "dailyReaders": 851,
+    "languages": 189
+  },
   "city-zahedan-iran": {
     "article": "Zahedan",
     "dailyReaders": 72,
     "languages": 70
   },
+  "city-zanzibar-city-tanzania": {
+    "article": "Zanzibar City",
+    "dailyReaders": 261,
+    "languages": 63
+  },
+  "city-zaragoza-spain": {
+    "article": "Zaragoza",
+    "dailyReaders": 656,
+    "languages": 135
+  },
   "city-zinder-niger": {
     "article": "Zinder",
     "dailyReaders": 37,
     "languages": 51
+  },
+  "city-zurich-switzerland": {
+    "article": "Zurich",
+    "dailyReaders": 1059,
+    "languages": 166
   },
   "country-afghanistan": {
     "article": "Afghanistan",
@@ -11949,11 +13494,6 @@
     "dailyReaders": 954,
     "languages": 114
   },
-  "peak-mont-forel-greenland": {
-    "article": "Mont Forel",
-    "dailyReaders": 7,
-    "languages": 15
-  },
   "peak-mont-ventoux-france": {
     "article": "Mont Ventoux",
     "dailyReaders": 71,
@@ -12303,11 +13843,6 @@
     "article": "Nevado Sajama",
     "dailyReaders": 47,
     "languages": 49
-  },
-  "peak-newtontoppen-norway": {
-    "article": "Newtontoppen",
-    "dailyReaders": 11,
-    "languages": 29
   },
   "peak-noshaq-afghanistan-and-pakistan": {
     "article": "Noshaq",
@@ -13369,6 +14904,16 @@
     "dailyReaders": 2,
     "languages": 18
   },
+  "region-abkhazia-georgia": {
+    "article": "Abkhazia",
+    "dailyReaders": 1558,
+    "languages": 176
+  },
+  "region-abruzzo-italy": {
+    "article": "Abruzzo",
+    "dailyReaders": 766,
+    "languages": 127
+  },
   "region-aceh-indonesia": {
     "article": "Aceh",
     "dailyReaders": 450,
@@ -13383,6 +14928,21 @@
     "article": "Adjara",
     "dailyReaders": 263,
     "languages": 96
+  },
+  "region-afar-region-ethiopia": {
+    "article": "Afar Region",
+    "dailyReaders": 112,
+    "languages": 58
+  },
+  "region-akita-prefecture-japan": {
+    "article": "Akita Prefecture",
+    "dailyReaders": 158,
+    "languages": 96
+  },
+  "region-aland-finland": {
+    "article": "Åland",
+    "dailyReaders": 966,
+    "languages": 148
   },
   "region-alaska-united-states": {
     "article": "Alaska",
@@ -13399,10 +14959,35 @@
     "dailyReaders": 322,
     "languages": 64
   },
+  "region-altai-republic-russia": {
+    "article": "Altai Republic",
+    "dailyReaders": 357,
+    "languages": 125
+  },
+  "region-amapa-brazil": {
+    "article": "Amapá",
+    "dailyReaders": 133,
+    "languages": 104
+  },
+  "region-amazonas-department-colombia": {
+    "article": "Amazonas Department, Colombia",
+    "dailyReaders": 13,
+    "languages": 68
+  },
   "region-andalusia-spain": {
     "article": "Andalusia",
     "dailyReaders": 1502,
     "languages": 150
+  },
+  "region-antioquia-department-colombia": {
+    "article": "Antioquia Department",
+    "dailyReaders": 162,
+    "languages": 71
+  },
+  "region-aosta-valley-italy": {
+    "article": "Aosta Valley",
+    "dailyReaders": 406,
+    "languages": 122
   },
   "region-apulia-italy": {
     "article": "Apulia",
@@ -13414,15 +14999,55 @@
     "dailyReaders": 537,
     "languages": 133
   },
+  "region-arizona-united-states": {
+    "article": "Arizona",
+    "dailyReaders": 2277,
+    "languages": 212
+  },
+  "region-arkansas-united-states": {
+    "article": "Arkansas",
+    "dailyReaders": 1814,
+    "languages": 199
+  },
+  "region-arunachal-pradesh-india": {
+    "article": "Arunachal Pradesh",
+    "dailyReaders": 1309,
+    "languages": 133
+  },
   "region-assam-india": {
     "article": "Assam",
     "dailyReaders": 1180,
     "languages": 137
   },
+  "region-asturias-spain": {
+    "article": "Asturias",
+    "dailyReaders": 663,
+    "languages": 126
+  },
+  "region-atacama-region-chile": {
+    "article": "Atacama Region",
+    "dailyReaders": 40,
+    "languages": 70
+  },
+  "region-auvergne-rhone-alpes-france": {
+    "article": "Auvergne-Rhône-Alpes",
+    "dailyReaders": 339,
+    "languages": 107
+  },
   "region-aysen-region-chile": {
     "article": "Aysén Region",
     "dailyReaders": 64,
     "languages": 66
+  },
+  "region-badakhshan-province-afghanistan": {
+    "article": "Badakhshan Province",
+    "dailyReaders": 149,
+    "languages": 83
+  },
+  "region-baden-wurttemberg-germany": {
+    "article": "Baden-Württemberg",
+    "dailyReaders": 1138,
+    "languages": 160
   },
   "region-bahia-brazil": {
     "article": "Bahia",
@@ -13439,6 +15064,11 @@
     "dailyReaders": 348,
     "languages": 81
   },
+  "region-bashkortostan-russia": {
+    "article": "Bashkortostan",
+    "dailyReaders": 668,
+    "languages": 142
+  },
   "region-basilicata-italy": {
     "article": "Basilicata",
     "dailyReaders": 386,
@@ -13454,10 +15084,45 @@
     "dailyReaders": 2070,
     "languages": 177
   },
+  "region-bayan-olgii-province-mongolia": {
+    "article": "Bayan-Ölgii Province",
+    "dailyReaders": 64,
+    "languages": 58
+  },
+  "region-beni-department-bolivia": {
+    "article": "Beni Department",
+    "dailyReaders": 44,
+    "languages": 61
+  },
+  "region-bihar-india": {
+    "article": "Bihar",
+    "dailyReaders": 1341,
+    "languages": 131
+  },
+  "region-bocas-del-toro-province-panama": {
+    "article": "Bocas del Toro Province",
+    "dailyReaders": 67,
+    "languages": 46
+  },
+  "region-bolivar-state-venezuela": {
+    "article": "Bolívar (state)",
+    "dailyReaders": 53,
+    "languages": 63
+  },
   "region-borno-state-nigeria": {
     "article": "Borno State",
     "dailyReaders": 141,
     "languages": 68
+  },
+  "region-bourgogne-franche-comte-france": {
+    "article": "Bourgogne-Franche-Comté",
+    "dailyReaders": 222,
+    "languages": 93
+  },
+  "region-brandenburg-germany": {
+    "article": "Brandenburg",
+    "dailyReaders": 529,
+    "languages": 155
   },
   "region-british-columbia-canada": {
     "article": "British Columbia",
@@ -13468,6 +15133,11 @@
     "article": "Brittany",
     "dailyReaders": 1228,
     "languages": 108
+  },
+  "region-buryatia-russia": {
+    "article": "Buryatia",
+    "dailyReaders": 445,
+    "languages": 124
   },
   "region-cabinda-province-angola": {
     "article": "Cabinda Province",
@@ -13484,6 +15154,16 @@
     "dailyReaders": 6467,
     "languages": 235
   },
+  "region-campania-italy": {
+    "article": "Campania",
+    "dailyReaders": 750,
+    "languages": 125
+  },
+  "region-campeche-mexico": {
+    "article": "Campeche",
+    "dailyReaders": 162,
+    "languages": 93
+  },
   "region-canterbury-new-zealand": {
     "article": "Canterbury Region",
     "dailyReaders": 120,
@@ -13499,10 +15179,20 @@
     "dailyReaders": 393,
     "languages": 125
   },
+  "region-castilla-la-mancha-spain": {
+    "article": "Castilla–La Mancha",
+    "dailyReaders": 216,
+    "languages": 112
+  },
   "region-catalonia-spain": {
     "article": "Catalonia",
     "dailyReaders": 1652,
     "languages": 182
+  },
+  "region-ceara-brazil": {
+    "article": "Ceará",
+    "dailyReaders": 147,
+    "languages": 105
   },
   "region-centre-val-de-loire-france": {
     "article": "Centre-Val de Loire",
@@ -13529,6 +15219,11 @@
     "dailyReaders": 84,
     "languages": 64
   },
+  "region-chubut-province-argentina": {
+    "article": "Chubut Province",
+    "dailyReaders": 213,
+    "languages": 86
+  },
   "region-chukotka-russia": {
     "article": "Chukotka Autonomous Okrug",
     "dailyReaders": 608,
@@ -13539,15 +15234,55 @@
     "dailyReaders": 2373,
     "languages": 203
   },
+  "region-cross-river-state-nigeria": {
+    "article": "Cross River State",
+    "dailyReaders": 100,
+    "languages": 60
+  },
   "region-dagestan-russia": {
     "article": "Dagestan",
     "dailyReaders": 2099,
     "languages": 146
   },
+  "region-dalarna-county-sweden": {
+    "article": "Dalarna County",
+    "dailyReaders": 67,
+    "languages": 77
+  },
+  "region-donetsk-oblast-ukraine": {
+    "article": "Donetsk Oblast",
+    "dailyReaders": 396,
+    "languages": 99
+  },
+  "region-durango-mexico": {
+    "article": "Durango",
+    "dailyReaders": 253,
+    "languages": 97
+  },
+  "region-east-kazakhstan-region-kazakhstan": {
+    "article": "East Kazakhstan Region",
+    "dailyReaders": 50,
+    "languages": 69
+  },
+  "region-eastern-cape-south-africa": {
+    "article": "Eastern Cape",
+    "dailyReaders": 313,
+    "languages": 85
+  },
+  "region-emilia-romagna-italy": {
+    "article": "Emilia-Romagna",
+    "dailyReaders": 684,
+    "languages": 126
+  },
   "region-england-united-kingdom": {
     "article": "England",
     "dailyReaders": 5429,
     "languages": 257
+  },
+  "region-esmeraldas-province-ecuador": {
+    "article": "Esmeraldas Province",
+    "dailyReaders": 25,
+    "languages": 48
   },
   "region-extremadura-spain": {
     "article": "Extremadura",
@@ -13569,10 +15304,30 @@
     "dailyReaders": 4496,
     "languages": 214
   },
+  "region-formosa-province-argentina": {
+    "article": "Formosa Province",
+    "dailyReaders": 69,
+    "languages": 80
+  },
+  "region-free-state-south-africa": {
+    "article": "Free State (province)",
+    "dailyReaders": 293,
+    "languages": 84
+  },
   "region-friesland-netherlands": {
     "article": "Friesland",
     "dailyReaders": 468,
     "languages": 113
+  },
+  "region-friuli-venezia-giulia-italy": {
+    "article": "Friuli-Venezia Giulia",
+    "dailyReaders": 420,
+    "languages": 116
+  },
+  "region-fujian-china": {
+    "article": "Fujian",
+    "dailyReaders": 711,
+    "languages": 114
   },
   "region-galicia-spain": {
     "article": "Galicia (Spain)",
@@ -13583,6 +15338,26 @@
     "article": "Gansu",
     "dailyReaders": 471,
     "languages": 116
+  },
+  "region-gilan-province-iran": {
+    "article": "Gilan province",
+    "dailyReaders": 111,
+    "languages": 89
+  },
+  "region-goa-india": {
+    "article": "Goa",
+    "dailyReaders": 2065,
+    "languages": 137
+  },
+  "region-goias-brazil": {
+    "article": "Goiás",
+    "dailyReaders": 154,
+    "languages": 103
+  },
+  "region-gorno-badakhshan-autonomous-region-tajikistan": {
+    "article": "Gorno-Badakhshan",
+    "dailyReaders": 137,
+    "languages": 62
   },
   "region-grand-est-france": {
     "article": "Grand Est",
@@ -13599,50 +15374,180 @@
     "dailyReaders": 1367,
     "languages": 119
   },
+  "region-guangxi-china": {
+    "article": "Guangxi",
+    "dailyReaders": 606,
+    "languages": 110
+  },
+  "region-guizhou-china": {
+    "article": "Guizhou",
+    "dailyReaders": 385,
+    "languages": 106
+  },
   "region-gujarat-india": {
     "article": "Gujarat",
     "dailyReaders": 1622,
     "languages": 141
+  },
+  "region-hatay-province-turkey": {
+    "article": "Hatay Province",
+    "dailyReaders": 335,
+    "languages": 87
+  },
+  "region-hauts-de-france-france": {
+    "article": "Hauts-de-France",
+    "dailyReaders": 278,
+    "languages": 94
+  },
+  "region-hawaii-united-states": {
+    "article": "Hawaii",
+    "dailyReaders": 5908,
+    "languages": 221
   },
   "region-heilongjiang-china": {
     "article": "Heilongjiang",
     "dailyReaders": 470,
     "languages": 110
   },
+  "region-helmand-province-afghanistan": {
+    "article": "Helmand Province",
+    "dailyReaders": 129,
+    "languages": 77
+  },
+  "region-hesse-germany": {
+    "article": "Hesse",
+    "dailyReaders": 731,
+    "languages": 160
+  },
+  "region-himachal-pradesh-india": {
+    "article": "Himachal Pradesh",
+    "dailyReaders": 1096,
+    "languages": 127
+  },
+  "region-hubei-china": {
+    "article": "Hubei",
+    "dailyReaders": 340,
+    "languages": 116
+  },
+  "region-hunan-china": {
+    "article": "Hunan",
+    "dailyReaders": 584,
+    "languages": 112
+  },
+  "region-idaho-united-states": {
+    "article": "Idaho",
+    "dailyReaders": 1594,
+    "languages": 200
+  },
+  "region-ile-de-france-france": {
+    "article": "Île-de-France",
+    "dailyReaders": 710,
+    "languages": 123
+  },
   "region-inner-mongolia-china": {
     "article": "Inner Mongolia",
     "dailyReaders": 846,
     "languages": 119
+  },
+  "region-iowa-united-states": {
+    "article": "Iowa",
+    "dailyReaders": 2061,
+    "languages": 200
+  },
+  "region-jalisco-mexico": {
+    "article": "Jalisco",
+    "dailyReaders": 574,
+    "languages": 104
+  },
+  "region-jilin-china": {
+    "article": "Jilin",
+    "dailyReaders": 328,
+    "languages": 108
   },
   "region-jujuy-province-argentina": {
     "article": "Jujuy Province",
     "dailyReaders": 95,
     "languages": 86
   },
+  "region-kagoshima-prefecture-japan": {
+    "article": "Kagoshima Prefecture",
+    "dailyReaders": 185,
+    "languages": 91
+  },
+  "region-kainuu-finland": {
+    "article": "Kainuu",
+    "dailyReaders": 51,
+    "languages": 67
+  },
   "region-kaliningrad-oblast-russia": {
     "article": "Kaliningrad Oblast",
     "dailyReaders": 1305,
     "languages": 129
+  },
+  "region-kalmykia-russia": {
+    "article": "Kalmykia",
+    "dailyReaders": 496,
+    "languages": 130
   },
   "region-kamchatka-krai-russia": {
     "article": "Kamchatka Krai",
     "dailyReaders": 302,
     "languages": 110
   },
+  "region-kansas-united-states": {
+    "article": "Kansas",
+    "dailyReaders": 1811,
+    "languages": 199
+  },
   "region-karakalpakstan-uzbekistan": {
     "article": "Karakalpakstan",
     "dailyReaders": 312,
     "languages": 97
+  },
+  "region-karnataka-india": {
+    "article": "Karnataka",
+    "dailyReaders": 1714,
+    "languages": 134
   },
   "region-kerala-india": {
     "article": "Kerala",
     "dailyReaders": 3039,
     "languages": 139
   },
+  "region-khabarovsk-krai-russia": {
+    "article": "Khabarovsk Krai",
+    "dailyReaders": 257,
+    "languages": 106
+  },
   "region-khovsgol-province-mongolia": {
     "article": "Khövsgöl Province",
     "dailyReaders": 59,
     "languages": 52
+  },
+  "region-khuzestan-province-iran": {
+    "article": "Khuzestan province",
+    "dailyReaders": 231,
+    "languages": 89
+  },
+  "region-khyber-pakhtunkhwa-pakistan": {
+    "article": "Khyber Pakhtunkhwa",
+    "dailyReaders": 745,
+    "languages": 80
+  },
+  "region-komi-republic-russia": {
+    "article": "Komi Republic",
+    "dailyReaders": 329,
+    "languages": 125
+  },
+  "region-krasnoyarsk-krai-russia": {
+    "article": "Krasnoyarsk Krai",
+    "dailyReaders": 408,
+    "languages": 111
+  },
+  "region-kunene-region-namibia": {
+    "article": "Kunene Region",
+    "dailyReaders": 24,
+    "languages": 47
   },
   "region-kwazulu-natal-south-africa": {
     "article": "KwaZulu-Natal",
@@ -13654,10 +15559,30 @@
     "dailyReaders": 41,
     "languages": 61
   },
+  "region-la-pampa-province-argentina": {
+    "article": "La Pampa Province",
+    "dailyReaders": 63,
+    "languages": 79
+  },
+  "region-lao-cai-province-vietnam": {
+    "article": "Lào Cai province",
+    "dailyReaders": 42,
+    "languages": 46
+  },
   "region-lapland-finland": {
     "article": "Lapland (Finland)",
     "dailyReaders": 1030,
     "languages": 77
+  },
+  "region-liaoning-china": {
+    "article": "Liaoning",
+    "dailyReaders": 389,
+    "languages": 107
+  },
+  "region-liguria-italy": {
+    "article": "Liguria",
+    "dailyReaders": 456,
+    "languages": 123
   },
   "region-limpopo-south-africa": {
     "article": "Limpopo",
@@ -13674,6 +15599,11 @@
     "dailyReaders": 40,
     "languages": 57
   },
+  "region-los-lagos-region-chile": {
+    "article": "Los Lagos Region",
+    "dailyReaders": 68,
+    "languages": 69
+  },
   "region-louisiana-united-states": {
     "article": "Louisiana",
     "dailyReaders": 2297,
@@ -13684,6 +15614,21 @@
     "dailyReaders": 790,
     "languages": 147
   },
+  "region-madhya-pradesh-india": {
+    "article": "Madhya Pradesh",
+    "dailyReaders": 1070,
+    "languages": 134
+  },
+  "region-magadan-oblast-russia": {
+    "article": "Magadan Oblast",
+    "dailyReaders": 186,
+    "languages": 112
+  },
+  "region-maharashtra-india": {
+    "article": "Maharashtra",
+    "dailyReaders": 1921,
+    "languages": 139
+  },
   "region-maine-united-states": {
     "article": "Maine",
     "dailyReaders": 1968,
@@ -13693,6 +15638,36 @@
     "article": "Mangystau Region",
     "dailyReaders": 68,
     "languages": 71
+  },
+  "region-manipur-india": {
+    "article": "Manipur",
+    "dailyReaders": 734,
+    "languages": 128
+  },
+  "region-manitoba-canada": {
+    "article": "Manitoba",
+    "dailyReaders": 1065,
+    "languages": 141
+  },
+  "region-maranhao-brazil": {
+    "article": "Maranhão",
+    "dailyReaders": 158,
+    "languages": 101
+  },
+  "region-marche-italy": {
+    "article": "Marche",
+    "dailyReaders": 349,
+    "languages": 117
+  },
+  "region-mato-grosso-brazil": {
+    "article": "Mato Grosso",
+    "dailyReaders": 250,
+    "languages": 104
+  },
+  "region-meghalaya-india": {
+    "article": "Meghalaya",
+    "dailyReaders": 903,
+    "languages": 116
   },
   "region-mendoza-province-argentina": {
     "article": "Mendoza Province",
@@ -13709,6 +15684,11 @@
     "dailyReaders": 484,
     "languages": 109
   },
+  "region-minnesota-united-states": {
+    "article": "Minnesota",
+    "dailyReaders": 2756,
+    "languages": 198
+  },
   "region-misiones-province-argentina": {
     "article": "Misiones Province",
     "dailyReaders": 108,
@@ -13723,6 +15703,16 @@
     "article": "Montana",
     "dailyReaders": 2250,
     "languages": 195
+  },
+  "region-mpumalanga-south-africa": {
+    "article": "Mpumalanga",
+    "dailyReaders": 206,
+    "languages": 84
+  },
+  "region-murmansk-oblast-russia": {
+    "article": "Murmansk Oblast",
+    "dailyReaders": 225,
+    "languages": 115
   },
   "region-nagaland-india": {
     "article": "Nagaland",
@@ -13739,6 +15729,16 @@
     "dailyReaders": 472,
     "languages": 94
   },
+  "region-navarre-spain": {
+    "article": "Navarre",
+    "dailyReaders": 549,
+    "languages": 119
+  },
+  "region-nebraska-united-states": {
+    "article": "Nebraska",
+    "dailyReaders": 1714,
+    "languages": 199
+  },
   "region-nevada-united-states": {
     "article": "Nevada",
     "dailyReaders": 1737,
@@ -13749,15 +15749,50 @@
     "dailyReaders": 1210,
     "languages": 127
   },
+  "region-new-mexico-united-states": {
+    "article": "New Mexico",
+    "dailyReaders": 2292,
+    "languages": 199
+  },
   "region-new-south-wales-australia": {
     "article": "New South Wales",
     "dailyReaders": 1447,
     "languages": 146
   },
+  "region-newfoundland-and-labrador-canada": {
+    "article": "Newfoundland and Labrador",
+    "dailyReaders": 2245,
+    "languages": 133
+  },
+  "region-ningxia-china": {
+    "article": "Ningxia",
+    "dailyReaders": 322,
+    "languages": 106
+  },
+  "region-nordland-norway": {
+    "article": "Nordland",
+    "dailyReaders": 110,
+    "languages": 85
+  },
   "region-normandy-france": {
     "article": "Normandy",
     "dailyReaders": 861,
     "languages": 88
+  },
+  "region-norrbotten-county-sweden": {
+    "article": "Norrbotten County",
+    "dailyReaders": 90,
+    "languages": 80
+  },
+  "region-north-carolina-united-states": {
+    "article": "North Carolina",
+    "dailyReaders": 2654,
+    "languages": 193
+  },
+  "region-north-rhine-westphalia-germany": {
+    "article": "North Rhine-Westphalia",
+    "dailyReaders": 1150,
+    "languages": 157
   },
   "region-northern-cape-south-africa": {
     "article": "Northern Cape",
@@ -13773,6 +15808,11 @@
     "article": "Northern Territory",
     "dailyReaders": 774,
     "languages": 123
+  },
+  "region-northwest-territories-canada": {
+    "article": "Northwest Territories",
+    "dailyReaders": 1087,
+    "languages": 124
   },
   "region-nouvelle-aquitaine-france": {
     "article": "Nouvelle-Aquitaine",
@@ -13794,25 +15834,80 @@
     "dailyReaders": 365,
     "languages": 93
   },
+  "region-odesa-oblast-ukraine": {
+    "article": "Odesa Oblast",
+    "dailyReaders": 142,
+    "languages": 98
+  },
+  "region-odisha-india": {
+    "article": "Odisha",
+    "dailyReaders": 1002,
+    "languages": 133
+  },
+  "region-ohio-united-states": {
+    "article": "Ohio",
+    "dailyReaders": 2978,
+    "languages": 208
+  },
   "region-okinawa-prefecture-japan": {
     "article": "Okinawa Prefecture",
     "dailyReaders": 1030,
     "languages": 97
+  },
+  "region-oklahoma-united-states": {
+    "article": "Oklahoma",
+    "dailyReaders": 2140,
+    "languages": 199
+  },
+  "region-omnogovi-province-mongolia": {
+    "article": "Ömnögovi Province",
+    "dailyReaders": 31,
+    "languages": 51
   },
   "region-ontario-canada": {
     "article": "Ontario",
     "dailyReaders": 2137,
     "languages": 161
   },
+  "region-oregon-united-states": {
+    "article": "Oregon",
+    "dailyReaders": 2088,
+    "languages": 201
+  },
+  "region-oromia-ethiopia": {
+    "article": "Oromia",
+    "dailyReaders": 181,
+    "languages": 58
+  },
   "region-otago-new-zealand": {
     "article": "Otago",
     "dailyReaders": 178,
     "languages": 50
   },
+  "region-papua-indonesia": {
+    "article": "Papua (province)",
+    "dailyReaders": 259,
+    "languages": 84
+  },
   "region-para-brazil": {
     "article": "Pará",
     "dailyReaders": 211,
     "languages": 106
+  },
+  "region-parana-brazil": {
+    "article": "Paraná (state)",
+    "dailyReaders": 272,
+    "languages": 106
+  },
+  "region-pays-de-la-loire-france": {
+    "article": "Pays de la Loire",
+    "dailyReaders": 188,
+    "languages": 115
+  },
+  "region-pennsylvania-united-states": {
+    "article": "Pennsylvania",
+    "dailyReaders": 3447,
+    "languages": 203
   },
   "region-piedmont-italy": {
     "article": "Piedmont",
@@ -13823,6 +15918,16 @@
     "article": "Podlaskie Voivodeship",
     "dailyReaders": 117,
     "languages": 94
+  },
+  "region-primorsky-krai-russia": {
+    "article": "Primorsky Krai",
+    "dailyReaders": 459,
+    "languages": 111
+  },
+  "region-provence-alpes-cote-dazur-france": {
+    "article": "Provence-Alpes-Côte d'Azur",
+    "dailyReaders": 358,
+    "languages": 112
   },
   "region-qinghai-china": {
     "article": "Qinghai",
@@ -13849,6 +15954,26 @@
     "dailyReaders": 1482,
     "languages": 129
   },
+  "region-region-of-murcia-spain": {
+    "article": "Region of Murcia",
+    "dailyReaders": 246,
+    "languages": 111
+  },
+  "region-republic-of-karelia-russia": {
+    "article": "Republic of Karelia",
+    "dailyReaders": 522,
+    "languages": 128
+  },
+  "region-rhineland-palatinate-germany": {
+    "article": "Rhineland-Palatinate",
+    "dailyReaders": 652,
+    "languages": 146
+  },
+  "region-riau-indonesia": {
+    "article": "Riau",
+    "dailyReaders": 121,
+    "languages": 76
+  },
   "region-rio-grande-do-sul-brazil": {
     "article": "Rio Grande do Sul",
     "dailyReaders": 401,
@@ -13874,6 +15999,21 @@
     "dailyReaders": 525,
     "languages": 92
   },
+  "region-salta-province-argentina": {
+    "article": "Salta Province",
+    "dailyReaders": 67,
+    "languages": 86
+  },
+  "region-santa-catarina-brazil": {
+    "article": "Santa Catarina (state)",
+    "dailyReaders": 332,
+    "languages": 103
+  },
+  "region-santa-cruz-department-bolivia": {
+    "article": "Santa Cruz Department",
+    "dailyReaders": 20,
+    "languages": 61
+  },
   "region-santa-cruz-province-argentina": {
     "article": "Santa Cruz Province, Argentina",
     "dailyReaders": 83,
@@ -13894,15 +16034,40 @@
     "dailyReaders": 809,
     "languages": 153
   },
+  "region-schleswig-holstein-germany": {
+    "article": "Schleswig-Holstein",
+    "dailyReaders": 744,
+    "languages": 146
+  },
   "region-scotland-united-kingdom": {
     "article": "Scotland",
     "dailyReaders": 3856,
     "languages": 227
   },
+  "region-shaanxi-china": {
+    "article": "Shaanxi",
+    "dailyReaders": 472,
+    "languages": 108
+  },
+  "region-shandong-china": {
+    "article": "Shandong",
+    "dailyReaders": 668,
+    "languages": 109
+  },
   "region-sichuan-china": {
     "article": "Sichuan",
     "dailyReaders": 906,
     "languages": 117
+  },
+  "region-sikkim-india": {
+    "article": "Sikkim",
+    "dailyReaders": 1253,
+    "languages": 129
+  },
+  "region-sinaloa-mexico": {
+    "article": "Sinaloa",
+    "dailyReaders": 526,
+    "languages": 96
   },
   "region-sindh-pakistan": {
     "article": "Sindh",
@@ -13929,15 +16094,35 @@
     "dailyReaders": 431,
     "languages": 101
   },
+  "region-south-australia-australia": {
+    "article": "South Australia",
+    "dailyReaders": 692,
+    "languages": 136
+  },
   "region-south-dakota-united-states": {
     "article": "South Dakota",
     "dailyReaders": 1228,
     "languages": 192
   },
+  "region-southland-region-new-zealand": {
+    "article": "Southland Region",
+    "dailyReaders": 67,
+    "languages": 43
+  },
+  "region-styria-austria": {
+    "article": "Styria",
+    "dailyReaders": 390,
+    "languages": 109
+  },
   "region-syunik-province-armenia": {
     "article": "Syunik Province",
     "dailyReaders": 64,
     "languages": 73
+  },
+  "region-tabasco-mexico": {
+    "article": "Tabasco",
+    "dailyReaders": 206,
+    "languages": 96
   },
   "region-tamil-nadu-india": {
     "article": "Tamil Nadu",
@@ -13948,6 +16133,11 @@
     "article": "Tatarstan",
     "dailyReaders": 991,
     "languages": 146
+  },
+  "region-tennessee-united-states": {
+    "article": "Tennessee",
+    "dailyReaders": 2323,
+    "languages": 200
   },
   "region-texas-united-states": {
     "article": "Texas",
@@ -13979,6 +16169,11 @@
     "dailyReaders": 84,
     "languages": 101
   },
+  "region-turkana-county-kenya": {
+    "article": "Turkana County",
+    "dailyReaders": 53,
+    "languages": 26
+  },
   "region-tuscany-italy": {
     "article": "Tuscany",
     "dailyReaders": 869,
@@ -14004,10 +16199,25 @@
     "dailyReaders": 2244,
     "languages": 200
   },
+  "region-uttarakhand-india": {
+    "article": "Uttarakhand",
+    "dailyReaders": 982,
+    "languages": 123
+  },
   "region-valais-switzerland": {
     "article": "Valais",
     "dailyReaders": 213,
     "languages": 98
+  },
+  "region-valencian-community-spain": {
+    "article": "Valencian Community",
+    "dailyReaders": 420,
+    "languages": 121
+  },
+  "region-van-province-turkey": {
+    "article": "Van Province",
+    "dailyReaders": 59,
+    "languages": 84
   },
   "region-veneto-italy": {
     "article": "Veneto",
@@ -14018,6 +16228,11 @@
     "article": "Victoria (state)",
     "dailyReaders": 852,
     "languages": 131
+  },
+  "region-vorarlberg-austria": {
+    "article": "Vorarlberg",
+    "dailyReaders": 215,
+    "languages": 107
   },
   "region-wales-united-kingdom": {
     "article": "Wales",
@@ -14034,6 +16249,16 @@
     "dailyReaders": 82,
     "languages": 91
   },
+  "region-west-bengal-india": {
+    "article": "West Bengal",
+    "dailyReaders": 1654,
+    "languages": 136
+  },
+  "region-west-coast-region-new-zealand": {
+    "article": "West Coast Region",
+    "dailyReaders": 56,
+    "languages": 44
+  },
   "region-western-australia-australia": {
     "article": "Western Australia",
     "dailyReaders": 1004,
@@ -14044,6 +16269,16 @@
     "dailyReaders": 461,
     "languages": 86
   },
+  "region-wisconsin-united-states": {
+    "article": "Wisconsin",
+    "dailyReaders": 2369,
+    "languages": 197
+  },
+  "region-wyoming-united-states": {
+    "article": "Wyoming",
+    "dailyReaders": 2406,
+    "languages": 195
+  },
   "region-xinjiang-china": {
     "article": "Xinjiang",
     "dailyReaders": 1768,
@@ -14053,6 +16288,11 @@
     "article": "Sakha Republic",
     "dailyReaders": 1400,
     "languages": 136
+  },
+  "region-yukon-canada": {
+    "article": "Yukon",
+    "dailyReaders": 1151,
+    "languages": 129
   },
   "region-yunnan-china": {
     "article": "Yunnan",
@@ -14068,6 +16308,11 @@
     "article": "Zeeland",
     "dailyReaders": 353,
     "languages": 105
+  },
+  "region-zhejiang-china": {
+    "article": "Zhejiang",
+    "dailyReaders": 661,
+    "languages": 109
   },
   "river-aare-at-bern-switzerland": {
     "article": "Aare",

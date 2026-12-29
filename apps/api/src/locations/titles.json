@@ -543,11 +543,35 @@
     "ca": "Catàstrofe d'Aberfan",
     "it": "Disastro di Aberfan"
   },
+  "Abidjan": {
+    "fr": "Abidjan",
+    "es": "Abiyán",
+    "ca": "Abidjan",
+    "it": "Abidjan"
+  },
+  "Abkhazia": {
+    "fr": "République d'Abkhazie",
+    "es": "Abjasia",
+    "ca": "Abkhàzia",
+    "it": "Abcasia"
+  },
+  "Abruzzo": {
+    "fr": "Abruzzes",
+    "es": "Abruzos",
+    "ca": "Abruços",
+    "it": "Abruzzo"
+  },
   "Absheron Peninsula": {
     "fr": "Péninsule d'Abşeron",
     "es": "Península de Absherón",
     "ca": "Península d'Abşeron",
     "it": "Penisola di Abşeron"
+  },
+  "Abu Dhabi": {
+    "fr": "Abou Dabi (ville)",
+    "es": "Abu Dabi (ciudad)",
+    "ca": "Abu Dhabi (ciutat)",
+    "it": "Abu Dhabi"
   },
   "Abu Simbel": {
     "fr": "Temples d'Abou Simbel",
@@ -555,16 +579,34 @@
     "ca": "Abu Simbel",
     "it": "Abu Simbel"
   },
+  "Abuja": {
+    "fr": "Abuja",
+    "es": "Abuya",
+    "ca": "Abuja",
+    "it": "Abuja"
+  },
   "Abydos, Egypt": {
     "fr": "Abydos (Égypte)",
     "es": "Abidos",
     "ca": "Abidos",
     "it": "Abido (Egitto)"
   },
+  "Acapulco": {
+    "fr": "Acapulco",
+    "es": "Acapulco de Juárez",
+    "ca": "Acapulco",
+    "it": "Acapulco"
+  },
   "Accona Desert": {
     "fr": "Désert d'Accona",
     "es": "Desierto de Accona",
     "it": "Deserto di Accona"
+  },
+  "Accra": {
+    "fr": "Accra",
+    "es": "Acra",
+    "ca": "Accra",
+    "it": "Accra"
   },
   "Aceh": {
     "fr": "Aceh",
@@ -614,6 +656,24 @@
     "ca": "Pic d'Adam",
     "it": "Sri Pada"
   },
+  "Addis Ababa": {
+    "fr": "Addis-Abeba",
+    "es": "Adís Abeba",
+    "ca": "Addis Abeba",
+    "it": "Addis Abeba"
+  },
+  "Adelaide": {
+    "fr": "Adélaïde (Australie)",
+    "es": "Adelaida (Australia)",
+    "ca": "Adelaida (Austràlia)",
+    "it": "Adelaide (Australia)"
+  },
+  "Aden": {
+    "fr": "Aden",
+    "es": "Adén",
+    "ca": "Aden",
+    "it": "Aden"
+  },
   "Adige": {
     "fr": "Adige",
     "es": "Adigio",
@@ -649,6 +709,12 @@
     "es": "Mar Egeo",
     "ca": "Mar Egea",
     "it": "Mar Egeo"
+  },
+  "Afar Region": {
+    "fr": "Afar (région)",
+    "es": "Región de Afar",
+    "ca": "Regió Àfar",
+    "it": "Regione degli Afar"
   },
   "Afghanistan": {
     "fr": "Afghanistan",
@@ -701,6 +767,12 @@
     "es": "Isla Akimiski",
     "ca": "Illa Akimiski",
     "it": "Akimiski"
+  },
+  "Akita Prefecture": {
+    "fr": "Préfecture d'Akita",
+    "es": "Prefectura de Akita",
+    "ca": "Prefectura d'Akita",
+    "it": "Prefettura di Akita"
   },
   "Akosombo Dam": {
     "fr": "Barrage d'Akosombo",
@@ -779,6 +851,12 @@
     "ca": "Aldan (riu)",
     "it": "Aldan (fiume)"
   },
+  "Alexandria": {
+    "fr": "Alexandrie",
+    "es": "Alejandría",
+    "ca": "Alexandria",
+    "it": "Alessandria d'Egitto"
+  },
   "Algarve": {
     "fr": "Algarve",
     "es": "Algarve",
@@ -790,6 +868,12 @@
     "es": "Argelia",
     "ca": "Algèria",
     "it": "Algeria"
+  },
+  "Algiers": {
+    "fr": "Alger",
+    "es": "Argel",
+    "ca": "Alger",
+    "it": "Algeri"
   },
   "Algodones Dunes": {
     "fr": "Dunes Algodones",
@@ -812,6 +896,12 @@
     "ca": "Alice Springs",
     "it": "Alice Springs"
   },
+  "Almaty": {
+    "fr": "Almaty",
+    "es": "Almaty",
+    "ca": "Almaty",
+    "it": "Almaty"
+  },
   "Alpamayo": {
     "fr": "Alpamayo",
     "es": "Alpamayo",
@@ -829,6 +919,12 @@
     "es": "Macizo de Altái",
     "ca": "Massís de l'Altai",
     "it": "Monti Altaj"
+  },
+  "Altai Republic": {
+    "fr": "République de l'Altaï",
+    "es": "República de Altái",
+    "ca": "República de l'Altai",
+    "it": "Repubblica dell'Altaj"
   },
   "Altyn-Tagh": {
     "fr": "Altyn-Tagh",
@@ -848,6 +944,12 @@
     "ca": "Amami Ōshima",
     "it": "Amami Ōshima"
   },
+  "Amapá": {
+    "fr": "Amapá",
+    "es": "Amapá",
+    "ca": "Estat d'Amapá",
+    "it": "Amapá"
+  },
   "Amarna": {
     "fr": "Amarna",
     "es": "Amarna",
@@ -865,6 +967,12 @@
     "es": "Selva amazónica",
     "ca": "Selva amazònica"
   },
+  "Amazonas Department, Colombia": {
+    "fr": "Amazonas (Colombie)",
+    "es": "Amazonas (Colombia)",
+    "ca": "Departament de l'Amazones",
+    "it": "Dipartimento di Amazonas"
+  },
   "Ambae": {
     "fr": "Ambae",
     "es": "Ambae",
@@ -880,6 +988,12 @@
     "es": "Ambrym",
     "ca": "Ambrym",
     "it": "Ambrym"
+  },
+  "Amman": {
+    "fr": "Amman",
+    "es": "Amán",
+    "ca": "Amman",
+    "it": "Amman"
   },
   "Amphitheatre of El Jem": {
     "fr": "Amphithéâtre d'El Jem",
@@ -1006,6 +1120,12 @@
     "ca": "Aní",
     "it": "Ani (città)"
   },
+  "Ankara": {
+    "fr": "Ankara",
+    "es": "Ankara",
+    "ca": "Ankara",
+    "it": "Ankara"
+  },
   "Annamite Range": {
     "fr": "Chaîne Annamitique",
     "es": "Cordillera Annamita",
@@ -1015,6 +1135,12 @@
   "Annapurna": {
     "fr": "Annapurna I",
     "it": "Annapurna I"
+  },
+  "Antalya": {
+    "fr": "Antalya",
+    "es": "Antalya",
+    "ca": "Antalya",
+    "it": "Adalia"
   },
   "Antananarivo": {
     "fr": "Antananarivo",
@@ -1040,11 +1166,29 @@
     "ca": "Antigua i Barbuda",
     "it": "Antigua e Barbuda"
   },
+  "Antioquia Department": {
+    "fr": "Antioquia",
+    "es": "Antioquia",
+    "ca": "Departament d'Antioquia",
+    "it": "Dipartimento di Antioquia"
+  },
   "Antisana": {
     "fr": "Antisana",
     "es": "Volcán Antisana",
     "ca": "Antisana",
     "it": "Antisana"
+  },
+  "Antofagasta": {
+    "fr": "Antofagasta",
+    "es": "Antofagasta",
+    "ca": "Antofagasta",
+    "it": "Antofagasta"
+  },
+  "Antwerp": {
+    "fr": "Anvers",
+    "es": "Amberes",
+    "ca": "Anvers",
+    "it": "Anversa"
   },
   "Anuradhapura": {
     "fr": "Anurâdhapura",
@@ -1063,6 +1207,12 @@
     "es": "Monte Cook",
     "ca": "Mont Cook",
     "it": "Aoraki/Monte Cook"
+  },
+  "Aosta Valley": {
+    "fr": "Vallée d'Aoste",
+    "es": "Valle de Aosta",
+    "ca": "Vall d'Aosta",
+    "it": "Valle d'Aosta"
   },
   "Apalachicola Bay": {
     "es": "Bahía Apalachicola"
@@ -1231,6 +1381,12 @@
     "es": "Volcán Arenal",
     "it": "Vulcano Arenal"
   },
+  "Arequipa": {
+    "fr": "Arequipa",
+    "es": "Arequipa",
+    "ca": "Arequipa",
+    "it": "Arequipa"
+  },
   "Argentina": {
     "fr": "Argentine",
     "es": "Argentina",
@@ -1240,11 +1396,29 @@
   "Argentine Monte": {
     "es": "Ecorregión terrestre del monte"
   },
+  "Arizona": {
+    "fr": "Arizona",
+    "es": "Arizona",
+    "ca": "Arizona",
+    "it": "Arizona"
+  },
+  "Arkansas": {
+    "fr": "Arkansas",
+    "es": "Arkansas",
+    "ca": "Arkansas",
+    "it": "Arkansas"
+  },
   "Arkansas River": {
     "fr": "Arkansas (rivière)",
     "es": "Río Arkansas",
     "ca": "Riu Arkansas",
     "it": "Arkansas (fiume)"
+  },
+  "Arkhangelsk": {
+    "fr": "Arkhangelsk",
+    "es": "Arcángel (Rusia)",
+    "ca": "Arkhànguelsk",
+    "it": "Arcangelo (Russia)"
   },
   "Armenia": {
     "fr": "Arménie",
@@ -1281,6 +1455,12 @@
     "es": "Aruba",
     "ca": "Aruba",
     "it": "Aruba"
+  },
+  "Arunachal Pradesh": {
+    "fr": "Arunachal Pradesh",
+    "es": "Arunachal Pradesh",
+    "ca": "Arunachal Pradesh",
+    "it": "Arunachal Pradesh"
   },
   "Ashdown Forest": {
     "fr": "Forêt d'Ashdown",
@@ -1338,6 +1518,24 @@
     "ca": "Astana",
     "it": "Astana"
   },
+  "Asturias": {
+    "fr": "Asturies",
+    "es": "Asturias",
+    "ca": "Astúries",
+    "it": "Asturie"
+  },
+  "Asunción": {
+    "fr": "Asuncion",
+    "es": "Asunción",
+    "ca": "Asunción",
+    "it": "Asunción"
+  },
+  "Aswan": {
+    "fr": "Assouan",
+    "es": "Asuán",
+    "ca": "Assuan",
+    "it": "Assuan"
+  },
   "Aswan High Dam": {
     "fr": "Haut barrage d'Assouan",
     "es": "Presa de Asuán",
@@ -1349,6 +1547,12 @@
     "es": "Desierto de Atacama",
     "ca": "Desert d'Atacama",
     "it": "Deserto di Atacama"
+  },
+  "Atacama Region": {
+    "fr": "Région d'Atacama",
+    "es": "Región de Atacama",
+    "ca": "Regió d'Atacama",
+    "it": "Regione di Atacama"
   },
   "Atatürk Dam": {
     "fr": "Barrage Atatürk",
@@ -1371,6 +1575,12 @@
     "es": "Atenas",
     "ca": "Atenes",
     "it": "Atene"
+  },
+  "Atlanta": {
+    "fr": "Atlanta",
+    "es": "Atlanta",
+    "ca": "Atlanta",
+    "it": "Atlanta"
   },
   "Atlas Mountains": {
     "fr": "Atlas (massif)",
@@ -1458,6 +1668,12 @@
     "es": "Austria",
     "ca": "Àustria",
     "it": "Austria"
+  },
+  "Auvergne-Rhône-Alpes": {
+    "fr": "Auvergne-Rhône-Alpes",
+    "es": "Auvernia-Ródano-Alpes",
+    "ca": "Alvèrnia-Roine-Alps",
+    "it": "Alvernia-Rodano-Alpi"
   },
   "Auyán-tepui": {
     "fr": "Auyan Tepuy",
@@ -1571,6 +1787,18 @@
     "es": "Desierto de Badain Jaran",
     "it": "Deserto di Badain Jaran"
   },
+  "Badakhshan Province": {
+    "fr": "Badakhchan (Afghanistan)",
+    "es": "Provincia de Badajshán",
+    "ca": "Província de Badakhxan",
+    "it": "Badakhshan"
+  },
+  "Baden-Württemberg": {
+    "fr": "Bade-Wurtemberg",
+    "es": "Baden-Wurtemberg",
+    "ca": "Baden-Württemberg",
+    "it": "Baden-Württemberg"
+  },
   "Baffin Bay": {
     "fr": "Baie de Baffin",
     "es": "Bahía de Baffin",
@@ -1592,6 +1820,12 @@
   "Bagana": {
     "fr": "Bagana (volcan)",
     "ca": "Bagana"
+  },
+  "Baghdad": {
+    "fr": "Bagdad",
+    "es": "Bagdad",
+    "ca": "Bagdad",
+    "it": "Baghdad"
   },
   "Bahariya Oasis": {
     "fr": "Al-Bahariya",
@@ -1643,6 +1877,12 @@
     "fr": "Río Baker",
     "es": "Río Baker"
   },
+  "Baku": {
+    "fr": "Bakou",
+    "es": "Bakú",
+    "ca": "Bakú",
+    "it": "Baku"
+  },
   "Balearic Sea": {
     "fr": "Mer des Baléares",
     "es": "Mar Balear",
@@ -1683,11 +1923,23 @@
     "ca": "Mar Bàltica",
     "it": "Mar Baltico"
   },
+  "Bamako": {
+    "fr": "Bamako",
+    "es": "Bamako",
+    "ca": "Bamako",
+    "it": "Bamako"
+  },
   "Banda Sea": {
     "fr": "Mer de Banda",
     "es": "Mar de Banda",
     "ca": "Mar de Banda",
     "it": "Mar di Banda"
+  },
+  "Bandar Abbas": {
+    "fr": "Bandar Abbas",
+    "es": "Bandar Abbás",
+    "ca": "Bandar Abbas",
+    "it": "Bandar Abbas"
   },
   "Bandung Conference": {
     "fr": "Conférence de Bandung",
@@ -1748,6 +2000,12 @@
     "ca": "Mar de Barentsz",
     "it": "Mare di Barents"
   },
+  "Bariloche": {
+    "fr": "San Carlos de Bariloche",
+    "es": "San Carlos de Bariloche",
+    "ca": "San Carlos de Bariloche",
+    "it": "San Carlos de Bariloche"
+  },
   "Barisan Mountains": {
     "fr": "Bukit Barisan",
     "es": "Cordillera de Barisan",
@@ -1764,6 +2022,18 @@
     "fr": "Île Barren",
     "es": "Isla Barren",
     "it": "Isola Barren"
+  },
+  "Basel": {
+    "fr": "Bâle",
+    "es": "Basilea",
+    "ca": "Basilea",
+    "it": "Basilea"
+  },
+  "Bashkortostan": {
+    "fr": "Bachkirie",
+    "es": "Baskortostán",
+    "ca": "Baixkíria",
+    "it": "Baschiria"
   },
   "Basilica of Our Lady of Peace": {
     "fr": "Basilique Notre-Dame-de-la-Paix de Yamoussoukro",
@@ -1782,6 +2052,12 @@
     "es": "País Vasco",
     "ca": "Comunitat Autònoma del País Basc",
     "it": "Paesi Baschi"
+  },
+  "Basra": {
+    "fr": "Bassorah",
+    "es": "Basora",
+    "ca": "Bàssora",
+    "it": "Bassora"
   },
   "Bass Strait": {
     "fr": "Détroit de Bass",
@@ -2690,6 +2966,12 @@
     "ca": "Batalla de Saratoga",
     "it": "Battaglia di Saratoga"
   },
+  "Batumi": {
+    "fr": "Batoumi",
+    "es": "Batumi",
+    "ca": "Batumi",
+    "it": "Batumi"
+  },
   "Bavaria": {
     "fr": "Bavière",
     "es": "Baviera",
@@ -2747,6 +3029,12 @@
     "fr": "Baie de l'Abondance",
     "it": "Baia dell'Abbondanza"
   },
+  "Bayan-Ölgii Province": {
+    "fr": "Bayan-Ölgii (province)",
+    "es": "Provincia de Bayan-Ölgiy",
+    "ca": "Província de Bayan-Ölgii",
+    "it": "Provincia del Bajan-Ôlgij"
+  },
   "Bayuda Desert": {
     "fr": "Désert de Bayouda",
     "es": "Desierto de Bayuda",
@@ -2771,11 +3059,35 @@
     "ca": "Beerenberg",
     "it": "Beerenberg"
   },
+  "Beijing": {
+    "fr": "Pékin",
+    "es": "Pekín",
+    "ca": "Pequín",
+    "it": "Pechino"
+  },
+  "Beira, Mozambique": {
+    "fr": "Beira (Mozambique)",
+    "es": "Beira (Mozambique)",
+    "ca": "Beira",
+    "it": "Beira (Mozambico)"
+  },
+  "Beirut": {
+    "fr": "Beyrouth",
+    "es": "Beirut",
+    "ca": "Beirut",
+    "it": "Beirut"
+  },
   "Belarus": {
     "fr": "Biélorussie",
     "es": "Bielorrusia",
     "ca": "Belarús",
     "it": "Bielorussia"
+  },
+  "Belfast": {
+    "fr": "Belfast",
+    "es": "Belfast",
+    "ca": "Belfast",
+    "it": "Belfast"
   },
   "Belgium": {
     "fr": "Belgique",
@@ -2786,6 +3098,12 @@
   "Belgrad Forest": {
     "fr": "Forêt de Belgrad",
     "it": "Foresta di Belgrado"
+  },
+  "Belgrade": {
+    "fr": "Belgrade",
+    "es": "Belgrado",
+    "ca": "Belgrad",
+    "it": "Belgrado"
   },
   "Belitung": {
     "fr": "Belitung",
@@ -2816,6 +3134,12 @@
     "es": "Parque nacional Belum Temenggor",
     "it": "Parco nazionale Belum-Temenggor"
   },
+  "Belém": {
+    "fr": "Belém",
+    "es": "Belém (Brasil)",
+    "ca": "Belém do Pará",
+    "it": "Belém"
+  },
   "Belém Tower": {
     "fr": "Tour de Belém",
     "es": "Torre de Belém",
@@ -2827,6 +3151,24 @@
     "es": "Ben Nevis",
     "ca": "Ben Nevis",
     "it": "Ben Nevis"
+  },
+  "Bengaluru": {
+    "fr": "Bangalore",
+    "es": "Bangalore",
+    "ca": "Bangalore",
+    "it": "Bangalore"
+  },
+  "Benghazi": {
+    "fr": "Benghazi",
+    "es": "Bengasi",
+    "ca": "Bengasi",
+    "it": "Bengasi"
+  },
+  "Beni Department": {
+    "fr": "Département du Beni",
+    "es": "Departamento del Beni",
+    "ca": "Departament de Beni",
+    "it": "Dipartimento di Beni"
   },
   "Benin": {
     "fr": "Bénin",
@@ -2869,6 +3211,12 @@
     "es": "Muro de Berlín",
     "ca": "Mur de Berlín",
     "it": "Muro di Berlino"
+  },
+  "Bern": {
+    "fr": "Berne",
+    "es": "Berna",
+    "ca": "Berna",
+    "it": "Berna"
   },
   "Betpak-Dala": {
     "fr": "Steppe de la Faim (Kazakhstan)",
@@ -2928,11 +3276,23 @@
     "ca": "Golf de Biafra",
     "it": "Golfo del Biafra"
   },
+  "Bihar": {
+    "fr": "Bihar",
+    "es": "Bihar",
+    "ca": "Bihar",
+    "it": "Bihar"
+  },
   "Bikini Atoll": {
     "fr": "Bikini (atoll)",
     "es": "Atolón Bikini",
     "ca": "Atol de Bikini",
     "it": "Atollo di Bikini"
+  },
+  "Bilbao": {
+    "fr": "Bilbao",
+    "es": "Bilbao",
+    "ca": "Bilbao",
+    "it": "Bilbao"
   },
   "Bilma": {
     "fr": "Bilma",
@@ -2962,6 +3322,12 @@
     "es": "Birka",
     "ca": "Birka",
     "it": "Birka"
+  },
+  "Birmingham": {
+    "fr": "Birmingham",
+    "es": "Birmingham",
+    "ca": "Birmingham",
+    "it": "Birmingham"
   },
   "Bishkek": {
     "fr": "Bichkek",
@@ -3018,6 +3384,12 @@
     "ca": "Bletchley Park",
     "it": "Bletchley Park"
   },
+  "Bloemfontein": {
+    "fr": "Bloemfontein",
+    "es": "Bloemfontein",
+    "ca": "Bloemfontein",
+    "it": "Bloemfontein"
+  },
   "Bloody Sunday (1972)": {
     "fr": "Bloody Sunday (1972)",
     "es": "Domingo Sangriento (1972)",
@@ -3054,10 +3426,22 @@
     "ca": "Bobo-Dioulasso",
     "it": "Bobo-Dioulasso"
   },
+  "Bocas del Toro Province": {
+    "fr": "Bocas del Toro (province)",
+    "es": "Provincia de Bocas del Toro",
+    "ca": "Província de Bocas del Toro",
+    "it": "Provincia di Bocas del Toro"
+  },
   "Bodh Gaya": {
     "fr": "Bodhgaya",
     "es": "Bodh Gaya",
     "it": "Bodh Gaya"
+  },
+  "Bogotá": {
+    "fr": "Bogota",
+    "es": "Bogotá",
+    "ca": "Bogotà",
+    "it": "Bogotà"
   },
   "Bohai Sea": {
     "fr": "Golfe de Bohai",
@@ -3094,6 +3478,18 @@
     "es": "Bolivia",
     "ca": "Bolívia",
     "it": "Bolivia"
+  },
+  "Bologna": {
+    "fr": "Bologne",
+    "es": "Bolonia",
+    "ca": "Bolonya",
+    "it": "Bologna"
+  },
+  "Bolívar (state)": {
+    "fr": "État de Bolívar",
+    "es": "Estado Bolívar",
+    "ca": "Estat Bolívar",
+    "it": "Bolívar (stato)"
   },
   "Bombing of Guernica": {
     "fr": "Bombardement de Guernica",
@@ -3222,6 +3618,12 @@
     "ca": "Illa de Bougainville",
     "it": "Bougainville (isola)"
   },
+  "Bourgogne-Franche-Comté": {
+    "fr": "Bourgogne-Franche-Comté",
+    "es": "Borgoña-Franco Condado",
+    "ca": "Borgonya-Franc Comtat",
+    "it": "Borgogna-Franca Contea"
+  },
   "Brahmaputra River": {
     "fr": "Brahmapoutre",
     "es": "Brahmaputra",
@@ -3240,6 +3642,12 @@
     "ca": "Massís de Brandberg",
     "it": "Massiccio Brandberg"
   },
+  "Brandenburg": {
+    "fr": "Brandebourg",
+    "es": "Brandeburgo",
+    "ca": "Brandenburg",
+    "it": "Brandeburgo"
+  },
   "Brandenburg Gate": {
     "fr": "Porte de Brandebourg",
     "es": "Puerta de Brandeburgo",
@@ -3251,6 +3659,12 @@
     "es": "Brasilia",
     "ca": "Brasília",
     "it": "Brasilia"
+  },
+  "Bratislava": {
+    "fr": "Bratislava",
+    "es": "Bratislava",
+    "ca": "Bratislava",
+    "it": "Bratislava"
   },
   "Bratsk Reservoir": {
     "fr": "Réservoir de Bratsk",
@@ -3269,11 +3683,35 @@
     "ca": "Brasil",
     "it": "Brasile"
   },
+  "Brazzaville": {
+    "fr": "Brazzaville",
+    "es": "Brazzaville",
+    "ca": "Brazzaville",
+    "it": "Brazzaville"
+  },
   "Brač": {
     "fr": "Brač",
     "es": "Brač",
     "ca": "Brač",
     "it": "Brazza"
+  },
+  "Bremen": {
+    "fr": "Brême",
+    "es": "Bremen",
+    "ca": "Bremen",
+    "it": "Brema"
+  },
+  "Brest, France": {
+    "fr": "Brest",
+    "es": "Brest (Francia)",
+    "ca": "Brest",
+    "it": "Brest (Francia)"
+  },
+  "Brisbane": {
+    "fr": "Brisbane",
+    "es": "Brisbane",
+    "ca": "Brisbane",
+    "it": "Brisbane"
   },
   "Brisbane River": {
     "fr": "Brisbane (fleuve)",
@@ -3325,9 +3763,21 @@
     "ca": "Serralada Brooks",
     "it": "Monti Brooks"
   },
+  "Broome, Western Australia": {
+    "fr": "Broome",
+    "es": "Broome",
+    "ca": "Broome (Austràlia Occidental)",
+    "it": "Broome"
+  },
   "Bruce Peninsula": {
     "fr": "Péninsule Bruce",
     "it": "Penisola di Bruce (Canada)"
+  },
+  "Bruges": {
+    "fr": "Bruges",
+    "es": "Brujas",
+    "ca": "Bruges",
+    "it": "Bruges"
   },
   "Brumadinho dam disaster": {
     "fr": "Rupture du barrage de Brumadinho",
@@ -3349,6 +3799,12 @@
   },
   "Bryansky Les Nature Reserve": {
     "es": "Reserva natural del Bosque de Briansk"
+  },
+  "Bucharest": {
+    "fr": "Bucarest",
+    "es": "Bucarest",
+    "ca": "Bucarest",
+    "it": "Bucarest"
   },
   "Buckingham Palace": {
     "fr": "Palais de Buckingham",
@@ -3381,8 +3837,20 @@
     "ca": "Buh Occidental",
     "it": "Bug occidentale"
   },
+  "Bukhara": {
+    "fr": "Boukhara",
+    "es": "Bujará",
+    "ca": "Bukharà",
+    "it": "Bukhara"
+  },
   "Bukit Peninsula": {
     "fr": "Péninsule de Bukit"
+  },
+  "Bulawayo": {
+    "fr": "Bulawayo",
+    "es": "Bulawayo",
+    "ca": "Bulawayo",
+    "it": "Bulawayo"
   },
   "Bulgaria": {
     "fr": "Bulgarie",
@@ -3436,6 +3904,18 @@
     "es": "Burundi",
     "ca": "Burundi",
     "it": "Burundi"
+  },
+  "Buryatia": {
+    "fr": "Bouriatie",
+    "es": "Buriatia",
+    "ca": "Buriàtia",
+    "it": "Buriazia"
+  },
+  "Busan": {
+    "fr": "Pusan",
+    "es": "Busan",
+    "ca": "Busan",
+    "it": "Busan"
   },
   "Butrint": {
     "fr": "Butrint",
@@ -3502,6 +3982,12 @@
     "ca": "Cesarea de Palestina",
     "it": "Cesarea marittima"
   },
+  "Cagliari": {
+    "fr": "Cagliari",
+    "es": "Cagliari",
+    "ca": "Càller",
+    "it": "Cagliari"
+  },
   "Cahokia": {
     "fr": "Cahokia",
     "es": "Cahokia",
@@ -3513,6 +3999,12 @@
     "es": "Embalse de Cahora Bassa",
     "ca": "Cahora Bassa",
     "it": "Diga di Cabora Bassa"
+  },
+  "Cairns": {
+    "fr": "Cairns",
+    "es": "Cairns",
+    "ca": "Cairns",
+    "it": "Cairns"
   },
   "Cairo": {
     "fr": "Le Caire",
@@ -3553,6 +4045,18 @@
     "ca": "Bosc caledoni",
     "it": "Foreste di conifere della Caledonia"
   },
+  "Calgary": {
+    "fr": "Calgary",
+    "es": "Calgary",
+    "ca": "Calgary",
+    "it": "Calgary"
+  },
+  "Cali": {
+    "fr": "Cali",
+    "es": "Cali",
+    "ca": "Cali",
+    "it": "Cali"
+  },
   "California": {
     "fr": "Californie",
     "es": "California",
@@ -3586,11 +4090,35 @@
   "Camp Fire (2018)": {
     "fr": "Camp Fire"
   },
+  "Campania": {
+    "fr": "Campanie",
+    "es": "Campania",
+    "ca": "Campània",
+    "it": "Campania"
+  },
+  "Campeche": {
+    "fr": "Campeche (État)",
+    "es": "Campeche",
+    "ca": "Estat de Campeche",
+    "it": "Campeche"
+  },
   "Canada": {
     "fr": "Canada",
     "es": "Canadá",
     "ca": "Canadà",
     "it": "Canada"
+  },
+  "Canberra": {
+    "fr": "Canberra",
+    "es": "Camberra",
+    "ca": "Canberra",
+    "it": "Canberra"
+  },
+  "Cancún": {
+    "fr": "Cancún",
+    "es": "Cancún",
+    "ca": "Cancun",
+    "it": "Cancún"
   },
   "Cantabrian Mountains": {
     "fr": "Cordillère Cantabrique",
@@ -3697,6 +4225,12 @@
     "ca": "Capri",
     "it": "Isola di Capri"
   },
+  "Caracas": {
+    "fr": "Caracas",
+    "es": "Caracas",
+    "ca": "Caracas",
+    "it": "Caracas"
+  },
   "Caracol": {
     "fr": "Caracol (Belize)",
     "es": "El Caracol (Belice)",
@@ -3712,6 +4246,12 @@
   "Carcross Desert": {
     "es": "Desierto de Carcross",
     "it": "Deserto di Carcross"
+  },
+  "Cardiff": {
+    "fr": "Cardiff",
+    "es": "Cardiff",
+    "ca": "Cardiff",
+    "it": "Cardiff"
   },
   "Caribbean Sea": {
     "fr": "Mer des Caraïbes",
@@ -3755,6 +4295,12 @@
     "ca": "Cartago",
     "it": "Cartagine"
   },
+  "Casablanca": {
+    "fr": "Casablanca",
+    "es": "Casablanca",
+    "ca": "Casablanca",
+    "it": "Casablanca"
+  },
   "Cascade Range": {
     "fr": "Chaîne des Cascades",
     "es": "Cordillera de las Cascadas",
@@ -3783,6 +4329,12 @@
     "es": "Castilla y León",
     "ca": "Castella i Lleó",
     "it": "Castiglia e León"
+  },
+  "Castilla–La Mancha": {
+    "fr": "Castille-La Manche",
+    "es": "Castilla-La Mancha",
+    "ca": "Castella - la Manxa",
+    "it": "Castiglia-La Mancia"
   },
   "Catalonia": {
     "fr": "Catalogne",
@@ -3817,11 +4369,29 @@
     "ca": "Cayambe",
     "it": "Cayambe (vulcano)"
   },
+  "Cayenne": {
+    "fr": "Cayenne",
+    "es": "Cayena",
+    "ca": "Caiena",
+    "it": "Caienna"
+  },
+  "Ceará": {
+    "fr": "Ceará",
+    "es": "Ceará",
+    "ca": "Ceará",
+    "it": "Ceará"
+  },
   "Cebu": {
     "fr": "Cebu (province)",
     "es": "Provincia de Cebú",
     "ca": "Província de Cebu",
     "it": "Provincia di Cebu"
+  },
+  "Cebu City": {
+    "fr": "Cebu (ville)",
+    "es": "Cebú",
+    "ca": "Cebu (ciutat)",
+    "it": "Cebu"
   },
   "Cedars of God": {
     "fr": "Cèdres de Dieu",
@@ -3973,6 +4543,18 @@
     "ca": "Chenab",
     "it": "Chenab"
   },
+  "Chengdu": {
+    "fr": "Chengdu",
+    "es": "Chengdu",
+    "ca": "Chengdu",
+    "it": "Chengdu"
+  },
+  "Chennai": {
+    "fr": "Madras",
+    "es": "Chennai",
+    "ca": "Chennai",
+    "it": "Chennai"
+  },
   "Chernobyl disaster": {
     "fr": "Catastrophe nucléaire de Tchernobyl",
     "es": "Accidente de Chernóbil",
@@ -3996,6 +4578,12 @@
     "es": "Bahía de Chesapeake",
     "ca": "Badia de Chesapeake",
     "it": "Baia di Chesapeake"
+  },
+  "Chiang Mai": {
+    "fr": "Chiang Mai",
+    "es": "Chiang Mai",
+    "ca": "Chiang Mai",
+    "it": "Chiang Mai"
   },
   "Chiapas": {
     "fr": "Chiapas",
@@ -4137,6 +4725,12 @@
     "ca": "Illa Christmas",
     "it": "Isola di Natale"
   },
+  "Chubut Province": {
+    "fr": "Province de Chubut",
+    "es": "Provincia del Chubut",
+    "ca": "Chubut",
+    "it": "Provincia del Chubut"
+  },
   "Chugach Mountains": {
     "fr": "Montagnes Chugach",
     "es": "Cordillera Chugach",
@@ -4172,6 +4766,12 @@
     "es": "Basílica de la Natividad",
     "ca": "Basílica de la Nativitat",
     "it": "Basilica della Natività"
+  },
+  "Churchill, Manitoba": {
+    "fr": "Churchill (Manitoba)",
+    "es": "Churchill (Manitoba)",
+    "ca": "Churchill (Manitoba)",
+    "it": "Churchill (Manitoba)"
   },
   "Chuuk Lagoon": {
     "fr": "Îles Truk",
@@ -4242,6 +4842,12 @@
     "ca": "Illa de Coiba",
     "it": "Parco nazionale di Coiba"
   },
+  "Cologne": {
+    "fr": "Cologne",
+    "es": "Colonia (Alemania)",
+    "ca": "Colònia (Alemanya)",
+    "it": "Colonia (Germania)"
+  },
   "Cologne Cathedral": {
     "fr": "Cathédrale de Cologne",
     "es": "Catedral de Colonia",
@@ -4253,6 +4859,12 @@
     "es": "Colombia",
     "ca": "Colòmbia",
     "it": "Colombia"
+  },
+  "Colombo": {
+    "fr": "Colombo",
+    "es": "Colombo",
+    "ca": "Colombo",
+    "it": "Colombo (Sri Lanka)"
   },
   "Colorado": {
     "fr": "Colorado",
@@ -4293,11 +4905,23 @@
     "ca": "Riu Colville",
     "it": "Colville (fiume)"
   },
+  "Comodoro Rivadavia": {
+    "fr": "Comodoro Rivadavia",
+    "es": "Comodoro Rivadavia",
+    "ca": "Comodoro Rivadavia",
+    "it": "Comodoro Rivadavia"
+  },
   "Comoros": {
     "fr": "Comores (pays)",
     "es": "Comoras",
     "ca": "Comores",
     "it": "Comore"
+  },
+  "Conakry": {
+    "fr": "Conakry",
+    "es": "Conakri",
+    "ca": "Conakry",
+    "it": "Conakry"
   },
   "Concepción (volcano)": {
     "fr": "Concepción (Nicaragua)",
@@ -4330,6 +4954,18 @@
     "fr": "Connecticut (fleuve)",
     "es": "Río Connecticut",
     "it": "Connecticut (fiume)"
+  },
+  "Constantine, Algeria": {
+    "fr": "Constantine (Algérie)",
+    "es": "Constantina (Argelia)",
+    "ca": "Constantina (Algèria)",
+    "it": "Costantina (Algeria)"
+  },
+  "Constanța": {
+    "fr": "Constanța",
+    "es": "Constanza (Rumania)",
+    "ca": "Constanța",
+    "it": "Costanza (Romania)"
   },
   "Conímbriga": {
     "fr": "Conimbriga",
@@ -4416,6 +5052,12 @@
     "es": "Canal de Corinto",
     "ca": "Canal de Corint",
     "it": "Canale di Corinto"
+  },
+  "Cork (city)": {
+    "fr": "Cork",
+    "es": "Cork",
+    "ca": "Cork",
+    "it": "Cork"
   },
   "Cork Harbour": {
     "fr": "Cork Harbour"
@@ -4542,6 +5184,12 @@
     "es": "Parque nacional del Río Cross",
     "it": "Parco nazionale di Cross River"
   },
+  "Cross River State": {
+    "fr": "Cross River",
+    "es": "Estado de Cross River",
+    "ca": "Cross River",
+    "it": "Cross River"
+  },
   "Crozon": {
     "fr": "Crozon",
     "es": "Crozon",
@@ -4603,11 +5251,23 @@
     "ca": "Curaçao",
     "it": "Curaçao"
   },
+  "Curitiba": {
+    "fr": "Curitiba",
+    "es": "Curitiba",
+    "ca": "Curitiba",
+    "it": "Curitiba"
+  },
   "Curonian Spit": {
     "fr": "Isthme de Courlande",
     "es": "Istmo de Curlandia",
     "ca": "Istme de Curlàndia",
     "it": "Penisola di Neringa"
+  },
+  "Cusco": {
+    "fr": "Cuzco",
+    "es": "Cusco",
+    "ca": "Cusco",
+    "it": "Cusco"
   },
   "Cyclone Idai": {
     "fr": "Cyclone Idai",
@@ -4649,6 +5309,12 @@
     "ca": "Parc Nacional de Cat Tien",
     "it": "Parco nazionale di Cat Tien"
   },
+  "Córdoba, Argentina": {
+    "fr": "Córdoba (Argentine)",
+    "es": "Córdoba (Argentina)",
+    "ca": "Córdoba (Argentina)",
+    "it": "Córdoba (Argentina)"
+  },
   "Côn Sơn Island": {
     "fr": "Côn Son",
     "es": "Isla Côn Sơn",
@@ -4664,6 +5330,12 @@
     "es": "Túneles de Cuchi",
     "ca": "Túnel de Cu Chi",
     "it": "Tunnel di Cu Chi"
+  },
+  "Da Nang": {
+    "fr": "Da Nang",
+    "es": "Đà Nẵng",
+    "ca": "Da Nang",
+    "it": "Đà Nẵng"
   },
   "Dabie Mountains": {
     "fr": "Monts Dabie",
@@ -4709,11 +5381,29 @@
     "ca": "Oasi de Dajla",
     "it": "Dakhla"
   },
+  "Dalarna County": {
+    "fr": "Comté de Dalécarlie",
+    "es": "Provincia de Dalecarlia",
+    "ca": "Comtat de Dalarna",
+    "it": "Contea di Dalarna"
+  },
+  "Dallas": {
+    "fr": "Dallas",
+    "es": "Dallas",
+    "ca": "Dallas",
+    "it": "Dallas"
+  },
   "Dallol (hydrothermal system)": {
     "fr": "Dallol (volcan)",
     "es": "Dallol",
     "ca": "Dallol (volcà)",
     "it": "Dallol (vulcano)"
+  },
+  "Damascus": {
+    "fr": "Damas",
+    "es": "Damasco",
+    "ca": "Damasc",
+    "it": "Damasco"
   },
   "Dampier Peninsula": {
     "fr": "Péninsule de Dampier",
@@ -4740,6 +5430,12 @@
   "Danum Valley Conservation Area": {
     "es": "Área de Conservación del Valle de Danum",
     "it": "Area di conservazione della Danum Valley"
+  },
+  "Dar es Salaam": {
+    "fr": "Dar es Salam",
+    "es": "Dar es-Salam",
+    "ca": "Dar es Salaam",
+    "it": "Dar es Salaam"
   },
   "Darién National Park": {
     "fr": "Parc national de Darién",
@@ -4775,6 +5471,12 @@
     "es": "Duina",
     "ca": "Dvinà Occidental",
     "it": "Daugava"
+  },
+  "Davao City": {
+    "fr": "Davao",
+    "es": "Dávao",
+    "ca": "Davao",
+    "it": "Davao"
   },
   "Davao Gulf": {
     "fr": "Golfe de Davao",
@@ -4819,6 +5521,12 @@
     "es": "Río Delaware",
     "ca": "Riu Delaware",
     "it": "Delaware (fiume)"
+  },
+  "Delhi": {
+    "fr": "Delhi",
+    "es": "Delhi",
+    "ca": "Delhi",
+    "it": "Delhi"
   },
   "Deliblatska Peščara": {
     "fr": "Deliblatska peščara",
@@ -4879,6 +5587,12 @@
     "ca": "Dent Blanche",
     "it": "Dent Blanche"
   },
+  "Denver": {
+    "fr": "Denver",
+    "es": "Denver",
+    "ca": "Denver",
+    "it": "Denver"
+  },
   "Department of Loreto": {
     "fr": "Département de Loreto (Pérou)",
     "es": "Departamento de Loreto",
@@ -4888,6 +5602,12 @@
   "Derna dam collapses": {
     "fr": "Effondrement des barrages de Derna",
     "it": "Alluvione di Derna del 2023"
+  },
+  "Detroit": {
+    "fr": "Détroit (Michigan)",
+    "es": "Detroit",
+    "ca": "Detroit",
+    "it": "Detroit"
   },
   "Devil's Island": {
     "fr": "Île du Diable",
@@ -4905,6 +5625,12 @@
     "es": "Isla Devon",
     "ca": "Illa Devon",
     "it": "Isola di Devon"
+  },
+  "Dhaka": {
+    "fr": "Dacca",
+    "es": "Daca",
+    "ca": "Dacca",
+    "it": "Dacca"
   },
   "Dhaulagiri": {
     "fr": "Dhaulagiri",
@@ -5049,6 +5775,12 @@
     "ca": "Riu Don",
     "it": "Don (fiume Russia)"
   },
+  "Donetsk Oblast": {
+    "fr": "Oblast de Donetsk",
+    "es": "Óblast de Donetsk",
+    "ca": "Óblast de Donetsk",
+    "it": "Oblast' di Donec'k"
+  },
   "Dongting Lake": {
     "fr": "Lac Dongting",
     "es": "Lago Dongting",
@@ -5063,6 +5795,12 @@
     "es": "Río Dordoña",
     "ca": "Dordonya (riu)",
     "it": "Dordogna (fiume)"
+  },
+  "Douala": {
+    "fr": "Douala",
+    "es": "Duala",
+    "ca": "Douala",
+    "it": "Douala"
   },
   "Dougga": {
     "fr": "Dougga",
@@ -5095,6 +5833,12 @@
     "ca": "Drava",
     "it": "Drava"
   },
+  "Dresden": {
+    "fr": "Dresde",
+    "es": "Dresde",
+    "ca": "Dresden",
+    "it": "Dresda"
+  },
   "Drina": {
     "fr": "Drina",
     "es": "Drina",
@@ -5112,6 +5856,18 @@
     "es": "Lago Dubawnt",
     "it": "Lago Dubawnt"
   },
+  "Dublin": {
+    "fr": "Dublin",
+    "es": "Dublín",
+    "ca": "Dublín",
+    "it": "Dublino"
+  },
+  "Dubrovnik": {
+    "fr": "Dubrovnik",
+    "es": "Dubrovnik",
+    "ca": "Dubrovnik",
+    "it": "Ragusa (Croazia)"
+  },
   "Duluth, Minnesota": {
     "fr": "Duluth (Minnesota)",
     "es": "Duluth (Minnesota)",
@@ -5124,6 +5880,12 @@
     "ca": "Duna de Pilat",
     "it": "Duna di Pilat"
   },
+  "Dunedin": {
+    "fr": "Dunedin",
+    "es": "Dunedin",
+    "ca": "Dunedin",
+    "it": "Dunedin"
+  },
   "Dunkirk evacuation": {
     "fr": "Évacuation de Dunkerque",
     "es": "Operación Dinamo",
@@ -5135,6 +5897,24 @@
     "es": "Dura Europos",
     "ca": "Dura Europos",
     "it": "Dura Europos"
+  },
+  "Durango": {
+    "fr": "Durango (État)",
+    "es": "Durango",
+    "ca": "Estat de Durango",
+    "it": "Durango (stato)"
+  },
+  "Durban": {
+    "fr": "Durban",
+    "es": "Durban",
+    "ca": "Durban",
+    "it": "Durban"
+  },
+  "Dushanbe": {
+    "fr": "Douchanbé",
+    "es": "Dusambé",
+    "ca": "Duixanbé",
+    "it": "Dušanbe"
   },
   "Dust Bowl": {
     "fr": "Dust Bowl",
@@ -5170,6 +5950,12 @@
     "ca": "Illa Soledad",
     "it": "Falkland Orientale"
   },
+  "East Kazakhstan Region": {
+    "fr": "Kazakhstan-Oriental",
+    "es": "Kazajistán Oriental",
+    "ca": "Província del Kazakhstan Oriental",
+    "it": "Regione del Kazakistan Orientale"
+  },
   "East Siberian Sea": {
     "fr": "Mer de Sibérie orientale",
     "es": "Mar de Siberia Oriental",
@@ -5181,6 +5967,12 @@
     "es": "Isla de Pascua",
     "ca": "Illa de Pasqua",
     "it": "Isola di Pasqua"
+  },
+  "Eastern Cape": {
+    "fr": "Cap-Oriental",
+    "es": "Provincia del Cabo Oriental",
+    "ca": "Cap Oriental",
+    "it": "Provincia del Capo Orientale"
   },
   "Eastern Desert": {
     "fr": "Désert Arabique",
@@ -5221,11 +6013,23 @@
     "ca": "Equador",
     "it": "Ecuador"
   },
+  "Edinburgh": {
+    "fr": "Édimbourg",
+    "es": "Edimburgo",
+    "ca": "Edimburg",
+    "it": "Edimburgo"
+  },
   "Edinburgh Castle": {
     "fr": "Château d'Édimbourg",
     "es": "Castillo de Edimburgo",
     "ca": "Castell d'Edimburg",
     "it": "Castello di Edimburgo"
+  },
+  "Edmonton": {
+    "fr": "Edmonton",
+    "es": "Edmonton",
+    "ca": "Edmonton",
+    "it": "Edmonton"
   },
   "Egypt": {
     "fr": "Égypte",
@@ -5277,6 +6081,12 @@
     "es": "El Mirador (ciudad maya)",
     "ca": "El Mirador (ciutat maia)",
     "it": "El Mirador"
+  },
+  "El Paso, Texas": {
+    "fr": "El Paso (Texas)",
+    "es": "El Paso (Texas)",
+    "ca": "El Paso",
+    "it": "El Paso"
   },
   "El Salvador": {
     "fr": "Salvador",
@@ -5344,6 +6154,12 @@
     "ca": "Emi Koussi",
     "it": "Emi Koussi"
   },
+  "Emilia-Romagna": {
+    "fr": "Émilie-Romagne",
+    "es": "Emilia-Romaña",
+    "ca": "Emília-Romanya",
+    "it": "Emilia-Romagna"
+  },
   "Empire State Building": {
     "fr": "Empire State Building",
     "es": "Empire State Building",
@@ -5409,6 +6225,12 @@
     "ca": "Guinea Equatorial",
     "it": "Guinea Equatoriale"
   },
+  "Erbil": {
+    "fr": "Erbil",
+    "es": "Erbil (Irak)",
+    "ca": "Arbela",
+    "it": "Erbil"
+  },
   "Erg Chebbi": {
     "fr": "Erg Chebbi",
     "es": "Erg Chebbi",
@@ -5443,6 +6265,12 @@
     "es": "Erupción del Vesubio en 79",
     "ca": "Erupció del Vesuvi del 79",
     "it": "Eruzione del Vesuvio del 79"
+  },
+  "Esmeraldas Province": {
+    "fr": "Esmeraldas (province)",
+    "es": "Provincia de Esmeraldas",
+    "ca": "Província d'Esmeraldas",
+    "it": "Provincia di Esmeraldas"
   },
   "Espinhaço Mountains": {
     "fr": "Serra do Espinhaço",
@@ -5547,6 +6375,12 @@
     "ca": "Fagradalsfjall",
     "it": "Fagradalsfjall"
   },
+  "Fairbanks, Alaska": {
+    "fr": "Fairbanks (Alaska)",
+    "es": "Fairbanks",
+    "ca": "Fairbanks",
+    "it": "Fairbanks"
+  },
   "Faisal Mosque": {
     "fr": "Mosquée Faisal",
     "es": "Mezquita Faisal",
@@ -5588,6 +6422,12 @@
     "es": "Fernando de Noroña",
     "ca": "Fernando de Noronha",
     "it": "Fernando de Noronha"
+  },
+  "Fez, Morocco": {
+    "fr": "Fès",
+    "es": "Fez",
+    "ca": "Fes",
+    "it": "Fès"
   },
   "Fiji": {
     "fr": "Fidji",
@@ -5670,6 +6510,12 @@
     "ca": "Carena de Flinders",
     "it": "Monti Flinders"
   },
+  "Florence": {
+    "fr": "Florence",
+    "es": "Florencia",
+    "ca": "Florència",
+    "it": "Firenze"
+  },
   "Flores": {
     "fr": "Florès",
     "es": "Isla de Flores (Indonesia)",
@@ -5747,11 +6593,23 @@
     "ca": "Formentera",
     "it": "Formentera"
   },
+  "Formosa Province": {
+    "fr": "Province de Formosa",
+    "es": "Provincia de Formosa",
+    "ca": "Província de Formosa",
+    "it": "Provincia di Formosa"
+  },
   "Fort Sumter": {
     "fr": "Fort Sumter",
     "es": "Fort Sumter",
     "ca": "Fort Sumter",
     "it": "Fort Sumter"
+  },
+  "Fortaleza": {
+    "fr": "Fortaleza",
+    "es": "Fortaleza (Brasil)",
+    "ca": "Fortaleza",
+    "it": "Fortaleza"
   },
   "Foxe Basin": {
     "fr": "Bassin de Foxe",
@@ -5775,17 +6633,41 @@
     "fr": "Éboulement de Frank",
     "es": "Deslizamiento de Frank"
   },
+  "Frankfurt": {
+    "fr": "Francfort-sur-le-Main",
+    "es": "Fráncfort del Meno",
+    "ca": "Frankfurt del Main",
+    "it": "Francoforte sul Meno"
+  },
   "Fraser River": {
     "fr": "Fleuve Fraser",
     "es": "Río Fraser",
     "ca": "Riu Fraser",
     "it": "Fraser (fiume)"
   },
+  "Free State (province)": {
+    "fr": "État libre (Afrique du Sud)",
+    "es": "Provincia del Estado Libre",
+    "ca": "Estat Lliure (Sud-àfrica)",
+    "it": "Stato libero"
+  },
+  "Freetown": {
+    "fr": "Freetown",
+    "es": "Freetown",
+    "ca": "Freetown",
+    "it": "Freetown"
+  },
   "Friesland": {
     "fr": "Frise (province)",
     "es": "Provincia de Frisia",
     "ca": "Província de Frísia",
     "it": "Frisia (provincia)"
+  },
+  "Friuli-Venezia Giulia": {
+    "fr": "Frioul-Vénétie Julienne",
+    "es": "Friul-Venecia Julia",
+    "ca": "Friül - Venècia Júlia",
+    "it": "Friuli-Venezia Giulia"
   },
   "Frobisher Bay": {
     "fr": "Baie de Frobisher",
@@ -5798,6 +6680,18 @@
     "es": "Fuerteventura",
     "ca": "Fuerteventura",
     "it": "Fuerteventura"
+  },
+  "Fujian": {
+    "fr": "Fujian",
+    "es": "Fujian",
+    "ca": "Fujian",
+    "it": "Fujian"
+  },
+  "Fukuoka": {
+    "fr": "Fukuoka",
+    "es": "Fukuoka",
+    "ca": "Fukuoka",
+    "it": "Fukuoka"
   },
   "Fukushima nuclear accident": {
     "fr": "Accident nucléaire de Fukushima",
@@ -5821,6 +6715,12 @@
     "es": "Gabón",
     "ca": "Gabon",
     "it": "Gabon"
+  },
+  "Gaborone": {
+    "fr": "Gaborone",
+    "es": "Gaborone",
+    "ca": "Gaborone",
+    "it": "Gaborone"
   },
   "Galdhøpiggen": {
     "fr": "Galdhøpiggen",
@@ -5857,6 +6757,12 @@
     "es": "Bahía de Galveston",
     "ca": "Badia de Galveston",
     "it": "Baia di Galveston"
+  },
+  "Galway": {
+    "fr": "Galway",
+    "es": "Galway",
+    "ca": "Galway",
+    "it": "Galway"
   },
   "Gamalama": {
     "fr": "Gamalama",
@@ -5927,6 +6833,12 @@
     "ca": "Garona",
     "it": "Garonna"
   },
+  "Garoua": {
+    "fr": "Garoua",
+    "es": "Garua (Camerún)",
+    "ca": "Garoua",
+    "it": "Garoua"
+  },
   "Gasherbrum I": {
     "fr": "Gasherbrum I",
     "es": "Gasherbrum I",
@@ -5949,6 +6861,12 @@
     "es": "Península de Gazelle",
     "it": "Penisola Gazelle"
   },
+  "Gdańsk": {
+    "fr": "Gdańsk",
+    "es": "Gdansk",
+    "ca": "Gdańsk",
+    "it": "Danzica"
+  },
   "Gdańsk Shipyard": {
     "fr": "Chantiers navals de Gdańsk",
     "es": "Astillero de Gdansk",
@@ -5966,6 +6884,18 @@
     "es": "Ginebra",
     "ca": "Ginebra",
     "it": "Ginevra"
+  },
+  "Genoa": {
+    "fr": "Gênes",
+    "es": "Génova",
+    "ca": "Gènova",
+    "it": "Genova"
+  },
+  "Georgetown, Guyana": {
+    "fr": "Georgetown (Guyana)",
+    "es": "Georgetown",
+    "ca": "Georgetown (Guyana)",
+    "it": "Georgetown (Guyana)"
   },
   "Georgia (country)": {
     "fr": "Géorgie (pays)",
@@ -6018,6 +6948,12 @@
     "fr": "Presqu'île de Giens",
     "it": "Penisola di Giens"
   },
+  "Gilan province": {
+    "fr": "Guilan (province)",
+    "es": "Provincia de Guilán",
+    "ca": "Guilan",
+    "it": "Gilan"
+  },
   "Gir National Park": {
     "fr": "Parc national et sanctuaire faunique de Gir",
     "es": "Parque nacional del Bosque de Gir",
@@ -6036,6 +6972,12 @@
     "ca": "Glanum",
     "it": "Glanum"
   },
+  "Glasgow": {
+    "fr": "Glasgow",
+    "es": "Glasgow",
+    "ca": "Glasgow",
+    "it": "Glasgow"
+  },
   "Glen Canyon Dam": {
     "fr": "Barrage de Glen Canyon",
     "es": "Presa del Cañón de Glen",
@@ -6049,6 +6991,12 @@
     "es": "Río Glomma",
     "ca": "Glomma",
     "it": "Glomma"
+  },
+  "Goa": {
+    "fr": "Goa",
+    "es": "Goa",
+    "ca": "Goa",
+    "it": "Goa"
   },
   "Gobi Desert": {
     "fr": "Désert de Gobi",
@@ -6065,6 +7013,12 @@
     "es": "Río Godavari",
     "ca": "Godàvari",
     "it": "Godavari"
+  },
+  "Goiás": {
+    "fr": "Goiás",
+    "es": "Goiás",
+    "ca": "Estat de Goiás",
+    "it": "Goiás"
   },
   "Gola Rainforest National Park": {
     "fr": "Parc national de Gola Rainforest",
@@ -6095,17 +7049,35 @@
     "es": "Golmud",
     "it": "Golmud"
   },
+  "Goma": {
+    "fr": "Goma",
+    "es": "Goma (ciudad)",
+    "ca": "Goma (ciutat)",
+    "it": "Goma"
+  },
   "Gordion": {
     "fr": "Gordion",
     "es": "Gordio",
     "ca": "Gòrdion",
     "it": "Gordio (città antica)"
   },
+  "Gorno-Badakhshan": {
+    "fr": "Haut-Badakhchan",
+    "es": "Provincia de Alto Badajshán",
+    "ca": "Gorno-Badakhxan",
+    "it": "Regione Autonoma di Gorno-Badahšon"
+  },
   "Gorée": {
     "fr": "Île de Gorée",
     "es": "Isla de Gorea",
     "ca": "Gorée",
     "it": "Gorée"
+  },
+  "Gothenburg": {
+    "fr": "Göteborg",
+    "es": "Gotemburgo",
+    "ca": "Göteborg",
+    "it": "Göteborg"
   },
   "Gotland": {
     "fr": "Gotland",
@@ -6124,6 +7096,12 @@
     "es": "Gozo",
     "ca": "Gozo",
     "it": "Gozo"
+  },
+  "Gqeberha": {
+    "fr": "Port Elizabeth",
+    "es": "Puerto Elizabeth",
+    "ca": "Gqeberha",
+    "it": "Port Elizabeth"
   },
   "Graham Island": {
     "fr": "Île Graham (Colombie-Britannique)",
@@ -6441,6 +7419,12 @@
     "ca": "Grisons",
     "it": "Canton Grigioni"
   },
+  "Groningen": {
+    "fr": "Groningue",
+    "es": "Groninga",
+    "ca": "Groningen",
+    "it": "Groninga"
+  },
   "Groote Eylandt": {
     "fr": "Groote Eylandt",
     "es": "Groote Eylandt",
@@ -6462,6 +7446,12 @@
     "es": "Grytviken",
     "ca": "Grytviken",
     "it": "Grytviken"
+  },
+  "Guadalajara": {
+    "fr": "Guadalajara (Mexique)",
+    "es": "Guadalajara (México)",
+    "ca": "Guadalajara (Mèxic)",
+    "it": "Guadalajara (Messico)"
   },
   "Guadalcanal campaign": {
     "fr": "Bataille de Guadalcanal",
@@ -6520,6 +7510,18 @@
     "ca": "Guangdong",
     "it": "Guangdong"
   },
+  "Guangxi": {
+    "fr": "Guangxi",
+    "es": "Guangxi",
+    "ca": "Guangxi",
+    "it": "Guangxi"
+  },
+  "Guangzhou": {
+    "fr": "Canton (Chine)",
+    "es": "Cantón (China)",
+    "ca": "Canton",
+    "it": "Canton"
+  },
   "Guantanamo Bay detention camp": {
     "fr": "Camp de Guantánamo",
     "es": "Centro de detención de Guantánamo",
@@ -6531,6 +7533,18 @@
     "es": "Guatemala",
     "ca": "Guatemala",
     "it": "Guatemala"
+  },
+  "Guatemala City": {
+    "fr": "Guatemala (ville)",
+    "es": "Ciudad de Guatemala",
+    "ca": "Ciutat de Guatemala",
+    "it": "Città del Guatemala"
+  },
+  "Guayaquil": {
+    "fr": "Guayaquil",
+    "es": "Guayaquil",
+    "ca": "Guayaquil",
+    "it": "Guayaquil"
   },
   "Guayas River": {
     "fr": "Río Guayas (Équateur)",
@@ -6565,6 +7579,12 @@
     "es": "Guinea-Bisáu",
     "ca": "Guinea-Bissau",
     "it": "Guinea-Bissau"
+  },
+  "Guizhou": {
+    "fr": "Guizhou",
+    "es": "Guizhou",
+    "ca": "Guizhou",
+    "it": "Guizhou"
   },
   "Gujarat": {
     "fr": "Gujarat",
@@ -6863,6 +7883,12 @@
     "ca": "Haguenau",
     "it": "Haguenau"
   },
+  "Haifa": {
+    "fr": "Haïfa",
+    "es": "Haifa",
+    "ca": "Haifa",
+    "it": "Haifa"
+  },
   "Hainan": {
     "fr": "Hainan",
     "es": "Hainan",
@@ -6901,6 +7927,12 @@
     "es": "Explosión de Halifax",
     "it": "Esplosione di Halifax"
   },
+  "Halifax, Nova Scotia": {
+    "fr": "Halifax (Nouvelle-Écosse)",
+    "es": "Halifax",
+    "ca": "Halifax",
+    "it": "Halifax (Canada)"
+  },
   "Hallasan": {
     "fr": "Hallasan",
     "es": "Hallasan",
@@ -6916,6 +7948,12 @@
   "Hambach Forest": {
     "fr": "Forêt de Hambach",
     "ca": "Bosc de Hambach"
+  },
+  "Hamburg": {
+    "fr": "Hambourg",
+    "es": "Hamburgo",
+    "ca": "Hamburg",
+    "it": "Amburgo"
   },
   "Hamersley Range": {
     "fr": "Monts Hamersley",
@@ -6954,11 +7992,29 @@
     "es": "Península de Hanko",
     "it": "Penisola di Hanko"
   },
+  "Hanoi": {
+    "fr": "Hanoï",
+    "es": "Hanói",
+    "ca": "Hanoi",
+    "it": "Hanoi"
+  },
   "Harappa": {
     "fr": "Harappa",
     "es": "Harappa",
     "ca": "Harappa",
     "it": "Harappa"
+  },
+  "Harare": {
+    "fr": "Harare",
+    "es": "Harare",
+    "ca": "Harare",
+    "it": "Harare"
+  },
+  "Harbin": {
+    "fr": "Harbin",
+    "es": "Harbin",
+    "ca": "Harbin",
+    "it": "Harbin"
   },
   "Harenna Forest": {
     "fr": "Forêt d'Harenna"
@@ -6976,6 +8032,12 @@
     "ca": "Mesquita de Hassan II",
     "it": "Moschea di Hassan II"
   },
+  "Hatay Province": {
+    "fr": "Hatay",
+    "es": "Provincia de Hatay",
+    "ca": "Província de Hatay",
+    "it": "Provincia di Hatay"
+  },
   "Hatra": {
     "fr": "Hatra",
     "es": "Hatra",
@@ -6988,11 +8050,23 @@
     "ca": "Hattusa",
     "it": "Ḫattuša"
   },
+  "Hauts-de-France": {
+    "fr": "Hauts-de-France",
+    "es": "Alta Francia",
+    "ca": "Alts de França",
+    "it": "Alta Francia"
+  },
   "Havana": {
     "fr": "La Havane",
     "es": "La Habana",
     "ca": "L'Havana",
     "it": "L'Avana"
+  },
+  "Hawaii": {
+    "fr": "Hawaï",
+    "es": "Hawái",
+    "ca": "Hawaii",
+    "it": "Hawaii"
   },
   "Hecate Strait": {
     "fr": "Détroit d'Hecate",
@@ -7034,6 +8108,12 @@
     "es": "Península de Hel",
     "it": "Penisola di Hel"
   },
+  "Helmand Province": {
+    "fr": "Helmand (province)",
+    "es": "Provincia de Helmand",
+    "ca": "Província de Helmand",
+    "it": "Helmand"
+  },
   "Helmand River": {
     "fr": "Helmand (rivière)",
     "es": "Río Helmand",
@@ -7047,6 +8127,12 @@
     "it": "Helsinki"
   },
   "Hengchun Peninsula": {},
+  "Herat": {
+    "fr": "Hérat",
+    "es": "Herat",
+    "ca": "Herat",
+    "it": "Herat"
+  },
   "Herculaneum": {
     "fr": "Herculanum",
     "es": "Herculano",
@@ -7058,6 +8144,12 @@
     "es": "Herðubreið",
     "ca": "Herðubreið",
     "it": "Herðubreið"
+  },
+  "Hesse": {
+    "fr": "Hesse (land)",
+    "es": "Hesse",
+    "ca": "Hessen",
+    "it": "Assia"
   },
   "Hierapolis": {
     "fr": "Hiérapolis",
@@ -7076,6 +8168,12 @@
     "es": "Hiiumaa",
     "ca": "Hiiumaa",
     "it": "Hiiumaa (isola)"
+  },
+  "Himachal Pradesh": {
+    "fr": "Himachal Pradesh",
+    "es": "Himachal Pradesh",
+    "ca": "Himachal Pradesh",
+    "it": "Himachal Pradesh"
   },
   "Himalayas": {
     "fr": "Himalaya",
@@ -7123,6 +8221,18 @@
     "es": "Hjälmaren",
     "ca": "Hjälmaren",
     "it": "Hjälmaren"
+  },
+  "Ho Chi Minh City": {
+    "fr": "Hô Chi Minh-Ville",
+    "es": "Ciudad Ho Chi Minh",
+    "ca": "Ciutat Ho Chi Minh",
+    "it": "Ho Chi Minh (città)"
+  },
+  "Hobart": {
+    "fr": "Hobart",
+    "es": "Hobart",
+    "ca": "Hobart",
+    "it": "Hobart"
   },
   "Hoge Kempen National Park": {
     "fr": "Parc national de la Haute Campine",
@@ -7178,6 +8288,12 @@
     "ca": "Pont Hong Kong-Zhuhai-Macau",
     "it": "Ponte Hong Kong-Zhuhai-Macao"
   },
+  "Honolulu": {
+    "fr": "Honolulu",
+    "es": "Honolulu",
+    "ca": "Honolulu",
+    "it": "Honolulu"
+  },
   "Honshu": {
     "fr": "Honshū",
     "es": "Honshu",
@@ -7207,6 +8323,12 @@
     "es": "Jotán (ciudad)",
     "ca": "Hotan",
     "it": "Hotan"
+  },
+  "Houston": {
+    "fr": "Houston",
+    "es": "Houston",
+    "ca": "Houston",
+    "it": "Houston"
   },
   "Howland Island": {
     "fr": "Île Howland",
@@ -7240,6 +8362,12 @@
   "Huaynaputina": {
     "fr": "Huaynaputina",
     "es": "Huaynaputina"
+  },
+  "Hubei": {
+    "fr": "Hubei",
+    "es": "Hubei",
+    "ca": "Hubei",
+    "it": "Hubei"
   },
   "Hudson Bay": {
     "fr": "Baie d'Hudson",
@@ -7286,6 +8414,12 @@
     "es": "Oficinas salitreras de Humberstone y Santa Laura",
     "ca": "Mines de nitre de Humberstone i Santa Laura",
     "it": "Raffinerie di salnitro di Humberstone e Santa Laura"
+  },
+  "Hunan": {
+    "fr": "Hunan",
+    "es": "Hunan",
+    "ca": "Hunan",
+    "it": "Hunan"
   },
   "Hungary": {
     "fr": "Hongrie",
@@ -7354,6 +8488,12 @@
     "es": "Hverfjall",
     "it": "Hverfjall"
   },
+  "Hyderabad": {
+    "fr": "Hyderabad",
+    "es": "Hyderabad (India)",
+    "ca": "Hyderabad (Índia)",
+    "it": "Hyderabad"
+  },
   "Hyrcanian forests": {
     "fr": "Forêts mixtes hyrcaniennes de la Caspienne",
     "es": "Bosque mixto hircano del Caspio",
@@ -7383,6 +8523,12 @@
     "es": "Islandia",
     "ca": "Islàndia",
     "it": "Islanda"
+  },
+  "Idaho": {
+    "fr": "Idaho",
+    "es": "Idaho",
+    "ca": "Idaho",
+    "it": "Idaho"
   },
   "Iguape-Cananéia-Paranaguá estuary lagoon complex": {},
   "Iguaçu National Park": {
@@ -7512,6 +8658,24 @@
     "ca": "Mar Jònica",
     "it": "Mar Ionio"
   },
+  "Iowa": {
+    "fr": "Iowa",
+    "es": "Iowa",
+    "ca": "Iowa",
+    "it": "Iowa"
+  },
+  "Iqaluit": {
+    "fr": "Iqaluit",
+    "es": "Iqaluit",
+    "ca": "Iqaluit",
+    "it": "Iqaluit"
+  },
+  "Iquique": {
+    "fr": "Iquique",
+    "es": "Iquique",
+    "ca": "Iquique",
+    "it": "Iquique"
+  },
   "Iquitos": {
     "fr": "Iquitos",
     "es": "Iquitos",
@@ -7559,6 +8723,12 @@
     "ca": "Mar d'Irlanda",
     "it": "Mare d'Irlanda"
   },
+  "Irkutsk": {
+    "fr": "Irkoutsk",
+    "es": "Irkutsk",
+    "ca": "Irkutsk",
+    "it": "Irkutsk"
+  },
   "Irrawaddy Delta": {
     "it": "Delta dell'Irrawaddy"
   },
@@ -7596,6 +8766,12 @@
     "fr": "Baie d'Ise",
     "es": "Bahía de Ise"
   },
+  "Isfahan": {
+    "fr": "Ispahan",
+    "es": "Isfahán",
+    "ca": "Esfahan",
+    "it": "Esfahan"
+  },
   "Ishim (river)": {
     "fr": "Ichim (rivière)",
     "es": "Río Ishim",
@@ -7613,6 +8789,12 @@
     "es": "Isla de la Juventud",
     "ca": "Illa de la Juventud",
     "it": "Isola della Gioventù"
+  },
+  "Islamabad": {
+    "fr": "Islamabad",
+    "es": "Islamabad",
+    "ca": "Islamabad",
+    "it": "Islamabad"
   },
   "Islay": {
     "fr": "Islay (Écosse)",
@@ -7780,7 +8962,25 @@
     "fr": "Péninsule de Jaffna",
     "es": "Península de Jaffna"
   },
+  "Jaipur": {
+    "fr": "Jaipur",
+    "es": "Jaipur",
+    "ca": "Jaipur",
+    "it": "Jaipur"
+  },
+  "Jakarta": {
+    "fr": "Jakarta",
+    "es": "Yakarta",
+    "ca": "Jakarta",
+    "it": "Giacarta"
+  },
   "Jalapão State Park": {},
+  "Jalisco": {
+    "fr": "Jalisco",
+    "es": "Jalisco",
+    "ca": "Jalisco",
+    "it": "Jalisco"
+  },
   "Jallianwala Bagh massacre": {
     "fr": "Massacre d'Amritsar",
     "es": "Masacre de Amritsar",
@@ -7834,6 +9034,12 @@
     "ca": "Mar de Java",
     "it": "Mar di Giava"
   },
+  "Jayapura": {
+    "fr": "Jayapura",
+    "es": "Jayapura",
+    "ca": "Jayapura",
+    "it": "Jayapura"
+  },
   "Jebel Marra": {
     "fr": "Djebel Marra",
     "es": "Montañas Marrah",
@@ -7850,6 +9056,12 @@
     "es": "Jebel Shams",
     "ca": "Jebel Xams",
     "it": "Jabal Shams"
+  },
+  "Jeddah": {
+    "fr": "Djeddah",
+    "es": "Yeda",
+    "ca": "Jiddah",
+    "it": "Gedda"
   },
   "Jeju Island": {
     "fr": "Île de Jeju",
@@ -7874,6 +9086,12 @@
     "es": "Ruinas de Jiaohe",
     "ca": "Jiaohe"
   },
+  "Jilin": {
+    "fr": "Jilin",
+    "es": "Jilin",
+    "ca": "Jilin",
+    "it": "Jilin (provincia)"
+  },
   "Jim Corbett National Park": {
     "fr": "Parc national Jim Corbett",
     "es": "Parque nacional de Jim Corbett",
@@ -7883,6 +9101,12 @@
     "fr": "Massif du Jinggang",
     "es": "Montes Jinggang",
     "it": "Monti Jinggang"
+  },
+  "Johannesburg": {
+    "fr": "Johannesbourg",
+    "es": "Johannesburgo",
+    "ca": "Johannesburg",
+    "it": "Johannesburg"
   },
   "John Brown's raid on Harpers Ferry": {
     "fr": "Raid de John Brown contre Harpers Ferry",
@@ -7985,11 +9209,23 @@
     "ca": "K2",
     "it": "K2"
   },
+  "Kabul": {
+    "fr": "Kaboul",
+    "es": "Kabul",
+    "ca": "Kabul",
+    "it": "Kabul"
+  },
   "Kabul River": {
     "fr": "Kaboul (rivière)",
     "es": "Río Kabul",
     "ca": "Riu Kabul",
     "it": "Kabul (fiume)"
+  },
+  "Kagoshima Prefecture": {
+    "fr": "Préfecture de Kagoshima",
+    "es": "Prefectura de Kagoshima",
+    "ca": "Prefectura de Kagoshima",
+    "it": "Prefettura di Kagoshima"
   },
   "Kaingaroa Forest": {
     "fr": "Forêt de Kaingaroa"
@@ -7999,6 +9235,12 @@
     "es": "Lago Kainji",
     "ca": "Llac Kainji",
     "it": "Lago Kainji"
+  },
+  "Kainuu": {
+    "fr": "Cajanie",
+    "es": "Región de Kainuu",
+    "ca": "Kainuu",
+    "it": "Kainuu"
   },
   "Kaipara Harbour": {
     "es": "Puerto de Kaipara"
@@ -8029,6 +9271,12 @@
     "ca": "Óblast de Kaliningrad",
     "it": "Oblast' di Kaliningrad"
   },
+  "Kalmykia": {
+    "fr": "Kalmoukie",
+    "es": "Kalmukia",
+    "ca": "Calmúquia",
+    "it": "Calmucchia"
+  },
   "Kama (river)": {
     "fr": "Kama (rivière)",
     "es": "Río Kama",
@@ -8046,6 +9294,12 @@
     "es": "Península de Kamchatka",
     "ca": "Kamtxatka",
     "it": "Kamčatka"
+  },
+  "Kampala": {
+    "fr": "Kampala",
+    "es": "Kampala",
+    "ca": "Kampala",
+    "it": "Kampala"
   },
   "Kampinos Forest": {
     "fr": "Forêt de Kampinos",
@@ -8082,11 +9336,29 @@
     "es": "Monte Canlaón",
     "it": "Monte Kanla-on"
   },
+  "Kano (city)": {
+    "fr": "Kano (Nigeria)",
+    "es": "Kano",
+    "ca": "Kano",
+    "it": "Kano"
+  },
   "Kansai International Airport": {
     "fr": "Aéroport international du Kansai",
     "es": "Aeropuerto Internacional de Kansai",
     "ca": "Aeroport Internacional de Kansai",
     "it": "Aeroporto Internazionale del Kansai"
+  },
+  "Kansas": {
+    "fr": "Kansas",
+    "es": "Kansas",
+    "ca": "Kansas",
+    "it": "Kansas"
+  },
+  "Kaohsiung": {
+    "fr": "Kaohsiung",
+    "es": "Kaohsiung",
+    "ca": "Kaohsiung",
+    "it": "Kaohsiung"
   },
   "Kaptai Lake": {
     "fr": "Lac Kaptai",
@@ -8106,6 +9378,12 @@
     "es": "Mar de Kara",
     "ca": "Mar de Kara",
     "it": "Mare di Kara"
+  },
+  "Karachi": {
+    "fr": "Karachi",
+    "es": "Karachi",
+    "ca": "Karachi",
+    "it": "Karachi"
   },
   "Karaganda": {
     "fr": "Karaganda",
@@ -8161,6 +9439,12 @@
     "ca": "Temple de Karnak",
     "it": "Complesso templare di Karnak"
   },
+  "Karnataka": {
+    "fr": "Karnataka",
+    "es": "Karnataka",
+    "ca": "Karnataka",
+    "it": "Karnataka"
+  },
   "Karoo": {
     "fr": "Désert du Karoo",
     "es": "Karoo",
@@ -8198,6 +9482,12 @@
     "ca": "Riu Kasai",
     "it": "Kasai (fiume)"
   },
+  "Kashgar": {
+    "fr": "Kachgar",
+    "es": "Kasgar",
+    "ca": "Kaixgar",
+    "it": "Kashgar"
+  },
   "Kata Tjuta": {
     "fr": "Kata Tjuṯa/Monts Olga",
     "es": "Kata Tjuṯa",
@@ -8209,6 +9499,12 @@
     "es": "Península de Kathiawar",
     "ca": "Kathiawar",
     "it": "Kathiawar"
+  },
+  "Kathmandu": {
+    "fr": "Katmandou",
+    "es": "Katmandú",
+    "ca": "Katmandú",
+    "it": "Katmandu"
   },
   "Kati Thanda–Lake Eyre": {
     "fr": "Lac Eyre",
@@ -8256,6 +9552,12 @@
     "es": "Kazajistán",
     "ca": "Kazakhstan",
     "it": "Kazakistan"
+  },
+  "Kazan": {
+    "fr": "Kazan",
+    "es": "Kazán",
+    "ca": "Kazan",
+    "it": "Kazan'"
   },
   "Kaziranga National Park": {
     "fr": "Parc national de Kaziranga",
@@ -8329,6 +9631,18 @@
     "es": "Kerma",
     "ca": "Kerma"
   },
+  "Key West": {
+    "fr": "Key West",
+    "es": "Cayo Hueso (Florida)",
+    "ca": "Key West",
+    "it": "Key West"
+  },
+  "Khabarovsk Krai": {
+    "fr": "Kraï de Khabarovsk",
+    "es": "Krai de Jabárovsk",
+    "ca": "Krai de Khabàrovsk",
+    "it": "Territorio di Chabarovsk"
+  },
   "Khajuraho": {
     "fr": "Khajurâho",
     "es": "Khajuraho",
@@ -8368,6 +9682,12 @@
     "ca": "Oasi d'Al-Kharga",
     "it": "Kharga"
   },
+  "Khartoum": {
+    "fr": "Khartoum",
+    "es": "Jartum",
+    "ca": "Khartum",
+    "it": "Khartum"
+  },
   "Khasi Hills": {
     "fr": "Khasi (montagne)",
     "es": "Montañas Khasi",
@@ -8397,6 +9717,18 @@
     "ca": "Khujand",
     "it": "Huçand"
   },
+  "Khuzestan province": {
+    "fr": "Khouzistan",
+    "es": "Provincia de Juzestán",
+    "ca": "Khuzestan",
+    "it": "Khūzestān"
+  },
+  "Khyber Pakhtunkhwa": {
+    "fr": "Khyber Pakhtunkhwa",
+    "es": "Jaiber Pastunjuá",
+    "ca": "Khyber Pakhtunkhwa",
+    "it": "Khyber Pakhtunkhwa"
+  },
   "Khövsgöl Province": {
     "fr": "Khövsgöl (province)",
     "es": "Provincia de Hövsgöl",
@@ -8421,6 +9753,12 @@
     "it": "Canale di Kiel"
   },
   "Kielder Forest": {},
+  "Kigali": {
+    "fr": "Kigali",
+    "es": "Kigali",
+    "ca": "Kigali",
+    "it": "Kigali"
+  },
   "Kii Peninsula": {
     "fr": "Péninsule de Kii",
     "es": "Península de Kii",
@@ -8454,11 +9792,23 @@
     "it": "Baia di King"
   },
   "Kingdom of Mapungubwe": {},
+  "Kingston, Jamaica": {
+    "fr": "Kingston (Jamaïque)",
+    "es": "Kingston",
+    "ca": "Kingston",
+    "it": "Kingston"
+  },
   "Kinkaku-ji": {
     "fr": "Kinkaku-ji",
     "es": "Kinkaku-ji",
     "ca": "Kinkaku-ji",
     "it": "Kinkaku-ji"
+  },
+  "Kinshasa": {
+    "fr": "Kinshasa",
+    "es": "Kinsasa",
+    "ca": "Kinshasa",
+    "it": "Kinshasa"
   },
   "Kintyre": {
     "fr": "Kintyre",
@@ -8494,6 +9844,12 @@
     "es": "Kish (isla)",
     "ca": "Kays",
     "it": "Kish (Iran)"
+  },
+  "Kisumu": {
+    "fr": "Kisumu",
+    "es": "Kisumu",
+    "ca": "Kisumu",
+    "it": "Kisumu"
   },
   "Klamath Mountains": {
     "fr": "Monts Klamath",
@@ -8560,11 +9916,23 @@
     "ca": "Illa Kolgúiev",
     "it": "Kolguev"
   },
+  "Kolkata": {
+    "fr": "Calcutta",
+    "es": "Calcuta",
+    "ca": "Calcuta",
+    "it": "Calcutta"
+  },
   "Kolyma (river)": {
     "fr": "Kolyma (fleuve)",
     "es": "Río Kolimá",
     "ca": "Kolimà (riu)",
     "it": "Kolyma"
+  },
+  "Komi Republic": {
+    "fr": "République des Komis",
+    "es": "Komi",
+    "ca": "República de Komi",
+    "it": "Repubblica dei Komi"
   },
   "Komodo (island)": {
     "fr": "Komodo (île)",
@@ -8665,6 +10033,18 @@
     "ca": "Krakatau",
     "it": "Krakatoa"
   },
+  "Kraków": {
+    "fr": "Cracovie",
+    "es": "Cracovia",
+    "ca": "Cracòvia",
+    "it": "Cracovia"
+  },
+  "Krasnoyarsk Krai": {
+    "fr": "Kraï de Krasnoïarsk",
+    "es": "Krai de Krasnoyarsk",
+    "ca": "Krai de Krasnoiarsk",
+    "it": "Territorio di Krasnojarsk"
+  },
   "Kremlin": {
     "fr": "Kremlin de Moscou",
     "es": "Kremlin de Moscú",
@@ -8695,17 +10075,35 @@
     "ca": "Kronotski",
     "it": "Kronockij"
   },
+  "Kuala Lumpur": {
+    "fr": "Kuala Lumpur",
+    "es": "Kuala Lumpur",
+    "ca": "Kuala Lumpur",
+    "it": "Kuala Lumpur"
+  },
   "Kuban (river)": {
     "fr": "Kouban (fleuve)",
     "es": "Río Kubán",
     "ca": "Riu Kuban",
     "it": "Kuban'"
   },
+  "Kuching": {
+    "fr": "Kuching",
+    "es": "Kuching",
+    "ca": "Kuching",
+    "it": "Kuching"
+  },
   "Kufra": {
     "fr": "Koufra",
     "es": "Kufra",
     "ca": "Kufra",
     "it": "Cufra"
+  },
+  "Kumasi": {
+    "fr": "Kumasi",
+    "es": "Kumasi",
+    "ca": "Kumasi",
+    "it": "Kumasi"
   },
   "Kumtag Desert": {
     "fr": "Désert du Kumtagh",
@@ -8718,6 +10116,12 @@
     "ca": "Kunaixir",
     "it": "Kunašir"
   },
+  "Kunene Region": {
+    "fr": "Kunene (région)",
+    "es": "Región de Kunene",
+    "ca": "Cunene (Namíbia)",
+    "it": "Regione del Kunene"
+  },
   "Kunisaki Peninsula": {
     "fr": "Péninsule de Kunisaki"
   },
@@ -8726,6 +10130,12 @@
     "es": "Kunlun",
     "ca": "Kunlun",
     "it": "Kunlun"
+  },
+  "Kunming": {
+    "fr": "Kunming",
+    "es": "Kunming",
+    "ca": "Kunming",
+    "it": "Kunming"
   },
   "Kupang": {
     "fr": "Kupang",
@@ -8751,6 +10161,12 @@
     "ca": "Kuwait",
     "it": "Kuwait"
   },
+  "Kuwait City": {
+    "fr": "Koweït (ville)",
+    "es": "Kuwait (ciudad)",
+    "ca": "Al-Kuwait",
+    "it": "Al Kuwait"
+  },
   "Kuélap": {
     "fr": "Kuélap",
     "es": "Kuélap",
@@ -8761,6 +10177,18 @@
     "es": "Provincia de KwaZulu-Natal",
     "ca": "KwaZulu-Natal",
     "it": "KwaZulu-Natal"
+  },
+  "Kyiv": {
+    "fr": "Kiev",
+    "es": "Kiev",
+    "ca": "Kíiv",
+    "it": "Kiev"
+  },
+  "Kyoto": {
+    "fr": "Kyoto",
+    "es": "Kioto",
+    "ca": "Kyoto",
+    "it": "Kyoto"
   },
   "Kyrgyzstan": {
     "fr": "Kirghizistan",
@@ -8846,6 +10274,12 @@
     "ca": "La Palma",
     "it": "La Palma"
   },
+  "La Pampa Province": {
+    "fr": "Province de La Pampa",
+    "es": "Provincia de La Pampa",
+    "ca": "La Pampa",
+    "it": "Provincia di La Pampa"
+  },
   "La Paz": {
     "fr": "La Paz",
     "es": "La Paz",
@@ -8908,11 +10342,23 @@
     "ca": "Llacuna Merín",
     "it": "Lagoa Mirim"
   },
+  "Lagos": {
+    "fr": "Lagos",
+    "es": "Lagos",
+    "ca": "Lagos",
+    "it": "Lagos"
+  },
   "Laguna de Bay": {
     "fr": "Laguna de Bay",
     "es": "Laguna de Bay",
     "ca": "Laguna de Bay",
     "it": "Laguna de Bay"
+  },
+  "Lahore": {
+    "fr": "Lahore",
+    "es": "Lahore",
+    "ca": "Lahore",
+    "it": "Lahore"
   },
   "Lahore Fort": {
     "fr": "Fort de Lahore",
@@ -9685,6 +11131,12 @@
     "ca": "Lèucada",
     "it": "Leucade (isola)"
   },
+  "Leh": {
+    "fr": "Leh (Inde)",
+    "es": "Leh",
+    "ca": "Leh",
+    "it": "Leh"
+  },
   "Leizhou Peninsula": {
     "fr": "Péninsule de Leizhou",
     "es": "Península de Leizhou",
@@ -9760,11 +11212,22 @@
     "ca": "Llac Lesser Slave",
     "it": "Piccolo Lago degli Schiavi"
   },
+  "Leticia, Amazonas": {
+    "fr": "Leticia",
+    "es": "Leticia (Colombia)",
+    "ca": "Leticia (Amazones)",
+    "it": "Leticia (Colombia)"
+  },
   "Lewis and Harris": {
     "fr": "Lewis et Harris",
     "es": "Lewis y Harris",
     "ca": "Lewis i Harris",
     "it": "Lewis e Harris"
+  },
+  "Lhasa": {
+    "fr": "District de Chengguan (Lhassa)",
+    "es": "Chengguan (Lhasa)",
+    "it": "Distretto di Chengguan (Lhasa)"
   },
   "Lhotse": {
     "fr": "Lhotse",
@@ -9790,11 +11253,23 @@
     "ca": "Península de Liaodong",
     "it": "Penisola di Liaodong"
   },
+  "Liaoning": {
+    "fr": "Liaoning",
+    "es": "Liaoning",
+    "ca": "Liaoning",
+    "it": "Liaoning"
+  },
   "Liberia": {
     "fr": "Liberia",
     "es": "Liberia",
     "ca": "Libèria",
     "it": "Liberia"
+  },
+  "Libreville": {
+    "fr": "Libreville",
+    "es": "Libreville",
+    "ca": "Libreville",
+    "it": "Libreville"
   },
   "Libya": {
     "fr": "Libye",
@@ -9826,11 +11301,29 @@
     "ca": "Liechtenstein",
     "it": "Liechtenstein"
   },
+  "Liguria": {
+    "fr": "Ligurie",
+    "es": "Liguria",
+    "ca": "Ligúria",
+    "it": "Liguria"
+  },
   "Ligurian Sea": {
     "fr": "Mer de Ligurie",
     "es": "Mar de Liguria",
     "ca": "Mar Lígur",
     "it": "Mar Ligure"
+  },
+  "Lille": {
+    "fr": "Lille",
+    "es": "Lille",
+    "ca": "Lilla",
+    "it": "Lilla (Francia)"
+  },
+  "Lima": {
+    "fr": "Lima",
+    "es": "Lima",
+    "ca": "Lima",
+    "it": "Lima (Perù)"
   },
   "Limpopo": {
     "fr": "Limpopo (province)",
@@ -9884,10 +11377,28 @@
     "ca": "Petit Desert de Sorra",
     "it": "Piccolo Deserto Sabbioso"
   },
+  "Liverpool": {
+    "fr": "Liverpool",
+    "es": "Liverpool",
+    "ca": "Liverpool",
+    "it": "Liverpool"
+  },
   "Liwa Oasis": {
     "fr": "Liwa (oasis)",
     "es": "Oasis de Liwa",
     "ca": "Liwa (Abu Dhabi)"
+  },
+  "Liège": {
+    "fr": "Liège",
+    "es": "Lieja",
+    "ca": "Lieja",
+    "it": "Liegi"
+  },
+  "Ljubljana": {
+    "fr": "Ljubljana",
+    "es": "Liubliana",
+    "ca": "Ljubljana",
+    "it": "Lubiana"
   },
   "Llaima": {
     "fr": "Llaima",
@@ -10025,6 +11536,12 @@
     "fr": "Parc national Los Arrayanes",
     "es": "Parque nacional Los Arrayanes"
   },
+  "Los Lagos Region": {
+    "fr": "Région des Lacs",
+    "es": "Región de Los Lagos",
+    "ca": "Los Lagos",
+    "it": "Regione di Los Lagos"
+  },
   "Losiny Ostrov National Park": {
     "fr": "Parc national de Lossiny Ostrov",
     "es": "Parque nacional Losiny Ostrov",
@@ -10094,6 +11611,18 @@
     "es": "Río Luan",
     "it": "Luan (fiume)"
   },
+  "Luanda": {
+    "fr": "Luanda",
+    "es": "Luanda",
+    "ca": "Luanda",
+    "it": "Luanda"
+  },
+  "Lubango": {
+    "fr": "Lubango",
+    "es": "Lubango",
+    "ca": "Lubango",
+    "it": "Lubango"
+  },
   "Lubumbashi": {
     "fr": "Lubumbashi",
     "es": "Lubumbashi",
@@ -10111,6 +11640,12 @@
     "es": "Lumbini",
     "ca": "Lumbini",
     "it": "Lumbini"
+  },
+  "Lusaka": {
+    "fr": "Lusaka",
+    "es": "Lusaka",
+    "ca": "Lusaka",
+    "it": "Lusaka"
   },
   "Lut Desert": {
     "fr": "Dacht-e Lout",
@@ -10131,12 +11666,23 @@
     "it": "Luzon"
   },
   "Luštica": {},
+  "Lviv": {
+    "fr": "Lviv",
+    "es": "Leópolis",
+    "ca": "Lviv",
+    "it": "Leopoli"
+  },
   "Lynmouth Flood": {},
   "Lyon": {
     "fr": "Lyon",
     "es": "Lyon",
     "ca": "Lió",
     "it": "Lione"
+  },
+  "Lào Cai province": {
+    "fr": "Province de Lào Cai",
+    "es": "Provincia de Lào Cai",
+    "it": "Provincia di Lào Cai"
   },
   "Lüliang Mountains": {
     "fr": "Monts Lüliang",
@@ -10150,6 +11696,12 @@
   },
   "MacMillan Provincial Park": {
     "fr": "Parc provincial MacMillan"
+  },
+  "Macau": {
+    "fr": "Macao",
+    "es": "Macao",
+    "ca": "Macau",
+    "it": "Macao"
   },
   "Macau Peninsula": {
     "fr": "Péninsule de Macao",
@@ -10218,6 +11770,12 @@
   "Madeira evergreen forests": {
     "it": "Foreste sempreverdi di Madera"
   },
+  "Madhya Pradesh": {
+    "fr": "Madhya Pradesh",
+    "es": "Madhya Pradesh",
+    "ca": "Madhya Pradesh",
+    "it": "Madhya Pradesh"
+  },
   "Madidi National Park": {
     "fr": "Parc national Madidi",
     "es": "Parque nacional Madidi",
@@ -10247,6 +11805,12 @@
     "ca": "Magadan",
     "it": "Magadan"
   },
+  "Magadan Oblast": {
+    "fr": "Oblast de Magadan",
+    "es": "Óblast de Magadán",
+    "ca": "Óblast de Magadan",
+    "it": "Oblast' di Magadan"
+  },
   "Magdalena River": {
     "fr": "Río Magdalena",
     "es": "Río Magdalena",
@@ -10269,11 +11833,23 @@
     "ca": "Mahanadi",
     "it": "Mahanadi"
   },
+  "Maharashtra": {
+    "fr": "Maharashtra",
+    "es": "Maharashtra",
+    "ca": "Maharashtra",
+    "it": "Maharashtra"
+  },
   "Mahé": {
     "fr": "Mahé (Seychelles)",
     "es": "Mahé",
     "ca": "Mahé",
     "it": "Mahé"
+  },
+  "Maiduguri": {
+    "fr": "Maiduguri",
+    "es": "Maiduguri",
+    "ca": "Maiduguri",
+    "it": "Maiduguri"
   },
   "Main (river)": {
     "fr": "Main (rivière)",
@@ -10297,6 +11873,12 @@
     "es": "Makalu",
     "ca": "Makalu",
     "it": "Makalu"
+  },
+  "Makassar": {
+    "fr": "Makassar (ville)",
+    "es": "Macasar (Indonesia)",
+    "ca": "Makassar",
+    "it": "Makassar"
   },
   "Makassar Strait": {
     "fr": "Détroit de Macassar",
@@ -10361,6 +11943,12 @@
     "ca": "Mallorca",
     "it": "Maiorca"
   },
+  "Malmö": {
+    "fr": "Malmö",
+    "es": "Malmö",
+    "ca": "Malmö",
+    "it": "Malmö"
+  },
   "Malpasset Dam": {
     "fr": "Barrage de Malpasset",
     "it": "Diga di Malpasset"
@@ -10398,6 +11986,18 @@
     "ca": "Manaus",
     "it": "Manaus"
   },
+  "Manchester": {
+    "fr": "Manchester",
+    "es": "Mánchester",
+    "ca": "Manchester",
+    "it": "Manchester"
+  },
+  "Mandalay": {
+    "fr": "Mandalay",
+    "es": "Mandalay (Birmania)",
+    "ca": "Mandalay",
+    "it": "Mandalay"
+  },
   "Mangoky River": {
     "fr": "Mangoky",
     "es": "Río Mangoky",
@@ -10427,6 +12027,24 @@
     "ca": "Llac Manicouagan",
     "it": "Lago Manicouagan"
   },
+  "Manila": {
+    "fr": "Manille",
+    "es": "Manila",
+    "ca": "Manila",
+    "it": "Manila"
+  },
+  "Manipur": {
+    "fr": "Manipur",
+    "es": "Manipur",
+    "ca": "Manipur",
+    "it": "Manipur"
+  },
+  "Manitoba": {
+    "fr": "Manitoba",
+    "es": "Manitoba",
+    "ca": "Manitoba",
+    "it": "Manitoba"
+  },
   "Manitoulin Island": {
     "fr": "Île Manitoulin",
     "es": "Isla Manitoulin",
@@ -10455,10 +12073,22 @@
     "es": "Manzanar",
     "it": "Manzanar"
   },
+  "Maputo": {
+    "fr": "Maputo",
+    "es": "Maputo",
+    "ca": "Maputo",
+    "it": "Maputo"
+  },
   "Mar Chiquita Lake": {
     "fr": "Mar Chiquita",
     "es": "Laguna Mar Chiquita (Córdoba)",
     "it": "Mar Chiquita"
+  },
+  "Maracaibo": {
+    "fr": "Maracaibo",
+    "es": "Maracaibo",
+    "ca": "Maracaibo",
+    "it": "Maracaibo"
   },
   "Maracanã Stadium": {
     "fr": "Stade Maracanã",
@@ -10472,12 +12102,24 @@
     "ca": "Marajó",
     "it": "Marajó"
   },
+  "Maranhão": {
+    "fr": "Maranhão",
+    "es": "Maranhão",
+    "ca": "Estat de Maranhão",
+    "it": "Maranhão"
+  },
   "Maranjab Desert": {},
   "Marañón River": {
     "fr": "Río Marañón",
     "es": "Río Marañón",
     "ca": "Riu Marañón",
     "it": "Marañón (fiume)"
+  },
+  "Marche": {
+    "fr": "Marches",
+    "es": "Marcas",
+    "ca": "Marques",
+    "it": "Marche"
   },
   "Marco Polo Bridge incident": {
     "fr": "Incident du pont Marco-Polo",
@@ -10599,6 +12241,12 @@
     "ca": "Massís Septentrional",
     "it": "Massiccio Centrale"
   },
+  "Mato Grosso": {
+    "fr": "Mato Grosso",
+    "es": "Mato Grosso",
+    "ca": "Mato Grosso",
+    "it": "Mato Grosso"
+  },
   "Matterhorn": {
     "fr": "Cervin",
     "es": "Cervino",
@@ -10666,6 +12314,18 @@
     "ca": "Mayotte",
     "it": "Mayotte"
   },
+  "Medan": {
+    "fr": "Medan",
+    "es": "Medan",
+    "ca": "Medan (Indonèsia)",
+    "it": "Medan"
+  },
+  "Medellín": {
+    "fr": "Medellín",
+    "es": "Medellín",
+    "ca": "Medellín",
+    "it": "Medellín"
+  },
   "Mediterranean Sea": {
     "fr": "Mer Méditerranée",
     "es": "Mar Mediterráneo",
@@ -10683,9 +12343,21 @@
     "es": "Templo de Meenakshi Amman",
     "it": "Tempio di Meenakshi"
   },
+  "Meghalaya": {
+    "fr": "Meghalaya",
+    "es": "Meghalaya",
+    "ca": "Meghalaya",
+    "it": "Meghalaya"
+  },
   "Mejillones Peninsula": {
     "fr": "Péninsule de Mejillones",
     "es": "Península de Mejillones"
+  },
+  "Mekelle": {
+    "fr": "Mekele",
+    "es": "Mekele",
+    "ca": "Mekele",
+    "it": "Macallè"
   },
   "Mekong": {
     "fr": "Mékong",
@@ -10728,6 +12400,12 @@
     "es": "Provincia de Mendoza",
     "ca": "Província de Mendoza",
     "it": "Provincia di Mendoza"
+  },
+  "Mendoza, Argentina": {
+    "fr": "Mendoza (Argentine)",
+    "es": "Mendoza (Argentina)",
+    "ca": "Mendoza",
+    "it": "Mendoza (Argentina)"
   },
   "Menengai": {
     "fr": "Menengai",
@@ -10826,6 +12504,12 @@
     "es": "Torre Milad",
     "it": "Torre Milad"
   },
+  "Milan": {
+    "fr": "Milan",
+    "es": "Milán",
+    "ca": "Milà",
+    "it": "Milano"
+  },
   "Milan Cathedral": {
     "fr": "Dôme de Milan",
     "es": "Catedral de Milán",
@@ -10882,11 +12566,29 @@
     "ca": "Miño",
     "it": "Miño (fiume)"
   },
+  "Minneapolis": {
+    "fr": "Minneapolis",
+    "es": "Minneapolis",
+    "ca": "Minneapolis",
+    "it": "Minneapolis"
+  },
+  "Minnesota": {
+    "fr": "Minnesota",
+    "es": "Minnesota",
+    "ca": "Minnesota",
+    "it": "Minnesota"
+  },
   "Minoan eruption": {
     "fr": "Éruption minoenne",
     "es": "Erupción minoica",
     "ca": "Erupció minoica",
     "it": "Eruzione minoica"
+  },
+  "Minsk": {
+    "fr": "Minsk",
+    "es": "Minsk",
+    "ca": "Minsk",
+    "it": "Minsk"
   },
   "Misiones Province": {
     "fr": "Province de Misiones",
@@ -10950,6 +12652,12 @@
     "ca": "Badia de Mobile",
     "it": "Baia di Mobile"
   },
+  "Mogadishu": {
+    "fr": "Mogadiscio",
+    "es": "Mogadiscio",
+    "ca": "Mogadiscio",
+    "it": "Mogadiscio"
+  },
   "Mogao Caves": {
     "fr": "Grottes de Mogao",
     "es": "Cuevas de Mogao",
@@ -11003,6 +12711,12 @@
     "ca": "Mar de les Moluques",
     "it": "Mar delle Molucche"
   },
+  "Mombasa": {
+    "fr": "Mombasa",
+    "es": "Mombasa",
+    "ca": "Mombasa",
+    "it": "Mombasa"
+  },
   "Momotombo": {
     "fr": "Momotombo",
     "es": "Momotombo",
@@ -11041,6 +12755,12 @@
   },
   "Monongahela National Forest": {
     "fr": "Forêt nationale de Monongahela"
+  },
+  "Monrovia": {
+    "fr": "Monrovia",
+    "es": "Monrovia",
+    "ca": "Monròvia",
+    "it": "Monrovia"
   },
   "Mont Aiguille": {
     "fr": "Mont Aiguille",
@@ -11122,11 +12842,29 @@
     "es": "Península de Monterey",
     "it": "Penisola di Monterey"
   },
+  "Monterrey": {
+    "fr": "Monterrey",
+    "es": "Monterrey",
+    "ca": "Monterrey",
+    "it": "Monterrey"
+  },
   "Monteverde Cloud Forest Reserve": {
     "fr": "Réserve biologique de Monteverde",
     "es": "Reserva biológica Bosque Nuboso Monteverde",
     "ca": "Reserva biològica Bosc Nebulós Monteverde",
     "it": "Riserva della foresta nebulosa di Monteverde"
+  },
+  "Montevideo": {
+    "fr": "Montevideo",
+    "es": "Montevideo",
+    "ca": "Montevideo",
+    "it": "Montevideo"
+  },
+  "Montpellier": {
+    "fr": "Montpellier",
+    "es": "Montpellier",
+    "ca": "Montpeller",
+    "it": "Montpellier"
   },
   "Montreal": {
     "fr": "Montréal",
@@ -11851,6 +13589,12 @@
     "ca": "Moorea",
     "it": "Moorea"
   },
+  "Mpumalanga": {
+    "fr": "Mpumalanga",
+    "es": "Provincia de Mpumalanga",
+    "ca": "Mpumalanga",
+    "it": "Mpumalanga"
+  },
   "Mrauk U": {
     "fr": "Mrauk U",
     "es": "Mrauk U",
@@ -11882,6 +13626,24 @@
     "ca": "Bombai",
     "it": "Mumbai"
   },
+  "Munich": {
+    "fr": "Munich",
+    "es": "Múnich",
+    "ca": "Múnic",
+    "it": "Monaco di Baviera"
+  },
+  "Murmansk": {
+    "fr": "Mourmansk",
+    "es": "Múrmansk",
+    "ca": "Múrmansk",
+    "it": "Murmansk"
+  },
+  "Murmansk Oblast": {
+    "fr": "Oblast de Mourmansk",
+    "es": "Óblast de Múrmansk",
+    "ca": "Óblast de Múrmansk",
+    "it": "Oblast' di Murmansk"
+  },
   "Murray Mouth": {},
   "Murray River": {
     "fr": "Murray (fleuve)",
@@ -11909,6 +13671,12 @@
     "es": "Península de Musandam",
     "ca": "Ras Musandam",
     "it": "Penisola di Musandam"
+  },
+  "Muscat": {
+    "fr": "Mascate",
+    "es": "Mascate",
+    "ca": "Masqat",
+    "it": "Mascate"
   },
   "Musi River (Indonesia)": {
     "fr": "Musi",
@@ -11950,6 +13718,12 @@
     "ca": "Míkonos",
     "it": "Mykonos"
   },
+  "Málaga": {
+    "fr": "Malaga",
+    "es": "Málaga",
+    "ca": "Màlaga",
+    "it": "Malaga"
+  },
   "Mälaren": {
     "fr": "Lac Mälar",
     "es": "Lago Mälar",
@@ -11960,6 +13734,12 @@
     "fr": "Parc national Los Médanos de Coro",
     "es": "Parque nacional Los Médanos de Coro",
     "it": "Parco nazionale Médanos de Coro"
+  },
+  "Mérida, Yucatán": {
+    "fr": "Mérida (Mexique)",
+    "es": "Mérida (México)",
+    "ca": "Mérida (Mèxic)",
+    "it": "Mérida (Messico)"
   },
   "Müritz": {
     "fr": "Lac Müritz",
@@ -12016,6 +13796,12 @@
     "es": "Parque nacional de Nagarhole",
     "it": "Parco nazionale di Nagarhole"
   },
+  "Naha": {
+    "fr": "Naha",
+    "es": "Naha",
+    "ca": "Naha",
+    "it": "Naha"
+  },
   "Nahuel Huapi Lake": {
     "fr": "Lac Nahuel Huapi",
     "es": "Lago Nahuel Huapi",
@@ -12026,6 +13812,12 @@
     "fr": "Parc national Nahuelbuta",
     "es": "Parque nacional Nahuelbuta",
     "it": "Parco nazionale di Nahuelbuta"
+  },
+  "Nairobi": {
+    "fr": "Nairobi",
+    "es": "Nairobi",
+    "ca": "Nairobi",
+    "it": "Nairobi"
   },
   "Nakdong River": {
     "fr": "Nakdong",
@@ -12102,6 +13894,12 @@
     "es": "Montañas Nanling",
     "it": "Monti Nanling"
   },
+  "Nantes": {
+    "fr": "Nantes",
+    "es": "Nantes",
+    "ca": "Nantes",
+    "it": "Nantes"
+  },
   "Nantucket": {
     "fr": "Nantucket",
     "es": "Nantucket",
@@ -12155,6 +13953,12 @@
     "ca": "Illa de Navarino",
     "it": "Isola Navarino"
   },
+  "Navarre": {
+    "fr": "Communauté forale de Navarre",
+    "es": "Navarra",
+    "ca": "Navarra",
+    "it": "Navarra"
+  },
   "Naxos": {
     "fr": "Naxos",
     "es": "Naxos (isla)",
@@ -12173,10 +13977,22 @@
     "ca": "Camp Zeppelin",
     "it": "Reichsparteitagsgelände"
   },
+  "Ndola": {
+    "fr": "Ndola",
+    "es": "Ndola",
+    "ca": "Ndola",
+    "it": "Ndola"
+  },
   "Neandertal (valley)": {
     "fr": "Vallée de Neander",
     "es": "Valle de Neander",
     "it": "Valle di Neander"
+  },
+  "Nebraska": {
+    "fr": "Nebraska",
+    "es": "Nebraska",
+    "ca": "Nebraska",
+    "it": "Nebraska"
   },
   "Neckar": {
     "fr": "Neckar",
@@ -12325,6 +14141,12 @@
     "ca": "Nova Irlanda",
     "it": "Nuova Irlanda"
   },
+  "New Mexico": {
+    "fr": "Nouveau-Mexique",
+    "es": "Nuevo México",
+    "ca": "Nou Mèxic",
+    "it": "Nuovo Messico"
+  },
   "New Orleans": {
     "fr": "La Nouvelle-Orléans",
     "es": "Nueva Orleans",
@@ -12365,6 +14187,12 @@
     "ca": "Terranova",
     "it": "Terranova (isola)"
   },
+  "Newfoundland and Labrador": {
+    "fr": "Terre-Neuve-et-Labrador",
+    "es": "Terranova y Labrador",
+    "ca": "Terranova i Labrador",
+    "it": "Terranova e Labrador"
+  },
   "Newgrange": {
     "fr": "Newgrange",
     "es": "Newgrange",
@@ -12383,6 +14211,12 @@
     "ca": "Zona de conservació de l'Ngorongoro",
     "it": "Area di conservazione di Ngorongoro"
   },
+  "Niamey": {
+    "fr": "Niamey",
+    "es": "Niamey",
+    "ca": "Niamey",
+    "it": "Niamey"
+  },
   "Nias": {
     "fr": "Nias",
     "es": "Nías",
@@ -12393,6 +14227,12 @@
     "es": "Nicaragua",
     "ca": "Nicaragua",
     "it": "Nicaragua"
+  },
+  "Nice": {
+    "fr": "Nice",
+    "es": "Niza",
+    "ca": "Niça",
+    "it": "Nizza"
   },
   "Nicoya Peninsula": {
     "fr": "Péninsule de Nicoya",
@@ -12447,6 +14287,12 @@
     "ca": "Nínive",
     "it": "Ninive"
   },
+  "Ningxia": {
+    "fr": "Ningxia",
+    "es": "Ningxia",
+    "ca": "Ningxia",
+    "it": "Ningxia"
+  },
   "Nippur": {
     "fr": "Nippur",
     "es": "Nippur",
@@ -12470,6 +14316,12 @@
     "es": "Ofensiva de Nivelle",
     "it": "Offensiva Nivelle"
   },
+  "Nordland": {
+    "fr": "Comté de Nordland",
+    "es": "Provincia de Nordland",
+    "ca": "Nordland",
+    "it": "Nordland"
+  },
   "Norfolk Island": {
     "fr": "Île Norfolk",
     "es": "Isla Norfolk",
@@ -12488,6 +14340,18 @@
     "ca": "Normandia",
     "it": "Normandia (regione storica)"
   },
+  "Norrbotten County": {
+    "fr": "Comté de Norrbotten",
+    "es": "Provincia de Norbotnia",
+    "ca": "Comtat de Norrbotten",
+    "it": "Contea di Norrbotten"
+  },
+  "North Carolina": {
+    "fr": "Caroline du Nord",
+    "es": "Carolina del Norte",
+    "ca": "Carolina del Nord",
+    "it": "Carolina del Nord"
+  },
   "North Korea": {
     "fr": "Corée du Nord",
     "es": "Corea del Norte",
@@ -12499,6 +14363,12 @@
     "es": "Macedonia del Norte",
     "ca": "Macedònia del Nord",
     "it": "Macedonia del Nord"
+  },
+  "North Rhine-Westphalia": {
+    "fr": "Rhénanie-du-Nord-Westphalie",
+    "es": "Renania del Norte-Westfalia",
+    "ca": "Rin del Nord-Westfàlia",
+    "it": "Renania Settentrionale-Vestfalia"
   },
   "North Sea": {
     "fr": "Mer du Nord",
@@ -12541,6 +14411,12 @@
     "fr": "Péninsule de Northland",
     "es": "Península de Northland",
     "it": "Penisola di Northland"
+  },
+  "Northwest Territories": {
+    "fr": "Territoires du Nord-Ouest",
+    "es": "Territorios del Noroeste",
+    "ca": "Territoris del Nord-oest",
+    "it": "Territori del Nord-Ovest"
   },
   "Norton Sound": {
     "fr": "Norton Sound",
@@ -12625,6 +14501,12 @@
     "ca": "Novarupta",
     "it": "Novarupta"
   },
+  "Novosibirsk": {
+    "fr": "Novossibirsk",
+    "es": "Novosibirsk",
+    "ca": "Novossibirsk",
+    "it": "Novosibirsk"
+  },
   "Nubian Desert": {
     "fr": "Désert de Nubie",
     "es": "Desierto de Nubia",
@@ -12641,6 +14523,12 @@
     "es": "Nuku Hiva (isla)",
     "ca": "Nuku Hiva",
     "it": "Nuku Hiva"
+  },
+  "Nukus": {
+    "fr": "Noukous",
+    "es": "Nukus",
+    "ca": "Nukus",
+    "it": "Nukus"
   },
   "Nullarbor Plain": {
     "fr": "Plaine de Nullarbor",
@@ -12740,6 +14628,24 @@
     "ca": "Oder",
     "it": "Oder"
   },
+  "Odesa": {
+    "fr": "Odessa",
+    "es": "Odesa",
+    "ca": "Odessa",
+    "it": "Odessa"
+  },
+  "Odesa Oblast": {
+    "fr": "Oblast d'Odessa",
+    "es": "Óblast de Odesa",
+    "ca": "Óblast d'Odessa",
+    "it": "Oblast' di Odessa"
+  },
+  "Odisha": {
+    "fr": "Odisha",
+    "es": "Odisha",
+    "ca": "Orissa",
+    "it": "Orissa"
+  },
   "Odzala-Kokoua National Park": {
     "fr": "Parc national d'Odzala-Kokoua",
     "es": "Parque nacional Odzala",
@@ -12753,6 +14659,12 @@
     "es": "Río Ogüé",
     "ca": "Ogooué",
     "it": "Ogooué"
+  },
+  "Ohio": {
+    "fr": "Ohio",
+    "es": "Ohio",
+    "ca": "Ohio",
+    "it": "Ohio"
   },
   "Ohio River": {
     "fr": "Ohio (rivière)",
@@ -12789,6 +14701,12 @@
     "es": "Prefectura de Okinawa",
     "ca": "Prefectura d'Okinawa",
     "it": "Prefettura di Okinawa"
+  },
+  "Oklahoma": {
+    "fr": "Oklahoma",
+    "es": "Oklahoma",
+    "ca": "Oklahoma",
+    "it": "Oklahoma"
   },
   "Ol Doinyo Lengai": {
     "fr": "Ol Doinyo Lengaï",
@@ -12876,6 +14794,12 @@
     "ca": "Riu Omo",
     "it": "Omo"
   },
+  "Omsk": {
+    "fr": "Omsk",
+    "es": "Omsk",
+    "ca": "Omsk",
+    "it": "Omsk"
+  },
   "Ontario": {
     "fr": "Ontario",
     "es": "Ontario",
@@ -12893,6 +14817,12 @@
     "es": "Masacre de Oradour-sur-Glane",
     "ca": "Massacre d'Orador de Glana",
     "it": "Massacro di Oradour-sur-Glane"
+  },
+  "Oran": {
+    "fr": "Oran",
+    "es": "Orán",
+    "ca": "Orà",
+    "it": "Orano"
   },
   "Orange River": {
     "fr": "Orange (fleuve)",
@@ -12917,6 +14847,12 @@
     "ca": "Muntanyes Metal·líferes",
     "it": "Monti Metalliferi"
   },
+  "Oregon": {
+    "fr": "Oregon",
+    "es": "Oregón",
+    "ca": "Oregon",
+    "it": "Oregon"
+  },
   "Oriental Pearl Tower": {
     "fr": "Perle de l'Orient",
     "es": "Torre Perla Oriental",
@@ -12932,6 +14868,12 @@
   "Orinoco Delta": {
     "es": "Delta del Orinoco"
   },
+  "Oromia": {
+    "fr": "Oromia",
+    "es": "Región de Oromía",
+    "ca": "Oròmia",
+    "it": "Regione di Oromia"
+  },
   "Ortler": {
     "fr": "Ortles",
     "es": "Ortles",
@@ -12944,11 +14886,23 @@
     "ca": "Península d'Osa",
     "it": "Penisola di Osa"
   },
+  "Osaka": {
+    "fr": "Osaka",
+    "es": "Osaka",
+    "ca": "Osaka",
+    "it": "Osaka"
+  },
   "Osh": {
     "fr": "Och",
     "es": "Osh",
     "ca": "Oix (Kirguizstan)",
     "it": "Oš"
+  },
+  "Oslo": {
+    "fr": "Oslo",
+    "es": "Oslo",
+    "ca": "Oslo",
+    "it": "Oslo"
   },
   "Osorno (volcano)": {
     "fr": "Osorno (volcan)",
@@ -12978,6 +14932,12 @@
     "ca": "Otrar",
     "it": "Otrar"
   },
+  "Ottawa": {
+    "fr": "Ottawa",
+    "es": "Ottawa",
+    "ca": "Ottawa",
+    "it": "Ottawa"
+  },
   "Ottawa River": {
     "fr": "Rivière des Outaouais",
     "es": "Río Ottawa",
@@ -12988,6 +14948,12 @@
     "fr": "Montagnes Ouachita",
     "es": "Montañas Ouachita",
     "it": "Monti Ouachita"
+  },
+  "Ouagadougou": {
+    "fr": "Ouagadougou",
+    "es": "Uagadugú",
+    "ca": "Ouagadougou",
+    "it": "Ouagadougou"
   },
   "Ouidah": {
     "fr": "Ouidah",
@@ -13102,6 +15068,12 @@
     "ca": "Zona arqueològica de Palenque",
     "it": "Palenque"
   },
+  "Palermo": {
+    "fr": "Palerme",
+    "es": "Palermo",
+    "ca": "Palerm",
+    "it": "Palermo"
+  },
   "Palestine": {
     "fr": "Palestine (État)",
     "es": "Palestina",
@@ -13118,6 +15090,12 @@
     "fr": "Palm Jumeirah",
     "es": "Palm Jumeirah",
     "it": "Nakhlat Jumeira"
+  },
+  "Palma de Mallorca": {
+    "fr": "Palma",
+    "es": "Palma de Mallorca",
+    "ca": "Palma",
+    "it": "Palma di Maiorca"
   },
   "Palmyra": {
     "fr": "Palmyre",
@@ -13160,6 +15138,12 @@
     "ca": "Canal de Panamà",
     "it": "Canale di Panama"
   },
+  "Panama City": {
+    "fr": "Panama (ville)",
+    "es": "Ciudad de Panamá",
+    "ca": "Ciutat de Panamà",
+    "it": "Panama (città)"
+  },
   "Pando (tree)": {
     "fr": "Pando (arbre)",
     "es": "Pando (árbol)",
@@ -13188,6 +15172,12 @@
     "es": "Panteón de Agripa",
     "ca": "Panteó de Roma",
     "it": "Pantheon (Roma)"
+  },
+  "Papua (province)": {
+    "fr": "Papouasie (province indonésienne)",
+    "es": "Provincia de Papúa",
+    "ca": "Província de Papua",
+    "it": "Papua (provincia indonesiana)"
   },
   "Papua New Guinea": {
     "fr": "Papouasie-Nouvelle-Guinée",
@@ -13218,11 +15208,23 @@
     "ca": "Riu Paraguai",
     "it": "Paraguay (fiume)"
   },
+  "Paramaribo": {
+    "fr": "Paramaribo",
+    "es": "Paramaribo",
+    "ca": "Paramaribo",
+    "it": "Paramaribo"
+  },
   "Paramushir": {
     "fr": "Paramouchir",
     "es": "Paramushir",
     "ca": "Paramuixir",
     "it": "Paramušir"
+  },
+  "Paraná (state)": {
+    "fr": "Paraná (État)",
+    "es": "Estado de Paraná",
+    "ca": "Estat de Paranà",
+    "it": "Paraná (stato)"
   },
   "Paraná Delta": {
     "fr": "Delta du Paraná",
@@ -13298,6 +15300,12 @@
     "fr": "Río Patía",
     "es": "Río Patía"
   },
+  "Pays de la Loire": {
+    "fr": "Pays de la Loire",
+    "es": "Países del Loira",
+    "ca": "País del Loira",
+    "it": "Paesi della Loira"
+  },
   "Payún Matrú": {
     "fr": "Payún Matrú",
     "es": "Payún Matrú"
@@ -13366,6 +15374,12 @@
     "fr": "Île de Penang",
     "es": "Isla de Penang",
     "it": "Penang (isola)"
+  },
+  "Pennsylvania": {
+    "fr": "Pennsylvanie",
+    "es": "Pensilvania",
+    "ca": "Pennsilvània",
+    "it": "Pennsylvania"
   },
   "Perga": {
     "fr": "Pergé",
@@ -13443,6 +15457,12 @@
     "ca": "Festos",
     "it": "Festo"
   },
+  "Philadelphia": {
+    "fr": "Philadelphie",
+    "es": "Filadelfia",
+    "ca": "Filadèlfia",
+    "it": "Filadelfia"
+  },
   "Philae temple complex": {
     "fr": "Temple d'Isis (Philæ)",
     "es": "Templo de Isis (File)",
@@ -13471,6 +15491,18 @@
     "es": "Campos Flégreos",
     "ca": "Camps Flegreus",
     "it": "Campi Flegrei"
+  },
+  "Phnom Penh": {
+    "fr": "Phnom Penh",
+    "es": "Nom Pen",
+    "ca": "Phnom Penh",
+    "it": "Phnom Penh"
+  },
+  "Phoenix, Arizona": {
+    "fr": "Phoenix (Arizona)",
+    "es": "Phoenix",
+    "ca": "Phoenix (Arizona)",
+    "it": "Phoenix"
   },
   "Phou Bia": {
     "fr": "Phou Bia",
@@ -13589,6 +15621,12 @@
     "ca": "Piton des Neiges",
     "it": "Piton des Neiges"
   },
+  "Pittsburgh": {
+    "fr": "Pittsburgh",
+    "es": "Pittsburgh",
+    "ca": "Pittsburgh",
+    "it": "Pittsburgh"
+  },
   "Piz Bernina": {
     "fr": "Piz Bernina",
     "es": "Piz Bernina",
@@ -13606,6 +15644,12 @@
     "es": "Cosmódromo de Plesetsk",
     "ca": "Cosmòdrom de Plessetsk",
     "it": "Cosmodromo di Pleseck"
+  },
+  "Plymouth": {
+    "fr": "Plymouth (Royaume-Uni)",
+    "es": "Plymouth",
+    "ca": "Plymouth",
+    "it": "Plymouth"
   },
   "Plymouth Rock": {
     "fr": "Plymouth Rock",
@@ -13636,6 +15680,12 @@
     "fr": "Point Reyes",
     "es": "Punta Reyes",
     "it": "Point Reyes"
+  },
+  "Pokhara": {
+    "fr": "Pokhara",
+    "es": "Pokhara",
+    "ca": "Pokhara",
+    "it": "Pokhara"
   },
   "Poland": {
     "fr": "Pologne",
@@ -13706,11 +15756,23 @@
     "ca": "Port Sudan",
     "it": "Porto Sudan"
   },
+  "Portland, Oregon": {
+    "fr": "Portland (Oregon)",
+    "es": "Portland",
+    "ca": "Portland",
+    "it": "Portland (Oregon)"
+  },
   "Porto": {
     "fr": "Porto",
     "es": "Oporto",
     "ca": "Porto",
     "it": "Porto (Portogallo)"
+  },
+  "Porto Alegre": {
+    "fr": "Porto Alegre",
+    "es": "Porto Alegre",
+    "ca": "Porto Alegre",
+    "it": "Porto Alegre"
   },
   "Porto Santo Island": {
     "fr": "Porto Santo",
@@ -13792,11 +15854,23 @@
     "ca": "Preikestolen",
     "it": "Preikestolen"
   },
+  "Pretoria": {
+    "fr": "Pretoria",
+    "es": "Pretoria",
+    "ca": "Pretòria",
+    "it": "Pretoria"
+  },
   "Priene": {
     "fr": "Priène",
     "es": "Priene",
     "ca": "Priene",
     "it": "Priene"
+  },
+  "Primorsky Krai": {
+    "fr": "Kraï du Primorié",
+    "es": "Krai de Primorie",
+    "ca": "Krai de Primórie",
+    "it": "Territorio del Litorale"
   },
   "Prince Edward Island": {
     "fr": "Île-du-Prince-Édouard",
@@ -13815,6 +15889,12 @@
     "es": "Mezquita del Profeta",
     "ca": "Mesquita del Profeta",
     "it": "Moschea del Profeta"
+  },
+  "Provence-Alpes-Côte d'Azur": {
+    "fr": "Provence-Alpes-Côte d'Azur",
+    "es": "Provenza-Alpes-Costa Azul",
+    "ca": "Provença-Alps-Costa Blava",
+    "it": "Provenza-Alpi-Costa Azzurra"
   },
   "Príncipe": {
     "fr": "Principe (île)",
@@ -13867,6 +15947,12 @@
     "fr": "Puy de Dôme",
     "es": "Puy de Dôme",
     "it": "Puy de Dôme (vulcano)"
+  },
+  "Pyongyang": {
+    "fr": "Pyongyang",
+    "es": "Pionyang",
+    "ca": "Pyongyang",
+    "it": "Pyongyang"
   },
   "Pyramid of Djoser": {
     "fr": "Complexe funéraire de Djéser",
@@ -13944,6 +16030,12 @@
     "ca": "Quebec",
     "it": "Québec (provincia)"
   },
+  "Quebec City": {
+    "fr": "Québec (ville)",
+    "es": "Quebec (ciudad)",
+    "ca": "Ciutat de Quebec",
+    "it": "Québec (città)"
+  },
   "Queen Mary's Peak": {
     "fr": "Queen Mary's Peak",
     "es": "Pico de la Reina María",
@@ -13954,6 +16046,11 @@
     "es": "Queensland",
     "ca": "Queensland",
     "it": "Queensland"
+  },
+  "Queenstown, New Zealand": {
+    "fr": "Queenstown (Nouvelle-Zélande)",
+    "es": "Queenstown (Nueva Zelanda)",
+    "it": "Queenstown (Nuova Zelanda)"
   },
   "Quiberon": {
     "fr": "Quiberon",
@@ -13978,6 +16075,12 @@
     "es": "Quiriguá",
     "ca": "Quiriguá",
     "it": "Quiriguá"
+  },
+  "Quito": {
+    "fr": "Quito",
+    "es": "Quito",
+    "ca": "Quito",
+    "it": "Quito"
   },
   "Qutb Minar": {
     "fr": "Qûtb Minâr",
@@ -14053,6 +16156,12 @@
     "ca": "Cap Blanc (Mauritània)",
     "it": "Ras Nouadhibou"
   },
+  "Recife": {
+    "fr": "Recife",
+    "es": "Recife",
+    "ca": "Recife",
+    "it": "Recife"
+  },
   "Red Fort": {
     "fr": "Fort Rouge (Delhi)",
     "es": "Fuerte rojo de Delhi",
@@ -14084,6 +16193,12 @@
     "it": "Mar Rosso"
   },
   "Redwood National and State Parks": {},
+  "Region of Murcia": {
+    "fr": "Région de Murcie",
+    "es": "Región de Murcia",
+    "ca": "Regió de Múrcia",
+    "it": "Murcia (comunità autonoma)"
+  },
   "Registan": {
     "fr": "Régistan (Samarcande)",
     "es": "Registán",
@@ -14112,6 +16227,12 @@
     "ca": "Irlanda",
     "it": "Irlanda"
   },
+  "Republic of Karelia": {
+    "fr": "République de Carélie",
+    "es": "República de Carelia",
+    "ca": "República de Carèlia",
+    "it": "Repubblica di Carelia"
+  },
   "Republic of the Congo": {
     "fr": "République du Congo",
     "es": "República del Congo",
@@ -14136,6 +16257,12 @@
     "ca": "Rin",
     "it": "Reno"
   },
+  "Rhineland-Palatinate": {
+    "fr": "Rhénanie-Palatinat",
+    "es": "Renania-Palatinado",
+    "ca": "Renània-Palatinat",
+    "it": "Renania-Palatinato"
+  },
   "Rhine–Meuse–Scheldt Delta": {
     "fr": "Delta de la Meuse et du Rhin",
     "es": "Delta del Rin-Mosa-Escalda",
@@ -14153,6 +16280,12 @@
     "ca": "Roine",
     "it": "Rodano"
   },
+  "Riau": {
+    "fr": "Riau",
+    "es": "Provincia de Riau",
+    "ca": "Riau",
+    "it": "Riau"
+  },
   "Richat Structure": {
     "fr": "Structure de Richat",
     "es": "Estructura de Richat",
@@ -14166,9 +16299,21 @@
     "it": "Rif"
   },
   "Rig-e Jenn": {},
+  "Riga": {
+    "fr": "Riga",
+    "es": "Riga",
+    "ca": "Riga",
+    "it": "Riga"
+  },
   "Rincón de la Vieja Volcano": {
     "fr": "Rincón de la Vieja",
     "es": "Volcán Rincón de la Vieja"
+  },
+  "Rio Branco, Acre": {
+    "fr": "Rio Branco (Acre)",
+    "es": "Río Branco (Acre)",
+    "ca": "Rio Branco",
+    "it": "Rio Branco"
   },
   "Rio Grande": {
     "fr": "Río Grande (fleuve)",
@@ -14245,6 +16390,12 @@
     "fr": "Tyne",
     "es": "Río Tyne",
     "it": "Tyne"
+  },
+  "Riyadh": {
+    "fr": "Riyad",
+    "es": "Riad",
+    "ca": "Riad",
+    "it": "Riad"
   },
   "Road to Canossa": {
     "fr": "Pénitence de Canossa",
@@ -14323,6 +16474,12 @@
     "es": "Caso Roswell",
     "ca": "Incident OVNI de Roswell",
     "it": "Caso Roswell"
+  },
+  "Rotterdam": {
+    "fr": "Rotterdam",
+    "es": "Róterdam",
+    "ca": "Rotterdam",
+    "it": "Rotterdam"
   },
   "Rottnest Island": {
     "fr": "Rottnest Island",
@@ -14458,6 +16615,12 @@
     "es": "Sabancaya",
     "it": "Sabancaya"
   },
+  "Sabha, Libya": {
+    "fr": "Sebha (ville)",
+    "es": "Sabha",
+    "ca": "Sebha",
+    "it": "Sebha"
+  },
   "Sable Island": {
     "fr": "Île de Sable (Canada)",
     "es": "Isla Sable",
@@ -14571,6 +16734,12 @@
     "ca": "Sakurajima",
     "it": "Sakurajima"
   },
+  "Salalah": {
+    "fr": "Salalah",
+    "es": "Salalah",
+    "ca": "Salalah",
+    "it": "Salalah"
+  },
   "Salar de Arizaro": {
     "fr": "Salar d'Arizaro",
     "es": "Salar de Arizaro"
@@ -14630,6 +16799,12 @@
     "ca": "Regne de Saloum",
     "it": "Regno di Saloum"
   },
+  "Salt Lake City": {
+    "fr": "Salt Lake City",
+    "es": "Salt Lake City",
+    "ca": "Salt Lake City",
+    "it": "Salt Lake City"
+  },
   "Salt March": {
     "fr": "Marche du sel",
     "es": "Marcha de la sal",
@@ -14642,11 +16817,29 @@
     "ca": "Salt Range",
     "it": "Salt Range"
   },
+  "Salta": {
+    "fr": "Salta",
+    "es": "Salta",
+    "ca": "Salta (Argentina)",
+    "it": "Salta"
+  },
+  "Salta Province": {
+    "fr": "Province de Salta",
+    "es": "Provincia de Salta",
+    "ca": "Província de Salta",
+    "it": "Provincia di Salta"
+  },
   "Salton Sea": {
     "fr": "Salton Sea",
     "es": "Lago Salton",
     "ca": "Llac Salton",
     "it": "Lago Salton"
+  },
+  "Salvador, Bahia": {
+    "fr": "Salvador (Bahia)",
+    "es": "Salvador (Bahía)",
+    "ca": "Salvador (Brasil)",
+    "it": "Salvador (Brasile)"
   },
   "Salween River": {
     "fr": "Salouen",
@@ -14658,6 +16851,12 @@
     "fr": "Samaná (péninsule)",
     "es": "Península de Samaná",
     "ca": "Península de Samaná"
+  },
+  "Samarkand": {
+    "fr": "Samarcande",
+    "es": "Samarcanda",
+    "ca": "Samarcanda",
+    "it": "Samarcanda"
   },
   "Samarra": {
     "fr": "Samarra",
@@ -14677,6 +16876,12 @@
     "ca": "Samos",
     "it": "Samo (isola)"
   },
+  "San Diego": {
+    "fr": "San Diego",
+    "es": "San Diego (California)",
+    "ca": "San Diego",
+    "it": "San Diego"
+  },
   "San Francisco": {
     "fr": "San Francisco",
     "es": "San Francisco (California)",
@@ -14694,6 +16899,18 @@
     "es": "Golfo San Jorge",
     "ca": "Golf de San Jorge",
     "it": "Golfo San Jorge"
+  },
+  "San José, Costa Rica": {
+    "fr": "San José (Costa Rica)",
+    "es": "San José (Costa Rica)",
+    "ca": "San José (Costa Rica)",
+    "it": "San José"
+  },
+  "San Juan, Puerto Rico": {
+    "fr": "San Juan (Porto Rico)",
+    "es": "San Juan (Puerto Rico)",
+    "ca": "San Juan (Puerto Rico)",
+    "it": "San Juan (Porto Rico)"
   },
   "San Marino": {
     "fr": "Saint-Marin",
@@ -14716,6 +16933,12 @@
     "es": "San Salvador (Bahamas)",
     "ca": "Watling",
     "it": "San Salvador (Bahamas)"
+  },
+  "Sanaa": {
+    "fr": "Sanaa",
+    "es": "Saná",
+    "ca": "Sanà",
+    "it": "Sana'a"
   },
   "Sanchi Stupa": {
     "es": "Gran estupa de Sanchi",
@@ -14745,6 +16968,18 @@
     "ca": "Illa Santa Catalina (Califòrnia)",
     "it": "Isola di Santa Catalina (California)"
   },
+  "Santa Catarina (state)": {
+    "fr": "Santa Catarina",
+    "es": "Santa Catarina",
+    "ca": "Estat de Santa Catarina",
+    "it": "Santa Catarina"
+  },
+  "Santa Cruz Department": {
+    "fr": "Département de Santa Cruz",
+    "es": "Departamento de Santa Cruz (Bolivia)",
+    "ca": "Departament de Santa Cruz",
+    "it": "Dipartimento di Santa Cruz"
+  },
   "Santa Cruz Island (Galápagos)": {
     "fr": "Île Santa Cruz (Équateur)",
     "es": "Isla Santa Cruz (Galápagos)",
@@ -14756,6 +16991,12 @@
     "es": "Provincia de Santa Cruz",
     "ca": "Província de Santa Cruz",
     "it": "Provincia di Santa Cruz (Argentina)"
+  },
+  "Santa Cruz de la Sierra": {
+    "fr": "Santa Cruz de la Sierra",
+    "es": "Santa Cruz de la Sierra",
+    "ca": "Santa Cruz de la Sierra",
+    "it": "Santa Cruz de la Sierra"
   },
   "Santa Elena Peninsula": {
     "es": "Península de Santa Elena (Santa Elena)"
@@ -14769,6 +17010,12 @@
     "fr": "Santarém (Pará)",
     "es": "Santarén (Pará)",
     "it": "Santarém (Pará)"
+  },
+  "Santiago": {
+    "fr": "Santiago",
+    "es": "Santiago de Chile",
+    "ca": "Santiago de Xile",
+    "it": "Santiago del Cile"
   },
   "Santiago de Compostela Cathedral": {
     "fr": "Cathédrale de Saint-Jacques-de-Compostelle",
@@ -14788,6 +17035,12 @@
     "ca": "Illa de Santo Antão",
     "it": "Santo Antão"
   },
+  "Santo Domingo": {
+    "fr": "Saint-Domingue (ville)",
+    "es": "Santo Domingo",
+    "ca": "Santo Domingo",
+    "it": "Santo Domingo"
+  },
   "Santorini": {
     "fr": "Santorin",
     "es": "Santorini",
@@ -14803,6 +17056,18 @@
   "Sapo National Park": {
     "fr": "Parc national de Sapo",
     "es": "Parque nacional Sapo"
+  },
+  "Sapporo": {
+    "fr": "Sapporo",
+    "es": "Sapporo",
+    "ca": "Sapporo",
+    "it": "Sapporo"
+  },
+  "Sarajevo": {
+    "fr": "Sarajevo",
+    "es": "Sarajevo",
+    "ca": "Sarajevo",
+    "it": "Sarajevo"
   },
   "Sarawak": {
     "fr": "Sarawak",
@@ -14944,6 +17209,12 @@
     "es": "Río Escalda",
     "ca": "Escalda",
     "it": "Schelda"
+  },
+  "Schleswig-Holstein": {
+    "fr": "Schleswig-Holstein",
+    "es": "Schleswig-Holstein",
+    "ca": "Slesvig-Holstein",
+    "it": "Schleswig-Holstein"
   },
   "Schönbrunn Palace": {
     "fr": "Château de Schönbrunn",
@@ -15163,6 +17434,12 @@
     "fr": "Estuaire de la Severn",
     "it": "Estuario del Severn"
   },
+  "Seville": {
+    "fr": "Séville",
+    "es": "Sevilla",
+    "ca": "Sevilla",
+    "it": "Siviglia"
+  },
   "Seward Peninsula": {
     "fr": "Péninsule de Seward",
     "es": "Península de Seward",
@@ -15180,6 +17457,18 @@
     "es": "Sfax",
     "ca": "Sfax",
     "it": "Sfax"
+  },
+  "Shaanxi": {
+    "fr": "Shaanxi",
+    "es": "Shaanxi",
+    "ca": "Shaanxi",
+    "it": "Shaanxi"
+  },
+  "Shandong": {
+    "fr": "Shandong",
+    "es": "Shandong",
+    "ca": "Shandong",
+    "it": "Shandong"
   },
   "Shandong Peninsula": {
     "fr": "Péninsule du Shandong",
@@ -15240,6 +17529,12 @@
     "ca": "Shennongjia",
     "it": "Distretto forestale di Shennongjia"
   },
+  "Shenzhen": {
+    "fr": "Shenzhen",
+    "es": "Shenzhen",
+    "ca": "Shenzhen",
+    "it": "Shenzhen"
+  },
   "Sherwood Forest": {
     "fr": "Forêt de Sherwood",
     "es": "Bosque de Sherwood",
@@ -15291,6 +17586,12 @@
     "es": "Shirakami-Sanchi",
     "ca": "Shirakami-Sanchi",
     "it": "Shirakami-Sanchi"
+  },
+  "Shiraz": {
+    "fr": "Chiraz",
+    "es": "Shiraz",
+    "ca": "Siraz",
+    "it": "Shiraz"
   },
   "Shiretoko Peninsula": {
     "fr": "Péninsule de Shiretoko",
@@ -15402,6 +17703,12 @@
     "ca": "Batalla de Yorktown (1781)",
     "it": "Battaglia di Yorktown"
   },
+  "Siem Reap": {
+    "fr": "Siem Reap",
+    "es": "Siem Riep (ciudad)",
+    "ca": "Siem Reap",
+    "it": "Siem Reap"
+  },
   "Sierra Leone": {
     "fr": "Sierra Leone",
     "es": "Sierra Leona",
@@ -15467,6 +17774,12 @@
     "ca": "Sikhoté-Alín",
     "it": "Sichotė-Alin'"
   },
+  "Sikkim": {
+    "fr": "Sikkim",
+    "es": "Sikkim",
+    "ca": "Sikkim",
+    "it": "Sikkim"
+  },
   "Silent Valley National Park": {
     "fr": "Parc national de Silent Valley",
     "es": "Parque nacional del Valle Silencioso"
@@ -15486,6 +17799,12 @@
     "es": "Península del Sinaí",
     "ca": "Península del Sinaí",
     "it": "Penisola del Sinai"
+  },
+  "Sinaloa": {
+    "fr": "Sinaloa",
+    "es": "Sinaloa",
+    "ca": "Sinaloa",
+    "it": "Sinaloa"
   },
   "Sindh": {
     "fr": "Sind",
@@ -15634,6 +17953,12 @@
     "ca": "Socotra",
     "it": "Socotra"
   },
+  "Sofia": {
+    "fr": "Sofia",
+    "es": "Sofía",
+    "ca": "Sofia",
+    "it": "Sofia"
+  },
   "Sognefjord": {
     "fr": "Sognefjord",
     "es": "Fiordo de Sogn",
@@ -15737,6 +18062,12 @@
     "es": "Isla Andamán del Sur",
     "it": "Andaman Meridionale"
   },
+  "South Australia": {
+    "fr": "Australie-Méridionale",
+    "es": "Australia Meridional",
+    "ca": "Austràlia Meridional",
+    "it": "Australia Meridionale"
+  },
   "South China Sea": {
     "fr": "Mer de Chine méridionale",
     "es": "Mar de la China Meridional",
@@ -15800,6 +18131,12 @@
     "ca": "Suðurnes",
     "it": "Suðurnes"
   },
+  "Southland Region": {
+    "fr": "Southland (région)",
+    "es": "Región de Southland",
+    "ca": "Southland",
+    "it": "Southland"
+  },
   "Soweto uprising": {
     "fr": "Soulèvement de Soweto",
     "es": "Masacre de Soweto",
@@ -15857,6 +18194,12 @@
     "es": "Spitzkoppe",
     "it": "Spitzkoppe"
   },
+  "Split, Croatia": {
+    "fr": "Split",
+    "es": "Split",
+    "ca": "Split",
+    "it": "Spalato"
+  },
   "Srebrenica massacre": {
     "fr": "Génocide de Srebrenica",
     "es": "Masacre de Srebrenica",
@@ -15875,6 +18218,12 @@
     "ca": "Sri Lanka",
     "it": "Sri Lanka"
   },
+  "Srinagar": {
+    "fr": "Srinagar",
+    "es": "Srinagar",
+    "ca": "Srinagar",
+    "it": "Srinagar"
+  },
   "St. Augustine, Florida": {
     "fr": "Saint Augustine",
     "es": "San Agustín (Florida)",
@@ -15890,6 +18239,12 @@
     "fr": "Barrage de St. Francis",
     "it": "Diga St. Francis"
   },
+  "St. John's, Newfoundland and Labrador": {
+    "fr": "Saint-Jean de Terre-Neuve",
+    "es": "San Juan de Terranova",
+    "ca": "Saint John's (Terranova i Labrador)",
+    "it": "Saint John's (Canada)"
+  },
   "St. Lawrence Island": {
     "fr": "Île Saint-Laurent",
     "es": "Isla San Lorenzo (Alaska)",
@@ -15901,6 +18256,12 @@
     "es": "Río San Lorenzo",
     "ca": "Riu Sant Llorenç",
     "it": "San Lorenzo (fiume)"
+  },
+  "St. Louis": {
+    "fr": "Saint-Louis (Missouri)",
+    "es": "San Luis (Misuri)",
+    "ca": "Saint Louis (Missouri)",
+    "it": "Saint Louis"
   },
   "St. Peter's Basilica": {
     "fr": "Basilique Saint-Pierre",
@@ -15925,6 +18286,12 @@
     "es": "Estatua de la Unidad",
     "ca": "Estàtua de la Unitat",
     "it": "Statua dell'Unità"
+  },
+  "Stavanger": {
+    "fr": "Stavanger",
+    "es": "Stavanger",
+    "ca": "Stavanger",
+    "it": "Stavanger"
   },
   "Sterkfontein": {
     "fr": "Sterkfontein",
@@ -15991,6 +18358,12 @@
     "ca": "Estret de Florida",
     "it": "Stretti della Florida"
   },
+  "Strasbourg": {
+    "fr": "Strasbourg",
+    "es": "Estrasburgo",
+    "ca": "Estrasburg",
+    "it": "Strasburgo"
+  },
   "Streymoy": {
     "fr": "Streymoy",
     "es": "Streymoy",
@@ -16014,6 +18387,12 @@
     "es": "Desierto Pedregoso de Sturt",
     "ca": "Desert pedregós Sturt",
     "it": "Deserto pietroso di Sturt"
+  },
+  "Styria": {
+    "fr": "Styrie (land)",
+    "es": "Estiria",
+    "ca": "Estíria",
+    "it": "Stiria"
   },
   "Su Nuraxi (Barumini)": {
     "fr": "Su Nuraxi",
@@ -16123,6 +18502,12 @@
   "Superior National Forest": {
     "fr": "Forêt nationale de Superior",
     "es": "Bosque nacional Superior"
+  },
+  "Surabaya": {
+    "fr": "Surabaya",
+    "es": "Surabaya",
+    "ca": "Surabaya",
+    "it": "Surabaya"
   },
   "Suriname": {
     "fr": "Suriname",
@@ -16236,6 +18621,12 @@
     "ca": "Illa de São Miguel",
     "it": "São Miguel (Azzorre)"
   },
+  "São Paulo": {
+    "fr": "São Paulo",
+    "es": "São Paulo",
+    "ca": "São Paulo",
+    "it": "San Paolo (Brasile)"
+  },
   "São Tomé (island)": {
     "fr": "São Tomé (île)",
     "es": "Isla de Santo Tomé",
@@ -16260,6 +18651,12 @@
     "ca": "Volcà Taal",
     "it": "Monte Taal"
   },
+  "Tabasco": {
+    "fr": "Tabasco (État)",
+    "es": "Tabasco",
+    "ca": "Estat de Tabasco",
+    "it": "Tabasco (stato)"
+  },
   "Tabernas Desert": {
     "fr": "Désert de Tabernas",
     "es": "Desierto de Tabernas",
@@ -16271,6 +18668,12 @@
     "es": "Montaña de la Mesa",
     "ca": "Table Mountain",
     "it": "Montagna della Tavola"
+  },
+  "Tabriz": {
+    "fr": "Tabriz",
+    "es": "Tabriz",
+    "ca": "Tabriz",
+    "it": "Tabriz"
   },
   "Tacna": {
     "fr": "Tacna",
@@ -16308,6 +18711,12 @@
     "ca": "Llac Taihu",
     "it": "Tai Hu"
   },
+  "Taipei": {
+    "fr": "Taipei",
+    "es": "Taipéi",
+    "ca": "Taipei",
+    "it": "Taipei"
+  },
   "Taitao Peninsula": {
     "fr": "Péninsule de Taitao",
     "es": "Península de Taitao",
@@ -16343,6 +18752,12 @@
     "ca": "Takla Makan",
     "it": "Deserto del Taklamakan"
   },
+  "Tallinn": {
+    "fr": "Tallinn",
+    "es": "Tallin",
+    "ca": "Tallinn",
+    "it": "Tallinn"
+  },
   "Taman Negara": {
     "fr": "Parc national de Taman Negara",
     "es": "Parque nacional Taman Negara",
@@ -16374,6 +18789,12 @@
     "es": "Bahía de Tampa",
     "it": "Baia di Tampa"
   },
+  "Tampere": {
+    "fr": "Tampere",
+    "es": "Tampere",
+    "ca": "Tampere",
+    "it": "Tampere"
+  },
   "Tana River (Kenya)": {
     "fr": "Tana (fleuve)",
     "es": "Río Tana (Kenia)",
@@ -16385,6 +18806,12 @@
     "es": "Desierto de Tanami",
     "ca": "Desert Tanami",
     "it": "Deserto di Tanami"
+  },
+  "Tangier": {
+    "fr": "Tanger",
+    "es": "Tánger",
+    "ca": "Tànger",
+    "it": "Tangeri"
   },
   "Tanis": {
     "fr": "Tanis",
@@ -16426,6 +18853,12 @@
   },
   "Tarkine": {
     "fr": "Tarkine"
+  },
+  "Tashkent": {
+    "fr": "Tachkent",
+    "es": "Taskent",
+    "ca": "Taixkent",
+    "it": "Tashkent"
   },
   "Tasman Peninsula": {
     "fr": "Péninsule de Tasman",
@@ -16497,6 +18930,18 @@
     "ca": "Parc Nacional de Taï",
     "it": "Parco nazionale di Taï"
   },
+  "Tbilisi": {
+    "fr": "Tbilissi",
+    "es": "Tiflis",
+    "ca": "Tbilisi",
+    "it": "Tbilisi"
+  },
+  "Tehran": {
+    "fr": "Téhéran",
+    "es": "Teherán",
+    "ca": "Teheran",
+    "it": "Teheran"
+  },
   "Teide": {
     "fr": "Teide",
     "es": "Teide",
@@ -16549,6 +18994,12 @@
     "fr": "Tengger (Chine)",
     "es": "Desierto de Tengger",
     "it": "Deserto del Tengger"
+  },
+  "Tennessee": {
+    "fr": "Tennessee",
+    "es": "Tennessee",
+    "ca": "Tennessee",
+    "it": "Tennessee"
   },
   "Tennessee River": {
     "fr": "Tennessee (rivière)",
@@ -16639,6 +19090,12 @@
     "ca": "Gàmbia",
     "it": "Gambia"
   },
+  "The Hague": {
+    "fr": "La Haye",
+    "es": "La Haya",
+    "ca": "La Haia",
+    "it": "L'Aia"
+  },
   "The Pentagon": {
     "fr": "Pentagone (États-Unis)",
     "es": "El Pentágono",
@@ -16675,6 +19132,12 @@
     "it": "Salonicco"
   },
   "Thetford Forest": {},
+  "Thimphu": {
+    "fr": "Thimphou",
+    "es": "Timbu",
+    "ca": "Thimphu",
+    "it": "Thimphu"
+  },
   "Three Gorges Dam": {
     "fr": "Barrage des Trois-Gorges",
     "es": "Presa de las Tres Gargantas",
@@ -16756,6 +19219,12 @@
     "ca": "Tigris",
     "it": "Tigri"
   },
+  "Tijuana": {
+    "fr": "Tijuana",
+    "es": "Tijuana",
+    "ca": "Tijuana",
+    "it": "Tijuana"
+  },
   "Tijuca National Park": {
     "fr": "Parc national de la Tijuca",
     "es": "Parque nacional de la Tijuca",
@@ -16819,6 +19288,12 @@
     "es": "Tipasa de Mauretania",
     "ca": "Tipasa",
     "it": "Tipasa di Mauretania"
+  },
+  "Tirana": {
+    "fr": "Tirana",
+    "es": "Tirana",
+    "ca": "Tirana",
+    "it": "Tirana"
   },
   "Tisza": {
     "fr": "Tisza",
@@ -16949,6 +19424,12 @@
     "ca": "Toubkal",
     "it": "Jbel Toubkal"
   },
+  "Toulouse": {
+    "fr": "Toulouse",
+    "es": "Toulouse",
+    "ca": "Tolosa de Llenguadoc",
+    "it": "Tolosa"
+  },
   "Toussidé": {
     "fr": "Tarso Toussidé",
     "es": "Toussidé",
@@ -16973,6 +19454,12 @@
     "fr": "Tozeur",
     "ca": "Tozeur",
     "it": "Tozeur"
+  },
+  "Trabzon": {
+    "fr": "Trabzon",
+    "es": "Trebisonda",
+    "ca": "Trebisonda",
+    "it": "Trebisonda"
   },
   "Tre Cime di Lavaredo": {
     "fr": "Tre Cime di Lavaredo",
@@ -17027,6 +19514,12 @@
     "ca": "Trinity (assaig nuclear)",
     "it": "Trinity (test nucleare)"
   },
+  "Tripoli, Libya": {
+    "fr": "Tripoli (Libye)",
+    "es": "Trípoli",
+    "ca": "Trípoli",
+    "it": "Tripoli"
+  },
   "Trolltunga": {
     "fr": "Trolltunga",
     "es": "Trolltunga",
@@ -17034,6 +19527,12 @@
     "it": "Trolltunga"
   },
   "Tromsø": {},
+  "Trondheim": {
+    "fr": "Trondheim",
+    "es": "Trondheim",
+    "ca": "Trondheim",
+    "it": "Trondheim"
+  },
   "Trondheim Fjord": {
     "fr": "Trondheimsfjord",
     "es": "Fiordo de Trondheim",
@@ -17107,6 +19606,12 @@
     "ca": "Esdeveniment de Tunguska",
     "it": "Evento di Tunguska"
   },
+  "Tunis": {
+    "fr": "Tunis",
+    "es": "Túnez (ciudad)",
+    "ca": "Tunis",
+    "it": "Tunisi"
+  },
   "Tunisia": {
     "fr": "Tunisie",
     "es": "Túnez",
@@ -17118,6 +19623,17 @@
     "es": "Volcán Tupungato",
     "ca": "Tupungato",
     "it": "Tupungato"
+  },
+  "Turin": {
+    "fr": "Turin",
+    "es": "Turín",
+    "ca": "Torí",
+    "it": "Torino"
+  },
+  "Turkana County": {
+    "fr": "Comté de Turkana",
+    "es": "Condado de Turkana",
+    "it": "Contea di Turkana"
   },
   "Turkey": {
     "fr": "Turquie",
@@ -17279,6 +19795,12 @@
     "ca": "Úmbria",
     "it": "Umbria"
   },
+  "Umeå": {
+    "fr": "Umeå",
+    "es": "Umeå",
+    "ca": "Umeå",
+    "it": "Umeå"
+  },
   "Umm al Samim": {
     "fr": "Umm al Samim",
     "ca": "Umm al-Samim"
@@ -17414,6 +19936,12 @@
     "ca": "Platja Utah",
     "it": "Utah Beach"
   },
+  "Uttarakhand": {
+    "fr": "Uttarakhand",
+    "es": "Uttarakhand",
+    "ca": "Uttarakhand",
+    "it": "Uttarakhand"
+  },
   "Uvs Lake": {
     "fr": "Uvs nuur",
     "es": "Lago Uvs",
@@ -17467,6 +19995,18 @@
     "ca": "Península Valdés",
     "it": "Penisola di Valdés"
   },
+  "Valencia": {
+    "fr": "Valence (Espagne)",
+    "es": "Valencia",
+    "ca": "València",
+    "it": "Valencia"
+  },
+  "Valencian Community": {
+    "fr": "Communauté valencienne",
+    "es": "Comunidad Valenciana",
+    "ca": "País Valencià",
+    "it": "Comunità Valenciana"
+  },
   "Valle dei Templi": {
     "fr": "Vallée des Temples",
     "es": "Valle de los Templos",
@@ -17494,6 +20034,12 @@
     "ca": "Valparaíso",
     "it": "Valparaíso"
   },
+  "Van Province": {
+    "fr": "Van (province)",
+    "es": "Provincia de Van",
+    "ca": "Província de Van",
+    "it": "Provincia di Van"
+  },
   "Vancouver": {
     "fr": "Vancouver",
     "es": "Vancouver",
@@ -17517,6 +20063,12 @@
     "es": "Vanuatu",
     "ca": "Vanuatu",
     "it": "Vanuatu"
+  },
+  "Varanasi": {
+    "fr": "Bénarès",
+    "es": "Benarés",
+    "ca": "Benarés",
+    "it": "Varanasi"
   },
   "Vardar": {
     "fr": "Vardar",
@@ -17653,6 +20205,12 @@
     "es": "Volcán Villarrica",
     "it": "Villarrica (vulcano)"
   },
+  "Vilnius": {
+    "fr": "Vilnius",
+    "es": "Vilna",
+    "ca": "Vílnius",
+    "it": "Vilnius"
+  },
   "Vilyuy": {
     "fr": "Viliouï",
     "es": "Río Viliui",
@@ -17778,6 +20336,12 @@
     "fr": "Voortrekker Monument",
     "es": "Monumento al voortrekker"
   },
+  "Vorarlberg": {
+    "fr": "Vorarlberg",
+    "es": "Vorarlberg",
+    "ca": "Vorarlberg",
+    "it": "Vorarlberg"
+  },
   "Vorkutlag": {
     "fr": "Vorkoutlag",
     "es": "Gulag de Vorkutá"
@@ -17870,6 +20434,12 @@
     "it": "Voivodato della Varmia-Masuria"
   },
   "Warren National Park": {},
+  "Warsaw": {
+    "fr": "Varsovie",
+    "es": "Varsovia",
+    "ca": "Varsòvia",
+    "it": "Varsavia"
+  },
   "Warta": {
     "fr": "Warta",
     "es": "Río Varta",
@@ -17910,6 +20480,12 @@
     "ca": "Weisshorn",
     "it": "Weisshorn"
   },
+  "Wellington": {
+    "fr": "Wellington",
+    "es": "Wellington",
+    "ca": "Wellington",
+    "it": "Wellington"
+  },
   "Wellington Island": {
     "fr": "Île Wellington",
     "es": "Isla Wellington",
@@ -17921,6 +20497,18 @@
     "es": "Weser",
     "ca": "Weser",
     "it": "Weser"
+  },
+  "West Bengal": {
+    "fr": "Bengale-Occidental",
+    "es": "Bengala Occidental",
+    "ca": "Bengala Occidental",
+    "it": "Bengala Occidentale"
+  },
+  "West Coast Region": {
+    "fr": "West Coast (région)",
+    "es": "Región de West Coast",
+    "ca": "West Coast",
+    "it": "West Coast (Nuova Zelanda)"
   },
   "West Falkland": {
     "fr": "Grande Malouine",
@@ -18043,10 +20631,22 @@
     "ca": "Castell de Windsor",
     "it": "Castello di Windsor"
   },
+  "Winnipeg": {
+    "fr": "Winnipeg",
+    "es": "Winnipeg",
+    "ca": "Winnipeg",
+    "it": "Winnipeg"
+  },
   "Wirral Peninsula": {
     "fr": "Péninsule de Wirral",
     "es": "Península de Wirral",
     "it": "Penisola di Wirral"
+  },
+  "Wisconsin": {
+    "fr": "Wisconsin",
+    "es": "Wisconsin",
+    "ca": "Wisconsin",
+    "it": "Wisconsin"
   },
   "Wistman's Wood": {
     "fr": "Wistman's Wood",
@@ -18098,6 +20698,12 @@
     "es": "Memorial nacional a los hermanos Wright",
     "it": "Wright Brothers National Memorial"
   },
+  "Wrocław": {
+    "fr": "Wrocław",
+    "es": "Breslavia",
+    "ca": "Breslau",
+    "it": "Breslavia"
+  },
   "Wular Lake": {
     "es": "Lago Wular",
     "it": "Lago Wular"
@@ -18108,11 +20714,23 @@
     "ca": "Muntanyes Wuyi",
     "it": "Monti Wuyi"
   },
+  "Wyoming": {
+    "fr": "Wyoming",
+    "es": "Wyoming",
+    "ca": "Wyoming",
+    "it": "Wyoming"
+  },
   "Xanthos": {
     "fr": "Xanthe (Lycie)",
     "es": "Janto (ciudad)",
     "ca": "Xantos (ciutat)",
     "it": "Xanthos"
+  },
+  "Xi'an": {
+    "fr": "Xi'an",
+    "es": "Xi'an",
+    "ca": "Xi'an",
+    "it": "Xi'an"
   },
   "Xingu River": {
     "fr": "Rio Xingu",
@@ -18196,11 +20814,23 @@
     "ca": "Iana (riu)",
     "it": "Jana"
   },
+  "Yangon": {
+    "fr": "Rangoun",
+    "es": "Rangún",
+    "ca": "Yangon",
+    "it": "Yangon"
+  },
   "Yangtze": {
     "fr": "Yangtsé",
     "es": "Yangtsé",
     "ca": "Iang-Tsé",
     "it": "Fiume Azzurro"
+  },
+  "Yaoundé": {
+    "fr": "Yaoundé",
+    "es": "Yaundé",
+    "ca": "Yaoundé",
+    "it": "Yaoundé"
   },
   "Yarra River": {
     "fr": "Yarra (fleuve)",
@@ -18217,6 +20847,12 @@
     "fr": "Yaxchilan",
     "es": "Yaxchilán",
     "it": "Yaxchilán"
+  },
+  "Yekaterinburg": {
+    "fr": "Iekaterinbourg",
+    "es": "Ekaterimburgo",
+    "ca": "Iekaterinburg",
+    "it": "Ekaterinburg"
   },
   "Yellow River": {
     "fr": "Fleuve Jaune",
@@ -18294,6 +20930,12 @@
     "ca": "Canal de Yucatán",
     "it": "Canale dello Yucatán"
   },
+  "Yukon": {
+    "fr": "Yukon",
+    "es": "Yukón",
+    "ca": "Yukon",
+    "it": "Yukon"
+  },
   "Yukon River": {
     "fr": "Yukon (fleuve)",
     "es": "Río Yukón",
@@ -18315,6 +20957,12 @@
     "es": "Yu Shan",
     "ca": "Yushan",
     "it": "Yu Shan"
+  },
+  "Zagreb": {
+    "fr": "Zagreb",
+    "es": "Zagreb",
+    "ca": "Zagreb",
+    "it": "Zagabria"
   },
   "Zagros Mountains": {
     "fr": "Monts Zagros",
@@ -18364,10 +21012,22 @@
     "ca": "Zanzíbar",
     "it": "Zanzibar"
   },
+  "Zanzibar City": {
+    "fr": "Zanzibar (ville)",
+    "es": "Zanzíbar (ciudad)",
+    "ca": "Zanzíbar (ciutat)",
+    "it": "Zanzibar (città)"
+  },
   "Zapata Peninsula": {
     "fr": "Péninsule de Zapata",
     "es": "Península de Zapata",
     "it": "Parco nazionale della Ciénaga de Zapata"
+  },
+  "Zaragoza": {
+    "fr": "Saragosse",
+    "es": "Zaragoza",
+    "ca": "Saragossa",
+    "it": "Saragozza"
   },
   "Zealand": {
     "fr": "Seeland (Danemark)",
@@ -18386,6 +21046,12 @@
     "es": "Zeugma (ciudad)",
     "ca": "Zeugma (Commagena)",
     "it": "Zeugma (città)"
+  },
+  "Zhejiang": {
+    "fr": "Zhejiang",
+    "es": "Zhejiang",
+    "ca": "Zhejiang",
+    "it": "Zhejiang"
   },
   "Zhoukoudian Peking Man Site": {
     "fr": "Zhoukoudian",
@@ -18414,6 +21080,18 @@
   "Zunyi Conference": {
     "es": "Reunión de Zunyi"
   },
+  "Zurich": {
+    "fr": "Zurich",
+    "es": "Zúrich",
+    "ca": "Zúric",
+    "it": "Zurigo"
+  },
+  "Åland": {
+    "fr": "Åland",
+    "es": "Åland",
+    "ca": "Illes Åland",
+    "it": "Isole Åland"
+  },
   "Çatalhöyük": {
     "fr": "Çatal Höyük",
     "es": "Çatalhöyük",
@@ -18426,11 +21104,23 @@
     "ca": "Illa de Ré",
     "it": "Isola di Ré"
   },
+  "Île-de-France": {
+    "fr": "Île-de-France",
+    "es": "Isla de Francia",
+    "ca": "Illa de França",
+    "it": "Île-de-France"
+  },
   "Öland": {
     "fr": "Öland",
     "es": "Olandia",
     "ca": "Öland",
     "it": "Öland"
+  },
+  "Ömnögovi Province": {
+    "fr": "Ömnögovi",
+    "es": "Provincia de Ömnögovi",
+    "ca": "Província d'Ömnögovi",
+    "it": "Provincia dell'Ômnôgov'"
   },
   "Öræfajökull": {
     "fr": "Öræfajökull (volcan)",
@@ -18444,11 +21134,23 @@
     "ca": "Pont de l'Øresund",
     "it": "Ponte di Øresund"
   },
+  "Ürümqi": {
+    "fr": "Ürümqi",
+    "es": "Urumqi",
+    "ca": "Ürümchi",
+    "it": "Ürümqi"
+  },
   "Þingvellir": {
     "fr": "Þingvellir",
     "es": "Þingvellir",
     "ca": "Þingvellir",
     "it": "Parco nazionale Þingvellir"
+  },
+  "İzmir": {
+    "fr": "Izmir",
+    "es": "Esmirna",
+    "ca": "Esmirna",
+    "it": "Smirne"
   },
   "Ōsumi Peninsula": {
     "fr": "Péninsule d'Ōsumi",

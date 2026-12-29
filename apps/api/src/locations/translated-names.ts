@@ -1284,6 +1284,11 @@ Meta River|Río Meta|Río Meta|Riu Meta|Meta
 Bío Bío River|Biobío|Río Biobío|Biobío|Bío Bío
 Río Negro|=|=|=|=
 Lewis and Harris|Lewis et Harris|Lewis y Harris|Lewis i Harris|Lewis e Harris
+Palma|=|Palma de Mallorca|=|Palma di Maiorca
+Lhasa|Lhassa|=|=|=
+Queenstown|=|=|=|=
+Gorno-Badakhshan Autonomous Region|Haut-Badakhchan|Provincia de Alto Badajshán|Gorno-Badakhxan|Regione Autonoma di Gorno-Badahšon
+Bolívar State|État de Bolívar|Estado Bolívar|Estat Bolívar|Bolívar
 `
 
 /** The same, for what follows the name of some rivers and forests. */

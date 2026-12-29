@@ -875,6 +875,4 @@ export const peaks = places('peak', [
     170.15,
     14,
   ],
-  ['peak-newtontoppen-norway', 'Newtontoppen, Norway', 79.0106, 17.4908, 26],
-  ['peak-mont-forel-greenland', 'Mont Forel, Greenland', 66.935, -36.7875, 30],
 ])
