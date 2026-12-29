@@ -1,8 +1,11 @@
+import type { Coordinates } from '@game/core'
+
 /** What this browser remembers. Nothing here matters for scores. */
 const TUTORIAL_KEY = 'tutorial-seen'
 const LEARNED_KEY = 'learned-places'
 const LEARNED_LENGTH = 500
 const COMPLETED_KEY = 'completed-scenarios'
+const REACHED_KEY = 'scenario-answers'
 
 export const hasSeenTutorial = () =>
   localStorage.getItem(TUTORIAL_KEY) === 'true'
@@ -19,6 +22,36 @@ export const rememberCompleted = (id: string) =>
     [...new Set([...completedScenarios(), id])].join(','),
   )
 
+/** How a stop of a scenario went. */
+export interface StopAnswer {
+  /** After how many misses. Undefined when the place had to be shown. */
+  foundAt?: number
+  nearest: Coordinates
+  distanceMeters: number
+}
+
+function allAnswers(): Record<string, StopAnswer[] | undefined> {
+  try {
+    return JSON.parse(localStorage.getItem(REACHED_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+/** Those of a scenario that was left, to go on from there. */
+export const scenarioAnswers = (id: string): StopAnswer[] =>
+  allAnswers()[id] ?? []
+
+export const rememberAnswers = (id: string, answers: StopAnswer[]) =>
+  localStorage.setItem(
+    REACHED_KEY,
+    // An empty list is left out.
+    JSON.stringify({
+      ...allAnswers(),
+      [id]: answers.length > 0 ? answers : undefined,
+    }),
+  )
+
 /** The latest last, so that lessons bring new places first. */
 export const learnedPlaces = (): string[] =>
   (localStorage.getItem(LEARNED_KEY) ?? '').split(',').filter(Boolean)
@@ -27,6 +60,7 @@ export const learnedPlaces = (): string[] =>
 export function forgetProgress() {
   localStorage.removeItem(LEARNED_KEY)
   localStorage.removeItem(COMPLETED_KEY)
+  localStorage.removeItem(REACHED_KEY)
 }
 
 export function rememberLearned(ids: string[]) {

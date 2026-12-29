@@ -1000,6 +1000,14 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   screen.getByText('End of Near')
   screen.getByText('Source of Near')
   await click('Continue the journey')
+  // Leaving keeps the place in the story.
+  await click('Menu')
+  await click('Leave story')
+  await click('Scenarios')
+  await screen.findByText('A tale')
+  await click('Start')
+  await click('Continue at stop 2')
+  screen.getByText('Find Far')
   await click('map')
   await click('Check')
   screen.getByText(/Hint for Far/)
@@ -1014,6 +1022,9 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Back to menu')
   await click('Scenarios')
   await screen.findByText('Completed')
+  // It was followed to its end, so it starts from the beginning.
+  await click('Start')
+  await screen.findByText('Begin the journey')
 })
 
 test('the tutorial leads through both games, then back to the menu', async () => {

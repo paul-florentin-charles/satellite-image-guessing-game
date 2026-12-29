@@ -324,7 +324,10 @@ export const en = {
     leave: 'Leave this story?',
     stay: 'Keep going',
     leaveNow: 'Leave story',
-    leaveHelp: 'It will start again from the beginning next time.',
+    leaveHelp: 'You can go on from this stop later, in this browser.',
+    resume: (n: number) => `Continue at stop ${n}`,
+    resumeHelp: '**Welcome back.** You can go on where you left the story.',
+    startAgain: 'Start again',
   },
 
   challenge: {

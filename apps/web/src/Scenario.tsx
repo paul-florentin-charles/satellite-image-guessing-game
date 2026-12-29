@@ -13,7 +13,12 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
 import { language as currentLanguage, formatDistance, t } from './language.ts'
-import { rememberCompleted } from './memory.ts'
+import {
+  rememberAnswers,
+  rememberCompleted,
+  type StopAnswer,
+  scenarioAnswers,
+} from './memory.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -26,13 +31,6 @@ import { useMainButton } from './useMainButton.ts'
 interface Props {
   scenario: ScenarioData
   onExit: () => void
-}
-
-interface Answer {
-  /** Undefined when the place had to be shown. */
-  foundAt: number | undefined
-  nearest: Coordinates
-  distanceMeters: number
 }
 
 interface Miss extends Coordinates {
@@ -61,8 +59,11 @@ function legTo(stop: ScenarioStop, previous: ScenarioStop | undefined) {
 export function Scenario({ scenario, onExit }: Props) {
   const { stops, view } = scenario
   const [stage, setStage] = useState<'intro' | 'stops' | 'ending'>('intro')
-  const [answers, setAnswers] = useState<Answer[]>([])
-  const [index, setIndex] = useState(0)
+  const [answers, setAnswers] = useState<StopAnswer[]>(() =>
+    scenarioAnswers(scenario.id).slice(0, stops.length),
+  )
+  // The first without an answer, or the last if only the ending is left.
+  const [index, setIndex] = useState(Math.min(answers.length, stops.length - 1))
   const [guess, setGuess] = useState<Coordinates>()
   /** Wrong guesses at this stop, which stay on the map. */
   const [misses, setMisses] = useState<Miss[]>([])
@@ -74,6 +75,7 @@ export function Scenario({ scenario, onExit }: Props) {
   const answer = answers[index]
   const next = stops[index + 1]
   const guessing = stage === 'stops' && !answer
+  const resuming = stage === 'intro' && answers.length > 0
 
   const route = useMemo(
     () =>
@@ -100,9 +102,9 @@ export function Scenario({ scenario, onExit }: Props) {
 
   useEffect(() => {
     // So that the next one is there at once.
-    const image = stage === 'intro' ? stops[0] : next
+    const image = stage === 'intro' ? stop : next
     if (image) new Image().src = placeImageUrl(image.id, 'full')
-  }, [stage, stops, next])
+  }, [stage, stop, next])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: new text is read from its start
   useEffect(() => {
@@ -123,13 +125,16 @@ export function Scenario({ scenario, onExit }: Props) {
       return
     }
     const foundAt = found ? misses.length : undefined
-    setAnswers([...answers, { foundAt, nearest, distanceMeters }])
+    const given = [...answers, { foundAt, nearest, distanceMeters }]
+    setAnswers(given)
+    rememberAnswers(scenario.id, given)
   }
 
   function goOn() {
     if (!next) {
       playSound('finish')
       rememberCompleted(scenario.id)
+      rememberAnswers(scenario.id, [])
       setStage('ending')
     } else {
       playSound('click')
@@ -139,9 +144,17 @@ export function Scenario({ scenario, onExit }: Props) {
     setMisses([])
   }
 
+  function startAgain() {
+    playSound('click')
+    rememberAnswers(scenario.id, [])
+    setAnswers([])
+    setIndex(0)
+    setStage('stops')
+  }
+
   const lastMiss = misses.at(-1)
   const foundCount = answers.filter((a) => a.foundAt !== undefined).length
-  const describe = ({ foundAt }: Answer) =>
+  const describe = ({ foundAt }: StopAnswer) =>
     foundAt === undefined
       ? t.scenario.shown
       : foundAt === 0
@@ -212,7 +225,9 @@ export function Scenario({ scenario, onExit }: Props) {
   }
 
   function status() {
-    if (stage === 'intro') return t.scenario.howItWorks
+    if (stage === 'intro') {
+      return resuming ? t.scenario.resumeHelp : t.scenario.howItWorks
+    }
     if (stage === 'ending') return t.scenario.journeyDone
     if (answer) {
       const away =
@@ -282,6 +297,11 @@ export function Scenario({ scenario, onExit }: Props) {
             </div>
           </div>
           <div className="actions">
+            {resuming && (
+              <button type="button" onClick={startAgain}>
+                {t.scenario.startAgain}
+              </button>
+            )}
             {stage !== 'intro' && (
               <button
                 type="button"
@@ -300,7 +320,7 @@ export function Scenario({ scenario, onExit }: Props) {
                   setStage('stops')
                 }}
               >
-                {t.scenario.begin}
+                {resuming ? t.scenario.resume(index + 1) : t.scenario.begin}
               </button>
             ) : stage === 'ending' ? (
               <button

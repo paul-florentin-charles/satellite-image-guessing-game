@@ -14,6 +14,6 @@
 **Open:**
 
 - The translations need a native reader.
-- Leaving a scenario loses the place in it.
+- A scenario that was left goes on at the stop reached, or starts again. The browser remembers it, not the account.
 
 **About Alexander:** he is told after Arrian (_Anabasis_) and Plutarch (_Life of Alexander_), both read for every stop, and each stop says how sure its place is. Where the two disagree, or a story is only a story, the text says so. The chapters are those of the Greek text. The French translations have others, so there the link goes to the whole book. Where a site was never found (Alexandropolis, the altars on the Hyphasis), the image shows a likely stretch and the text says that it is a guess.

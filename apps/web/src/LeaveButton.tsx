@@ -7,7 +7,7 @@ interface Props {
   onLeave: () => void
 }
 
-/** Asks first: a lesson or story cannot be opened again where it was left. */
+/** Asks first, and says whether one can go on from there later. */
 export function LeaveButton({ texts, onLeave }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (

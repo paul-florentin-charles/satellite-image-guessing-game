@@ -306,7 +306,11 @@ export const ca: Texts = {
     leave: 'Vols sortir d’aquesta història?',
     stay: 'Continuar',
     leaveNow: 'Sortir de la història',
-    leaveHelp: 'La pròxima vegada començarà des del principi.',
+    leaveHelp:
+      'Podràs continuar des d’aquesta etapa més tard, en aquest navegador.',
+    resume: (n: number) => `Continua a l’etapa ${n}`,
+    resumeHelp: '**Hola de nou!** Pots continuar la història on la vas deixar.',
+    startAgain: 'Torna a començar',
   },
 
   challenge: {

@@ -307,7 +307,12 @@ export const fr: Texts = {
     leave: 'Quitter cette histoire ?',
     stay: 'Continuer',
     leaveNow: 'Quitter l’histoire',
-    leaveHelp: 'Elle reprendra depuis le début la prochaine fois.',
+    leaveHelp:
+      'Vous pourrez reprendre à cette étape plus tard, dans ce navigateur.',
+    resume: (n: number) => `Reprendre à l’étape ${n}`,
+    resumeHelp:
+      '**Vous revoilà !** Vous pouvez reprendre l’histoire où vous l’aviez laissée.',
+    startAgain: 'Recommencer',
   },
 
   challenge: {

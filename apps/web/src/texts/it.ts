@@ -304,7 +304,12 @@ export const it: Texts = {
     leave: 'Uscire da questa storia?',
     stay: 'Continua',
     leaveNow: 'Esci dalla storia',
-    leaveHelp: 'La prossima volta ricomincerà dall’inizio.',
+    leaveHelp:
+      'Potrai riprendere da questa tappa più tardi, in questo browser.',
+    resume: (n: number) => `Riprendi dalla tappa ${n}`,
+    resumeHelp:
+      '**Rieccoti!** Puoi riprendere la storia da dove l’avevi lasciata.',
+    startAgain: 'Ricomincia',
   },
 
   challenge: {
