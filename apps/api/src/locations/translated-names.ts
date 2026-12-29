@@ -936,6 +936,354 @@ Goldau landslide|Éboulement de Goldau|Derrumbe de Goldau|Esllavissada de Goldau
 Blatten landslide|Éboulement de Blatten|Derrumbe de Blatten|Esllavissada de Blatten|Frana di Blatten
 Aberfan disaster|Catastrophe d'Aberfan|Desastre de Aberfan|Desastre d'Aberfan|Disastro di Aberfan
 Galtür avalanche|Avalanche de Galtür|Alud de Galtür|Allau de Galtür|Valanga di Galtür
+Guadeloupe|=|Guadalupe|Guadalupe|Guadalupa
+Orkney|Orcades|Órcadas|Òrcades|Orcadi
+Cayman Islands|Îles Caïmans|Islas Caimán|Illes Caiman|Isole Cayman
+United States Virgin Islands|Îles Vierges des États-Unis|Islas Vírgenes de los Estados Unidos|Illes Verges dels Estats Units|Isole Vergini Americane
+Cook Islands|Îles Cook|Islas Cook|Illes Cook|Isole Cook
+Bay of Plenty|Baie de l'Abondance|Bahía de la Abundancia|Badia de l'Abundància|Baia dell'Abbondanza
+Ceram Sea|Mer de Céram|Mar de Ceram|Mar de Seram|Mar di Ceram
+Trondheimsfjord|=|Fiordo de Trondheim|Fiord de Trondheim|=
+Hangzhou Bay|Baie de Hangzhou|Bahía de Hangzhou|Badia de Hangzhou|Baia di Hangzhou
+Joseph Bonaparte Gulf|Golfe Joseph Bonaparte|Golfo de José Bonaparte|Golf de Joseph Bonaparte|Golfo Joseph Bonaparte
+Bab-el-Mandeb|=|Bab el-Mandeb|Bab el-Màndeb|=
+Davao Gulf|Golfe de Davao|Golfo de Dávao|Golf de Davao|Golfo di Davao
+Lake Buenos Aires|Lac Buenos Aires|Lago Buenos Aires|Llac Buenos Aires|Lago Buenos Aires
+O'Higgins Lake|Lac O'Higgins|Lago O'Higgins|Llac O'Higgins|Lago O'Higgins
+Lagoa Mirim|=|Laguna Merín|Llacuna Merín|=
+Lake Bourget|Lac du Bourget|Lago Bourget|Llac del Bourget|Lago del Bourget
+Lake Assad|Lac el-Assad|Lago Asad|Llac Assad|Lago Assad
+Pangong Lake|Lac Pangong|Lago Pangong|Llac Pangong|Lago Pangong
+Yablonoi Mountains|Monts Iablonovy|Montes Yáblonoi|Muntanyes Iàblonoi|Monti Jablonovyj
+Eastern Sayan|Saïan oriental|Sayanes Orientales|Saian Oriental|Sajany Orientali
+Siwalik Hills|Siwalik|Siwalik|Siwalik|Siwalik
+Pakaraima Mountains|Sierra de Pacaraima|Sierra de Pacaraima|Serra de Pacaraima|Monti Pacaraima
+Tumuc-Humac Mountains|Monts Tumuc-Humac|Sierra de Tumucumaque|Serra de Tumucumaque|Monti Tumuc-Humac
+Serra da Mantiqueira|=|Sierra de la Mantiqueira|=|=
+Dzhugdzhur Mountains|Monts Djougdjour|Montes Dzhugdzhur|Muntanyes Djugdjur|Monti Džugdžur
+Tirich Mir|=|=|=|=
+Yu Shan|=|=|Yushan|=
+Gran Sasso||=|=|=
+Mount Taygetus|Taygète|Monte Taigeto|Taíget|Taigeto
+Torres del Paine|=|=|=|=
+Monte San Valentin|=|=|=|=
+Mount Darwin|Mont Darwin|Monte Darwin|Mont Darwin|Monte Darwin
+Jabal an Nabi Shu'ayb|=|=|=|=
+Mount Nimba|Mont Nimba|Monte Nimba|Mont Nimba|Monte Nimba
+Mount Trikora|Puncak Trikora|Puncak Trikora|Puncak Trikora|Puncak Trikora
+Wollumbin|Mont Warning|Monte Warning|Mont Warning|Monte Warning
+Mount Aspiring|Mont Aspiring|Monte Aspiring|Mont Aspiring|Monte Aspiring
+Mitre Peak|Pic Mitre|Pico Mitre|Pic Mitre|=
+Diamond Head|=|=|=|=
+Craters of the Moon|=|=|=|=
+Pavlof Volcano|Mont Pavlof|Monte Pavlof|Mont Pavlof|Monte Pavlof
+Iztaccíhuatl|=|=|=|=
+Tajumulco|=|=|=|=
+San Miguel|=|=|=|=
+Guagua Pichincha|=|=|=|=
+Wolf Volcano|Volcan Wolf|Volcán Wolf|Volcà Wolf|Vulcano Wolf
+Láscar|=|Volcán Láscar|=|=
+Mount Hudson|Mont Hudson|Volcán Hudson|Volcà Hudson|Monte Hudson
+Timanfaya|=|=|=|=
+Caldera de Taburiente|=|=|=|=
+Tarso Toussidé|=|=|=|=
+Dallol|=|=|=|=
+Alaid|=|=|=|=
+Mount Semeru|Semeru|Semeru|Semeru|Semeru
+Mount Kelud|Kelud|Kelut|Kelud|Kelud
+Mount Gamalama|Gamalama|Gamalama|Gamalama|Gamalama
+Bulusan|=|=|=|=
+Hibok-Hibok|=|=|=|=
+Manam|=|=|=|=
+Mount Bagana|Bagana|Bagana|Bagana|Bagana
+Ambae|=|=|=|=
+Cape Cà Mau|Cap Cà Mau|Cabo Cà Mau|Cap Cà Mau|Capo Cà Mau
+Crozon Peninsula|Presqu'île de Crozon|Península de Crozon|Península de Crozon|Penisola di Crozon
+Quiberon Peninsula|Presqu'île de Quiberon|Península de Quiberon|Península de Quiberon|Penisola di Quiberon
+Giens Peninsula|Presqu'île de Giens|Península de Giens|Península de Giens|Penisola di Giens
+Porkkala|=|=|=|=
+Reykjanes|=|=|=|=
+Guanahacabibes Peninsula|Péninsule de Guanahacabibes|Península de Guanahacabibes|Península de Guanahacabibes|Penisola di Guanahacabibes
+Lower Peninsula of Michigan|Péninsule inférieure du Michigan|Península Inferior de Míchigan|Península Inferior de Michigan|Penisola inferiore del Michigan
+Paracas Peninsula|Péninsule de Paracas|Península de Paracas|Península de Paracas|Penisola di Paracas
+Cape Verde Peninsula|Presqu'île du Cap-Vert|Península de Cabo Verde|Península de Cap Verd|Penisola di Capo Verde
+Freetown Peninsula|Péninsule de Freetown|Península de Freetown|Península de Freetown|Penisola di Freetown
+Tingitana Peninsula|Péninsule tingitane|Península tingitana|Península Tingitana|Penisola tingitana
+Osumi Peninsula|Péninsule d'Ōsumi|Península de Ōsumi|Península d'Ōsumi|Penisola di Ōsumi
+Bataan Peninsula|Péninsule de Bataan|Península de Bataán|Península de Bataan|Penisola di Bataan
+Western Desert|Désert Libyque|Desierto occidental|Desert occidental|Deserto occidentale
+White Desert|Désert Blanc|Desierto Blanco|Desert Blanc|Deserto Bianco
+Guban Desert|Désert du Guban|Desierto de Guban|Desert de Guban|Deserto del Guban
+Central Kalahari|Kalahari central|Kalahari Central|Kalahari Central|Kalahari Centrale
+Al-Hasa Oasis|Oasis d'Al-Hassa|Oasis de Al-Hasa|Oasi d'Al-Hasa|Oasi di Al-Hasa
+Hadhramaut Valley|Vallée de l'Hadramaout|Valle de Hadramaut|Vall d'Hadramaut|Valle dell'Hadramawt
+Nubra Valley|Vallée de la Nubra|Valle de Nubra|Vall de Nubra|Valle di Nubra
+Crescent Lake|Lac du croissant de lune|Lago de la media luna|Llac de la mitja lluna|Lago della mezzaluna
+Mu Us Sandyland|Désert de Mu Us|Desierto de Mu Us|Desert de Mu Us|Deserto di Mu Us
+Pinnacles Desert|Désert des Pinnacles|Desierto de los Pináculos|Desert dels Pinacles|Deserto dei Pinnacoli
+Joshua Tree|=|=|=|=
+Goblin Valley|=|=|=|=
+Imperial Sand Dunes|Dunes d'Algodones|Dunas de Algodones|Dunes d'Algodones|Dune di Algodones
+Cuatro Ciénegas|=|=|=|=
+Vizcaíno Desert|Désert de Vizcaíno|Desierto de Vizcaíno|Desert de Vizcaíno|Deserto di Vizcaíno
+Médanos de Coro|=|=|=|=
+Valle de la Luna|Vallée de la Lune|=|Vall de la Lluna|Valle della Luna
+Monte Desert|Désert du Monte|Desierto del Monte|Desert del Monte|Deserto del Monte
+Jalapão|=|=|=|=
+Corralejo dunes|Dunes de Corralejo|Dunas de Corralejo|Dunes de Corralejo|Dune di Corralejo
+Maspalomas dunes|Dunes de Maspalomas|Dunas de Maspalomas|Dunes de Maspalomas|Dune di Maspalomas
+Deliblato Sands|Sables de Deliblato|Arenas de Deliblato|Sorres de Deliblato|Sabbie di Deliblato
+Slowinski dunes|Dunes de Słowiński|Dunas de Słowiński|Dunes de Słowiński|Dune di Słowiński
+Seram|Céram|Ceram|=|=
+Penang Island|Penang|Penang|Penang|Penang
+Phuket|=|=|=|=
+Con Son|=|=|=|=
+South Andaman|Andaman du Sud|Andamán del Sur|Andaman del Sud|Andaman Meridionale
+Great Nicobar|Grande Nicobar|Gran Nicobar|Gran Nicobar|Gran Nicobar
+Sado|=|=|=|=
+Tsushima Island|Tsushima|Tsushima|Tsushima|Tsushima
+Iriomote|=|=|=|=
+Kunashir|Kounachir|=|Kunaixir|Kunashiri
+Kolguyev|Kolgouïev|Kolgúyev|Kolgúiev|Kolguev
+Vaygach|Vaïgatch|Vaigach|Vaigatx|Vajgač
+Olkhon|=|Oljón|=|Ol'chon
+Mainland|=|=|=|=
+Belle-Île-en-Mer|=|=|=|=
+Terceira|=|=|=|=
+Flores|=|Isla de Flores|=|=
+Porto Santo|=|=|=|=
+Ithaca|Ithaque|Ítaca|Ítaca|Itaca
+Kauai|=|=|=|=
+Molokai|=|=|=|=
+Saint Lawrence Island|Île Saint-Laurent|Isla San Lorenzo|Illa de Sant Llorenç|Isola di San Lorenzo
+Isla Guadalupe|Île Guadalupe|=|Illa Guadalupe|Isola Guadalupe
+Santa Cruz|=|=|=|=
+Tierra del Fuego|Terre de Feu|=|Terra del Foc|Terra del Fuoco
+Île Sainte-Marie|=|Isla Santa María|Illa de Santa Maria|=
+Qeshm|Qechm|=|=|=
+Savai'i|=|=|=|=
+Moorea|=|=|=|=
+Tana Delta|Delta du Tana|Delta del Tana|Delta del Tana|Delta del Tana
+Volta Estuary|Estuaire de la Volta|Estuario del Volta|Estuari del Volta|Estuario del Volta
+Limpopo Estuary|Estuaire du Limpopo|Estuario del Limpopo|Estuari del Limpopo|Estuario del Limpopo
+Save Delta|Delta du Savé|Delta del Save|Delta del Save|Delta del Save
+Omo Delta|Delta de l'Omo|Delta del Omo|Delta de l'Omo|Delta dell'Omo
+Inner Niger Delta|Delta intérieur du Niger|Delta interior del Níger|Delta interior del Níger|Delta interno del Niger
+Kunene Estuary|Estuaire du Kunene|Estuario del Cunene|Estuari del Cunene|Estuario del Cunene
+Orange Estuary|Estuaire de l'Orange|Estuario del Orange|Estuari de l'Orange|Estuario dell'Orange
+Sebou Estuary|Estuaire du Sebou|Estuario del Sebú|Estuari del Sebou|Estuario del Sebou
+Medjerda Delta|Delta de la Medjerda|Delta del Meyerda|Delta del Medjerda|Delta del Mejerda
+Tsiribihina Delta|Delta de la Tsiribihina|Delta del Tsiribihina|Delta del Tsiribihina|Delta del Tsiribihina
+Mangoky Delta|Delta du Mangoky|Delta del Mangoky|Delta del Mangoky|Delta del Mangoky
+Ob Estuary|Estuaire de l'Ob|Estuario del Obi|Estuari de l'Obi|Estuario dell'Ob'
+Yenisei Estuary|Estuaire de l'Ienisseï|Estuario del Yeniséi|Estuari de l'Ienissei|Estuario dell'Enisej
+Yana Delta|Delta de l'Iana|Delta del Yana|Delta de l'Iana|Delta del Jana
+Kolyma Delta|Delta de la Kolyma|Delta del Kolimá|Delta del Kolimà|Delta del Kolyma
+Northern Dvina Delta|Delta de la Dvina septentrionale|Delta del Dviná Septentrional|Delta de la Dvinà Septentrional|Delta della Dvina Settentrionale
+Neva Bay|Baie de la Neva|Bahía del Nevá|Badia del Nevà|Baia della Neva
+Don Delta|Delta du Don|Delta del Don|Delta del Don|Delta del Don
+Dniester Estuary|Estuaire du Dniestr|Estuario del Dniéster|Estuari del Dnièster|Estuario del Dnestr
+Southern Bug Estuary|Estuaire du Boug méridional|Estuario del Bug Meridional|Estuari del Bug Meridional|Estuario del Bug Meridionale
+Neman Delta|Delta du Niémen|Delta del Neman|Delta del Nemunas|Delta del Nemunas
+Oder Lagoon|Lagune de l'Oder|Laguna del Óder|Llacuna de l'Oder|Laguna dell'Oder
+Weser Estuary|Estuaire de la Weser|Estuario del Weser|Estuari del Weser|Estuario del Weser
+Ems Estuary|Estuaire de l'Ems|Estuario del Ems|Estuari de l'Ems|Estuario dell'Ems
+Scheldt Estuary|Estuaire de l'Escaut|Estuario del Escalda|Estuari de l'Escalda|Estuario della Schelda
+Somme Bay|Baie de Somme|Bahía de Somme|Badia de Somme|Baia della Somme
+Rance Estuary|Estuaire de la Rance|Estuario del Rance|Estuari del Rance|Estuario del Rance
+Adour Estuary|Estuaire de l'Adour|Estuario del Adur|Estuari de l'Ador|Estuario dell'Adour
+Mersey Estuary|Estuaire de la Mersey|Estuario del Mersey|Estuari del Mersey|Estuario del Mersey
+Dee Estuary|Estuaire du Dee|Estuario del Dee|Estuari del Dee|Estuario del Dee
+Tay Estuary|Estuaire du Tay|Estuario del Tay|Estuari del Tay|Estuario del Tay
+Morecambe Bay|Baie de Morecambe|Bahía de Morecambe|Badia de Morecambe|Baia di Morecambe
+Plymouth Sound|=|=|=|=
+Southampton Water|=|=|=|=
+Exe Estuary|Estuaire de l'Exe|Estuario del Exe|Estuari de l'Exe|Estuario dell'Exe
+Foyle Estuary|Estuaire du Foyle|Estuario del Foyle|Estuari del Foyle|Estuario del Foyle
+Guadalquivir Estuary|Estuaire du Guadalquivir|Estuario del Guadalquivir|Estuari del Guadalquivir|Estuario del Guadalquivir
+Guadiana Estuary|Estuaire du Guadiana|Estuario del Guadiana|Estuari del Guadiana|Estuario del Guadiana
+Minho Estuary|Estuaire du Minho|Estuario del Miño|Estuari del Miño|Estuario del Miño
+Ría de Arousa|Ria d'Arousa|=|Ria d'Arousa|=
+Ría de Vigo|Ria de Vigo|=|Ria de Vigo|=
+Sado Estuary|Estuaire du Sado|Estuario del Sado|Estuari del Sado|Estuario del Sado
+Mondego Estuary|Estuaire du Mondego|Estuario del Mondego|Estuari del Mondego|Estuario del Mondego
+Douro Estuary|Estuaire du Douro|Estuario del Duero|Estuari del Duero|Estuario del Duero
+Arno Estuary|Estuaire de l'Arno|Estuario del Arno|Estuari de l'Arno|Estuario dell'Arno
+Tiber Delta|Delta du Tibre|Delta del Tíber|Delta del Tíber|Delta del Tevere
+Neretva Delta|Delta de la Neretva|Delta del Neretva|Delta del Neretva|Delta del Narenta
+Vjosa Delta|Delta de la Vjosa|Delta del Vjosa|Delta del Vjosa|Delta del Vjosa
+Axios Delta|Delta de l'Axios|Delta del Axios|Delta de l'Axios|Delta dell'Axios
+Nestos Delta|Delta du Nestos|Delta del Nestos|Delta del Nestos|Delta del Nestos
+Acheloos Delta|Delta de l'Achéloos|Delta del Aqueloo|Delta de l'Aqueloos|Delta dell'Acheloo
+Göksu Delta|Delta du Göksu|Delta del Göksu|Delta del Göksu|Delta del Göksu
+Büyük Menderes Delta|Delta du Méandre|Delta del Menderes|Delta del Büyük Menderes|Delta del Meandro
+Ili Delta|Delta de l'Ili|Delta del Ilí|Delta de l'Ile|Delta dell'Ili
+Amu Darya Delta|Delta de l'Amou-Daria|Delta del Amu Daria|Delta de l'Amudarià|Delta dell'Amu Darya
+Narmada Estuary|Estuaire de la Narmada|Estuario del Narmada|Estuari del Narmada|Estuario del Narmada
+Kaveri Delta|Delta de la Kaveri|Delta del Kaveri|Delta del Kaveri|Delta del Kaveri
+Hooghly Estuary|Estuaire du Hooghly|Estuario del Hugli|Estuari de l'Hugli|Estuario dell'Hughli
+Salween Estuary|Estuaire de la Salouen|Estuario del Saluén|Estuari del Salween|Estuario del Saluen
+Chao Phraya Delta|Delta du Chao Phraya|Delta del Chao Phraya|Delta del Chao Phraya|Delta del Chao Phraya
+Han Estuary|Estuaire du Han|Estuario del Han|Estuari del Han|Estuario dell'Han
+Nakdong Estuary|Estuaire du Nakdong|Estuario del Nakdong|Estuari del Nakdong|Estuario del Nakdong
+Yalu Estuary|Estuaire du Yalu|Estuario del Yalu|Estuari del Yalu|Estuario dello Yalu
+Liao Delta|Delta du Liao|Delta del Liao|Delta del Liao|Delta del Liao
+Min Estuary|Estuaire du Min|Estuario del Min|Estuari del Min|Estuario del Min
+Luan Delta|Delta du Luan|Delta del Luan|Delta del Luan|Delta del Luan
+Ise Bay|Baie d'Ise|Bahía de Ise|Badia d'Ise|Baia di Ise
+Kapuas Delta|Delta du Kapuas|Delta del Kapuas|Delta del Kapuas|Delta del Kapuas
+Musi Delta|Delta du Musi|Delta del Musi|Delta del Musi|Delta del Musi
+Rajang Delta|Delta du Rajang|Delta del Rajang|Delta del Rajang|Delta del Rajang
+Agusan Estuary|Estuaire de l'Agusan|Estuario del Agusan|Estuari de l'Agusan|Estuario dell'Agusan
+Mamberamo Delta|Delta du Mamberamo|Delta del Mamberamo|Delta del Mamberamo|Delta del Mamberamo
+Sepik Estuary|Estuaire du Sepik|Estuario del Sepik|Estuari del Sepik|Estuario del Sepik
+Burdekin Delta|Delta du Burdekin|Delta del Burdekin|Delta del Burdekin|Delta del Burdekin
+Port Phillip|Baie de Port Phillip|Bahía de Port Phillip|Badia de Port Phillip|Baia di Port Phillip
+Derwent Estuary|Estuaire du Derwent|Estuario del Derwent|Estuari del Derwent|Estuario del Derwent
+Murray Mouth|Embouchure du Murray|Desembocadura del Murray|Desembocadura del Murray|Foce del Murray
+Colville Delta|Delta du Colville|Delta del Colville|Delta del Colville|Delta del Colville
+Stikine Delta|Delta du Stikine|Delta del Stikine|Delta del Stikine|Delta dello Stikine
+Fraser Delta|Delta du Fraser|Delta del Fraser|Delta del Fraser|Delta del Fraser
+Columbia Estuary|Estuaire du Columbia|Estuario del Columbia|Estuari del Colúmbia|Estuario del Columbia
+Apalachicola Bay|Baie d'Apalachicola|Bahía de Apalachicola|Badia d'Apalachicola|Baia di Apalachicola
+Tampa Bay|Baie de Tampa|Bahía de Tampa|Badia de Tampa|Baia di Tampa
+Atchafalaya Delta|Delta de l'Atchafalaya|Delta del Atchafalaya|Delta de l'Atchafalaya|Delta dell'Atchafalaya
+Hudson Estuary|Estuaire de l'Hudson|Estuario del Hudson|Estuari del Hudson|Estuario dell'Hudson
+Narragansett Bay|Baie de Narragansett|Bahía de Narragansett|Badia de Narragansett|Baia di Narragansett
+Nelson Estuary|Estuaire du Nelson|Estuario del Nelson|Estuari del Nelson|Estuario del Nelson
+Peace–Athabasca Delta|Delta des rivières de la Paix et Athabasca|Delta del Peace y el Athabasca|Delta del Peace i l'Athabasca|Delta del Peace e dell'Athabasca
+Slave Delta|Delta de la rivière des Esclaves|Delta del río de los Esclavos|Delta del riu Slave|Delta del fiume degli Schiavi
+Magdalena Estuary|Estuaire du Magdalena|Estuario del Magdalena|Estuari del Magdalena|Estuario del Magdalena
+Atrato Delta|Delta de l'Atrato|Delta del Atrato|Delta de l'Atrato|Delta dell'Atrato
+Patía Delta|Delta du Patía|Delta del Patía|Delta del Patía|Delta del Patía
+Guayas Estuary|Estuaire du Guayas|Estuario del Guayas|Estuari del Guayas|Estuario del Guayas
+São Francisco Estuary|Estuaire du São Francisco|Estuario del San Francisco|Estuari del São Francisco|Estuario dello São Francisco
+Doce Estuary|Estuaire du Doce|Estuario del Doce|Estuari del Doce|Estuario del Doce
+Baía de Todos-os-Santos|Baie de Tous les Saints|Bahía de Todos los Santos|Badia de Tots els Sants|Baia di Ognissanti
+Paranaguá Bay|Baie de Paranaguá|Bahía de Paranaguá|Badia de Paranaguá|Baia di Paranaguá
+Baker Delta|Delta du Baker|Delta del Baker|Delta del Baker|Delta del Baker
+Usumacinta–Grijalva Delta|Delta de l'Usumacinta et du Grijalva|Delta del Usumacinta y Grijalva|Delta de l'Usumacinta i el Grijalva|Delta dell'Usumacinta e del Grijalva
+Bohemian Forest|Forêt de Bohême|Bosque de Bohemia|Bosc de Bohèmia|Selva Boema
+Teutoburg Forest|Forêt de Teutberg|Bosque de Teutoburgo|Bosc de Teutoburg|Foresta di Teutoburgo
+Hambach Forest|Forêt de Hambach|Bosque de Hambach|Bosc de Hambach|Foresta di Hambach
+Forest of Rambouillet|Forêt de Rambouillet|Bosque de Rambouillet|Bosc de Rambouillet|Foresta di Rambouillet
+Chantilly Forest|Forêt de Chantilly|Bosque de Chantilly|Bosc de Chantilly|Foresta di Chantilly
+Retz Forest|Forêt de Retz|Bosque de Retz|Bosc de Retz|Foresta di Retz
+Haguenau Forest|Forêt de Haguenau|Bosque de Haguenau|Bosc de Haguenau|Foresta di Haguenau
+Irati Forest|Forêt d'Iraty|Selva de Irati|Selva d'Irati|Selva di Irati
+Garajonay|=|=|=|=
+Anaga|=|=|=|=
+Laurisilva of Madeira|Laurisylve de Madère|Laurisilva de Madeira|Laurisilva de Madeira|Laurisilva di Madera
+Foresta Umbra|=|=|=|=
+Casentino Forest|Forêt du Casentino|Bosque del Casentino|Bosc del Casentino|Foreste Casentinesi
+Epping Forest|Forêt d'Epping|Bosque de Epping|Bosc d'Epping|Foresta di Epping
+Savernake Forest|Forêt de Savernake|Bosque de Savernake|Bosc de Savernake|Foresta di Savernake
+Ashdown Forest|Forêt d'Ashdown|Bosque de Ashdown|Bosc d'Ashdown|Foresta di Ashdown
+Thetford Forest|Forêt de Thetford|Bosque de Thetford|Bosc de Thetford|Foresta di Thetford
+Caledonian Forest|Forêt calédonienne|Bosque caledonio|Bosc caledonià|Foresta caledoniana
+Hoge Veluwe|Veluwe|Veluwe|Veluwe|Veluwe
+Hoge Kempen|=|=|=|=
+Tuchola Forest|Forêt de Tuchola|Bosque de Tuchola|Bosc de Tuchola|Foresta di Tuchola
+Knyszyn Forest|Forêt de Knyszyn|Bosque de Knyszyn|Bosc de Knyszyn|Foresta di Knyszyn
+Augustów Primeval Forest|Forêt d'Augustów|Bosque de Augustów|Bosc d'Augustów|Foresta di Augustów
+Biogradska Forest|Forêt de Biogradska|Bosque de Biogradska|Bosc de Biogradska|Foresta di Biogradska
+Belgrad Forest|Forêt de Belgrad|Bosque de Belgrado|Bosc de Belgrad|Foresta di Belgrado
+Komi Forest|Forêt des Komis|Bosque de Komi|Bosc de Komi|Foresta dei Komi
+Bryansk Forest|Forêt de Briansk|Bosque de Briansk|Bosc de Briansk|Foresta di Brjansk
+Losiny Ostrov|=|=|=|=
+Hyrcanian forests|Forêts hyrcaniennes|Bosques hircanos|Boscos hircans|Foreste ircane
+Cedars of God|Cèdres de Dieu|Cedros de Dios|Cedres de Déu|Cedri di Dio
+Silent Valley|=|=|=|=
+Kanha|=|=|=|=
+Jim Corbett|=|=|=|=
+Kaziranga|=|=|=|=
+Nagarahole|=|=|=|=
+Lawachara|=|=|=|=
+Hoh Rainforest|Forêt humide de Hoh|Selva Hoh|Selva de Hoh|Foresta pluviale di Hoh
+Pando|=|=|=|=
+Mark Twain National Forest|Forêt nationale de Mark Twain|Bosque nacional de Mark Twain|Bosc Nacional de Mark Twain|Foresta nazionale di Mark Twain
+White Mountain National Forest|Forêt nationale de White Mountain|Bosque nacional de White Mountain|Bosc Nacional de White Mountain|Foresta nazionale di White Mountain
+Green Mountain National Forest|Forêt nationale de Green Mountain|Bosque nacional de Green Mountain|Bosc Nacional de Green Mountain|Foresta nazionale di Green Mountain
+Pisgah National Forest|Forêt nationale de Pisgah|Bosque nacional de Pisgah|Bosc Nacional de Pisgah|Foresta nazionale di Pisgah
+Sequoia National Forest|Forêt nationale de Sequoia|Bosque nacional de Sequoia|Bosc Nacional de Sequoia|Foresta nazionale di Sequoia
+Shoshone National Forest|Forêt nationale de Shoshone|Bosque nacional de Shoshone|Bosc Nacional de Shoshone|Foresta nazionale di Shoshone
+Coconino National Forest|Forêt nationale de Coconino|Bosque nacional de Coconino|Bosc Nacional de Coconino|Foresta nazionale di Coconino
+Superior National Forest|Forêt nationale de Superior|Bosque nacional de Superior|Bosc Nacional de Superior|Foresta nazionale di Superior
+Chugach National Forest|Forêt nationale de Chugach|Bosque nacional de Chugach|Bosc Nacional de Chugach|Foresta nazionale di Chugach
+Congaree|=|=|=|=
+Algonquin Forest|Forêt d'Algonquin|Bosque de Algonquin|Bosc d'Algonquin|Foresta di Algonquin
+Clayoquot Rainforest|Forêt de Clayoquot|Bosque de Clayoquot|Bosc de Clayoquot|Foresta di Clayoquot
+Cathedral Grove|=|=|=|=
+Lacandon Jungle|Forêt lacandone|Selva Lacandona|Selva Lacandona|Selva Lacandona
+Monarch Butterfly Reserve|Réserve du papillon monarque|Reserva de la mariposa monarca|Reserva de la papallona monarca|Riserva della farfalla monarca
+Petén Forest|Forêt du Petén|Selva del Petén|Selva del Petén|Foresta del Petén
+Río Plátano Forest|Forêt du Río Plátano|Selva del Río Plátano|Selva del Río Plátano|Foresta del Río Plátano
+Bosawás Forest|Forêt de Bosawás|Selva de Bosawás|Selva de Bosawás|Foresta di Bosawás
+Corcovado Forest|Forêt du Corcovado|Selva de Corcovado|Selva de Corcovado|Foresta del Corcovado
+Soberanía Forest|Forêt de Soberanía|Selva de Soberanía|Selva de Soberanía|Foresta di Soberanía
+Tambopata Rainforest|Forêt de Tambopata|Selva de Tambopata|Selva de Tambopata|Foresta di Tambopata
+Madidi Rainforest|Forêt du Madidi|Selva del Madidi|Selva del Madidi|Foresta del Madidi
+Caxiuanã Forest|Forêt de Caxiuanã|Selva de Caxiuanã|Selva de Caxiuanã|Foresta di Caxiuanã
+Tapajós National Forest|Forêt nationale du Tapajós|Bosque nacional de Tapajós|Bosc Nacional de Tapajós|Foresta nazionale di Tapajós
+Araucaria Forest|Forêt d'araucarias|Bosque de araucarias|Bosc d'araucàries|Foresta di araucarie
+Nahuelbuta Forest|Forêt de Nahuelbuta|Bosque de Nahuelbuta|Bosc de Nahuelbuta|Foresta di Nahuelbuta
+Los Arrayanes Forest|Forêt de Los Arrayanes|Bosque de los Arrayanes|Bosc de Los Arrayanes|Foresta di Los Arrayanes
+Gola Rainforest|Forêt de Gola|Selva de Gola|Selva de Gola|Foresta di Gola
+Sapo Forest|Forêt de Sapo|Selva de Sapo|Selva de Sapo|Foresta di Sapo
+Cross River Forest|Forêt de Cross River|Selva de Cross River|Selva de Cross River|Foresta di Cross River
+Dja Forest|Forêt du Dja|Selva del Dja|Selva del Dja|Foresta del Dja
+Odzala Forest|Forêt d'Odzala|Selva de Odzala|Selva d'Odzala|Foresta di Odzala
+Nouabalé-Ndoki Forest|Forêt de Nouabalé-Ndoki|Selva de Nouabalé-Ndoki|Selva de Nouabalé-Ndoki|Foresta di Nouabalé-Ndoki
+Dzanga-Sangha Forest|Forêt de Dzanga-Sangha|Selva de Dzanga-Sangha|Selva de Dzanga-Sangha|Foresta di Dzanga-Sangha
+Mau Forest|Forêt de Mau|Bosque de Mau|Bosc de Mau|Foresta di Mau
+Karura Forest|Forêt de Karura|Bosque de Karura|Bosc de Karura|Foresta di Karura
+Arabuko-Sokoke Forest|Forêt d'Arabuko-Sokoke|Bosque de Arabuko-Sokoke|Bosc d'Arabuko-Sokoke|Foresta di Arabuko-Sokoke
+Udzungwa Forest|Forêt d'Udzungwa|Bosque de Udzungwa|Bosc d'Udzungwa|Foresta di Udzungwa
+Harenna Forest|Forêt de Harenna|Bosque de Harenna|Bosc de Harenna|Foresta di Harenna
+Andasibe-Mantadia Forest|Forêt d'Andasibe-Mantadia|Selva de Andasibe-Mantadia|Selva d'Andasibe-Mantadia|Foresta di Andasibe-Mantadia
+Tsitsikamma|=|=|=|=
+Danum Valley|=|=|=|=
+Mulu Rainforest|Forêt de Mulu|Selva de Mulu|Selva de Mulu|Foresta di Mulu
+Belum Rainforest|Forêt de Belum|Selva de Belum|Selva de Belum|Foresta di Belum
+Tanjung Puting|=|=|=|=
+Kerinci Seblat|=|=|=|=
+Cúc Phương Forest|Forêt de Cúc Phương|Selva de Cúc Phương|Selva de Cúc Phương|Foresta di Cúc Phương
+Cát Tiên Forest|Forêt de Cát Tiên|Selva de Cát Tiên|Selva de Cát Tiên|Foresta di Cát Tiên
+Xishuangbanna Rainforest|Forêt du Xishuangbanna|Selva de Xishuangbanna|Selva de Xishuangbanna|Foresta di Xishuangbanna
+Saihanba|=|=|=|=
+Lamington Forest|Forêt de Lamington|Bosque de Lamington|Bosc de Lamington|Foresta di Lamington
+Great Otway Forest|Forêt de Great Otway|Bosque de Great Otway|Bosc de Great Otway|Foresta di Great Otway
+Karri Forest|Forêt de karris|Bosque de karris|Bosc de karris|Foresta di karri
+Pureora Forest|Forêt de Pureora|Bosque de Pureora|Bosc de Pureora|Foresta di Pureora
+Whirinaki Forest|Forêt de Whirinaki|Bosque de Whirinaki|Bosc de Whirinaki|Foresta di Whirinaki
+Kaingaroa Forest|Forêt de Kaingaroa|Bosque de Kaingaroa|Bosc de Kaingaroa|Foresta di Kaingaroa
+Thames|Tamise|Támesis|Tàmesi|Tamigi
+Severn|=|=|=|=
+Trent|=|=|=|=
+Tyne|=|=|=|=
+Clyde|=|=|=|=
+Shannon|=|=|=|=
+Main|=|Meno|=|Meno
+Dordogne|=|Dordoña|Dordonya|Dordogna
+Bug|Boug|=|=|=
+Minho|=|Miño|Miño|Miño
+Kızılırmak|=|Río Kizilirmak|=|=
+Red River|Fleuve Rouge|Río Rojo|Riu Roig|Fiume Rosso
+Han River|Han|Río Han|Riu Han|Han
+Mahakam River|Mahakam|Río Mahakam|Riu Mahakam|Mahakam
+Musi River|Musi|Río Musi|Riu Musi|Musi
+Brisbane River|Brisbane|Río Brisbane|Riu Brisbane|Brisbane
+Yarra River|Yarra|Río Yarra|Riu Yarra|Yarra
+Swan River|Swan|Río Swan|Riu Swan|Fiume Swan
+Clutha River|Clutha|Río Clutha|Riu Clutha|Clutha
+Ogooué|=|=|=|=
+Connecticut River|Connecticut|Río Connecticut|Riu Connecticut|Connecticut
+Savannah River|Savannah|Río Savannah|Riu Savannah|Savannah
+Willamette River|Willamette|Río Willamette|Riu Willamette|Willamette
+Meta River|Río Meta|Río Meta|Riu Meta|Meta
+Bío Bío River|Biobío|Río Biobío|Biobío|Bío Bío
+Río Negro|=|=|=|=
+Lewis and Harris|Lewis et Harris|Lewis y Harris|Lewis i Harris|Lewis e Harris
 `
 
 /** The same, for what follows the name of some rivers and forests. */
@@ -979,6 +1327,162 @@ at Badaling|à Badaling|en Badaling|a Badaling|a Badaling
 near Manaus|près de Manaus|cerca de Manaos|prop de Manaus|vicino a Manaus
 near Iquitos|près d'Iquitos|cerca de Iquitos|prop d'Iquitos|vicino a Iquitos
 in Rondônia|au Rondônia|en Rondonia|a Rondônia|in Rondônia
+at Aswan|à Assouan|en Asuán|a Assuan|ad Assuan
+at Bahir Dar|à Baher Dar|en Bahir Dar|a Bahir Dar|a Bahar Dar
+at Juba|à Djouba|en Yuba|a Juba|a Giuba
+at St. Louis|à Saint-Louis|en San Luis|a Saint Louis|a Saint Louis
+at Minneapolis|à Minneapolis|en Minneapolis|a Minneapolis|a Minneapolis
+at Cologne|à Cologne|en Colonia|a Colònia|a Colonia
+at Basel|à Bâle|en Basilea|a Basilea|a Basilea
+at Vienna|à Vienne|en Viena|a Viena|a Vienna
+at Budapest|à Budapest|en Budapest|a Budapest|a Budapest
+at Passau|à Passau|en Passau|a Passau|a Passavia
+at Belgrade|à Belgrade|en Belgrado|a Belgrad|a Belgrado
+at Rouen|à Rouen|en Ruan|a Rouen|a Rouen
+at Saumur|à Saumur|en Saumur|a Saumur|a Saumur
+at Kazan|à Kazan|en Kazán|a Kazan|a Kazan'
+at Nizhny Novgorod|à Nijni Novgorod|en Nizhni Nóvgorod|a Nijni Nóvgorod|a Nižnij Novgorod
+at Luang Prabang|à Luang Prabang|en Luang Prabang|a Luang Prabang|a Luang Prabang
+at Vientiane|à Vientiane|en Vientián|a Vientiane|a Vientiane
+at Wuhan|à Wuhan|en Wuhan|a Wuhan|a Wuhan
+at Lijiang|à Lijiang|en Lijiang|a Lijiang|a Lijiang
+at Lanzhou|à Lanzhou|en Lanzhou|a Lanzhou|a Lanzhou
+at Patna|à Patna|en Patna|a Patna|a Patna
+at Leh|à Leh|en Leh|a Leh|a Leh
+at Kisangani|à Kisangani|en Kisangani|a Kisangani|a Kisangani
+at Mbandaka|à Mbandaka|en Mbandaka|a Mbandaka|a Mbandaka
+at Bamako|à Bamako|en Bamako|a Bamako|a Bamako
+at Lokoja|à Lokoja|en Lokoja|a Lokoja|a Lokoja
+at El Paso|à El Paso|en El Paso|a El Paso|a El Paso
+at Moab|à Moab|en Moab|a Moab|a Moab
+at Iquitos|à Iquitos|en Iquitos|a Iquitos|a Iquitos
+at Manaus|à Manaus|en Manaos|a Manaus|a Manaus
+at Corrientes|à Corrientes|en Corrientes|a Corrientes|a Corrientes
+at Lyon|à Lyon|en Lyon|a Lió|a Lione
+at Arles|à Arles|en Arlés|a Arle|ad Arles
+at Dresden|à Dresde|en Dresde|a Dresden|a Dresda
+at Magdeburg|à Magdebourg|en Magdeburgo|a Magdeburg|a Magdeburgo
+at Kraków|à Cracovie|en Cracovia|a Cracòvia|a Cracovia
+at Zaporizhzhia|à Zaporijjia|en Zaporiyia|a Zaporíjia|a Zaporižžja
+at The Dalles|à The Dalles|en The Dalles|a The Dalles|a The Dalles
+at Tete|à Tete|en Tete|a Tete|a Tete
+at Oxford|à Oxford|en Oxford|a Oxford|a Oxford
+at Shrewsbury|à Shrewsbury|en Shrewsbury|a Shrewsbury|a Shrewsbury
+at Nottingham|à Nottingham|en Nottingham|a Nottingham|a Nottingham
+at Newcastle|à Newcastle upon Tyne|en Newcastle upon Tyne|a Newcastle upon Tyne|a Newcastle upon Tyne
+at Glasgow|à Glasgow|en Glasgow|a Glasgow|a Glasgow
+at Limerick|à Limerick|en Limerick|a Limerick|a Limerick
+at Dinant|à Dinant|en Dinant|a Dinant|a Dinant
+at Antwerp|à Anvers|en Amberes|a Anvers|ad Anversa
+at Bernkastel-Kues|à Bernkastel-Kues|en Bernkastel-Kues|a Bernkastel-Kues|a Bernkastel-Kues
+at Würzburg|à Wurtzbourg|en Wurzburgo|a Würzburg|a Würzburg
+at Heidelberg|à Heidelberg|en Heidelberg|a Heidelberg|a Heidelberg
+at Hamelin|à Hamelin|en Hamelín|a Hamelín|a Hameln
+at Innsbruck|à Innsbruck|en Innsbruck|a Innsbruck|a Innsbruck
+at Bern|à Berne|en Berna|a Berna|a Berna
+at Beynac|à Beynac-et-Cazenac|en Beynac-et-Cazenac|a Beynac-et-Cazenac|a Beynac-et-Cazenac
+at Cahors|à Cahors|en Cahors|a Caors|a Cahors
+at Mâcon|à Mâcon|en Mâcon|a Mâcon|a Mâcon
+at Florence|à Florence|en Florencia|a Florència|a Firenze
+at Rome|à Rome|en Roma|a Roma|a Roma
+at Verona|à Vérone|en Verona|a Verona|a Verona
+at Český Krumlov|à Český Krumlov|en Český Krumlov|a Český Krumlov|a Český Krumlov
+at Poznań|à Poznań|en Poznan|a Poznań|a Poznań
+at Brest|à Brest|en Brest|a Brest|a Brest
+at Kaunas|à Kaunas|en Kaunas|a Kaunas|a Kaunas
+at Daugavpils|à Daugavpils|en Daugavpils|a Daugavpils|a Daugavpils
+at Râmnicu Vâlcea|à Râmnicu Vâlcea|en Râmnicu Vâlcea|a Râmnicu Vâlcea|a Râmnicu Vâlcea
+at Plovdiv|à Plovdiv|en Plovdiv|a Plòvdiv|a Plovdiv
+at Skopje|à Skopje|en Skopie|a Skopje|a Skopje
+at Mostar|à Mostar|en Mostar|a Mostar|a Mostar
+at Višegrad|à Višegrad|en Višegrad|a Višegrad|a Višegrad
+at Tui|à Tui|en Tuy|a Tui|a Tui
+at Cuenca|à Cuenca|en Cuenca|a Conca|a Cuenca
+at Fredrikstad|à Fredrikstad|en Fredrikstad|a Fredrikstad|a Fredrikstad
+at Kotlas|à Kotlas|en Kotlas|a Kotlas|a Kotlas
+at Naryan-Mar|à Narian-Mar|en Narian-Mar|a Narian-Mar|a Nar'jan-Mar
+at Perm|à Perm|en Perm|a Perm|a Perm'
+at Ryazan|à Riazan|en Riazán|a Riazan|a Rjazan'
+at Saint Petersburg|à Saint-Pétersbourg|en San Petersburgo|a Sant Petersburg|a San Pietroburgo
+at Tobolsk|à Tobolsk|en Tobolsk|a Tobolsk|a Tobol'sk
+at Vilyuysk|à Viliouïsk|en Viliúisk|a Viliúisk|a Viljujsk
+at Khandyga|à Khandyga|en Khandiga|a Khandyga|a Chandyga
+at Sretensk|à Sretensk|en Srétensk|a Srétensk|a Sretensk
+at Ulan-Ude|à Oulan-Oudé|en Ulán-Udé|a Ulan-Udè|a Ulan-Udė
+at Belaya Gora|à Belaya Gora|en Belaya Gora|a Bélaia Gorà|a Belaja Gora
+at Petropavl|à Petropavl|en Petropávl|a Petropavl|a Petropavl
+at Avanos|à Avanos|en Avanos|a Avanos|ad Avanos
+at Birecik|à Birecik|en Birecik|a Birecik|a Birecik
+at Mosul|à Mossoul|en Mosul|a Mossul|a Mosul
+at Hasankeyf|à Hasankeyf|en Hasankeyf|a Hasankeyf|a Hasankeyf
+at Jericho|à Jéricho|en Jericó|a Jericó|a Gerico
+at Ahvaz|à Ahvaz|en Ahvaz|a Ahwaz|ad Ahvaz
+at Lashkargah|à Lashkar Gah|en Lashkar Gah|a Lashkargah|a Lashkar Gah
+at Jalalabad|à Jalalabad|en Yalalabad|a Jalalabad|a Jalalabad
+at Multan|à Multan|en Multán|a Multan|a Multan
+at Bahawalpur|à Bahawalpur|en Bahawalpur|a Bahawalpur|a Bahawalpur
+at Agra|à Agra|en Agra|a Agra|ad Agra
+at Rajahmundry|à Rajahmundry|en Rajahmundry|a Rajahmundry|a Rajahmundry
+at Vijayawada|à Vijayawada|en Vijayawada|a Vijayawada|a Vijayawada
+at Tiruchirappalli|à Tiruchirappalli|en Tiruchirappalli|a Tiruchirappalli|a Tiruchirappalli
+at Kota|à Kota|en Kotah|a Kota|a Kota
+at Mandalay|à Mandalay|en Mandalay|a Mandalay|a Mandalay
+at Monywa|à Monywa|en Monywa|a Monywa|a Monywa
+at Hanoi|à Hanoï|en Hanói|a Hanoi|a Hanoi
+at Yangshuo|à Yangshuo|en Yangshuo|a Yangshuo|a Yangshuo
+at Harbin|à Harbin|en Harbin|a Harbin|a Harbin
+at Alaer|à Aral|en Aral|a Alaer|ad Aral
+at Dandong|à Dandong|en Dandong|a Dandong|a Dandong
+at Seoul|à Séoul|en Seúl|a Seül|a Seul
+at Pyongyang|à Pyongyang|en Pionyang|a Pyongyang|a Pyongyang
+at Niigata|à Niigata|en Niigata|a Niigata|a Niigata
+at Samarinda|à Samarinda|en Samarinda|a Samarinda|a Samarinda
+at Palembang|à Palembang|en Palembang|a Palembang|a Palembang
+at Ambunti|à Ambunti|en Ambunti|a Ambunti|ad Ambunti
+at Wagga Wagga|à Wagga Wagga|en Wagga Wagga|a Wagga Wagga|a Wagga Wagga
+at Brisbane|à Brisbane|en Brisbane|a Brisbane|a Brisbane
+at Melbourne|à Melbourne|en Melbourne|a Melbourne|a Melbourne
+at Perth|à Perth|en Perth|a Perth|a Perth
+at Hamilton|à Hamilton|en Hamilton|a Hamilton|a Hamilton
+at Alexandra|à Alexandra|en Alexandra|a Alexandra|ad Alexandra
+at Kaédi|à Kaédi|en Kaédi|a Kaédi|a Kaédi
+at Janjanbureh|à Janjanbureh|en Janjanbureh|a Janjanbureh|a Janjanbureh
+at Makurdi|à Makurdi|en Makurdi|a Makurdi|a Makurdi
+at Moundou|à Moundou|en Moundou|a Moundou|a Moundou
+at Bangui|à Bangui|en Bangui|a Bangui|a Bangui
+at Ilebo|à Ilebo|en Ilebo|a Ilebo|a Ilebo
+at Lambaréné|à Lambaréné|en Lambaréné|a Lambaréné|a Lambaréné
+at Rundu|à Rundu|en Rundu|a Rundu|a Rundu
+at Vereeniging|à Vereeniging|en Vereeniging|a Vereeniging|a Vereeniging
+at Omorate|à Omorate|en Omorate|a Omorate|a Omorate
+at Washington|à Washington|en Washington D. C.|a Washington DC|a Washington
+at Philadelphia|à Philadelphie|en Filadelfia|a Filadèlfia|a Filadelfia
+at Hartford|à Hartford|en Hartford|a Hartford|a Hartford
+at Savannah|à Savannah|en Savannah|a Savannah|a Savannah
+at Kearney|à Kearney|en Kearney|a Kearney|a Kearney
+at Billings|à Billings|en Billings|a Billings|a Billings
+at Portland|à Portland|en Portland|a Portland|a Portland
+at Sacramento|à Sacramento|en Sacramento|a Sacramento|a Sacramento
+at Bethel|à Bethel|en Bethel|a Bethel|a Bethel
+at Ottawa|à Ottawa|en Ottawa|a Ottawa|a Ottawa
+at The Pas|à Le Pas|en The Pas|a The Pas|a The Pas
+at Fort McMurray|à Fort McMurray|en Fort McMurray|a Fort McMurray|a Fort McMurray
+at Tenosique|à Tenosique de Pino Suárez|en Tenosique de Pino Suárez|a Tenosique|a Tenosique
+at Puerto Ayacucho|à Puerto Ayacucho|en Puerto Ayacucho|a Puerto Ayacucho|a Puerto Ayacucho
+at Puerto Carreño|à Puerto Carreño|en Puerto Carreño|a Puerto Carreño|a Puerto Carreño
+at Caucasia|à Caucasia|en Caucasia|a Caucasia|a Caucasia
+at Bartica|à Bartica|en Bartica|a Bartica|a Bartica
+at Pucallpa|à Pucallpa|en Pucallpa|a Pucallpa|a Pucallpa
+at Nauta|à Nauta|en Nauta|a Nauta|a Nauta
+at Guayaramerín|à Guayaramerín|en Guayaramerín|a Guayaramerín|a Guayaramerín
+at Itaituba|à Itaituba|en Itaituba|a Itaituba|a Itaituba
+at Altamira|à Altamira|en Altamira|a Altamira|ad Altamira
+at São Félix do Araguaia|à São Félix do Araguaia|en São Félix do Araguaia|a São Félix do Araguaia|a São Félix do Araguaia
+at Marabá|à Marabá|en Marabá|a Marabá|a Marabá
+at Asunción|à Asuncion|en Asunción|a Asunción|ad Asunción
+at Corumbá|à Corumbá|en Corumbá|a Corumbá|a Corumbá
+at Concepción|à Concepción|en Concepción|a Concepción|a Concepción
+at Viedma|à Viedma|en Viedma|a Viedma|a Viedma
 `
 
 type Translations = [fr: string, es: string, ca: string, it: string]
