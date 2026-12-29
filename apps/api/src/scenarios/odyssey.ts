@@ -11,7 +11,7 @@ import { odysseyGeography, strabo, wikipedia } from './sources.ts'
 export const odyssey: ScenarioData<OdysseyStop> = {
   id: 'odyssey',
   view: [6, 32.5, 28, 43],
-  foundKm: 30,
+  foundKm: 50,
   hasSounds: true,
   introSources: [
     wikipedia({

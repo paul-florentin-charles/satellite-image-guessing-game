@@ -12,7 +12,7 @@ export const alexander: ScenarioData<AlexanderStop> = {
   id: 'alexander',
   view: [19, 21.5, 79, 46],
   // The map shows three times as much as that of the Odyssey.
-  foundKm: 50,
+  foundKm: 80,
   introSources: [
     wikipedia({
       en: 'Alexander the Great',
