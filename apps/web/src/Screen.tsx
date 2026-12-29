@@ -30,9 +30,10 @@ export function Screen(props: Props) {
     loaded = true
   }, [])
 
+  const tabTitle = isHome ? t.title : `${title} · ${t.title}`
   useEffect(() => {
-    document.title = isHome ? t.title : `${title} · ${t.title}`
-  }, [title, isHome])
+    document.title = tabTitle
+  }, [tabTitle])
 
   return (
     <main

@@ -38,8 +38,9 @@ interface Props {
 
 /** Flies to each place and tells about it, then asks where they were. */
 export function Learn({ places, onMore, loading, onExit }: Props) {
-  /** Fewer when learning again those that were not known. */
-  const [lesson, setLesson] = useState(places)
+  /** To learn again only those that were not known. */
+  const [ids, setIds] = useState<string[]>()
+  const lesson = ids ? places.filter((p) => ids.includes(p.id)) : places
   const [stage, setStage] = useState<'tour' | 'quiz' | 'recap'>('tour')
   const [distances, setDistances] = useState<number[]>([])
 
@@ -106,7 +107,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
           <button
             type="button"
             onClick={() => {
-              setLesson(missed)
+              setIds(missed.map((p) => p.id))
               setStage('tour')
             }}
           >

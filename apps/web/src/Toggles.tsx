@@ -4,23 +4,16 @@ import { ThemeButton } from './ThemeButton.tsx'
 import { TimeLimitButton } from './TimeLimitButton.tsx'
 
 interface Props {
-  /**
-   * Also those that only the menu has: elsewhere, names are already loaded in
-   * a language, and the game has its time limits.
-   */
+  /** With the time limits: elsewhere, the game already has its own. */
   inMenu?: boolean
 }
 
-/** The theme and sound buttons, on every screen. */
+/** The language, theme and sound buttons, on every screen. */
 export function Toggles({ inMenu }: Props) {
   return (
     <div className="toggles">
-      {inMenu && (
-        <>
-          <LanguageButton />
-          <TimeLimitButton />
-        </>
-      )}
+      <LanguageButton />
+      {inMenu && <TimeLimitButton />}
       <ThemeButton />
       <SoundButton />
     </div>

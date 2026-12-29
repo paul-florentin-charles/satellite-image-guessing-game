@@ -1071,6 +1071,38 @@ test('the language can be changed, and is remembered', async () => {
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
 })
 
+test('changing the language in a game translates its names, and keeps the rest', async () => {
+  vi.mocked(api.startRound).mockResolvedValue({ placeName: 'Nile' })
+  render(<App />)
+  await startGame({ mode: 'Find the place from its name' })
+  await screen.findByText('Nile')
+
+  vi.mocked(api.startRound).mockResolvedValue({ placeName: 'Nil' })
+  await click('Language')
+  await click('Français')
+  await screen.findByText('Nil')
+  // Nothing about a place before its guess.
+  expect(api.fetchPlaces).not.toHaveBeenCalled()
+  await click('map')
+  await click('Valider')
+  await screen.findByText('Place 1')
+
+  vi.mocked(api.startRound).mockClear()
+  vi.mocked(api.fetchPlaces).mockResolvedValue([
+    { ...result(0).answer, name: 'Lugar 1, País', article: 'Lugar' },
+  ])
+  await click('Langue')
+  await click('Español')
+  await screen.findByText('Lugar 1')
+  // Also in what the round asked.
+  screen.getByText('Lugar 1, País')
+  expect(api.fetchPlaces).toHaveBeenCalledWith(['place-1'], 'find')
+  expect(api.startRound).not.toHaveBeenCalled()
+  expect(api.createGame).toHaveBeenCalledTimes(1)
+  await click('Idioma')
+  await click('English')
+})
+
 test('a game can mix the categories of one group', async () => {
   render(<App />)
   await click('Play')

@@ -157,7 +157,10 @@ const placesSchema = {
   querystring: {
     type: 'object',
     required: ['ids'],
-    properties: { ids: { type: 'string', maxLength: 1000 } },
+    properties: {
+      ids: { type: 'string', maxLength: 1000 },
+      mode: { type: 'string', enum: GAME_MODES },
+    },
   },
 }
 
@@ -647,14 +650,22 @@ export function createApp({
   )
 
   // To look again at the places of a finished game, and for the tutorial.
-  app.get<{ Querystring: { ids: string } }>(
+  // With a mode, names are those that its results show: in another language.
+  app.get<{ Querystring: { ids: string; mode?: GameMode } }>(
     '/api/places',
     { schema: placesSchema },
     async (request): Promise<RevealedPlace[]> =>
       request.query.ids
         .split(',')
         .flatMap((id) => findPlace(id) ?? [])
-        .map((place) => reveal(place, languageOf(request))),
+        .map((place) => {
+          const { mode } = request.query
+          const language = languageOf(request)
+          return {
+            ...reveal(place, language),
+            ...(mode && { name: answerName(place, mode, language) }),
+          }
+        }),
   )
 
   app.get('/api/history', async (request): Promise<PastGame[]> => {

@@ -11,7 +11,7 @@ import { useDismiss } from './useDismiss.ts'
  */
 export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
   const [open, setOpen] = useState(false)
-  const [preview, setPreview] = useState<Preview>()
+  const [loaded, setLoaded] = useState<{ url: string; preview: Preview }>()
   const root = useRef<HTMLSpanElement>(null)
   useDismiss(open, root, () => setOpen(false))
 
@@ -20,10 +20,18 @@ export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
   const place = comma < 0 ? answer.name : answer.name.slice(0, comma)
   const country = answer.name.slice(place.length)
 
+  const url = articleUrl(answer)
+  // Another language has another article.
+  const preview = loaded?.url === url ? loaded.preview : undefined
+
   function show() {
     setOpen(true)
-    // Without a preview, the link still works.
-    if (!preview) fetchPreview(answer).then(setPreview, () => {})
+    if (preview) return
+    fetchPreview(answer).then(
+      (next) => setLoaded({ url, preview: next }),
+      // Without a preview, the link still works.
+      () => {},
+    )
   }
 
   return (
@@ -37,12 +45,7 @@ export function PlaceName({ answer }: { answer: PastRound['answer'] }) {
         onFocus={show}
         onBlur={() => setOpen(false)}
       >
-        <a
-          className="place-link"
-          href={articleUrl(answer)}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="place-link" href={url} target="_blank" rel="noreferrer">
           {place}
         </a>
         {open && preview && (

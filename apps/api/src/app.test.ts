@@ -713,6 +713,12 @@ test('names and articles come in the language of the player', async () => {
     article: 'Nile',
     articleLanguage: 'en',
   })
+  // For results shown before the language changed.
+  const again = await app.inject({
+    url: `/api/places?ids=${nile.id}&mode=find`,
+    headers,
+  })
+  expect(again.json<RevealedPlace[]>()[0]?.name).toBe(answer.name)
 })
 
 test.each(

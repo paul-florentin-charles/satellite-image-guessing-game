@@ -94,13 +94,13 @@ export function Scenario({ scenario, onExit }: Props) {
         .map((s) => ({ ...s, imageUrl: placeImageUrl(s.id, 'thumbnail') })),
     [stops, answers.length],
   )
+  const firstMiss = misses[0]
+  const missLabel =
+    firstMiss && t.away(formatDistance(firstMiss.distanceMeters))
   const missed = useMemo(
     () =>
-      misses[0] && {
-        ...misses[0],
-        label: t.away(formatDistance(misses[0].distanceMeters)),
-      },
-    [misses],
+      firstMiss && missLabel ? { ...firstMiss, label: missLabel } : undefined,
+    [firstMiss, missLabel],
   )
 
   useEffect(() => {

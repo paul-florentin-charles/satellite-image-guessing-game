@@ -4,7 +4,7 @@ The game is in English, French, Spanish, Catalan and Italian.
 
 ## Which one
 
-The first language of the browser that we have, or English. The browser takes its own from the system by default. A button in the main menu changes it, and the choice is kept in `localStorage`. It is only in the menu, so that a game or a lesson never changes language halfway.
+The first language of the browser that we have, or English. The browser takes its own from the system by default. A button on every screen changes it, and the choice is kept in `localStorage`. A screen that shows names of places then asks the server for them again (`useNewLanguage`). The clock of a round keeps running.
 
 ## Texts of the interface
 

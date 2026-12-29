@@ -122,8 +122,13 @@ export async function fetchLesson(
   return (await post('/api/lessons', request)).json()
 }
 
-export async function fetchPlaces(ids: string[]): Promise<RevealedPlace[]> {
-  return get(`/api/places?${new URLSearchParams({ ids: ids.join(',') })}`)
+/** With the mode, their names are those of the results of a game. */
+export async function fetchPlaces(
+  ids: string[],
+  mode?: GameMode,
+): Promise<RevealedPlace[]> {
+  const query = { ids: ids.join(','), ...(mode && { mode }) }
+  return get(`/api/places?${new URLSearchParams(query)}`)
 }
 
 export const fetchScenarios = (): Promise<ScenarioSummary[]> =>

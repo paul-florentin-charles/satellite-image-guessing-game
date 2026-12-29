@@ -17,10 +17,10 @@ import {
   setWorkerUrl,
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
-import { formatNumber, language, t } from './language.ts'
+import { formatNumber, t, useLanguage } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
 import { CROSS } from './Puzzle.tsx'
@@ -283,7 +283,7 @@ export function GuessMap({
   bordersAllowed = true,
   thumbnailShown,
   guess,
-  answer,
+  answer: place,
   shape,
   widthKm = 100,
   namesAllowed,
@@ -297,6 +297,13 @@ export function GuessMap({
   arrived = false,
   missed,
 }: Props) {
+  // The same point for the same place, or the map would move again when only
+  // its name changes, with the language.
+  const { lat, lon } = place ?? {}
+  const answer = useMemo(
+    () => (lat === undefined || lon === undefined ? undefined : { lat, lon }),
+    [lat, lon],
+  )
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap>()
   const [styleReady, setStyleReady] = useState(false)
@@ -319,6 +326,14 @@ export function GuessMap({
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
   const labelLayers = useRef<{ id: string; names: boolean }[]>([])
+  /** Layers with names, and what they show in English. */
+  const nameLayers = useRef<{ id: string; field: ExpressionSpecification }[]>(
+    [],
+  )
+  const language = useLanguage()
+  const guessLabel = t.map.yourGuess
+  const placeLabel =
+    answerLabel ?? (shape && guess ? t.map.closest : t.map.correct)
   /** What ON_SATELLITE replaces. */
   const onMap = useRef<unknown[]>([])
 
@@ -359,19 +374,14 @@ export function GuessMap({
       labelLayers.current = layers
         .filter((l, i) => i >= firstLabel || l.type === 'symbol')
         .map((l) => ({ id: l.id, names: l.type === 'symbol' }))
-      if (language !== 'en') {
-        for (const layer of layers) {
-          if (layer.type !== 'symbol') continue
-          const names = layer.layout?.['text-field']
-          // Others show road numbers, for instance.
-          if (!JSON.stringify(names ?? '').includes('name:latin')) continue
-          instance.setLayoutProperty(layer.id, 'text-field', [
-            'coalesce',
-            ['get', `name:${language}`],
-            names as ExpressionSpecification,
-          ])
-        }
-      }
+      nameLayers.current = layers.flatMap((layer) => {
+        if (layer.type !== 'symbol') return []
+        const field = layer.layout?.['text-field']
+        // Others show road numbers, for instance.
+        return JSON.stringify(field ?? '').includes('name:latin')
+          ? { id: layer.id, field: field as ExpressionSpecification }
+          : []
+      })
       // Below borders and labels, so that they can be shown on the imagery.
       instance.addLayer(
         {
@@ -637,7 +647,7 @@ export function GuessMap({
 
   useEffect(() => {
     if (!map || !guess) return
-    const pin = createPin('guess', t.map.yourGuess)
+    const pin = createPin('guess', guessLabel)
     // When it is on the place, there is no other pin to zoom in with.
     if (answer && isSamePoint(guess, answer)) {
       zoomOnDoubleClick(map, pin, guess.lon, answer, shape, widthKm)
@@ -651,7 +661,7 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer, shape, widthKm])
+  }, [map, guess, answer, shape, widthKm, guessLabel])
 
   useEffect(() => {
     // A guess on the place needs no second pin.
@@ -661,10 +671,7 @@ export function GuessMap({
     // The path's end, not the answer itself: past the antimeridian it lies
     // on the next copy of the world, where the line leads.
     const end = path.at(-1) ?? answer
-    const pin = createPin(
-      'answer',
-      answerLabel ?? (shape && guess ? t.map.closest : t.map.correct),
-    )
+    const pin = createPin('answer', placeLabel)
     zoomOnDoubleClick(map, pin, end.lon, answer, shape, widthKm)
     const marker = new Marker({
       element: pin,
@@ -675,7 +682,7 @@ export function GuessMap({
     return () => {
       marker.remove()
     }
-  }, [map, guess, answer, shape, widthKm, answerLabel, visited])
+  }, [map, guess, answer, shape, widthKm, placeLabel, visited])
 
   useEffect(() => {
     if (!map || !missed) return
@@ -808,6 +815,30 @@ export function GuessMap({
       map.setLayoutProperty(id, 'visibility', shown ? 'visible' : 'none')
     }
   }, [map, styleReady, labels, bordersAllowed, namesAllowed])
+
+  useEffect(() => {
+    if (!map || !styleReady) return
+    for (const { id, field } of nameLayers.current) {
+      const name: ExpressionSpecification = [
+        'coalesce',
+        ['get', `name:${language}`],
+        field,
+      ]
+      map.setLayoutProperty(id, 'text-field', language === 'en' ? field : name)
+    }
+  }, [map, styleReady, language])
+
+  // MapLibre only takes them when it starts.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the texts change with the language
+  useEffect(() => {
+    if (!map) return
+    map.getCanvas().setAttribute('aria-label', t.map.label)
+    const credits = map
+      .getContainer()
+      .querySelector('.maplibregl-ctrl-attrib-button')
+    credits?.setAttribute('aria-label', t.map.credits)
+    credits?.setAttribute('title', t.map.credits)
+  }, [map, language])
 
   const otherView = satellite ? 'map' : 'satellite'
   const overlayLabel = namesAllowed

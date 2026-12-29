@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import {
   closeImage,
+  fetchPlaces,
   openImage,
   preloadImage,
   sendGuess,
@@ -37,6 +38,7 @@ import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
 import { Toggles } from './Toggles.tsx'
 import { useMainButton } from './useMainButton.ts'
+import { useNewLanguage } from './useNewLanguage.ts'
 
 /** The clock ticks during the last seconds of a round. */
 const TICKING_SECONDS = 5
@@ -178,6 +180,32 @@ export function Game(props: Props) {
   // player can retry with the button.
   useEffect(() => {
     if (timeUp && !result && !busy && !error) submit()
+  })
+
+  useNewLanguage(async () => {
+    const asking = placeName !== undefined && !result
+    const ids = results.map((r) => r.answer.id)
+    const [places, start] = await Promise.all([
+      ids.length > 0 ? fetchPlaces(ids, mode) : [],
+      // Does not restart the clock.
+      asking ? startRound(gameId, round) : undefined,
+    ])
+    return () => {
+      const answered = places.find((p) => p.id === result?.answer.id)
+      if (start) setPlaceName(start.placeName)
+      else if (placeName && answered) setPlaceName(answered.name)
+      setResults((previous) =>
+        previous.map((r) => {
+          const place = places.find((p) => p.id === r.answer.id)
+          if (!place) return r
+          const { name, article, articleLanguage } = place
+          return {
+            ...r,
+            answer: { ...r.answer, name, article, articleLanguage },
+          }
+        }),
+      )
+    }
   })
 
   const nextRound = () =>

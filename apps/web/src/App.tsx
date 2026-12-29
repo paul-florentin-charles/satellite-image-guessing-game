@@ -31,6 +31,7 @@ import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
 import { playSound } from './sounds.ts'
 import { withTimeLimits } from './time-limits.ts'
+import { keepSame, useNewLanguage } from './useNewLanguage.ts'
 
 const loadMapScreens = () => import('./map-screens.ts')
 
@@ -160,6 +161,30 @@ export function App() {
       const loaded = await fetchScenario(id)
       return () => setScenario(loaded)
     })
+
+  useNewLanguage(async () => {
+    if (scenario) {
+      const loaded = await fetchScenario(scenario.id)
+      // Unless it was closed in the meantime.
+      return () => setScenario((open) => open && keepSame(open, loaded))
+    }
+    if (lesson) {
+      const places = await fetchPlaces(lesson.places.map((p) => p.id))
+      return () =>
+        setLesson((open) => open && keepSame(open, { ...open, places }))
+    }
+    if (tutorial) {
+      const [guess, find] = await fetchPlaces([
+        TUTORIAL_PLACES.guess,
+        TUTORIAL_PLACES.find,
+      ])
+      if (!guess || !find) throw new Error('The tutorial has no places')
+      return () =>
+        setTutorial((open) => open && keepSame(open, { guess, find }))
+    }
+    // The others do it themselves.
+    return () => {}
+  })
 
   function changeMe(changed: Me) {
     setMe(changed)

@@ -39,7 +39,6 @@ const listeners = new Set<() => void>()
 
 function show() {
   document.documentElement.lang = language
-  document.title = t.title
 }
 show()
 
