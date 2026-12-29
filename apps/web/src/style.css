@@ -1150,18 +1150,17 @@ dialog form,
 /* Radio buttons that look like chips. */
 .menu .chip {
   position: relative;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
+  padding: 5px 13px;
+  border: 2px solid var(--line);
   border-radius: 20px;
   transition:
     background-color 0.15s,
     border-color 0.15s;
 }
 
-/* Stands for many of the others. */
+/* Stands for many of the others. Grey, as blue means selected. */
 .menu .broad {
-  border-color: var(--accent);
-  background: light-dark(#eff6ff, #1e3a6b);
+  background: light-dark(#eceef1, #363e4b);
   font-weight: 600;
 }
 
@@ -1170,12 +1169,7 @@ dialog form,
   border-color: var(--accent);
 }
 
-.chip:has(:checked) {
-  border-color: var(--guess);
-  background: var(--guess);
-  color: #fff;
-}
-
+.chip:has(:checked),
 .menu .mode:has(:checked) {
   border-color: var(--guess);
   background: light-dark(#eff6ff, #1e3a6b);
@@ -1655,8 +1649,12 @@ dialog form,
   flex: none;
 }
 
+.broad .icon {
+  stroke: var(--text);
+}
+
 .chip:has(:checked) .icon {
-  stroke: #fff;
+  stroke: var(--accent);
 }
 
 /* Not faded: the text must stay readable. */
