@@ -32,7 +32,7 @@ Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api
 
 A **Challenge** is up to five games in a row about one group of categories, from easy to extreme. Each takes a number of points to go on to the next: 800, 700, 600, then 500. Only challenges count for the leaderboards.
 
-**Scenarios** tell a story from place to place, and ask you to find each one, with a hint after a miss. One follows Odysseus from Troy to Ithaca, the other Alexander the Great from his youth to his death in Babylon, with links to the sources. They give no points.
+**Scenarios** tell a story from place to place, and ask you to find each one, with a hint after a miss. One follows Odysseus from Troy to Ithaca, the other Alexander the Great from his youth to his death in Babylon, with links to the sources. They give no points. The Odyssey has its own music and sounds; the sound button turns them off.
 
 A perfect game gives 1,000 points, and good guesses in a row are worth more and more. The harder the level, the less known the places. From hard up, names come without their country; from very hard up, the map has no satellite view; and in extreme, it has no borders either.
 
@@ -58,3 +58,4 @@ The keyboard is enough to play: on the map, the arrow keys move, + and − zoom,
 - Satellite images: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). **They do not allow commercial use**; [another set](docs/decisions/0007-switchable-imagery.md) does.
 - Map: [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), data from [OpenStreetMap](https://www.openstreetmap.org/copyright). Elevation: [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Texts about the places: [Wikipedia](https://www.wikipedia.org), CC BY-SA 4.0. Icons: [Tabler Icons](https://tabler.io/icons).
+- Recordings in the scenarios: [BigSoundBank](https://bigsoundbank.com), CC0. The music is [our own](tools/scenario-sounds/README.md).

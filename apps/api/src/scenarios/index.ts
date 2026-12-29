@@ -71,6 +71,7 @@ export function findScenario(
     endingSources: sourcesIn(scenario.endingSources, language),
     view: scenario.view,
     foundKm: scenario.foundKm,
+    ...(scenario.hasSounds && { hasSounds: true }),
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {
       const texts = stops[key]
       if (!texts) return []

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { LANGUAGES, type Language, nearestInShape } from '@game/core'
 import { expect, test } from 'vitest'
 import { findLocation } from '../locations/index.ts'
@@ -45,6 +46,18 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
       expect(clues).not.toContain(name)
     }
   })
+})
+
+test('a scenario with sounds has one for each of its parts', () => {
+  const folder = new URL('../../../web/public/sounds/', import.meta.url)
+  for (const id of ids) {
+    const scenario = findScenario(id, 'en')
+    if (!scenario?.hasSounds) continue
+    const stops = scenario.stops.map((stop) => stop.id)
+    for (const name of [`${id}-intro`, ...stops, `${id}-ending`]) {
+      expect(existsSync(new URL(`${name}.mp3`, folder)), name).toBe(true)
+    }
+  }
 })
 
 test('sources are in the language of the player, or else in English', () => {

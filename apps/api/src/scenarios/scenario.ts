@@ -44,6 +44,8 @@ export interface ScenarioData<Stop extends string = string> {
   id: string
   view: Scenario['view']
   foundKm: Scenario['foundKm']
+  /** Leave out if none. They are made by tools/scenario-sounds. */
+  hasSounds?: true
   introSources: SourceData[]
   endingSources: SourceData[]
   /** In order. */

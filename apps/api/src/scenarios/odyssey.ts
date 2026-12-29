@@ -12,6 +12,7 @@ export const odyssey: ScenarioData<OdysseyStop> = {
   id: 'odyssey',
   view: [6, 32.5, 28, 43],
   foundKm: 30,
+  hasSounds: true,
   introSources: [
     wikipedia({
       en: 'Odyssey',

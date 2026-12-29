@@ -19,6 +19,9 @@ dist/
 # Outlines downloaded by: npm run shapes
 /apps/api/map-data
 
+# Python, in tools
+__pycache__/
+
 # IDE
 /.idea
 /.vscode

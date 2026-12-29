@@ -24,7 +24,7 @@ import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { Screen } from './Screen.tsx'
-import { playSound } from './sounds.ts'
+import { playBackground, playSound, preloadBackground } from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
 import { useMainButton } from './useMainButton.ts'
@@ -55,6 +55,8 @@ function legTo(stop: ScenarioStop, previous: ScenarioStop | undefined) {
       shortestPath(points[i] as Coordinates, point, LEG_SEGMENTS),
     )
 }
+
+const soundUrl = (name: string) => `/sounds/${name}.mp3`
 
 /** Tells a story from place to place. The player finds each on the map. */
 export function Scenario({ scenario, onExit }: Props) {
@@ -102,6 +104,15 @@ export function Scenario({ scenario, onExit }: Props) {
       firstMiss && missLabel ? { ...firstMiss, label: missLabel } : undefined,
     [firstMiss, missLabel],
   )
+
+  const sound = stage === 'stops' ? stop.id : `${scenario.id}-${stage}`
+  const nextSound = stage === 'intro' ? stop.id : next?.id
+  useEffect(() => {
+    if (!scenario.hasSounds) return
+    playBackground(soundUrl(sound))
+    if (nextSound) preloadBackground(soundUrl(nextSound))
+  }, [scenario.hasSounds, sound, nextSound])
+  useEffect(() => () => playBackground(undefined), [])
 
   useEffect(() => {
     // So that the next one is there at once.

@@ -983,6 +983,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     endingSources: [],
     view: [0, 0, 10, 10],
     foundKm: 60,
+    hasSounds: true,
     // Clicking the map means latitude 1, longitude 2.
     stops: [stop('Near', 1), stop('Far', 40)],
   })
@@ -992,8 +993,11 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   expect(screen.queryByText('Completed')).toBeNull()
   await click('Start')
   await screen.findByText('Once upon a time')
+  const lastSound = () => vi.mocked(sounds.playBackground).mock.lastCall?.[0]
+  expect(lastSound()).toBe('/sounds/tale-intro.mp3')
   await click('Begin the journey')
   screen.getByText('Find Near')
+  expect(lastSound()).toMatch(/^\/sounds\/.*near.*mp3$/i)
   expect(button('map').dataset.names).toBe('false')
   await click('map')
   await click('Check')
@@ -1003,6 +1007,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   // Leaving keeps the place in the story.
   await click('Menu')
   await click('Leave story')
+  expect(lastSound()).toBeUndefined()
   await click('Scenarios')
   await screen.findByText('In progress: stop 2 / 2')
   await click('Start')
@@ -1020,6 +1025,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('End of the journey')
   screen.getByText('You found 1 of 2 places')
   screen.getByText('First try')
+  expect(lastSound()).toBe('/sounds/tale-ending.mp3')
   screen.getByText('Shown')
   await click('Back to menu')
   await click('Scenarios')

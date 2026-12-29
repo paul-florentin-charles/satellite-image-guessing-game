@@ -50,7 +50,111 @@ export function setMuted(value: boolean) {
   localStorage.setItem(MUTED_KEY, String(value))
   // Also cuts off a sound that is still playing.
   if (value) context?.suspend()
+  else startBackground()
 }
+
+/** Below the other sounds, and below the story. */
+const BACKGROUND_VOLUME = 0.55
+const CROSSFADE_SECONDS = 2.5
+/** Files hold a bit more on both sides: see tools/scenario-sounds. */
+const LOOP_START = 0.1
+const LOOP_SECONDS = 40
+const JOINT_SECONDS = 0.05
+
+let wanted: string | undefined
+let background: { url: string; stop: () => void } | undefined
+
+/** Plays a file again and again, in place of the last one. Fades in and out. */
+export function playBackground(url: string | undefined) {
+  wanted = url
+  startBackground()
+}
+
+/** Ahead of time, so that it starts at once. Not for those who mute. */
+export function preloadBackground(url: string) {
+  if (!muted) fetch(url).catch(() => {})
+}
+
+async function startBackground() {
+  if (!wanted) {
+    background?.stop()
+    background = undefined
+    return
+  }
+  if (muted) return
+  context ??= new AudioContext()
+  context.resume()
+  const url = wanted
+  if (background?.url === url) return
+  try {
+    const response = await fetch(url)
+    if (!response.ok) return
+    const buffer = await context.decodeAudioData(await response.arrayBuffer())
+    join(buffer)
+    // The player may have gone on in the meantime.
+    if (wanted !== url || background?.url === url) return
+    background?.stop()
+    background = { url, stop: loop(context, buffer) }
+  } catch {
+    // The story can be told in silence.
+  }
+}
+
+/**
+ * Compression changes both ends a little differently, which would click. So the
+ * last moments of the loop turn into those just before its start.
+ */
+function join(buffer: AudioBuffer) {
+  const at = (seconds: number) => Math.round(seconds * buffer.sampleRate)
+  const start = at(LOOP_START)
+  const end = at(LOOP_START + LOOP_SECONDS)
+  const length = at(JOINT_SECONDS)
+  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+    const data = buffer.getChannelData(channel)
+    for (let i = 1; i <= length; i++) {
+      const share = 1 - i / length
+      const last = data[end - i] ?? 0
+      const before = data[start - i] ?? 0
+      data[end - i] = last * (1 - share) + before * share
+    }
+  }
+}
+
+/** Returns how to stop it. */
+function loop(audio: AudioContext, buffer: AudioBuffer) {
+  const source = new AudioBufferSourceNode(audio, {
+    buffer,
+    loop: true,
+    loopStart: LOOP_START,
+    loopEnd: LOOP_START + LOOP_SECONDS,
+  })
+  const gain = new GainNode(audio, { gain: 0 })
+  source.connect(gain).connect(audio.destination)
+  gain.gain.setTargetAtTime(
+    BACKGROUND_VOLUME,
+    audio.currentTime,
+    CROSSFADE_SECONDS / 3,
+  )
+  source.start(0, LOOP_START)
+  return () => {
+    // Muted: there is nothing to fade, and it must not come back later.
+    if (audio.state !== 'running') {
+      source.stop()
+      gain.disconnect()
+      return
+    }
+    gain.gain.cancelScheduledValues(audio.currentTime)
+    gain.gain.setTargetAtTime(0, audio.currentTime, CROSSFADE_SECONDS / 4)
+    source.stop(audio.currentTime + CROSSFADE_SECONDS)
+  }
+}
+
+// Not while the player is in another tab.
+document.addEventListener('visibilitychange', () => {
+  if (!background || muted) return
+  if (document.hidden) context?.suspend()
+  else context?.resume()
+})
 
 export function playSound(name: keyof typeof SOUNDS) {
   if (muted) return

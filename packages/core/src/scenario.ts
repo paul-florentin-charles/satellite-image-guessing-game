@@ -67,6 +67,8 @@ export interface Scenario {
    * harder to aim on a map that shows more.
    */
   foundKm: number
+  /** One for each stop, one for the intro and one for the ending. */
+  hasSounds?: true
   stops: ScenarioStop[]
 }
 
