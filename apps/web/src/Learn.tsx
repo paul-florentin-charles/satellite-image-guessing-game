@@ -15,6 +15,7 @@ import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { playSound } from './sounds.ts'
+import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
 
 /** Close enough to say that the player knows where it is. */
@@ -77,13 +78,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
             <tr key={place.id}>
               <td>
                 <div className="with-icon">
-                  <img
-                    className="thumbnail"
-                    src={placeImageUrl(place.id, 'thumbnail')}
-                    width={72}
-                    height={72}
-                    alt=""
-                  />
+                  <Thumbnail placeId={place.id} />
                   <span>
                     <PlaceName answer={place} />
                   </span>

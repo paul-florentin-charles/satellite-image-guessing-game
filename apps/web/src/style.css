@@ -77,10 +77,42 @@ button:disabled {
 }
 
 .thumbnail {
-  flex: none;
+  display: block;
   object-fit: cover;
   border-radius: 6px;
   background: var(--line);
+}
+
+.thumbnail-button {
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* Over everything, wherever the list is. */
+.large-image {
+  position: fixed;
+  z-index: 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background-size: cover;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 50%);
+  /* The mouse only meets the thumbnail. */
+  pointer-events: none;
+}
+
+/* A tap on it closes it, and must not reach what is below. */
+.large-image.pinned {
+  pointer-events: auto;
+  cursor: zoom-out;
+}
+
+.large-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .timer {
@@ -1852,6 +1884,10 @@ dialog form,
 
   .zoom-in {
     animation: zoom-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .large-image {
+    animation: appear 0.15s ease-out;
   }
 
   .appear,

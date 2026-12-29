@@ -703,6 +703,29 @@ test('the results show achievements earned in that game only', async () => {
   expect(screen.queryByText('Both ways round')).toBeNull()
 })
 
+test('the images of the results get larger on a click, one at a time', async () => {
+  await openGame()
+  for (const next of ['Next round', 'See results']) {
+    await click('map')
+    await click('Guess')
+    await click(next)
+  }
+  const large = () => document.querySelectorAll('.large-image')
+  const [first, second] = await screen.findAllByRole('button', {
+    name: 'Enlarge image',
+  })
+  if (!first || !second) throw new Error('missing')
+  expect(large()).toHaveLength(0)
+  fireEvent.click(first)
+  expect(first.contains(large()[0] ?? null)).toBe(true)
+  fireEvent.pointerDown(second)
+  fireEvent.click(second)
+  expect(large()).toHaveLength(1)
+  expect(second.contains(large()[0] ?? null)).toBe(true)
+  fireEvent.click(second)
+  expect(large()).toHaveLength(0)
+})
+
 test('a game shows what each round counts for', async () => {
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => ({
     ...result(round),

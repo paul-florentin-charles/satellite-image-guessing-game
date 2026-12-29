@@ -18,6 +18,7 @@ import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { playSound } from './sounds.ts'
+import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -161,13 +162,7 @@ export function Scenario({ scenario, onExit }: Props) {
               const given = answers[i]
               return (
                 <li key={s.id} className="scenario-stop">
-                  <img
-                    className="thumbnail"
-                    src={placeImageUrl(s.id, 'thumbnail')}
-                    width={56}
-                    height={56}
-                    alt=""
-                  />
+                  <Thumbnail placeId={s.id} size={56} />
                   <span>
                     <strong>
                       {i + 1}. {s.title}

@@ -6,28 +6,12 @@ import {
   t,
 } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
-import { placeImageUrl } from './places.ts'
+import { Thumbnail } from './Thumbnail.tsx'
 
 interface Props {
   mode: GameMode
   timed: boolean
   results: PastRound[]
-}
-
-const THUMBNAIL_PX = 72
-
-function Thumbnail({ placeId }: { placeId: string }) {
-  return (
-    <img
-      className="thumbnail"
-      src={placeImageUrl(placeId, 'thumbnail')}
-      width={THUMBNAIL_PX}
-      height={THUMBNAIL_PX}
-      loading="lazy"
-      // The name is right beside it.
-      alt=""
-    />
-  )
 }
 
 export function ResultsTable({ mode, timed, results }: Props) {
