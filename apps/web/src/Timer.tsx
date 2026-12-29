@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { t } from './language.ts'
 
 interface Props {
   /** How long the round lasts. */
@@ -7,6 +8,9 @@ interface Props {
   /** The server's time once the round is over. */
   finalSeconds: number | undefined
 }
+
+/** When a screen reader says so. More often would talk over the game. */
+const WARNING_SECONDS = 10
 
 /** Counts down the seconds left in the round. */
 export function Timer({ seconds, startedAt, finalSeconds }: Props) {
@@ -24,8 +28,19 @@ export function Timer({ seconds, startedAt, finalSeconds }: Props) {
   const elapsed = Math.max(0, (now - (startedAt ?? now)) / 1000)
   const left = Math.max(0, Math.ceil(seconds - (finalSeconds ?? elapsed)))
   return (
-    <span className={left <= 10 ? 'timer urgent' : 'timer'} role="timer">
-      {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
-    </span>
+    <>
+      <span
+        className={left <= WARNING_SECONDS ? 'timer urgent' : 'timer'}
+        role="timer"
+      >
+        {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
+      </span>
+      <span className="visually-hidden" role="status">
+        {running &&
+          left > 0 &&
+          left <= WARNING_SECONDS &&
+          t.game.secondsLeft(WARNING_SECONDS)}
+      </span>
+    </>
   )
 }

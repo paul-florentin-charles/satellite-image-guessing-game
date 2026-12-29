@@ -17,12 +17,13 @@ import {
   setWorkerUrl,
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
-import { language, t } from './language.ts'
+import { formatNumber, language, t } from './language.ts'
 import mapThumbnail from './map-thumbnail.png'
 import { animate } from './motion.ts'
+import { CROSS } from './Puzzle.tsx'
 import { addStopPin, onDoubleClick, type VisitedStop } from './stop-pin.ts'
 
 // Vite does not find MapLibre's worker by itself, and without it the map has
@@ -231,6 +232,14 @@ function zoomOnDoubleClick(
   onDoubleClick(pin, () => zoomTo(map, lon, place, shape, widthKm))
 }
 
+/** What MapLibre moves or zooms the map with. */
+const MOVING_KEYS = /^(Arrow|[-+=_]$)/
+
+function describePosition({ lat, lon }: Coordinates) {
+  const degrees = (value: number) => formatNumber(Math.abs(value), 1)
+  return t.map.position(degrees(lat), lat >= 0, degrees(lon), lon >= 0)
+}
+
 /** Matches the thumbnail's width in style.css. */
 const thumbnailWidth = () => Math.min(260, window.innerWidth * 0.35)
 
@@ -298,6 +307,12 @@ export function GuessMap({
   const flownTo = useRef<Coordinates>(undefined)
   const lastRecentered = useRef(recentered)
   const [satellite, setSatellite] = useState(globe)
+  /** The keyboard moves the map below a cross, which marks the guess. */
+  const [aiming, setAiming] = useState(false)
+  /** What a screen reader says: where the cross is. */
+  const [position, setPosition] = useState('')
+  const hintId = useId()
+  const placeGuess = useRef(onGuess)
   /** Borders and labels, in both views. */
   const [labels, setLabels] = useState(true)
   /** Layers of borders and labels, and whether they hold names. */
@@ -312,6 +327,10 @@ export function GuessMap({
       style: 'https://tiles.openfreemap.org/styles/liberty',
       ...WORLD,
       attributionControl: { compact: true },
+      locale: {
+        'Map.Title': t.map.label,
+        'AttributionControl.ToggleAttribution': t.map.credits,
+      },
     })
     // Start with the credits folded behind their (i) button. That is allowed
     // because the menu shows them too. MapLibre has no option for it: it only
@@ -528,6 +547,72 @@ export function GuessMap({
     return () => subscription.unsubscribe()
   }, [map, onGuess])
 
+  // Without a mouse or a finger: the arrow keys move the map, as MapLibre
+  // provides, and the space bar puts the pin in the middle.
+  const canGuess = onGuess !== undefined
+  useEffect(() => {
+    if (!map || !canGuess) return
+    const canvas = map.getCanvas()
+    canvas.setAttribute('aria-describedby', hintId)
+    const middle = () => {
+      const { lat, lng } = map.getCenter().wrap()
+      return { lat, lon: lng }
+    }
+    const tell = () => setPosition(describePosition(middle()))
+    function aim() {
+      setAiming(true)
+      tell()
+    }
+    /** By the keyboard, since the last pin. */
+    let moved = false
+    const onFocus = () => {
+      if (!canvas.matches(':focus-visible')) return
+      moved = true
+      aim()
+    }
+    const stop = () => {
+      moved = false
+      setAiming(false)
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (MOVING_KEYS.test(event.key)) {
+        moved = true
+        aim()
+      }
+      // Enter is also for the button that checks the guess, once there is one.
+      if (event.key !== ' ' && (event.key !== 'Enter' || !moved)) return
+      event.preventDefault()
+      event.stopPropagation()
+      moved = false
+      const here = middle()
+      placeGuess.current?.(here)
+      setAiming(true)
+      setPosition(`${t.map.yourGuess}: ${describePosition(here)}`)
+    }
+    onFocus()
+    canvas.addEventListener('focus', onFocus)
+    canvas.addEventListener('blur', stop)
+    canvas.addEventListener('pointerdown', stop)
+    canvas.addEventListener('keydown', onKeyDown)
+    const subscription = map.on('moveend', () => {
+      if (document.activeElement === canvas) tell()
+    })
+    return () => {
+      stop()
+      setPosition('')
+      canvas.removeAttribute('aria-describedby')
+      canvas.removeEventListener('focus', onFocus)
+      canvas.removeEventListener('blur', stop)
+      canvas.removeEventListener('pointerdown', stop)
+      canvas.removeEventListener('keydown', onKeyDown)
+      subscription.unsubscribe()
+    }
+  }, [map, canGuess, hintId])
+
+  useEffect(() => {
+    placeGuess.current = onGuess
+  }, [onGuess])
+
   useEffect(() => {
     if (!map || !guess) return
     const pin = createPin('guess', t.map.yourGuess)
@@ -714,6 +799,20 @@ export function GuessMap({
   return (
     <div className={globe ? 'map globe' : 'map'}>
       <div className="map-canvas" ref={container} />
+      {aiming && (
+        <svg className="aim" viewBox="-20 -20 40 40" aria-hidden="true">
+          <path d={CROSS} className="target-edge" />
+          <path d={CROSS} />
+        </svg>
+      )}
+      {onGuess && (
+        <p id={hintId} className={aiming ? 'aim-hint' : 'visually-hidden'}>
+          {t.map.keyboard}
+        </p>
+      )}
+      <p className="visually-hidden" role="status">
+        {position}
+      </p>
       {failed && !styleReady ? (
         <p className="map-failed" role="alert">
           {t.map.failed}
@@ -746,6 +845,23 @@ export function GuessMap({
             </svg>
           </button>
         )}
+        {/* For those who cannot pinch, scroll or drag. */}
+        <div className="zoom-buttons">
+          {(['zoomIn', 'zoomOut'] as const).map((zoom) => (
+            <button
+              key={zoom}
+              type="button"
+              className="icon-button"
+              aria-label={t.map[zoom]}
+              title={t.map[zoom]}
+              onClick={() => map?.[zoom]()}
+            >
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={zoom === 'zoomIn' ? 'M5 12h14M12 5v14' : 'M5 12h14'} />
+              </svg>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

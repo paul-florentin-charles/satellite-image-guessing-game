@@ -147,10 +147,20 @@ export const ca: Texts = {
     clockRuns: 'El cronòmetre continua en marxa.',
     shrink: 'Redueix la imatge',
     enlarge: 'Amplia la imatge',
+    results: 'Resultats',
+    secondsLeft: (n) => `Queden ${n} segons`,
     imageAlt: 'Vista de satèl·lit d’un lloc misteriós',
   },
 
   map: {
+    label: 'Mapa',
+    credits: 'Crèdits del mapa',
+    keyboard:
+      'Les fletxes mouen el mapa, + i − canvien el zoom, i la barra espaiadora posa el teu marcador a la creu.',
+    position: (lat, north, lon, east) =>
+      `${lat}° ${north ? 'nord' : 'sud'}, ${lon}° ${east ? 'est' : 'oest'}`,
+    zoomIn: 'Apropa',
+    zoomOut: 'Allunya',
     yourGuess: 'La teva resposta',
     correct: 'Lloc correcte',
     closest: 'Punt més proper',

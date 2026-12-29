@@ -14,6 +14,7 @@ import { t } from './language.ts'
 import { hasSeenTutorial } from './memory.ts'
 import { ChallengeDialog, GameDialog } from './PlayDialog.tsx'
 import { ScenarioDialog } from './ScenarioDialog.tsx'
+import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -62,7 +63,7 @@ export function Menu({
 }: Props) {
   const [open, setOpen] = useState<'game' | 'challenge' | 'scenario'>()
   return (
-    <main className="menu home">
+    <Screen className="menu home" title={t.title} isHome>
       <Toggles withLanguage />
       {me && (me.name !== undefined || me.canSignIn) && (
         <div className="account">
@@ -213,6 +214,6 @@ export function Menu({
         <ImageryCredit />
         <MapCredit />
       </footer>
-    </main>
+    </Screen>
   )
 }

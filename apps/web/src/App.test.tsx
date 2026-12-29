@@ -20,6 +20,7 @@ import {
   within,
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import axe from 'axe-core'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
 import * as api from './api.ts'
@@ -448,6 +449,58 @@ test('stops ticking once the guess is sent', async () => {
   await act(async () => vi.advanceTimersByTime(60_000))
   expect(sounds.playSound).not.toHaveBeenCalledWith('tick')
   expect(sounds.playSound).not.toHaveBeenCalledWith('timeUp')
+})
+
+test('a screen names the tab, and takes the focus when it opens', async () => {
+  vi.mocked(api.fetchHistory).mockResolvedValue([])
+  render(<App />)
+  expect(document.title).toBe('Satellite guessing game')
+  await click('Your games')
+  expect(document.title).toBe('Your games · Satellite guessing game')
+  expect(document.activeElement).toBe(screen.getByRole('main'))
+})
+
+test('says once that the time is running out', async () => {
+  await openGameWithFakeTime()
+  act(() => vi.advanceTimersByTime(49_000))
+  expect(screen.queryByText('10 seconds left')).toBeNull()
+  act(() => vi.advanceTimersByTime(4_000))
+  screen.getByText('10 seconds left')
+})
+
+/** What axe finds without drawing the page, which jsdom cannot. */
+async function audit() {
+  const { violations } = await axe.run(document.body, {
+    rules: { 'color-contrast': { enabled: false } },
+  })
+  return violations.map(({ id, nodes }) => [id, nodes.map((n) => n.html)])
+}
+
+test('every screen passes an accessibility audit', async () => {
+  vi.mocked(api.fetchHistory).mockResolvedValue([])
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
+  render(<App />)
+  expect(await audit()).toEqual([])
+  for (const name of ['Your games', 'Your progress', 'Leaderboards']) {
+    await click(name)
+    await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull())
+    expect(await audit()).toEqual([])
+    await click('Menu')
+  }
+  await click('Challenge')
+  expect(await audit()).toEqual([])
+  await click('Next')
+  expect(await audit()).toEqual([])
+  await click('Back')
+  await click('Cancel')
+  await startGame()
+  await screen.findByText('Round 1 / 2')
+  expect(await audit()).toEqual([])
+  await playRound()
+  await click('Next round')
+  await playRound()
+  await click('See results')
+  expect(await audit()).toEqual([])
 })
 
 test('sounds can be muted from the menu and the game', async () => {

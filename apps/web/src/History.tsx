@@ -5,6 +5,7 @@ import { Loading } from './Loading.tsx'
 import { categoryLabel } from './labels.ts'
 import { formatDateTime, formatNumber, t } from './language.ts'
 import { ResultsTable } from './ResultsTable.tsx'
+import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
 function describe(game: PastGame) {
@@ -24,7 +25,7 @@ export function History({ onBack }: { onBack: () => void }) {
   const { data: games, failed } = useData(historyData)
 
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.home.history}>
       <Toggles />
       <h1>{t.home.history}</h1>
       {failed && <p role="alert">{t.history.failed}</p>}
@@ -58,6 +59,6 @@ export function History({ onBack }: { onBack: () => void }) {
           {t.menu}
         </button>
       </div>
-    </main>
+    </Screen>
   )
 }

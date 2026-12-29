@@ -3,7 +3,7 @@ import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
 
 /** Four arms around a dot, which marks the exact point. */
-const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
+export const CROSS = 'M0 -18V-5M0 5V18M-18 0H-5M5 0H18M0 0h.01'
 
 interface Props {
   /** Undefined while it loads. */

@@ -10,13 +10,15 @@ import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
-import { formatDistance, formatNumber, t } from './language.ts'
+import { formatDistance, formatNumber, language, t } from './language.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
+import { Screen } from './Screen.tsx'
 import { playSound } from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
+import { useMainButton } from './useMainButton.ts'
 
 /** Close enough to say that the player knows where it is. */
 const KNOWN_METERS = 100_000
@@ -69,10 +71,16 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
 
   const missed = lesson.filter((_, i) => !isKnown(distances[i] ?? Infinity))
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.learn.learning}>
       <Toggles />
       <h1>{t.learn.known(lesson.length - missed.length, lesson.length)}</h1>
       <table>
+        <thead className="visually-hidden">
+          <tr>
+            <th>{t.results.place}</th>
+            <th>{t.results.distance}</th>
+          </tr>
+        </thead>
         <tbody>
           {lesson.map((place, i) => (
             <tr key={place.id}>
@@ -116,7 +124,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
           </button>
         )}
       </div>
-    </main>
+    </Screen>
   )
 }
 
@@ -129,6 +137,7 @@ interface TourProps {
 function Tour({ places, onQuiz, onExit }: TourProps) {
   const [index, setIndex] = useState(0)
   const [recentered, setRecentered] = useState(0)
+  const mainButton = useMainButton()
   const place = places[index] as RevealedPlace
   const next = places[index + 1]
 
@@ -145,10 +154,12 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
   }
 
   return (
-    <main className="game learn">
+    <Screen className="game learn" title={t.learn.learning} titleHidden>
       <header>
         <LeaveButton texts={t.learn} onLeave={onExit} />
-        <div>
+        {/* Tells which place it went on to. */}
+        <div role="status">
+          <span className="visually-hidden">{place.name}</span>
           {t.learn.place(index + 1, places.length)}
           <small className="played-options">{t.learn.learning}</small>
         </div>
@@ -187,6 +198,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
             )}
             <button
               type="button"
+              ref={mainButton}
               className="primary"
               onClick={next ? () => goTo(index + 1) : onQuiz}
             >
@@ -195,7 +207,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
           </div>
         </footer>
       </section>
-    </main>
+    </Screen>
   )
 }
 
@@ -239,7 +251,7 @@ function Article({ place }: { place: RevealedPlace }) {
           {t.learn.imageWidth(formatNumber(place.widthKm))}
         </p>
         {preview ? (
-          <div className="appear">
+          <div className="appear" lang={place.articleLanguage}>
             {preview.description && (
               <p>
                 <strong>{preview.description}</strong>
@@ -249,7 +261,9 @@ function Article({ place }: { place: RevealedPlace }) {
             {preview.imageUrl && (
               <img className="lesson-photo" src={preview.imageUrl} alt="" />
             )}
-            <small className="lesson-credit">{t.learn.fromWikipedia}</small>
+            <small className="lesson-credit" lang={language}>
+              {t.learn.fromWikipedia}
+            </small>
           </div>
         ) : failed ? (
           <p>{t.learn.noArticle}</p>
@@ -278,6 +292,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
   const [answers, setAnswers] = useState<QuizAnswer[]>([])
   const [asked, setAsked] = useState(0)
   const [guess, setGuess] = useState<Coordinates>()
+  const mainButton = useMainButton()
   const place = places[asked] as RevealedPlace
   const answer = answers[asked]
   const isLast = asked === places.length - 1
@@ -311,7 +326,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
   }
 
   return (
-    <main className="game find">
+    <Screen className="game find" title={t.learn.test} titleHidden>
       <header>
         <LeaveButton texts={t.learn} onLeave={onExit} />
         <div>
@@ -346,6 +361,7 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
           </div>
           <button
             type="button"
+            ref={mainButton}
             className="primary"
             disabled={!guess}
             onClick={answer ? goOn : check}
@@ -358,6 +374,6 @@ function Quiz({ places, onDone, onExit }: QuizProps) {
           </button>
         </footer>
       </section>
-    </main>
+    </Screen>
   )
 }

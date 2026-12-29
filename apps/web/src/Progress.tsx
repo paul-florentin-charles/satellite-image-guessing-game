@@ -11,6 +11,7 @@ import { ClearButton } from './ClearButton.tsx'
 import { progressData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, t } from './language.ts'
+import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
 const points = (value: number | null) =>
@@ -26,7 +27,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
 
   const earned = data?.achievements.filter((a) => a.earned).length
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.home.progress}>
       <Toggles />
       <h1>{t.home.progress}</h1>
       {failed && <p role="alert">{t.progress.failed}</p>}
@@ -55,7 +56,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
           {t.menu}
         </button>
       </div>
-    </main>
+    </Screen>
   )
 }
 
@@ -97,10 +98,10 @@ function Statistics({ data }: { data: StatisticsData }) {
         </tbody>
         <tfoot>
           <tr>
-            <th>{t.progress.all}</th>
-            <th>{formatNumber(data.rounds)}</th>
-            <th>{distance(data.averageMeters)}</th>
-            <th>{points(data.averageScore)}</th>
+            <th scope="row">{t.progress.all}</th>
+            <td>{formatNumber(data.rounds)}</td>
+            <td>{distance(data.averageMeters)}</td>
+            <td>{points(data.averageScore)}</td>
           </tr>
         </tfoot>
       </table>

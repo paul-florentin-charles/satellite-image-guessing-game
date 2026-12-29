@@ -18,9 +18,11 @@ import { rememberCompleted } from './memory.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
+import { Screen } from './Screen.tsx'
 import { playSound } from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
+import { useMainButton } from './useMainButton.ts'
 
 interface Props {
   scenario: ScenarioData
@@ -67,6 +69,7 @@ export function Scenario({ scenario, onExit }: Props) {
   const [misses, setMisses] = useState<Miss[]>([])
   const [recentered, setRecentered] = useState(0)
   const article = useRef<HTMLElement>(null)
+  const mainButton = useMainButton()
 
   const stop = stops[index] as ScenarioStop
   const answer = answers[index]
@@ -104,7 +107,10 @@ export function Scenario({ scenario, onExit }: Props) {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: new text is read from its start
   useEffect(() => {
-    if (article.current) article.current.scrollTop = 0
+    if (!article.current) return
+    article.current.scrollTop = 0
+    // Not when it opens: the whole screen has the focus then.
+    if (stage !== 'intro') article.current.focus({ preventScroll: true })
   }, [stage, index, answer])
 
   function check() {
@@ -224,7 +230,7 @@ export function Scenario({ scenario, onExit }: Props) {
   }
 
   return (
-    <main className="game learn scenario">
+    <Screen className="game learn scenario" title={scenario.title} titleHidden>
       <header>
         {stage === 'stops' ? (
           <LeaveButton texts={t.scenario} onLeave={onExit} />
@@ -243,7 +249,7 @@ export function Scenario({ scenario, onExit }: Props) {
         </div>
         <Toggles />
       </header>
-      <article ref={article} className="lesson">
+      <article ref={article} className="lesson" tabIndex={-1}>
         {text()}
       </article>
       <section className="guess">
@@ -265,14 +271,16 @@ export function Scenario({ scenario, onExit }: Props) {
           missed={missed}
         />
         <footer className="coach">
-          <div
-            key={`${stage}-${index}-${misses.length}-${!!answer}`}
-            role="status"
-            className="appear"
-          >
-            <p>
-              <RichText>{status()}</RichText>
-            </p>
+          <div role="status">
+            {/* Appears again for each step. */}
+            <div
+              key={`${stage}-${index}-${misses.length}-${!!answer}`}
+              className="appear"
+            >
+              <p>
+                <RichText>{status()}</RichText>
+              </p>
+            </div>
           </div>
           <div className="actions">
             {stage !== 'intro' && (
@@ -286,6 +294,7 @@ export function Scenario({ scenario, onExit }: Props) {
             {stage === 'intro' ? (
               <button
                 type="button"
+                ref={mainButton}
                 className="primary"
                 onClick={() => {
                   playSound('click')
@@ -295,12 +304,18 @@ export function Scenario({ scenario, onExit }: Props) {
                 {t.scenario.begin}
               </button>
             ) : stage === 'ending' ? (
-              <button type="button" className="primary" onClick={onExit}>
+              <button
+                type="button"
+                ref={mainButton}
+                className="primary"
+                onClick={onExit}
+              >
                 {t.learn.backToMenu}
               </button>
             ) : (
               <button
                 type="button"
+                ref={mainButton}
                 className="primary"
                 disabled={!guess && !answer}
                 onClick={answer ? goOn : check}
@@ -315,7 +330,7 @@ export function Scenario({ scenario, onExit }: Props) {
           </div>
         </footer>
       </section>
-    </main>
+    </Screen>
   )
 }
 

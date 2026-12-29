@@ -19,6 +19,7 @@ import { formatNumber, t } from './language.ts'
 import { useCountUp } from './motion.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { RichText } from './RichText.tsx'
+import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -74,7 +75,7 @@ export function Summary({
   const shownTotal = useCountUp(total, 1200, 0)
 
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.game.results}>
       <Toggles />
       <h1>{t.points(`${formatNumber(shownTotal)} / ${formatNumber(max)}`)}</h1>
       <small>
@@ -171,6 +172,6 @@ export function Summary({
       >
         {t.challenge.leaveHelp}
       </ConfirmDialog>
-    </main>
+    </Screen>
   )
 }

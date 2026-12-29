@@ -4,12 +4,49 @@
   --page: light-dark(#fff, #14181f);
   --surface: light-dark(#fff, #222833);
   --text: light-dark(#111827, #e5e7eb);
-  --muted: light-dark(#6b7280, #9ca3af);
+  --muted: light-dark(#5b6472, #adb5c1);
   --line: light-dark(#d1d5db, #434b59);
   --accent: light-dark(#2563eb, #7ab0ff);
   --danger: light-dark(#b91c1c, #ff8080);
   --guess: #2563eb;
   --answer: #15803d;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--text);
+    --line: light-dark(#4b5563, #cbd5e1);
+    --accent: light-dark(#1d4ed8, #a5cbff);
+  }
+}
+
+/* Read by screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The same everywhere, also over images: a line of each theme's color. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* They take the focus so that reading starts there, not to be pressed. */
+main:focus,
+article:focus {
+  outline: 0;
+}
+
+html {
+  /* The buttons that stick to the bottom must not cover what has the focus. */
+  scroll-padding-bottom: 80px;
 }
 
 [data-theme="light"] {
@@ -612,7 +649,11 @@ button:disabled {
 }
 
 .puzzle small a {
+  /* Large enough to press. */
+  display: inline-block;
+  min-width: 24px;
   color: #fff;
+  line-height: 24px;
   text-decoration: none;
 }
 
@@ -631,6 +672,7 @@ button:disabled {
 
 .map {
   position: relative;
+  container-type: size;
   flex: 1;
   min-height: 0;
 }
@@ -647,6 +689,55 @@ button:disabled {
   gap: 8px;
   top: 12px;
   right: 12px;
+}
+
+.zoom-buttons {
+  display: grid;
+}
+
+.zoom-buttons button:first-child {
+  border-radius: 6px 6px 0 0;
+}
+
+.zoom-buttons button:last-child {
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+.map-canvas .maplibregl-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+/* In the middle of the map, for the keyboard. */
+.aim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  /* As on the image. */
+  stroke: #ff00d4;
+  stroke-width: 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.aim-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 90px);
+  margin: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 40%);
+  font-size: 14px;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 /* A picture of the view it switches to. */
@@ -1192,7 +1283,7 @@ dialog form,
   border-collapse: collapse;
 }
 
-.menu tfoot th {
+.menu tfoot tr > * {
   white-space: nowrap;
   border-top: 1px solid var(--line);
 }
@@ -1694,10 +1785,8 @@ dialog form,
   background: #4b5563;
 }
 
-/* Only tells, so the mouse goes through it. */
 .stop-popup {
   z-index: 3;
-  pointer-events: none;
 }
 
 .stop-popup .maplibregl-popup-content {
@@ -2019,5 +2108,51 @@ dialog form,
 @keyframes pulse {
   50% {
     border-color: #facc15;
+  }
+}
+
+/* On a small screen, or a page that is zoomed in a lot. */
+@container (max-height: 320px) {
+  .map-switch {
+    top: 8px;
+    right: 8px;
+  }
+
+  .map-switch .view-button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .map-switch .view-button span {
+    font-size: 10px;
+  }
+
+  .zoom-buttons {
+    position: absolute;
+    top: 0;
+    right: calc(100% + 8px);
+  }
+
+  .aim-hint {
+    bottom: 4px;
+    left: 4px;
+    max-width: calc(100% - 44px);
+    padding: 3px 6px;
+    font-size: 12px;
+    transform: none;
+  }
+}
+
+/* Windows replaces all colors with a few: what they told needs a line. */
+@media (forced-colors: active) {
+  .chip:has(:checked),
+  .menu .mode:has(:checked) {
+    outline: 3px solid Highlight;
+  }
+
+  .map-pin,
+  .stop-pin,
+  .view-button {
+    forced-color-adjust: none;
   }
 }

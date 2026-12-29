@@ -15,6 +15,7 @@ import { useData } from './data.ts'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDate, formatNumber, t } from './language.ts'
+import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -35,7 +36,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   })
 
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.home.leaderboards}>
       <Toggles />
       <h1>{t.home.leaderboards}</h1>
       <div className="choices">
@@ -83,7 +84,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
           {t.menu}
         </button>
       </div>
-    </main>
+    </Screen>
   )
 }
 

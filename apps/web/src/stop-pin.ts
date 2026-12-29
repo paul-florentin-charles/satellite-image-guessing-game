@@ -16,6 +16,8 @@ export interface VisitedStop extends Coordinates {
 
 const MARGIN_PX = 8
 const DOUBLE_TAP_MS = 350
+/** Enough to cross the gap between the pin and its card. */
+const CLOSE_MS = 200
 
 /** With a mouse or a finger, for which browsers send no double click here. */
 export function onDoubleClick(pin: HTMLElement, action: () => void) {
@@ -70,11 +72,12 @@ export function addStopPin(
   const pin = element('button', String(number))
   pin.type = 'button'
   pin.className = current ? 'stop-pin current' : 'stop-pin'
-  if (current) pin.append(element('span', stop.name.replace(/,.*/, '')))
+  if (current) pin.append(' ', element('span', stop.name.replace(/,.*/, '')))
   const marker = new Marker({ element: pin })
     .setLngLat([stop.lon, stop.lat])
     .addTo(map)
-  pin.setAttribute('aria-label', `${number}. ${stop.title}`)
+  // It starts with what it shows, for those who say it to press it.
+  pin.setAttribute('aria-label', `${number} ${stop.name}: ${stop.title}`)
 
   const popup = new Popup({
     closeButton: false,
@@ -86,8 +89,29 @@ export function addStopPin(
   })
     .setLngLat([stop.lon, stop.lat])
     .setDOMContent(createCard(stop))
-  const open = () => popup.addTo(map)
-  const close = () => popup.remove()
+  let closing: ReturnType<typeof setTimeout> | undefined
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape') close()
+  }
+  function open() {
+    clearTimeout(closing)
+    if (popup.isOpen()) return
+    popup.addTo(map)
+    // The mouse can move onto it, for those who magnify the screen.
+    const card = popup.getElement()
+    card?.addEventListener('pointerenter', () => clearTimeout(closing))
+    card?.addEventListener('pointerleave', closeSoon)
+    document.addEventListener('keydown', onKeyDown)
+  }
+  function close() {
+    clearTimeout(closing)
+    popup.remove()
+    document.removeEventListener('keydown', onKeyDown)
+  }
+  function closeSoon() {
+    clearTimeout(closing)
+    closing = setTimeout(close, CLOSE_MS)
+  }
 
   let touched = false
   pin.addEventListener('pointerdown', (event) => {
@@ -97,10 +121,7 @@ export function addStopPin(
     if (event.pointerType === 'mouse') open()
   })
   pin.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse') return
-    close()
-    // A click gave it the focus.
-    pin.blur()
+    if (event.pointerType === 'mouse') closeSoon()
   })
   pin.addEventListener('focus', open)
   pin.addEventListener('blur', close)
@@ -112,6 +133,8 @@ export function addStopPin(
     close()
     onZoom()
   })
+  // The mouse must not give it the focus, which would keep the card open.
+  pin.addEventListener('mousedown', (event) => event.preventDefault())
   pin.addEventListener('click', (event) => {
     // Not a guess: it may be the first half of a double click.
     event.stopPropagation()

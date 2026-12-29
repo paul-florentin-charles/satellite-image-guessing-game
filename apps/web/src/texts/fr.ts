@@ -147,10 +147,20 @@ export const fr: Texts = {
     clockRuns: 'Le chronomètre continue de tourner.',
     shrink: 'Réduire l’image',
     enlarge: 'Agrandir l’image',
+    results: 'Résultats',
+    secondsLeft: (n) => `Plus que ${n} secondes`,
     imageAlt: 'Vue satellite d’un lieu mystère',
   },
 
   map: {
+    label: 'Carte',
+    credits: 'Crédits de la carte',
+    keyboard:
+      'Les flèches déplacent la carte, + et − zooment, et la barre d’espace place votre repère sur la croix.',
+    position: (lat, north, lon, east) =>
+      `${lat}° ${north ? 'nord' : 'sud'}, ${lon}° ${east ? 'est' : 'ouest'}`,
+    zoomIn: 'Zoomer',
+    zoomOut: 'Dézoomer',
     yourGuess: 'Votre réponse',
     correct: 'Bon endroit',
     closest: 'Point le plus proche',

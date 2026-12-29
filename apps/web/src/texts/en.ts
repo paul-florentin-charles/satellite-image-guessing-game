@@ -161,10 +161,20 @@ export const en = {
     clockRuns: 'The clock keeps running.',
     shrink: 'Shrink image',
     enlarge: 'Enlarge image',
+    results: 'Results',
+    secondsLeft: (n: number) => `${n} seconds left`,
     imageAlt: 'Satellite view of a mystery place',
   },
 
   map: {
+    label: 'Map',
+    credits: 'Map credits',
+    keyboard:
+      'Arrow keys move the map, + and − zoom, and the space bar puts your pin on the cross.',
+    position: (lat: string, north: boolean, lon: string, east: boolean) =>
+      `${lat}° ${north ? 'north' : 'south'}, ${lon}° ${east ? 'east' : 'west'}`,
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
     yourGuess: 'Your guess',
     correct: 'Correct place',
     closest: 'Closest point',

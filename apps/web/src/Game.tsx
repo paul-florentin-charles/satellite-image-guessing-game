@@ -31,10 +31,12 @@ import { useCountUp } from './motion.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Puzzle } from './Puzzle.tsx'
 import { RichText } from './RichText.tsx'
+import { Screen } from './Screen.tsx'
 import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
 import { Toggles } from './Toggles.tsx'
+import { useMainButton } from './useMainButton.ts'
 
 /** The clock ticks during the last seconds of a round. */
 const TICKING_SECONDS = 5
@@ -194,20 +196,13 @@ export function Game(props: Props) {
     challenge?.onFinished(total)
   }
 
-  // Enter does what the main button does, wherever the focus is.
-  const mainButton = useRef<HTMLButtonElement>(null)
+  const mainButton = useMainButton()
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another button takes the place of the last one
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || event.repeat || quitDialog.current?.open)
-        return
-      // Focused buttons and links already react to Enter themselves.
-      if (event.target instanceof Element && event.target.closest('button, a'))
-        return
-      mainButton.current?.click()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+    // Otherwise the keyboard would start again from the top of the page.
+    if (document.activeElement === document.body) mainButton.current?.focus()
+  }, [result, round, busy])
 
   if (finished) {
     return (
@@ -226,7 +221,9 @@ export function Game(props: Props) {
   }
 
   return (
-    <main
+    <Screen
+      title={challenge ? t.challenge.name : t.play}
+      titleHidden
       className={`game ${mode === 'find' ? 'find' : ''} ${small ? 'small' : ''}`}
     >
       <header>
@@ -364,6 +361,6 @@ export function Game(props: Props) {
         {challenge ? t.challenge.leaveHelp : t.game.scoreLost}
         {timed && ` ${t.game.clockRuns}`}
       </ConfirmDialog>
-    </main>
+    </Screen>
   )
 }

@@ -24,8 +24,10 @@ import {
 import { Puzzle } from './Puzzle.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
+import { Screen } from './Screen.tsx'
 import { playSound } from './sounds.ts'
 import { Toggles } from './Toggles.tsx'
+import { useMainButton } from './useMainButton.ts'
 
 /** In order. Those ending with "guess" wait for a pin on the map. */
 const STEPS = [
@@ -49,6 +51,7 @@ interface Props {
 export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
   const [index, setIndex] = useState(0)
   const [guess, setGuess] = useState<Coordinates>()
+  const mainButton = useMainButton()
   const [small, setSmall] = useState(false)
   /** After the first round, as in a real game. */
   const [multiplier, setMultiplier] = useState(comboMultiplier([], 'guess'))
@@ -101,9 +104,11 @@ export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
   }
 
   return (
-    <main
+    <Screen
+      title={t.home.howToPlay}
+      titleHidden
       className={`game tutorial ${named ? 'find' : ''} ${small && !named ? 'small' : ''}`}
-      data-step={step}
+      step={step}
     >
       <header>
         <button type="button" onClick={onExit}>
@@ -142,16 +147,19 @@ export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
         />
         <footer className="coach">
           {/* Appears again for each step. */}
-          <div key={step} role="status" className="appear">
-            <small className="coach-step">
-              {t.tutorial.step(index + 1, STEPS.length)}
-            </small>
-            <p>
-              <RichText>{texts[step]}</RichText>
-            </p>
+          <div role="status">
+            <div key={step} className="appear">
+              <small className="coach-step">
+                {t.tutorial.step(index + 1, STEPS.length)}
+              </small>
+              <p>
+                <RichText>{texts[step]}</RichText>
+              </p>
+            </div>
           </div>
           <button
             type="button"
+            ref={mainButton}
             className="primary"
             onClick={goOn}
             disabled={guessing && !guess}
@@ -160,13 +168,13 @@ export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
           </button>
         </footer>
       </section>
-    </main>
+    </Screen>
   )
 }
 
 function Ending({ onLearn, onExit }: Pick<Props, 'onLearn' | 'onExit'>) {
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.tutorial.ready}>
       <Toggles />
       <h1>{t.tutorial.ready}</h1>
       <p>{t.tutorial.levels(ROUNDS_PER_GAME)}</p>
@@ -186,6 +194,6 @@ function Ending({ onLearn, onExit }: Pick<Props, 'onLearn' | 'onExit'>) {
           {t.learn.backToMenu}
         </button>
       </div>
-    </main>
+    </Screen>
   )
 }

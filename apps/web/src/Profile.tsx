@@ -4,6 +4,7 @@ import { deleteAccount, signOut } from './api.ts'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { t } from './language.ts'
+import { Screen } from './Screen.tsx'
 import { SignOutButton } from './SignOutButton.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -33,7 +34,7 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
   }
 
   return (
-    <main className="menu">
+    <Screen className="menu" title={t.account.profile}>
       <Toggles />
       <h1>{t.account.profile}</h1>
       <LeaderboardSettings me={me} onSaved={onChanged} />
@@ -65,6 +66,6 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
       >
         {t.account.deleteHelp}
       </ConfirmDialog>
-    </main>
+    </Screen>
   )
 }

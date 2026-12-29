@@ -36,6 +36,8 @@ A **Challenge** is up to five games in a row about one group of categories, from
 
 A perfect game gives 1,000 points, and good guesses in a row are worth more and more. The harder the level, the less known the places. From hard up, names come without their country; from very hard up, the map has no satellite view; and in extreme, it has no borders either.
 
+The keyboard is enough to play: on the map, the arrow keys move, + and − zoom, the space bar places your guess, and Enter confirms it.
+
 ## Development
 
 | Command             | What it does                                           |
