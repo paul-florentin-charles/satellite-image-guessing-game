@@ -41,19 +41,12 @@ interface Props {
   /** One for each game mode. */
   imagePlace: RevealedPlace
   namedPlace: RevealedPlace
-  onPlay: () => void
   onLearn: () => void
   onExit: () => void
 }
 
 /** A game of two rounds that explains itself. Nothing is saved. */
-export function Tutorial({
-  imagePlace,
-  namedPlace,
-  onPlay,
-  onLearn,
-  onExit,
-}: Props) {
+export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
   const [index, setIndex] = useState(0)
   const [guess, setGuess] = useState<Coordinates>()
   const [small, setSmall] = useState(false)
@@ -61,7 +54,7 @@ export function Tutorial({
   const [multiplier, setMultiplier] = useState(comboMultiplier([], 'guess'))
 
   const step = STEPS[index]
-  if (!step) return <Ending onPlay={onPlay} onLearn={onLearn} onExit={onExit} />
+  if (!step) return <Ending onLearn={onLearn} onExit={onExit} />
 
   const named = step.startsWith('name')
   const guessing = step.endsWith('guess')
@@ -171,11 +164,7 @@ export function Tutorial({
   )
 }
 
-function Ending({
-  onPlay,
-  onLearn,
-  onExit,
-}: Pick<Props, 'onPlay' | 'onLearn' | 'onExit'>) {
+function Ending({ onLearn, onExit }: Pick<Props, 'onLearn' | 'onExit'>) {
   return (
     <main className="menu">
       <Toggles />
@@ -190,14 +179,11 @@ function Ending({
         ))}
       </dl>
       <div className="actions">
-        <button type="button" onClick={onExit}>
-          {t.menu}
-        </button>
         <button type="button" onClick={onLearn}>
           {t.tutorial.learnFirst}
         </button>
-        <button type="button" className="primary" onClick={onPlay}>
-          {t.play}
+        <button type="button" className="primary" onClick={onExit}>
+          {t.learn.backToMenu}
         </button>
       </div>
     </main>

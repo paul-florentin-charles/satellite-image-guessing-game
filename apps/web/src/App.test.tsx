@@ -913,7 +913,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   screen.getByText('Scenarios')
 })
 
-test('the tutorial leads through both games, then into a real one', async () => {
+test('the tutorial leads through both games, then back to the menu', async () => {
   localStorage.removeItem('tutorial-seen')
   vi.mocked(api.fetchPlaces).mockResolvedValue([
     revealed('Italy', 1.1),
@@ -938,10 +938,7 @@ test('the tutorial leads through both games, then into a real one', async () => 
   expect(api.createGame).not.toHaveBeenCalled()
   await click('Next')
   screen.getByText('You are ready!')
-  await click('Play')
-  await screen.findByText('Round 1 / 2')
-  await click('Menu')
-  await click('Leave game')
+  await click('Back to menu')
   await screen.findByText('How to play')
 })
 

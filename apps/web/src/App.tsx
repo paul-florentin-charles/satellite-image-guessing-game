@@ -208,7 +208,6 @@ export function App() {
         <mapScreens.Tutorial
           imagePlace={tutorial.guess}
           namedPlace={tutorial.find}
-          onPlay={play}
           onLearn={learn}
           onExit={closeAll}
         />
