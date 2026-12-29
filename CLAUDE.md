@@ -23,10 +23,8 @@ The player sees a satellite image with a pin at its centre and guesses where on 
 
 ## Adding places
 
-- A place is one line in its category's file: `['id', 'Name, Country', lat, lon, widthKm]`, with the year after the name when an event made it famous, as in "Waterloo (1815), Belgium" or "Valley Forge (1777–1778), United States", plus a Wikipedia article title if the one in `fame.json` is not the best to link to. Then run `npm run images`, `npm run fame`, `npm run titles` and `npm run shapes`, and look at the new image, in `apps/api/images` or the `IMAGES_FOLDER` of `apps/api/.env`, in the folder of the set in use: right place, not cloudy, at least 8 km wide. A disaster is named after what happened and where, as in "Lisbon earthquake (1755), Portugal", needs its article in `ARTICLES` in `fetch-fame.ts`, and its translations in `translated-names.ts`. A name without its country, such as a sea or river, also needs a line in `apps/api/src/locations/countries.ts`. A famous place whose image shows only ordinary fields goes in `PLAIN_IMAGES` in `apps/api/src/locations/location.ts`. Cities, forests, rivers, battles, historical landmarks, and deltas unknown to Natural Earth also need their outline in `apps/api/scripts/shape-rules.ts`, and regions their name there if it differs (`BORDER_NAMES`).
-- Names are written in English only. The other languages use the titles of the Wikipedia articles; where one does not suit, add a line to `apps/api/src/locations/translated-names.ts`.
+- Before adding a place or a category, read `apps/api/src/locations/CLAUDE.md`.
 - The id is permanent: names can change, ids never, because players' histories refer to them. For the same reason, do not remove a place. New ids look like `city-porto-portugal`.
-- New category: add it to its group in `CATEGORY_GROUPS` in `packages/core/src/game.ts` and `categories` in every `apps/web/src/texts/*.ts`, an icon to `apps/web/src/CategoryIcon.tsx`, then add its file to `locations/index.ts`. It needs at least 25 places: 5 per difficulty, in both modes.
 
 ## Hard rules
 
