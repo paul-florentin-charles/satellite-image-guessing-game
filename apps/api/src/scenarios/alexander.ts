@@ -3,6 +3,7 @@ import { en } from './alexander/en.ts'
 import { es } from './alexander/es.ts'
 import { fr } from './alexander/fr.ts'
 import { it } from './alexander/it.ts'
+import { notes } from './alexander/notes.ts'
 import { type AlexanderStop, stops } from './alexander/stops.ts'
 import type { ScenarioData } from './scenario.ts'
 import { arrian, plutarch, wikipedia } from './sources.ts'
@@ -40,6 +41,7 @@ export const alexander: ScenarioData<AlexanderStop> = {
       it: 'Tomba di Alessandro Magno',
     }),
   ],
+  notes,
   stops,
   texts: { en, fr, es, ca, it },
 }

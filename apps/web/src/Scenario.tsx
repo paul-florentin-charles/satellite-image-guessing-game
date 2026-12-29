@@ -1,6 +1,7 @@
 import {
   ATTEMPTS_PER_STOP,
   type Coordinates,
+  type Note,
   nearestInShape,
   type Scenario as ScenarioData,
   type ScenarioStop,
@@ -66,7 +67,7 @@ const soundUrl = (name: string) => `/sounds/${name}.mp3`
 
 /** Tells a story from place to place. The player finds each on the map. */
 export function Scenario({ scenario, onExit }: Props) {
-  const { stops, view, travellers } = scenario
+  const { stops, view, notes, travellers } = scenario
   const [stage, setStage] = useState<'intro' | 'stops' | 'ending'>('intro')
   const [answers, setAnswers] = useState<StopAnswer[]>(() =>
     scenarioAnswers(scenario.id).slice(0, stops.length),
@@ -206,7 +207,7 @@ export function Scenario({ scenario, onExit }: Props) {
       return (
         <div className="lesson-text appear">
           <h2>{scenario.title}</h2>
-          <Paragraphs texts={scenario.intro} />
+          <Paragraphs texts={scenario.intro} notes={notes} />
           <Sources sources={scenario.introSources} />
         </div>
       )
@@ -215,7 +216,7 @@ export function Scenario({ scenario, onExit }: Props) {
       return (
         <div className="lesson-text appear">
           <h2>{t.scenario.found(foundCount, stops.length)}</h2>
-          <Paragraphs texts={scenario.ending} />
+          <Paragraphs texts={scenario.ending} notes={notes} />
           <Sources sources={scenario.endingSources} />
           <ol className="scenario-stops">
             {stops.map((s, i) => {
@@ -250,17 +251,24 @@ export function Scenario({ scenario, onExit }: Props) {
           <p className="lesson-facts">{stop.source}</p>
           {answer ? (
             <>
-              <Paragraphs texts={stop.outcome} />
+              <Paragraphs texts={stop.outcome} notes={notes} />
               <aside className="scenario-place">
                 <h3>
                   <PlaceName answer={stop} />
                 </h3>
-                <p>{stop.place}</p>
+                <p>
+                  <RichText notes={notes}>{stop.place}</RichText>
+                </p>
               </aside>
               <Sources sources={stop.sources} />
             </>
           ) : (
-            <Paragraphs texts={stop.story} />
+            <>
+              <Paragraphs texts={stop.story} notes={notes} />
+              <small className="scenario-sources">
+                {t.scenario.sourcesLater}
+              </small>
+            </>
           )}
         </div>
       </>
@@ -351,7 +359,7 @@ export function Scenario({ scenario, onExit }: Props) {
               className="appear"
             >
               <p>
-                <RichText>{status()}</RichText>
+                <RichText notes={notes}>{status()}</RichText>
               </p>
             </div>
           </div>
@@ -412,8 +420,12 @@ export function Scenario({ scenario, onExit }: Props) {
   )
 }
 
-const Paragraphs = ({ texts }: { texts: string[] }) =>
-  texts.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+const Paragraphs = ({ texts, notes }: { texts: string[]; notes: Note[] }) =>
+  texts.map((paragraph) => (
+    <p key={paragraph}>
+      <RichText notes={notes}>{paragraph}</RichText>
+    </p>
+  ))
 
 /** Other sites, so that anyone can check. Marked if in another language. */
 const Sources = ({ sources }: { sources: Source[] }) => (

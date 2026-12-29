@@ -7,6 +7,7 @@ import type {
   Shape,
 } from '@game/core'
 import { alexander } from './alexander.ts'
+import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import shapesData from './shapes.json' with { type: 'json' }
@@ -72,7 +73,13 @@ export function findScenario(
 ): Scenario | undefined {
   const scenario = scenarios.find((s) => s.id === id)
   if (!scenario) return
-  const { title, intro, ending, stops, travellers } = scenario.texts[language]
+  const texts = scenario.texts[language]
+  const { title, travellers } = texts
+  const { intro, ending, stops, notes } = withNotes(
+    texts,
+    scenario.notes,
+    language,
+  )
   return {
     id,
     title,
@@ -84,6 +91,7 @@ export function findScenario(
     foundKm: scenario.foundKm,
     ...(scenario.hasSounds && { hasSounds: true }),
     ...(travellers && { travellers }),
+    notes,
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {
       const texts = stops[key]
       if (!texts) return []

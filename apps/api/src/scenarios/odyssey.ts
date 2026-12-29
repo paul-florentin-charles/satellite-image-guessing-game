@@ -3,6 +3,7 @@ import { en } from './odyssey/en.ts'
 import { es } from './odyssey/es.ts'
 import { fr } from './odyssey/fr.ts'
 import { it } from './odyssey/it.ts'
+import { notes } from './odyssey/notes.ts'
 import { type OdysseyStop, stops } from './odyssey/stops.ts'
 import type { ScenarioData } from './scenario.ts'
 import { odysseyGeography, strabo, wikipedia } from './sources.ts'
@@ -24,6 +25,7 @@ export const odyssey: ScenarioData<OdysseyStop> = {
     odysseyGeography,
   ],
   endingSources: [strabo('1.2.15', '1B1')],
+  notes,
   stops,
   texts: { en, fr, es, ca, it },
 }

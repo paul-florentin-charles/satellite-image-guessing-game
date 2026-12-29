@@ -22,6 +22,20 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
   expect(scenario.stops).toHaveLength(english.stops.length)
   expect(scenario.travellers?.length).toBe(english.travellers?.length)
 
+  // Each note once, in the order of reading.
+  const read = [
+    ...scenario.intro,
+    ...scenario.stops.flatMap((s) => [
+      ...s.story,
+      s.quest,
+      ...s.outcome,
+      s.place,
+    ]),
+    ...scenario.ending,
+  ].join()
+  const marks = [...read.matchAll(/\[\^(\d+)\]/g)].map((m) => Number(m[1]))
+  expect(marks).toEqual(scenario.notes.map((_, i) => i + 1))
+
   scenario.stops.forEach((stop, i) => {
     const original = english.stops[i]
     expect(stop.story).toHaveLength(original?.story.length ?? 0)
@@ -45,6 +59,9 @@ test.each(versions)('%s can be followed in %s', (id, language) => {
     if (name !== stop.title) {
       const clues = [...stop.story, stop.quest, stop.hint].join()
       expect(clues).not.toContain(name)
+      for (const [, number] of clues.matchAll(/\[\^(\d+)\]/g)) {
+        expect(scenario.notes[Number(number) - 1]?.text).not.toContain(name)
+      }
     }
   })
 })

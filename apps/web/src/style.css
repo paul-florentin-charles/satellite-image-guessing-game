@@ -1922,6 +1922,60 @@ dialog form,
   }
 }
 
+/* A small number behind a word, with more room to hit it. */
+.note-mark {
+  position: relative;
+  border: 0;
+  padding: 0 1px;
+  background: none;
+  color: var(--accent);
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: super;
+}
+
+.note-mark::after {
+  position: absolute;
+  inset: -8px -6px;
+  content: "";
+}
+
+.note-mark:hover,
+.note-mark[aria-expanded="true"] {
+  text-decoration: underline;
+}
+
+/* The padding bridges the gap, so the mouse can move onto the card. */
+.note-card {
+  position: fixed;
+  z-index: 20;
+  box-sizing: border-box;
+  width: min(290px, 100vw - 16px);
+  padding: 6px 0;
+}
+
+.note-text {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 30%);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.note-link {
+  justify-self: start;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .scenario-sources {
   display: block;
   margin-top: 14px;

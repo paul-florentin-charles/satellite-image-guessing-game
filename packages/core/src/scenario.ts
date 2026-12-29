@@ -18,6 +18,17 @@ export interface Source {
   language: Language
 }
 
+/** Who, where or what something in the story is. */
+export interface Note {
+  title: string
+  /** A sentence or two. */
+  text: string
+  /** Title of its Wikipedia article. */
+  article: string
+  /** The player's, or English when there is no article in it. */
+  articleLanguage: Language
+}
+
 /** One place of the story, which the player has to find. */
 export interface ScenarioStop extends Coordinates {
   id: string
@@ -76,6 +87,11 @@ export interface Scenario {
   hasSounds?: true
   /** By name, if several made journeys of their own. */
   travellers?: string[]
+  /**
+   * Numbered from 1 in the texts, as "[^1]" behind what they are about, where
+   * it is mentioned first.
+   */
+  notes: Note[]
   stops: ScenarioStop[]
 }
 

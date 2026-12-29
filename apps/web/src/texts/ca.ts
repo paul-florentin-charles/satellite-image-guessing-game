@@ -294,6 +294,7 @@ export const ca: Texts = {
     unfold: 'Amplia el text',
     completed: 'Completat',
     sources: 'Fonts:',
+    sourcesLater: 'Les fonts apareixen amb la resposta: la revelarien.',
     routes: 'Rutes',
     howItWorks: (km) =>
       `Llegeix la història i troba cada lloc al mapa. Tens **dos intents**, amb una pista després del primer. Val una resposta a menys de **${km} km**.`,

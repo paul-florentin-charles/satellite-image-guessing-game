@@ -295,6 +295,8 @@ export const fr: Texts = {
     unfold: 'Agrandir le texte',
     completed: 'Terminé',
     sources: 'Sources :',
+    sourcesLater:
+      'Les sources apparaissent avec la réponse : elles la dévoileraient.',
     routes: 'Trajets',
     howItWorks: (km) =>
       `Lisez l’histoire, puis trouvez chaque lieu sur la carte. Vous avez **deux essais**, avec un indice après le premier. Une réponse à moins de **${km} km** compte.`,

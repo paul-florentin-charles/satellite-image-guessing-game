@@ -977,13 +977,21 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   vi.mocked(api.fetchScenario).mockResolvedValue({
     id: 'tale',
     title: 'A tale',
-    intro: ['Once upon a time'],
+    intro: ['Once upon a time', 'Said **Homer[^1]**, a poet'],
     introSources: [],
     ending: ['Ever after'],
     endingSources: [],
     view: [0, 0, 10, 10],
     foundKm: 60,
     hasSounds: true,
+    notes: [
+      {
+        title: 'Homer',
+        text: 'A Greek poet',
+        article: 'Homer',
+        articleLanguage: 'en',
+      },
+    ],
     // Clicking the map means latitude 1, longitude 2.
     stops: [stop('Near', 1), stop('Far', 40)],
   })
@@ -993,6 +1001,11 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   expect(screen.queryByText('Completed')).toBeNull()
   await click('Start')
   await screen.findByText('Once upon a time')
+  expect(screen.queryByText('A Greek poet')).toBeNull()
+  await click('1 Homer')
+  screen.getByText('A Greek poet')
+  await userEvent.keyboard('{Escape}')
+  expect(screen.queryByText('A Greek poet')).toBeNull()
   const lastSound = () => vi.mocked(sounds.playBackground).mock.lastCall?.[0]
   expect(lastSound()).toBe('/sounds/tale-intro.mp3')
   await click('Begin the journey')

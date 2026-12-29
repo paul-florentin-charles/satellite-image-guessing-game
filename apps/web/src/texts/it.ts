@@ -292,6 +292,7 @@ export const it: Texts = {
     unfold: 'Ingrandisci il testo',
     completed: 'Completato',
     sources: 'Fonti:',
+    sourcesLater: 'Le fonti compaiono con la risposta: la svelerebbero.',
     routes: 'Percorsi',
     howItWorks: (km) =>
       `Leggi la storia, poi trova ogni luogo sulla mappa. Hai **due tentativi**, con un indizio dopo il primo. Vale una risposta entro **${km} km**.`,

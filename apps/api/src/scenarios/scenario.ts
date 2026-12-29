@@ -40,6 +40,21 @@ export type StopTexts = Pick<
   | 'place'
 >
 
+/** Someone or something the player may not know. */
+export interface NoteData {
+  articles: Articles
+  texts: Record<
+    Language,
+    {
+      /** As in the story: the note is put behind it, the first time. */
+      term: string
+      text: string
+      /** If the term alone does not say what the note is about. */
+      title?: string
+    }
+  >
+}
+
 export interface ScenarioTexts<Stop extends string = string> {
   title: string
   /** For the player to choose from. */
@@ -59,6 +74,7 @@ export interface ScenarioData<Stop extends string = string> {
   hasSounds?: true
   introSources: SourceData[]
   endingSources: SourceData[]
+  notes: NoteData[]
   /** In order. */
   stops: Record<Stop, StopData>
   texts: Record<Language, ScenarioTexts<Stop>>

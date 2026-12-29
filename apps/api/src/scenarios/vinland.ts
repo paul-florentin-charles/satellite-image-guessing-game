@@ -5,6 +5,7 @@ import { en } from './vinland/en.ts'
 import { es } from './vinland/es.ts'
 import { fr } from './vinland/fr.ts'
 import { it } from './vinland/it.ts'
+import { notes } from './vinland/notes.ts'
 import { stops, type VinlandStop } from './vinland/stops.ts'
 
 /** Told after the two sagas about Greenland and Vinland. */
@@ -58,6 +59,7 @@ export const vinland: ScenarioData<VinlandStop> = {
       it: "Colonizzazione vichinga dell'America",
     }),
   ],
+  notes,
   stops,
   texts: { en, fr, es, ca, it },
 }
