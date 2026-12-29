@@ -257,12 +257,6 @@ button:disabled {
   font-weight: 600;
 }
 
-.play {
-  padding: 12px 56px;
-  border-radius: 28px;
-  font-size: 1.25rem;
-}
-
 .modes {
   position: relative;
   display: grid;
@@ -454,27 +448,21 @@ button:disabled {
   color: var(--accent);
 }
 
-/* Under the "i", over its card. */
-.info-text {
-  position: absolute;
-  box-sizing: border-box;
-  z-index: 2;
-  top: 42px;
-  /* Down to the edge of the card, or further. */
-  min-height: calc(100% - 50px);
-  right: 8px;
-  left: 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 16px;
-  background: light-dark(#f3f4f6, #2b3341);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
-  font-size: 0.9rem;
-  text-align: left;
+/* The rules and the bonus take the same place, so that nothing moves. */
+.mode-help {
+  display: grid;
+  line-height: 1.4;
 }
 
-.info-text[hidden] {
-  display: none;
+.mode-help > * {
+  display: block;
+  grid-area: 1 / 1;
+  transition: opacity 0.15s;
+}
+
+.mode-help > [hidden] {
+  visibility: hidden;
+  opacity: 0;
 }
 
 /* Radio buttons that look like cards. */
@@ -1318,6 +1306,12 @@ dialog form,
   stroke: currentColor;
 }
 
+.play-button .icon {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
 .with-symbol .icon {
   stroke: currentColor;
 }
@@ -1724,16 +1718,6 @@ dialog form,
   margin: 12px 0 20px;
 }
 
-/* Alone on its line, above the two others. */
-.home .play {
-  flex: 0 0 auto;
-  margin: 0 max(0px, 50% - 160px);
-  min-width: 320px;
-  padding: 16px 32px;
-  border-radius: 32px;
-  font-size: 1.375rem;
-}
-
 /* White text on dark colors, the same in both themes. */
 .mode-card {
   --art: #fff;
@@ -1750,6 +1734,14 @@ dialog form,
   text-align: left;
   white-space: normal;
   box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+/* Alone on its line, above the two others. */
+.play-button {
+  flex-basis: 676px;
+  gap: 20px;
+  padding: 26px 28px;
+  background: linear-gradient(120deg, #1e3a8a, #1d4ed8 55%, #0369a1);
 }
 
 .challenge-button {
@@ -1811,6 +1803,28 @@ dialog form,
 
 .mode-name {
   font-size: 1.3125rem;
+}
+
+.play-button .mode-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.play-button .mode-text {
+  font-size: 1.0625rem;
+}
+
+.play-button .mode-name {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.play-button .mode-art {
+  right: 12px;
+  width: 190px;
+  height: 190px;
+  stroke-width: 2;
 }
 
 .home-start,
@@ -2240,16 +2254,20 @@ dialog form,
     border-width: 2px 0 0;
   }
 
-  .home .play {
-    min-width: min(320px, 100%);
-    margin: 0;
-    padding: 14px 24px;
-    font-size: 1.25rem;
-  }
-
   .mode-card {
     flex: 0 1 320px;
     padding: 14px 16px;
+  }
+
+  .play-button {
+    gap: 14px;
+    padding-block: 22px;
+  }
+
+  .play-button .mode-art {
+    right: -14px;
+    width: 150px;
+    height: 150px;
   }
 
   /* As wide as the longest text, which depends on the language. */
@@ -2322,6 +2340,10 @@ dialog form,
 
   .mode-card:hover .mode-art {
     opacity: 0.45;
+  }
+
+  .play-button:hover .mark {
+    animation: hop 0.9s ease-in-out infinite;
   }
 
   .challenge-button:hover circle {
@@ -2444,6 +2466,12 @@ dialog form,
   from {
     opacity: 0;
     transform: scale(1.35);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-9px);
   }
 }
 

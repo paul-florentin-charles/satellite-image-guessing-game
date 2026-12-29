@@ -99,6 +99,7 @@ export const en = {
     title: 'Where on Earth is it?',
     intro: (n: number) =>
       `Find ${n} places, from satellite images or their names.`,
+    playHelp: 'Find places seen from space',
     howToPlay: 'How to play',
     newHere: 'New here? See how to play',
     learn: 'Learn places',

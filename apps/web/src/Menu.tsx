@@ -96,15 +96,13 @@ export function Menu({
       )}
       <p>{t.home.intro(ROUNDS_PER_GAME)}</p>
       <div className="home-play">
-        <button
-          type="button"
-          className="primary play"
-          aria-haspopup="dialog"
+        <ModeCard
+          kind="play"
+          name={loading ? t.loading : t.play}
+          about={t.home.playHelp}
           onClick={() => setOpen('game')}
           disabled={loading}
-        >
-          {loading ? t.loading : t.play}
-        </button>
+        />
         <ModeCard
           kind="challenge"
           name={t.challenge.name}

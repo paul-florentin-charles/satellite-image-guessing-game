@@ -87,6 +87,7 @@ export const it: Texts = {
   home: {
     title: 'In che punto della Terra è?',
     intro: (n) => `Trova ${n} luoghi, dalle immagini satellitari o dal nome.`,
+    playHelp: 'Trova luoghi visti dallo spazio',
     howToPlay: 'Come si gioca',
     newHere: 'Prima volta? Guarda come si gioca',
     learn: 'Scopri luoghi',

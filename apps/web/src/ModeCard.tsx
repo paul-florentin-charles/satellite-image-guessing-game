@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 
 interface Props {
-  kind: 'challenge' | 'scenario'
+  kind: 'play' | 'challenge' | 'scenario'
   name: string
   /** In a few words. */
   about: string
@@ -10,8 +10,21 @@ interface Props {
   onClick: () => void
 }
 
-/** Circles of a target, or a route between places. */
+const ICONS = { play: 'play', challenge: 'target', scenario: 'route' } as const
+
+/** A globe with a pin, circles of a target, or a route between places. */
 const ART = {
+  play: (
+    <>
+      <circle cx="60" cy="60" r="56" />
+      <ellipse cx="60" cy="60" rx="24" ry="56" />
+      <path d="M60 4v112M4 60h112M13 30h94M13 90h94" />
+      <path
+        className="mark"
+        d="M84 56C76 45 72 39 72 32a12 12 0 0 1 24 0c0 7-4 13-12 24z"
+      />
+    </>
+  ),
   challenge: (
     <>
       {[58, 44, 30, 16].map((r) => (
@@ -35,7 +48,7 @@ const ART = {
   ),
 }
 
-/** A large button with a drawing, to start something other than a game. */
+/** A large button with a drawing, to start something. */
 export function ModeCard({ kind, name, about, disabled, onClick }: Props) {
   const id = useId()
   return (
@@ -52,7 +65,7 @@ export function ModeCard({ kind, name, about, disabled, onClick }: Props) {
         {ART[kind]}
       </svg>
       <span className="mode-icon">
-        <ButtonIcon name={kind === 'challenge' ? 'target' : 'route'} />
+        <ButtonIcon name={ICONS[kind]} />
       </span>
       <span className="mode-text">
         <strong className="mode-name" id={`${id}-name`}>

@@ -88,6 +88,7 @@ export const es: Texts = {
     title: '¿En qué lugar de la Tierra está?',
     intro: (n) =>
       `Encuentra ${n} lugares, a partir de imágenes de satélite o de su nombre.`,
+    playHelp: 'Encuentra lugares vistos desde el espacio',
     howToPlay: 'Cómo se juega',
     newHere: '¿Primera vez? Mira cómo se juega',
     learn: 'Descubrir lugares',

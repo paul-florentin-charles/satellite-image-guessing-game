@@ -88,6 +88,7 @@ export const ca: Texts = {
     title: 'En quin lloc de la Terra és?',
     intro: (n) =>
       `Troba ${n} llocs, a partir d’imatges de satèl·lit o del seu nom.`,
+    playHelp: 'Troba llocs vistos des de l’espai',
     howToPlay: 'Com s’hi juga',
     newHere: 'Primera vegada? Mira com s’hi juga',
     learn: 'Descobreix llocs',

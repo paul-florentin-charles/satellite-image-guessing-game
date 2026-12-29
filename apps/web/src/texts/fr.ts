@@ -88,6 +88,7 @@ export const fr: Texts = {
     title: 'Où est-ce sur Terre ?',
     intro: (n) =>
       `Trouvez ${n} lieux, d’après des images satellite ou leur nom.`,
+    playHelp: 'Trouvez des lieux vus de l’espace',
     howToPlay: 'Comment jouer',
     newHere: 'Première visite ? Voir comment jouer',
     learn: 'Découvrir des lieux',
