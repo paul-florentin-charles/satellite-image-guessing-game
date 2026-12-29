@@ -294,8 +294,8 @@ export const ca: Texts = {
     unfold: 'Amplia el text',
     completed: 'Completat',
     sources: 'Fonts:',
-    howItWorks:
-      'Llegeix la història i troba cada lloc al mapa. Tens **dos intents**, amb una pista després del primer.',
+    howItWorks: (km) =>
+      `Llegeix la història i troba cada lloc al mapa. Tens **dos intents**, amb una pista després del primer. Val una resposta a menys de **${km} km**.`,
     begin: 'Començar el viatge',
     stop: (n, of) => `Etapa ${n} / ${of}`,
     tryAgain: 'Torna-ho a provar.',

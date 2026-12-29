@@ -292,8 +292,8 @@ export const it: Texts = {
     unfold: 'Ingrandisci il testo',
     completed: 'Completato',
     sources: 'Fonti:',
-    howItWorks:
-      'Leggi la storia, poi trova ogni luogo sulla mappa. Hai **due tentativi**, con un indizio dopo il primo.',
+    howItWorks: (km) =>
+      `Leggi la storia, poi trova ogni luogo sulla mappa. Hai **due tentativi**, con un indizio dopo il primo. Vale una risposta entro **${km} km**.`,
     begin: 'Inizia il viaggio',
     stop: (n, of) => `Tappa ${n} / ${of}`,
     tryAgain: 'Riprova.',

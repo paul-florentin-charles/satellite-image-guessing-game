@@ -229,7 +229,9 @@ export function Scenario({ scenario, onExit }: Props) {
 
   function status() {
     if (stage === 'intro') {
-      return resuming ? t.scenario.resumeHelp : t.scenario.howItWorks
+      return resuming
+        ? t.scenario.resumeHelp
+        : t.scenario.howItWorks(scenario.foundKm)
     }
     if (stage === 'ending') return t.scenario.journeyDone
     if (answer) {
