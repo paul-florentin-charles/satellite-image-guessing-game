@@ -13,6 +13,8 @@ Moldova|||Moldàvia|
 Monaco||||=
 Palau|||=|
 Palestine|||Palestina|Palestina
+Northern Mariana Islands|Îles Mariannes du Nord|Islas Marianas del Norte|Illes Mariannes Septentrionals|Isole Marianne Settentrionali
+American Samoa|Samoa américaines|Samoa Americana|Samoa Americana|Samoa Americane
 Saint Vincent and the Grenadines||||Saint Vincent e Grenadine
 United States|||Estats Units|Stati Uniti
 Ireland|||Irlanda|
@@ -576,6 +578,364 @@ Los Angeles wildfires|Incendies de Los Angeles|Incendios de Los Ángeles|Incendi
 Mallacoota bushfire|Incendie de Mallacoota|Incendio de Mallacoota|Incendi de Mallacoota|Incendio di Mallacoota
 Dust Bowl|=|=|=|=
 Korem famine|Famine de Korem|Hambruna de Korem|Fam de Korem|Carestia di Korem
+Jericho|Jéricho|Jericó|Jericó|Gerico
+Sufetula|=|=|=|=
+Tipasa|=|=|=|=
+Mapungubwe|=|=|=|=
+Aphrodisias|=|Afrodisias|Afrodísias|Afrodisia
+Hierapolis|Hiérapolis|Hierápolis|Hieràpolis|Ierapoli
+Xanthos|=|Janto|Xantos|=
+Corinth|Corinthe|Corinto|Corint|Corinto
+Messene|Messène|Mesene|=|=
+Apollonia|=|Apolonia|Apol·lònia|=
+Herculaneum|Herculanum|Herculano|Herculà|Ercolano
+Ostia Antica|Ostie|=|Òstia Antica|=
+Empúries|Ampurias|Ampurias|=|=
+Histria|=|=|=|=
+Chersonesus|Chersonèse|Quersoneso|Quersonès|Chersoneso
+Ai-Khanoum|Aï Khanoum|Ai-Janum|=|=
+Fatehpur Sikri|=|=|=|=
+Sukhothai|=|=|=|=
+Ayutthaya|=|=|=|=
+Gaochang|=|=|=|=
+Jiaohe|=|=|=|=
+Loulan|=|=|=|=
+Tula|=|=|=|=
+Cobá|=|=|=|=
+Xochicalco|=|=|=|=
+Chaco Canyon|=|Cañón del Chaco|Canyó de Chaco|=
+Samaipata|=|=|=|=
+Pyramid of Djoser|Pyramide de Djéser|Pirámide de Zoser|Piràmide de Djoser|Piramide di Djoser
+Temple of Edfu|Temple d'Edfou|Templo de Edfu|Temple d'Edfú|Tempio di Edfu
+Philae|Philæ|Filé|File|File
+Dendera Temple|Temple de Dendérah|Templo de Dendera|Temple de Dendera|Tempio di Dendera
+Château de Chenonceau|=|Castillo de Chenonceau|Castell de Chenonceau|Castello di Chenonceau
+Cité de Carcassonne|=|Ciudadela de Carcasona|Ciutat de Carcassona|Cittadella di Carcassonne
+Hadrian's Wall at Housesteads|Mur d'Hadrien à Housesteads|Muro de Adriano en Housesteads|Mur d'Adrià a Housesteads|Vallo di Adriano a Housesteads
+Humber Bridge|Pont du Humber|Puente del Humber|Pont del Humber|=
+Malbork Castle|Château de Malbork|Castillo de Malbork|Castell de Malbork|Castello di Malbork
+Meteora|Météores|=|=|=
+El Escorial|Escurial|=|=|Escorial
+Guggenheim Museum Bilbao|Musée Guggenheim de Bilbao|Museo Guggenheim Bilbao|Museu Guggenheim Bilbao|Museo Guggenheim di Bilbao
+Pantheon|Panthéon de Rome|Panteón de Roma|Panteó de Roma|=
+Valley of the Temples|Vallée des temples|Valle de los Templos|Vall dels Temples|Valle dei Templi
+Su Nuraxi|=|=|=|=
+Great Belt Bridge|Pont du Grand Belt|Puente del Gran Belt|Pont del Gran Belt|Ponte del Grande Belt
+Bosphorus Bridge|Pont du Bosphore|Puente del Bósforo|Pont del Bòsfor|Ponte sul Bosforo
+The World|=|=|=|=
+Milad Tower|Tour Milad|Torre Milad|Torre Milad|Torre Milad
+Minaret of Jam|Minaret de Jam|Minarete de Jam|Minaret de Jam|Minareto di Jam
+Red Fort|Fort Rouge|Fuerte Rojo|Fort Vermell|Forte Rosso
+Ellora Caves|Grottes d'Ellora|Cuevas de Ellora|Coves d'Ellora|Grotte di Ellora
+Konark Sun Temple|Temple du Soleil de Konarak|Templo del Sol de Konark|Temple del Sol de Konark|Tempio del Sole di Konark
+Amber Fort|Fort d'Amber|Fuerte Amber|Fort d'Amber|Forte Amber
+Sanchi|=|=|=|=
+Sardar Sarovar Dam|Barrage de Sardar Sarovar|Presa de Sardar Sarovar|Presa de Sardar Sarovar|Diga di Sardar Sarovar
+Boudhanath|Bodnath|=|=|=
+Akashi Kaikyō Bridge|Pont du détroit d'Akashi|Puente del estrecho de Akashi|Pont Akashi-Kaikyo|Ponte dello stretto di Akashi
+Kansai Airport|Aéroport du Kansai|Aeropuerto de Kansai|Aeroport de Kansai|Aeroporto del Kansai
+Preah Vihear Temple|Temple de Preah Vihear|Templo de Preah Vihear|Temple de Preah Vihear|Tempio di Preah Vihear
+Grand Palace|Grand Palais de Bangkok|Gran Palacio de Bangkok|Gran Palau de Bangkok|Grande Palazzo Reale di Bangkok
+Sultan Omar Ali Saifuddin Mosque|Mosquée Omar Ali Saifuddin|Mezquita del sultán Omar Alí Saifuddin|Mesquita del sultà Omar Ali Saifuddin|Moschea del sultano Omar Ali Saifuddin
+Glen Canyon Dam|Barrage de Glen Canyon|Presa de Glen Canyon|Presa de Glen Canyon|Diga di Glen Canyon
+Confederation Bridge|Pont de la Confédération|Puente de la Confederación|Pont de la Confederació|Ponte della Confederazione
+Grand Ethiopian Renaissance Dam|Grand barrage de la Renaissance éthiopienne|Gran Presa del Renacimiento Etíope|Gran Presa del Renaixement Etíop|Grande diga della rinascita etiope
+Auschwitz|=|=|=|=
+Hiroshima|=|=|=|=
+Nagasaki|=|=|=|=
+Dachau|=|=|=|=
+Nuremberg rally grounds|Champ des congrès de Nuremberg|Campo Zeppelín de Núremberg|Camp Zeppelin de Nuremberg|Area dei raduni di Norimberga
+Yalta|=|=|Ialta|Jalta
+Potsdam|=|=|=|=
+Katyn|Katyń|=|=|=
+Srebrenica|=|=|=|=
+Sarajevo|=|=|=|=
+Compiègne|=|=|=|=
+Guernica|=|=|=|=
+Dealey Plaza|=|=|=|=
+World Trade Center|=|=|=|=
+Selma|=|=|=|=
+Salem|=|=|=|=
+Ellis Island|=|Isla Ellis|=|=
+Independence Hall|=|=|=|=
+Harpers Ferry|=|=|=|=
+Appomattox Court House|=|=|=|=
+Titusville oil well|Puits de pétrole de Titusville|Pozo de petróleo de Titusville|Pou de petroli de Titusville|Pozzo di petrolio di Titusville
+Manzanar|=|=|=|=
+Hanford Site|Complexe nucléaire de Hanford|=|=|=
+Oak Ridge|=|=|=|=
+Nevada Test Site|Site d'essais du Nevada|Emplazamiento de pruebas de Nevada|=|=
+Maralinga|=|=|=|=
+Moruroa|=|Mururoa|=|Mururoa
+Reggane|=|=|=|=
+Mayak|Maïak|=|Maiak|Majak
+Sellafield|=|=|=|=
+Bhopal|=|=|=|=
+Halifax Harbour|Port d'Halifax|Puerto de Halifax|Port de Halifax|Porto di Halifax
+Beirut port|Port de Beyrouth|Puerto de Beirut|Port de Beirut|Porto di Beirut
+Lakehurst|=|=|=|=
+Lockerbie|=|=|=|=
+Suez Canal|Canal de Suez|Canal de Suez|Canal de Suez|Canale di Suez
+Panama Canal|Canal de Panama|Canal de Panamá|Canal de Panamà|Canale di Panama
+Corinth Canal|Canal de Corinthe|Canal de Corinto|Canal de Corint|Canale di Corinto
+Kiel Canal|Canal de Kiel|Canal de Kiel|Canal de Kiel|Canale di Kiel
+Robinson Crusoe Island|Île Robinson Crusoé|Isla Robinson Crusoe|Illa Robinson Crusoe|Isola di Robinson Crusoe
+Pitcairn Island|Pitcairn|Isla Pitcairn|Illa Pitcairn|Isola Pitcairn
+Palos de la Frontera|=|=|=|=
+Sagres Point|=|Punta de Sagres|=|=
+Kozhikode|Calicut|Calicut|Calicut|Calicut
+Cape of Good Hope|Cap de Bonne-Espérance|Cabo de Buena Esperanza|Cap de Bona Esperança|Capo di Buona Speranza
+Veracruz|=|=|=|=
+La Isabela|=|=|=|=
+St. Augustine|Saint Augustine|San Agustín|Saint Augustine|Saint Augustine
+Elmina Castle|Saint-Georges-de-la-Mine|San Jorge de la Mina|Sant Jordi de la Mina|Castello di Elmina
+Norfolk Island|Île Norfolk|Isla Norfolk|Illa Norfolk|Isola Norfolk
+Solovetsky Islands|Îles Solovetski|Islas Solovetsky|Illes Solovetski|Isole Soloveckie
+Vorkuta|Vorkouta|Vorkutá|Vorkutà|=
+Spinalonga|Spinalónga|=|=|=
+Kalaupapa|=|=|=|=
+Canossa|=|=|=|=
+Wittenberg|Wittemberg|=|=|=
+Worms|=|=|=|=
+Runnymede|=|=|=|=
+Rütli|Grütli|=|=|Grütli
+Varennes|=|=|=|=
+Vichy|=|=|=|=
+Oradour-sur-Glane|=|=|=|=
+Lidice|=|=|=|=
+Babi Yar|=|=|Babi Iar|Babij Jar
+Theresienstadt|=|=|=|=
+Treblinka|=|=|=|=
+Wolf's Lair|Wolfsschanze|Guarida del Lobo|Wolfsschanze|Tana del Lupo
+Obersalzberg|=|=|=|=
+Bletchley Park|=|=|=|=
+Gdańsk Shipyard|Chantiers navals de Gdańsk|Astillero de Gdansk|Drassanes de Gdańsk|Cantiere navale di Danzica
+Hadar|=|=|=|=
+Neander Valley|Vallée de Néander|Valle de Neander|Vall de Neander|Valle di Neander
+Zhoukoudian|=|=|=|=
+Monte Verde|=|=|=|=
+Þingvellir|=|=|=|=
+Lindisfarne|=|=|=|=
+Sharpeville|=|=|=|=
+Soweto|=|=|=|=
+Mỹ Lai|=|=|=|=
+Củ Chi tunnels|Tunnels de Củ Chi|Túneles de Cuchi|Túnel de Cu Chi|Tunnel di Cu Chi
+Choeung Ek|=|Memorial Choeung Ek|=|=
+Jallianwala Bagh|=|=|=|=
+Dandi|=|=|=|=
+Nanjing|Nankin|Nankín|Nanquín|Nanchino
+Zunyi|=|=|=|=
+Jinggangshan|=|=|=|=
+Dejima|=|=|=|=
+Shimoda|=|=|=|=
+Ujiji|=|=|=|=
+Fashoda|Fachoda|Fachoda|=|Fascioda
+Bandung|=|=|=|=
+Jonestown|=|=|=|=
+La Higuera|=|=|=|=
+Moncada Barracks|Caserne Moncada|Cuartel Moncada|Caserna Moncada|Caserma Moncada
+Guantanamo Bay|Baie de Guantánamo|Bahía de Guantánamo|Badia de Guantánamo|Baia di Guantánamo
+Canudos|=|=|=|=
+Porto Seguro|=|=|=|=
+Potosí|=|=|=|=
+Humberstone|=|=|=|=
+Grytviken|=|=|=|=
+Ballarat|=|=|=|=
+Glenrowan|=|=|=|=
+Coober Pedy|=|=|=|=
+Plesetsk Cosmodrome|Cosmodrome de Plessetsk|Cosmódromo de Plesetsk|Cosmòdrom de Plessetsk|Cosmodromo di Pleseck
+Guiana Space Centre|Centre spatial guyanais|Puerto espacial de Kourou|Port Espacial Europeu de Kourou|Centro spaziale guyanese
+Woomera|=|=|=|=
+Arecibo Observatory|Observatoire astronomique d'Arecibo|Observatorio de Arecibo|=|=
+Cobh|=|=|=|=
+Derry|=|=|=|=
+Howland Island|Île Howland|Isla Howland|Illa Howland|Isola Howland
+Ny-Ålesund|=|=|=|=
+Kimberley mine|Mine de Kimberley|Mina de Kimberley|Mina de Kimberley|Miniera di Kimberley
+Tenerife North Airport|Aéroport de Tenerife-Nord|Aeropuerto de Tenerife Norte|Aeroport de Tenerife Nord|Aeroporto di Tenerife Nord
+Woodstock festival|Festival de Woodstock|Festival de Woodstock|Festival de Woodstock|Festival di Woodstock
+Stalingrad|=|Stalingrado|=|Stalingrado
+Rzhev|Rjev|=|Rjev|Ržev
+Brest Fortress|Forteresse de Brest|Fortaleza de Brest|Fortalesa de Brest|Fortezza di Brest
+Westerplatte|=|=|=|=
+Maleme|Máleme|Máleme|Màleme|Maléme
+Kasserine Pass|Col de Kasserine|Paso de Kasserine|Pas de Kasserine|Passo di Kasserine
+Bir Hakeim|=|=|=|=
+Gela|=|=|=|=
+Dieppe|=|=|=|=
+Caen|=|=|=|=
+Remagen|=|=|=|=
+Hürtgen Forest|Forêt de Hürtgen|Bosque de Hürtgen|Bosc de Hürtgen|Foresta di Hürtgen
+Guadalcanal|=|=|=|=
+Tarawa|=|=|=|=
+Saipan|=|Saipán|=|=
+Okinawa|=|=|=|=
+Kohima|=|=|=|=
+Imphal|Imphāl|Imfal|=|=
+Bukit Timah|=|=|=|=
+Attu Island|Attu|Isla Attu|Attu|Attu
+Kwajalein|=|=|=|=
+Tannenberg|=|=|=|=
+Chemin des Dames|=|=|=|=
+Cambrai|=|=|=|=
+Belleau Wood|Bois de Belleau|Bosque Belleau|Bosc de Belleau|Bosco Belleau
+Kut|=|=|=|=
+Beersheba|Beer-Sheva|Beerseba|Beerxeba|Be'er Sheva
+Jena|Iéna|=|=|=
+Eylau|=|=|=|=
+Leipzig|=|=|=|Lipsia
+Arcole|=|=|=|=
+Rivoli|=|=|=|=
+Valmy|=|=|=|=
+Berezina|Bérézina|Berézina|Berézina|Beresina
+Vitoria|=|=|=|=
+Bailén|=|=|Bailèn|=
+Fontenoy|=|=|=|=
+Malplaquet|=|=|=|=
+Almansa|=|=|=|=
+Naseby|=|=|=|=
+Boyne|=|=|=|=
+Stirling Bridge|Pont de Stirling|Puente de Stirling|Pont de Stirling|Ponte di Stirling
+Flodden|=|=|=|=
+Towton|=|=|=|=
+Stamford Bridge|=|=|=|=
+Poitiers|=|=|=|=
+Bouvines|=|=|=|=
+Orléans|=|Orleans|Orleans|=
+Pavia|Pavie|Pavía|=|=
+Las Navas de Tolosa|=|=|=|=
+Covadonga|=|=|=|=
+Roncevaux Pass|Col de Roncevaux|Roncesvalles|Roncesvalls|Roncisvalle
+Aljubarrota|=|=|=|=
+Lechfeld|=|=|=|=
+Lepanto|Lépante|=|Lepant|=
+Varna|=|=|=|=
+Nicopolis|=|Nicópolis|Nicòpolis|Nicopoli
+Vienna|Vienne|Viena|Viena|=
+Lake Trasimene|Lac Trasimène|Lago Trasimeno|Llac Trasimè|Lago Trasimeno
+Pharsalus|Pharsale|Farsalia|Farsàlia|Farsalo
+Plataea|Platées|Platea|Platea|Platea
+Leuctra|Leuctres|=|=|Leuttra
+Carrhae|Carrhes|Carras|Carres|Carre
+Adrianople|Andrinople|Adrianópolis|Adrianòpolis|Adrianopoli
+Milvian Bridge|Pont Milvius|Puente Milvio|Pont Milvi|Ponte Milvio
+Kadesh|Qadesh|Qadesh|Cadeix|Qadeš
+Yarmouk|=|Yarmuk|Yarmuk|Yarmuk
+Ain Jalut|=|=|=|=
+Chaldiran|Tchaldiran|Chaldirán|Txaldiran|Cialdiran
+Karbala|Kerbala|Kerbala|=|Kerbela
+Kulikovo|Koulikovo|=|=|=
+Narva|=|=|=|=
+Bunker Hill|=|=|=|=
+Lexington|=|=|=|=
+Saratoga|=|=|=|=
+Trenton|=|=|=|=
+Bull Run|=|=|=|=
+Shiloh|=|=|=|=
+Fredericksburg|=|=|=|=
+Chickamauga|=|=|=|=
+San Jacinto|=|=|=|=
+New Orleans|La Nouvelle-Orléans|Nueva Orleans|Nova Orleans|=
+Puebla|=|=|=|=
+San Juan Hill|Colline de San Juan|Loma de San Juan|Turó de San Juan|Collina di San Juan
+Carabobo|=|=|=|=
+Maipú|=|=|=|=
+Junín|=|=|=|=
+Pichincha|=|=|=|=
+Tuyutí|=|=|=|=
+Blood River|=|=|=|=
+Rorke's Drift|=|=|=|=
+Omdurman|Omdourman|Omdurmán|=|=
+Alcácer Quibir|Alcazarquivir|Alcazarquivir|Alcazarquivir|Alcazarquivir
+Cuito Cuanavale|=|=|=|=
+Tondibi|=|=|=|=
+Buxar|=|=|=|=
+Seringapatam|=|=|=|=
+Kargil|=|=|=|=
+Chosin Reservoir|Réservoir de Chosin|Embalse de Chosin|Embassament de Chosin|Bacino di Chosin
+Incheon|=|=|Inchon|=
+Hamburger Hill|=|=|=|=
+Huế|=|=|=|=
+Nagashino|=|=|=|=
+Lüshun|Port-Arthur|Port Arthur|Port Arthur|Port Arthur
+Shanhai Pass|Passe de Shanhai|Paso de Shanhai|Pas de Shanhai|Passo di Shanhai
+Myeongnyang Strait|Détroit de Myeongnyang|Estrecho de Myeongnyang|Estret de Myeongnyang|Stretto di Myeongnyang
+Mactan|=|=|=|=
+Long Tan|=|=|=|=
+Tours|=|=|=|=
+Chillán earthquake|Séisme de Chillán|Terremoto de Chillán|Terratrèmol de Chillán|Terremoto di Chillán
+Concepción earthquake|Séisme de Concepción|Terremoto de Concepción|Terratrèmol de Concepción|Terremoto di Concepción
+Pisco earthquake|Séisme de Pisco|Terremoto de Pisco|Terratrèmol de Pisco|Terremoto di Pisco
+Pedernales earthquake|Séisme de Pedernales|Terremoto de Pedernales|Terratrèmol de Pedernales|Terremoto di Pedernales
+Caracas earthquake|Séisme de Caracas|Terremoto de Caracas|Terratrèmol de Caracas|Terremoto di Caracas
+Guatemala City earthquake|Séisme de Guatemala|Terremoto de Ciudad de Guatemala|Terratrèmol de Ciutat de Guatemala|Terremoto di Città del Guatemala
+Charleston earthquake|Séisme de Charleston|Terremoto de Charleston|Terratrèmol de Charleston|Terremoto di Charleston
+New Madrid earthquakes|Séismes de New Madrid|Terremotos de New Madrid|Terratrèmols de New Madrid|Terremoti di New Madrid
+Northridge earthquake|Séisme de Northridge|Terremoto de Northridge|Terratrèmol de Northridge|Terremoto di Northridge
+Gemona earthquake|Séisme de Gemona|Terremoto de Gemona|Terratrèmol de Gemona|Terremoto di Gemona
+Irpinia earthquake|Séisme de l'Irpinia|Terremoto de Irpinia|Terratrèmol d'Irpínia|Terremoto dell'Irpinia
+Avezzano earthquake|Séisme d'Avezzano|Terremoto de Avezzano|Terratrèmol d'Avezzano|Terremoto di Avezzano
+Kefalonia earthquake|Séisme de Céphalonie|Terremoto de Cefalonia|Terratrèmol de Cefalònia|Terremoto di Cefalonia
+Bucharest earthquake|Séisme de Bucarest|Terremoto de Bucarest|Terratrèmol de Bucarest|Terremoto di Bucarest
+Amizmiz earthquake|Séisme d'Amizmiz|Terremoto de Amizmiz|Terratrèmol d'Amizmiz|Terremoto di Amizmiz
+Chlef earthquake|Séisme de Chlef|Terremoto de Chlef|Terratrèmol de Chlef|Terremoto di Chlef
+Boumerdès earthquake|Séisme de Boumerdès|Terremoto de Bumerdés|Terratrèmol de Boumerdès|Terremoto di Boumerdès
+Erzincan earthquake|Séisme d'Erzincan|Terremoto de Erzincan|Terratrèmol d'Erzincan|Terremoto di Erzincan
+Tabas earthquake|Séisme de Tabas|Terremoto de Tabas|Terratrèmol de Tabas|Terremoto di Tabas
+Manjil earthquake|Séisme de Manjil|Terremoto de Manjil|Terratrèmol de Manjil|Terremoto di Manjil
+Quetta earthquake|Séisme de Quetta|Terremoto de Quetta|Terratrèmol de Quetta|Terremoto di Quetta
+Killari earthquake|Séisme de Killari|Terremoto de Killari|Terratrèmol de Killari|Terremoto di Killari
+Haiyuan earthquake|Séisme de Haiyuan|Terremoto de Haiyuan|Terratrèmol de Haiyuan|Terremoto di Haiyuan
+Yushu earthquake|Séisme de Yushu|Terremoto de Yushu|Terratrèmol de Yushu|Terremoto di Yushu
+Jiji earthquake|Séisme de Jiji|Terremoto de Jiji|Terratrèmol de Jiji|Terremoto di Jiji
+Yogyakarta earthquake|Séisme de Yogyakarta|Terremoto de Yogyakarta|Terratrèmol de Yogyakarta|Terremoto di Yogyakarta
+Padang earthquake|Séisme de Padang|Terremoto de Padang|Terratrèmol de Padang|Terremoto di Padang
+Kumamoto earthquakes|Séismes de Kumamoto|Terremotos de Kumamoto|Terratrèmols de Kumamoto|Terremoti di Kumamoto
+Wajima earthquake|Séisme de Wajima|Terremoto de Wajima|Terratrèmol de Wajima|Terremoto di Wajima
+Napier earthquake|Séisme de Napier|Terremoto de Napier|Terratrèmol de Napier|Terremoto di Napier
+Miyako tsunami|Tsunami de Miyako|Tsunami de Miyako|Tsunami de Miyako|Tsunami di Miyako
+Pago Pago tsunami|Tsunami de Pago Pago|Tsunami de Pago Pago|Tsunami de Pago Pago|Tsunami di Pago Pago
+Hunga Tonga eruption|Éruption du Hunga Tonga|Erupción del Hunga Tonga|Erupció del Hunga Tonga|Eruzione dell'Hunga Tonga
+Catania eruption|Éruption de Catane|Erupción de Catania|Erupció de Catània|Eruzione di Catania
+Minoan eruption|Éruption de Civilisation minoenne|Erupción de Civilización minoica|Erupció de Civilització minoica|Eruzione di Civiltà minoica
+Volcán de Fuego eruption|Éruption du Volcán de Fuego|Erupción del Volcán de Fuego|Erupció del Volcán de Fuego|Eruzione del Volcán de Fuego
+Tarawera eruption|Éruption du Tarawera|Erupción del Tarawera|Erupció del Tarawera|Eruzione del Tarawera
+Mount Lamington eruption|Éruption du mont Lamington|Erupción del monte Lamington|Erupció del mont Lamington|Eruzione del monte Lamington
+Whakaari eruption|Éruption du Whakaari|Erupción del Whakaari|Erupció del Whakaari|Eruzione di Whakaari
+Hamburg flood|Inondation d'Hambourg|Inundación de Hamburgo|Inundació d'Hamburg|Alluvione di Amburgo
+Dresden flood|Inondation de Dresde|Inundación de Dresde|Inundació de Dresden|Alluvione di Dresda
+Lynmouth flood|Inondation de Lynmouth|Inundación de Lynmouth|Inundació de Lynmouth|Alluvione di Lynmouth
+Paris flood|Crue de Paris|Inundación de París|Inundació de París|Alluvione di Parigi
+Malpasset Dam failure|Rupture du barrage de Malpasset|Rotura de la presa de Malpasset|Ruptura de la presa de Malpasset|Crollo della diga del Malpasset
+St. Francis Dam failure|Rupture du barrage St. Francis|Rotura de la presa de St. Francis|Ruptura de la presa de St. Francis|Crollo della diga di St. Francis
+Morbi flood|Inondation de Morbi|Inundación de Morbi|Inundació de Morbi|Alluvione di Morbi
+Bangkok floods|Inondations de Bangkok|Inundaciones de Bangkok|Inundacions de Bangkok|Alluvioni di Bangkok
+Brisbane floods|Inondations de Brisbane|Inundaciones de Brisbane|Inundacions de Brisbane|Alluvioni di Brisbane
+Teresópolis mudslides|Coulées de boue de Teresópolis|Aludes de lodo de Teresópolis|Allaus de fang de Teresópolis|Colate di fango di Teresópolis
+Brumadinho dam disaster|Rupture du barrage de Brumadinho|Rotura de la presa de Brumadinho|Ruptura de la presa de Brumadinho|Crollo della diga di Brumadinho
+Mocoa mudslide|Coulée de boue de Mocoa|Alud de lodo de Mocoa|Allau de fang de Mocoa|Colata di fango di Mocoa
+Gonaïves flood|Inondation des Gonaïves|Inundación de Gonaïves|Inundació de Gonaïves|Alluvione di Gonaïves
+Great Yarmouth flood|Inondation de Great Yarmouth|Inundación de Great Yarmouth|Inundació de Great Yarmouth|Alluvione di Great Yarmouth
+Chittagong cyclone|Cyclone de Chittagong|Ciclón de Chittagong|Cicló de Chittagong|Ciclone di Chittagong
+Paradip cyclone|Cyclone de Paradip|Ciclón de Paradip|Cicló de Paradip|Ciclone di Paradip
+Homestead hurricane|Ouragan de Homestead|Huracán de Homestead|Huracà de Homestead|Uragano di Homestead
+Miami hurricane|Ouragan de Miami|Huracán de Miami|Huracà de Miami|Uragano di Miami
+Houston flood|Inondation de Houston|Inundación de Houston|Inundació de Houston|Alluvione di Houston
+Yabucoa hurricane|Ouragan de Yabucoa|Huracán de Yabucoa|Huracà de Yabucoa|Uragano di Yabucoa
+Belize City hurricane|Ouragan de Belize City|Huracán de Ciudad de Belice|Huracà de Ciutat de Belize|Uragano di Belize City
+Nagoya typhoon|Typhon de Nagoya|Tifón de Nagoya|Tifó de Nagoya|Tifone di Nagoya
+Joplin tornado|Tornade de Joplin|Tornado de Joplin|Tornado de Joplin|Tornado di Joplin
+Murphysboro tornado|Tornade de Murphysboro|Tornado de Murphysboro|Tornado de Murphysboro|Tornado di Murphysboro
+Great fire of Thessaloniki|Grand incendie de Thessalonique|Gran incendio de Tesalónica|Gran incendi de Tessalònica|Grande incendio di Salonicco
+Great fire of Smyrna|Grand incendie de Smyrne|Gran incendio de Esmirna|Gran incendi d'Esmirna|Grande incendio di Smirne
+Hinckley fire|Incendie de Hinckley|Incendio de Hinckley|Incendi de Hinckley|Incendio di Hinckley
+Viña del Mar wildfire|Incendie de Viña del Mar|Incendio de Viña del Mar|Incendi de Viña del Mar|Incendio di Viña del Mar
+Jasper wildfire|Incendie de Jasper|Incendio de Jasper|Incendi de Jasper|Incendio di Jasper
+Skibbereen famine|Famine de Skibbereen|Hambruna de Skibbereen|Fam de Skibbereen|Carestia di Skibbereen
+Goldau landslide|Éboulement de Goldau|Derrumbe de Goldau|Esllavissada de Goldau|Frana di Goldau
+Blatten landslide|Éboulement de Blatten|Derrumbe de Blatten|Esllavissada de Blatten|Frana di Blatten
+Aberfan disaster|Catastrophe d'Aberfan|Desastre de Aberfan|Desastre d'Aberfan|Disastro di Aberfan
+Galtür avalanche|Avalanche de Galtür|Alud de Galtür|Allau de Galtür|Valanga di Galtür
 `
 
 /** The same, for what follows the name of some rivers and forests. */

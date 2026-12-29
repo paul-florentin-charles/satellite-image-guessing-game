@@ -1,23 +1,158 @@
 {
+  "ancient-city-abydos-egypt": {
+    "article": "Abydos, Egypt",
+    "dailyReaders": 189,
+    "languages": 54
+  },
+  "ancient-city-ai-khanoum-afghanistan": {
+    "article": "Ai-Khanoum",
+    "dailyReaders": 95,
+    "languages": 37
+  },
+  "ancient-city-akrotiri-greece": {
+    "article": "Akrotiri (prehistoric city)",
+    "dailyReaders": 150,
+    "languages": 31
+  },
   "ancient-city-aksum-ethiopia": {
     "article": "Axum",
     "dailyReaders": 219,
     "languages": 77
+  },
+  "ancient-city-amarna-egypt": {
+    "article": "Amarna",
+    "dailyReaders": 206,
+    "languages": 55
   },
   "ancient-city-ani-turkey": {
     "article": "Ani",
     "dailyReaders": 162,
     "languages": 56
   },
+  "ancient-city-apamea-syria": {
+    "article": "Apamea, Syria",
+    "dailyReaders": 49,
+    "languages": 38
+  },
+  "ancient-city-aphrodisias-turkey": {
+    "article": "Aphrodisias",
+    "dailyReaders": 68,
+    "languages": 41
+  },
+  "ancient-city-apollonia-albania": {
+    "article": "Apollonia (Illyria)",
+    "dailyReaders": 98,
+    "languages": 44
+  },
+  "ancient-city-aquileia-italy": {
+    "article": "Aquileia",
+    "dailyReaders": 145,
+    "languages": 82
+  },
+  "ancient-city-assur-iraq": {
+    "article": "Assur",
+    "dailyReaders": 203,
+    "languages": 78
+  },
+  "ancient-city-ayutthaya-thailand": {
+    "article": "Ayutthaya Historical Park",
+    "dailyReaders": 88,
+    "languages": 45
+  },
+  "ancient-city-bagan-myanmar": {
+    "article": "Bagan",
+    "dailyReaders": 190,
+    "languages": 68
+  },
+  "ancient-city-bibracte-france": {
+    "article": "Bibracte",
+    "dailyReaders": 41,
+    "languages": 30
+  },
+  "ancient-city-bosra-syria": {
+    "article": "Bosra",
+    "dailyReaders": 73,
+    "languages": 58
+  },
+  "ancient-city-butrint-albania": {
+    "article": "Butrint",
+    "dailyReaders": 42,
+    "languages": 61
+  },
+  "ancient-city-byblos-lebanon": {
+    "article": "Byblos",
+    "dailyReaders": 275,
+    "languages": 79
+  },
+  "ancient-city-caesarea-maritima-israel": {
+    "article": "Caesarea Maritima",
+    "dailyReaders": 309,
+    "languages": 52
+  },
   "ancient-city-calakmul-mexico": {
     "article": "Calakmul",
     "dailyReaders": 124,
     "languages": 51
   },
+  "ancient-city-caracol-belize": {
+    "article": "Caracol",
+    "dailyReaders": 79,
+    "languages": 26
+  },
   "ancient-city-caral-peru": {
     "article": "Caral",
     "dailyReaders": 117,
     "languages": 45
+  },
+  "ancient-city-carnuntum-austria": {
+    "article": "Carnuntum",
+    "dailyReaders": 86,
+    "languages": 42
+  },
+  "ancient-city-catalhoyuk-turkey": {
+    "article": "Çatalhöyük",
+    "dailyReaders": 437,
+    "languages": 69
+  },
+  "ancient-city-chaco-canyon-united-states": {
+    "article": "Chaco Culture National Historical Park",
+    "dailyReaders": 167,
+    "languages": 50
+  },
+  "ancient-city-chavin-de-huantar-peru": {
+    "article": "Chavín de Huántar",
+    "dailyReaders": 47,
+    "languages": 40
+  },
+  "ancient-city-chersonesus-ukraine": {
+    "article": "Chersonesus",
+    "dailyReaders": 109,
+    "languages": 60
+  },
+  "ancient-city-choquequirao-peru": {
+    "article": "Choquequirao",
+    "dailyReaders": 45,
+    "languages": 20
+  },
+  "ancient-city-ciudad-perdida-colombia": {
+    "article": "Ciudad Perdida",
+    "dailyReaders": 77,
+    "languages": 25
+  },
+  "ancient-city-coba-mexico": {
+    "article": "Coba",
+    "dailyReaders": 84,
+    "languages": 28
+  },
+  "ancient-city-conimbriga-portugal": {
+    "article": "Conímbriga",
+    "dailyReaders": 19,
+    "languages": 15
+  },
+  "ancient-city-corinth-greece": {
+    "article": "Ancient Corinth",
+    "dailyReaders": 474,
+    "languages": 41
   },
   "ancient-city-ctesiphon-iraq": {
     "article": "Ctesiphon",
@@ -29,30 +164,1030 @@
     "dailyReaders": 271,
     "languages": 74
   },
+  "ancient-city-delos-greece": {
+    "article": "Delos",
+    "dailyReaders": 265,
+    "languages": 70
+  },
+  "ancient-city-dholavira-india": {
+    "article": "Dholavira",
+    "dailyReaders": 243,
+    "languages": 45
+  },
+  "ancient-city-djemila-algeria": {
+    "article": "Djémila",
+    "dailyReaders": 31,
+    "languages": 54
+  },
+  "ancient-city-dougga-tunisia": {
+    "article": "Dougga",
+    "dailyReaders": 50,
+    "languages": 41
+  },
+  "ancient-city-dura-europos-syria": {
+    "article": "Dura-Europos",
+    "dailyReaders": 118,
+    "languages": 41
+  },
+  "ancient-city-ebla-syria": {
+    "article": "Ebla",
+    "dailyReaders": 168,
+    "languages": 57
+  },
+  "ancient-city-ecbatana-iran": {
+    "article": "Ecbatana",
+    "dailyReaders": 195,
+    "languages": 50
+  },
+  "ancient-city-el-mirador-guatemala": {
+    "article": "El Mirador",
+    "dailyReaders": 177,
+    "languages": 24
+  },
+  "ancient-city-el-tajin-mexico": {
+    "article": "El Tajín",
+    "dailyReaders": 64,
+    "languages": 37
+  },
+  "ancient-city-empuries-spain": {
+    "article": "Empúries",
+    "dailyReaders": 47,
+    "languages": 26
+  },
+  "ancient-city-epidaurus-greece": {
+    "article": "Epidaurus",
+    "dailyReaders": 93,
+    "languages": 52
+  },
+  "ancient-city-fatehpur-sikri-india": {
+    "article": "Fatehpur Sikri",
+    "dailyReaders": 373,
+    "languages": 81
+  },
+  "ancient-city-gaochang-china": {
+    "article": "Gaochang",
+    "dailyReaders": 57,
+    "languages": 31
+  },
+  "ancient-city-glanum-france": {
+    "article": "Glanum",
+    "dailyReaders": 16,
+    "languages": 15
+  },
+  "ancient-city-gordion-turkey": {
+    "article": "Gordion",
+    "dailyReaders": 61,
+    "languages": 40
+  },
   "ancient-city-harappa-pakistan": {
     "article": "Harappa",
     "dailyReaders": 282,
     "languages": 74
+  },
+  "ancient-city-hatra-iraq": {
+    "article": "Hatra",
+    "dailyReaders": 152,
+    "languages": 63
+  },
+  "ancient-city-hegra-saudi-arabia": {
+    "article": "Hegra",
+    "dailyReaders": 140,
+    "languages": 56
+  },
+  "ancient-city-herculaneum-italy": {
+    "article": "Herculaneum",
+    "dailyReaders": 452,
+    "languages": 66
+  },
+  "ancient-city-hierapolis-turkey": {
+    "article": "Hierapolis",
+    "dailyReaders": 154,
+    "languages": 54
+  },
+  "ancient-city-histria-romania": {
+    "article": "Histria (ancient city)",
+    "dailyReaders": 31,
+    "languages": 21
+  },
+  "ancient-city-ingapirca-ecuador": {
+    "article": "Ingapirca",
+    "dailyReaders": 16,
+    "languages": 16
+  },
+  "ancient-city-italica-spain": {
+    "article": "Italica",
+    "dailyReaders": 102,
+    "languages": 35
   },
   "ancient-city-jerash-jordan": {
     "article": "Jerash",
     "dailyReaders": 120,
     "languages": 51
   },
+  "ancient-city-jericho-palestine": {
+    "article": "Tell es-Sultan",
+    "dailyReaders": 138,
+    "languages": 24
+  },
+  "ancient-city-jiaohe-china": {
+    "article": "Jiaohe ruins",
+    "dailyReaders": 30,
+    "languages": 19
+  },
+  "ancient-city-joya-de-ceren-el-salvador": {
+    "article": "Joya de Cerén",
+    "dailyReaders": 30,
+    "languages": 42
+  },
+  "ancient-city-kerma-sudan": {
+    "article": "Kerma",
+    "dailyReaders": 66,
+    "languages": 24
+  },
+  "ancient-city-khami-zimbabwe": {
+    "article": "Khami",
+    "dailyReaders": 18,
+    "languages": 38
+  },
+  "ancient-city-kilwa-kisiwani-tanzania": {
+    "article": "Kilwa Kisiwani",
+    "dailyReaders": 97,
+    "languages": 48
+  },
+  "ancient-city-koh-ker-cambodia": {
+    "article": "Koh Ker",
+    "dailyReaders": 65,
+    "languages": 27
+  },
+  "ancient-city-koumbi-saleh-mauritania": {
+    "article": "Koumbi Saleh",
+    "dailyReaders": 35,
+    "languages": 23
+  },
+  "ancient-city-la-venta-mexico": {
+    "article": "La Venta",
+    "dailyReaders": 73,
+    "languages": 23
+  },
+  "ancient-city-lamanai-belize": {
+    "article": "Lamanai",
+    "dailyReaders": 41,
+    "languages": 19
+  },
+  "ancient-city-lothal-india": {
+    "article": "Lothal",
+    "dailyReaders": 120,
+    "languages": 46
+  },
+  "ancient-city-loulan-china": {
+    "article": "Loulan",
+    "dailyReaders": 53,
+    "languages": 30
+  },
+  "ancient-city-mapungubwe-south-africa": {
+    "article": "Kingdom of Mapungubwe",
+    "dailyReaders": 97,
+    "languages": 22
+  },
+  "ancient-city-mari-syria": {
+    "article": "Mari, Syria",
+    "dailyReaders": 164,
+    "languages": 56
+  },
+  "ancient-city-marib-yemen": {
+    "article": "Marib",
+    "dailyReaders": 75,
+    "languages": 51
+  },
+  "ancient-city-mayapan-mexico": {
+    "article": "Mayapan",
+    "dailyReaders": 44,
+    "languages": 31
+  },
+  "ancient-city-memphis-egypt": {
+    "article": "Memphis, Egypt",
+    "dailyReaders": 679,
+    "languages": 82
+  },
   "ancient-city-mesa-verde-united-states": {
     "article": "Mesa Verde National Park",
     "dailyReaders": 251,
     "languages": 55
+  },
+  "ancient-city-messene-greece": {
+    "article": "Messene",
+    "dailyReaders": 40,
+    "languages": 25
+  },
+  "ancient-city-miletus-turkey": {
+    "article": "Miletus",
+    "dailyReaders": 240,
+    "languages": 70
+  },
+  "ancient-city-mitla-mexico": {
+    "article": "Mitla",
+    "dailyReaders": 56,
+    "languages": 26
+  },
+  "ancient-city-mrauk-u-myanmar": {
+    "article": "Mrauk U",
+    "dailyReaders": 43,
+    "languages": 24
+  },
+  "ancient-city-nan-madol-micronesia": {
+    "article": "Nan Madol",
+    "dailyReaders": 300,
+    "languages": 50
+  },
+  "ancient-city-napata-sudan": {
+    "article": "Napata",
+    "dailyReaders": 69,
+    "languages": 45
+  },
+  "ancient-city-nimrud-iraq": {
+    "article": "Nimrud",
+    "dailyReaders": 181,
+    "languages": 61
+  },
+  "ancient-city-nippur-iraq": {
+    "article": "Nippur",
+    "dailyReaders": 136,
+    "languages": 67
+  },
+  "ancient-city-nisa-turkmenistan": {
+    "article": "Nisa, Turkmenistan",
+    "dailyReaders": 56,
+    "languages": 48
+  },
+  "ancient-city-numantia-spain": {
+    "article": "Numantia",
+    "dailyReaders": 67,
+    "languages": 39
+  },
+  "ancient-city-ollantaytambo-peru": {
+    "article": "Ollantaytambo",
+    "dailyReaders": 140,
+    "languages": 35
+  },
+  "ancient-city-ordu-baliq-mongolia": {
+    "article": "Ordu-Baliq",
+    "dailyReaders": 32,
+    "languages": 23
+  },
+  "ancient-city-ostia-antica-italy": {
+    "article": "Ostia Antica",
+    "dailyReaders": 236,
+    "languages": 48
+  },
+  "ancient-city-otrar-kazakhstan": {
+    "article": "Otrar",
+    "dailyReaders": 81,
+    "languages": 38
+  },
+  "ancient-city-pachacamac-peru": {
+    "article": "Pachacamac",
+    "dailyReaders": 31,
+    "languages": 26
+  },
+  "ancient-city-paestum-italy": {
+    "article": "Paestum",
+    "dailyReaders": 143,
+    "languages": 50
+  },
+  "ancient-city-pasargadae-iran": {
+    "article": "Pasargadae",
+    "dailyReaders": 158,
+    "languages": 65
+  },
+  "ancient-city-pella-greece": {
+    "article": "Pella",
+    "dailyReaders": 333,
+    "languages": 52
+  },
+  "ancient-city-perga-turkey": {
+    "article": "Perga",
+    "dailyReaders": 59,
+    "languages": 35
   },
   "ancient-city-pergamon-turkey": {
     "article": "Pergamon",
     "dailyReaders": 362,
     "languages": 73
   },
+  "ancient-city-phaistos-greece": {
+    "article": "Phaistos",
+    "dailyReaders": 55,
+    "languages": 38
+  },
+  "ancient-city-philippi-greece": {
+    "article": "Philippi",
+    "dailyReaders": 189,
+    "languages": 48
+  },
+  "ancient-city-polonnaruwa-sri-lanka": {
+    "article": "Polonnaruwa",
+    "dailyReaders": 83,
+    "languages": 50
+  },
+  "ancient-city-poverty-point-united-states": {
+    "article": "Poverty Point",
+    "dailyReaders": 200,
+    "languages": 25
+  },
+  "ancient-city-priene-turkey": {
+    "article": "Priene",
+    "dailyReaders": 39,
+    "languages": 35
+  },
+  "ancient-city-quirigua-guatemala": {
+    "article": "Quiriguá",
+    "dailyReaders": 28,
+    "languages": 49
+  },
+  "ancient-city-ruins-of-gedi-kenya": {
+    "article": "Ruins of Gedi",
+    "dailyReaders": 36,
+    "languages": 23
+  },
+  "ancient-city-sabratha-libya": {
+    "article": "Sabratha",
+    "dailyReaders": 55,
+    "languages": 55
+  },
+  "ancient-city-salona-croatia": {
+    "article": "Salona",
+    "dailyReaders": 93,
+    "languages": 33
+  },
+  "ancient-city-samaipata-bolivia": {
+    "article": "El Fuerte de Samaipata",
+    "dailyReaders": 13,
+    "languages": 37
+  },
+  "ancient-city-samarra-iraq": {
+    "article": "Samarra",
+    "dailyReaders": 201,
+    "languages": 88
+  },
+  "ancient-city-sanxingdui-china": {
+    "article": "Sanxingdui",
+    "dailyReaders": 344,
+    "languages": 26
+  },
+  "ancient-city-sardis-turkey": {
+    "article": "Sardis",
+    "dailyReaders": 228,
+    "languages": 57
+  },
+  "ancient-city-selinunte-italy": {
+    "article": "Selinunte",
+    "dailyReaders": 62,
+    "languages": 36
+  },
+  "ancient-city-side-turkey": {
+    "article": "Side, Turkey",
+    "dailyReaders": 82,
+    "languages": 46
+  },
+  "ancient-city-skara-brae-united-kingdom": {
+    "article": "Skara Brae",
+    "dailyReaders": 330,
+    "languages": 47
+  },
+  "ancient-city-stobi-north-macedonia": {
+    "article": "Stobi",
+    "dailyReaders": 24,
+    "languages": 25
+  },
+  "ancient-city-sufetula-tunisia": {
+    "article": "Sbeitla",
+    "dailyReaders": 29,
+    "languages": 28
+  },
+  "ancient-city-sukhothai-thailand": {
+    "article": "Sukhothai Historical Park",
+    "dailyReaders": 54,
+    "languages": 34
+  },
+  "ancient-city-susa-iran": {
+    "article": "Susa",
+    "dailyReaders": 325,
+    "languages": 79
+  },
+  "ancient-city-tanis-egypt": {
+    "article": "Tanis",
+    "dailyReaders": 117,
+    "languages": 47
+  },
+  "ancient-city-tipasa-algeria": {
+    "article": "Tipasa",
+    "dailyReaders": 22,
+    "languages": 22
+  },
+  "ancient-city-tula-mexico": {
+    "article": "Tula (Mesoamerican site)",
+    "dailyReaders": 70,
+    "languages": 28
+  },
+  "ancient-city-tulum-mexico": {
+    "article": "Tulum",
+    "dailyReaders": 439,
+    "languages": 37
+  },
+  "ancient-city-tyre-lebanon": {
+    "article": "Tyre, Lebanon",
+    "dailyReaders": 764,
+    "languages": 94
+  },
+  "ancient-city-ugarit-syria": {
+    "article": "Ugarit",
+    "dailyReaders": 371,
+    "languages": 65
+  },
   "ancient-city-uruk-iraq": {
     "article": "Uruk",
     "dailyReaders": 758,
     "languages": 73
+  },
+  "ancient-city-vergina-greece": {
+    "article": "Vergina",
+    "dailyReaders": 133,
+    "languages": 42
+  },
+  "ancient-city-vindolanda-united-kingdom": {
+    "article": "Vindolanda",
+    "dailyReaders": 96,
+    "languages": 21
+  },
+  "ancient-city-xanthos-turkey": {
+    "article": "Xanthos",
+    "dailyReaders": 45,
+    "languages": 40
+  },
+  "ancient-city-xochicalco-mexico": {
+    "article": "Xochicalco",
+    "dailyReaders": 35,
+    "languages": 38
+  },
+  "ancient-city-yaxchilan-mexico": {
+    "article": "Yaxchilan",
+    "dailyReaders": 37,
+    "languages": 25
+  },
+  "ancient-city-yinxu-china": {
+    "article": "Yinxu",
+    "dailyReaders": 83,
+    "languages": 48
+  },
+  "ancient-city-zeugma-turkey": {
+    "article": "Zeugma (Commagene)",
+    "dailyReaders": 23,
+    "languages": 23
+  },
+  "battle-adrianople-turkey": {
+    "article": "Battle of Adrianople",
+    "dailyReaders": 275,
+    "languages": 50
+  },
+  "battle-ain-jalut-israel": {
+    "article": "Battle of Ain Jalut",
+    "dailyReaders": 396,
+    "languages": 51
+  },
+  "battle-alcacer-quibir-morocco": {
+    "article": "Battle of Alcácer Quibir",
+    "dailyReaders": 152,
+    "languages": 33
+  },
+  "battle-aljubarrota-portugal": {
+    "article": "Battle of Aljubarrota",
+    "dailyReaders": 107,
+    "languages": 28
+  },
+  "battle-almansa-spain": {
+    "article": "Battle of Almansa",
+    "dailyReaders": 37,
+    "languages": 25
+  },
+  "battle-arcole-italy": {
+    "article": "Battle of Arcole",
+    "dailyReaders": 113,
+    "languages": 25
+  },
+  "battle-attu-island-united-states": {
+    "article": "Battle of Attu",
+    "dailyReaders": 445,
+    "languages": 19
+  },
+  "battle-bailen-spain": {
+    "article": "Battle of Bailén",
+    "dailyReaders": 78,
+    "languages": 24
+  },
+  "battle-beersheba-israel": {
+    "article": "Battle of Beersheba (1917)",
+    "dailyReaders": 153,
+    "languages": 18
+  },
+  "battle-belleau-wood-france": {
+    "article": "Battle of Belleau Wood",
+    "dailyReaders": 332,
+    "languages": 20
+  },
+  "battle-berezina-belarus": {
+    "article": "Battle of Berezina",
+    "dailyReaders": 195,
+    "languages": 31
+  },
+  "battle-bir-hakeim-libya": {
+    "article": "Battle of Bir Hakeim",
+    "dailyReaders": 521,
+    "languages": 29
+  },
+  "battle-blood-river-south-africa": {
+    "article": "Battle of Blood River",
+    "dailyReaders": 206,
+    "languages": 20
+  },
+  "battle-bouvines-france": {
+    "article": "Battle of Bouvines",
+    "dailyReaders": 137,
+    "languages": 32
+  },
+  "battle-boyne-ireland": {
+    "article": "Battle of the Boyne",
+    "dailyReaders": 347,
+    "languages": 38
+  },
+  "battle-brest-fortress-belarus": {
+    "article": "Defense of Brest Fortress",
+    "dailyReaders": 70,
+    "languages": 30
+  },
+  "battle-bukit-timah-singapore": {
+    "article": "Battle of Bukit Timah",
+    "dailyReaders": 11,
+    "languages": 4
+  },
+  "battle-bull-run-united-states": {
+    "article": "First Battle of Bull Run",
+    "dailyReaders": 600,
+    "languages": 36
+  },
+  "battle-bunker-hill-united-states": {
+    "article": "Battle of Bunker Hill",
+    "dailyReaders": 665,
+    "languages": 37
+  },
+  "battle-buxar-india": {
+    "article": "Battle of Buxar",
+    "dailyReaders": 221,
+    "languages": 34
+  },
+  "battle-caen-france": {
+    "article": "Battle for Caen",
+    "dailyReaders": 151,
+    "languages": 26
+  },
+  "battle-cambrai-france": {
+    "article": "Battle of Cambrai (1917)",
+    "dailyReaders": 177,
+    "languages": 42
+  },
+  "battle-carabobo-venezuela": {
+    "article": "Battle of Carabobo",
+    "dailyReaders": 32,
+    "languages": 17
+  },
+  "battle-carrhae-turkey": {
+    "article": "Battle of Carrhae",
+    "dailyReaders": 391,
+    "languages": 48
+  },
+  "battle-chaldiran-iran": {
+    "article": "Battle of Chaldiran",
+    "dailyReaders": 194,
+    "languages": 43
+  },
+  "battle-chemin-des-dames-france": {
+    "article": "Nivelle offensive",
+    "dailyReaders": 75,
+    "languages": 25
+  },
+  "battle-chickamauga-united-states": {
+    "article": "Battle of Chickamauga",
+    "dailyReaders": 368,
+    "languages": 27
+  },
+  "battle-chosin-reservoir-north-korea": {
+    "article": "Battle of Chosin Reservoir",
+    "dailyReaders": 770,
+    "languages": 19
+  },
+  "battle-covadonga-spain": {
+    "article": "Battle of Covadonga",
+    "dailyReaders": 157,
+    "languages": 43
+  },
+  "battle-cuito-cuanavale-angola": {
+    "article": "Battle of Cuito Cuanavale",
+    "dailyReaders": 144,
+    "languages": 16
+  },
+  "battle-dieppe-france": {
+    "article": "Dieppe Raid",
+    "dailyReaders": 430,
+    "languages": 43
+  },
+  "battle-eylau-russia": {
+    "article": "Battle of Eylau",
+    "dailyReaders": 254,
+    "languages": 42
+  },
+  "battle-flodden-united-kingdom": {
+    "article": "Battle of Flodden",
+    "dailyReaders": 292,
+    "languages": 25
+  },
+  "battle-fontenoy-belgium": {
+    "article": "Battle of Fontenoy",
+    "dailyReaders": 143,
+    "languages": 31
+  },
+  "battle-fredericksburg-united-states": {
+    "article": "Battle of Fredericksburg",
+    "dailyReaders": 324,
+    "languages": 33
+  },
+  "battle-gela-italy": {
+    "article": "Battle of Gela (1943)",
+    "dailyReaders": 37,
+    "languages": 8
+  },
+  "battle-guadalcanal-solomon-islands": {
+    "article": "Guadalcanal campaign",
+    "dailyReaders": 1449,
+    "languages": 45
+  },
+  "battle-hamburger-hill-vietnam": {
+    "article": "Battle of Hamburger Hill",
+    "dailyReaders": 389,
+    "languages": 23
+  },
+  "battle-hue-vietnam": {
+    "article": "Battle of Huế",
+    "dailyReaders": 330,
+    "languages": 24
+  },
+  "battle-hurtgen-forest-germany": {
+    "article": "Battle of Hürtgen Forest",
+    "dailyReaders": 566,
+    "languages": 32
+  },
+  "battle-imphal-india": {
+    "article": "Battle of Imphal",
+    "dailyReaders": 271,
+    "languages": 27
+  },
+  "battle-incheon-south-korea": {
+    "article": "Battle of Inchon",
+    "dailyReaders": 295,
+    "languages": 33
+  },
+  "battle-jena-germany": {
+    "article": "Battle of Jena–Auerstedt",
+    "dailyReaders": 295,
+    "languages": 47
+  },
+  "battle-junin-peru": {
+    "article": "Battle of Junín",
+    "dailyReaders": 12,
+    "languages": 17
+  },
+  "battle-kadesh-syria": {
+    "article": "Battle of Kadesh",
+    "dailyReaders": 391,
+    "languages": 57
+  },
+  "battle-karbala-iraq": {
+    "article": "Battle of Karbala",
+    "dailyReaders": 407,
+    "languages": 63
+  },
+  "battle-kargil-india": {
+    "article": "Kargil War",
+    "dailyReaders": 905,
+    "languages": 53
+  },
+  "battle-kasserine-pass-tunisia": {
+    "article": "Battle of Kasserine Pass",
+    "dailyReaders": 403,
+    "languages": 35
+  },
+  "battle-kohima-india": {
+    "article": "Battle of Kohima",
+    "dailyReaders": 220,
+    "languages": 31
+  },
+  "battle-kulikovo-russia": {
+    "article": "Battle of Kulikovo",
+    "dailyReaders": 189,
+    "languages": 52
+  },
+  "battle-kut-iraq": {
+    "article": "Siege of Kut",
+    "dailyReaders": 190,
+    "languages": 27
+  },
+  "battle-kwajalein-marshall-islands": {
+    "article": "Battle of Kwajalein",
+    "dailyReaders": 139,
+    "languages": 18
+  },
+  "battle-lake-trasimene-italy": {
+    "article": "Battle of Lake Trasimene",
+    "dailyReaders": 148,
+    "languages": 44
+  },
+  "battle-las-navas-de-tolosa-spain": {
+    "article": "Battle of Las Navas de Tolosa",
+    "dailyReaders": 182,
+    "languages": 46
+  },
+  "battle-lechfeld-germany": {
+    "article": "Battle of Lechfeld",
+    "dailyReaders": 102,
+    "languages": 39
+  },
+  "battle-leipzig-germany": {
+    "article": "Battle of Leipzig",
+    "dailyReaders": 755,
+    "languages": 63
+  },
+  "battle-lepanto-greece": {
+    "article": "Battle of Lepanto",
+    "dailyReaders": 622,
+    "languages": 70
+  },
+  "battle-leuctra-greece": {
+    "article": "Battle of Leuctra",
+    "dailyReaders": 209,
+    "languages": 40
+  },
+  "battle-lexington-united-states": {
+    "article": "Battles of Lexington and Concord",
+    "dailyReaders": 867,
+    "languages": 38
+  },
+  "battle-long-tan-vietnam": {
+    "article": "Battle of Long Tan",
+    "dailyReaders": 156,
+    "languages": 15
+  },
+  "battle-lushun-china": {
+    "article": "Siege of Port Arthur",
+    "dailyReaders": 196,
+    "languages": 26
+  },
+  "battle-mactan-philippines": {
+    "article": "Battle of Mactan",
+    "dailyReaders": 229,
+    "languages": 26
+  },
+  "battle-maipu-chile": {
+    "article": "Battle of Maipú",
+    "dailyReaders": 23,
+    "languages": 22
+  },
+  "battle-maleme-greece": {
+    "article": "Battle of Maleme",
+    "dailyReaders": 15,
+    "languages": 2
+  },
+  "battle-malplaquet-france": {
+    "article": "Battle of Malplaquet",
+    "dailyReaders": 128,
+    "languages": 30
+  },
+  "battle-milvian-bridge-italy": {
+    "article": "Battle of the Milvian Bridge",
+    "dailyReaders": 244,
+    "languages": 45
+  },
+  "battle-myeongnyang-strait-south-korea": {
+    "article": "Battle of Myeongnyang",
+    "dailyReaders": 128,
+    "languages": 20
+  },
+  "battle-nagashino-japan": {
+    "article": "Battle of Nagashino",
+    "dailyReaders": 167,
+    "languages": 30
+  },
+  "battle-narva-estonia": {
+    "article": "Battle of Narva (1700)",
+    "dailyReaders": 144,
+    "languages": 41
+  },
+  "battle-naseby-united-kingdom": {
+    "article": "Battle of Naseby",
+    "dailyReaders": 151,
+    "languages": 28
+  },
+  "battle-new-orleans-united-states": {
+    "article": "Battle of New Orleans",
+    "dailyReaders": 557,
+    "languages": 34
+  },
+  "battle-nicopolis-bulgaria": {
+    "article": "Battle of Nicopolis",
+    "dailyReaders": 507,
+    "languages": 48
+  },
+  "battle-okinawa-japan": {
+    "article": "Battle of Okinawa",
+    "dailyReaders": 2622,
+    "languages": 59
+  },
+  "battle-omdurman-sudan": {
+    "article": "Battle of Omdurman",
+    "dailyReaders": 256,
+    "languages": 29
+  },
+  "battle-orleans-france": {
+    "article": "Siege of Orléans (1428–1429)",
+    "dailyReaders": 282,
+    "languages": 38
+  },
+  "battle-pavia-italy": {
+    "article": "Battle of Pavia",
+    "dailyReaders": 234,
+    "languages": 38
+  },
+  "battle-pharsalus-greece": {
+    "article": "Battle of Pharsalus",
+    "dailyReaders": 440,
+    "languages": 45
+  },
+  "battle-pichincha-ecuador": {
+    "article": "Battle of Pichincha",
+    "dailyReaders": 19,
+    "languages": 17
+  },
+  "battle-plataea-greece": {
+    "article": "Battle of Plataea",
+    "dailyReaders": 381,
+    "languages": 53
+  },
+  "battle-poitiers-france": {
+    "article": "Battle of Poitiers",
+    "dailyReaders": 282,
+    "languages": 51
+  },
+  "battle-puebla-mexico": {
+    "article": "Battle of Puebla",
+    "dailyReaders": 143,
+    "languages": 30
+  },
+  "battle-remagen-germany": {
+    "article": "Battle of Remagen",
+    "dailyReaders": 203,
+    "languages": 11
+  },
+  "battle-rivoli-italy": {
+    "article": "Battle of Rivoli",
+    "dailyReaders": 82,
+    "languages": 22
+  },
+  "battle-roncevaux-pass-spain": {
+    "article": "Battle of Roncevaux Pass",
+    "dailyReaders": 157,
+    "languages": 35
+  },
+  "battle-rorkes-drift-south-africa": {
+    "article": "Battle of Rorke's Drift",
+    "dailyReaders": 1504,
+    "languages": 35
+  },
+  "battle-rzhev-russia": {
+    "article": "Battles of Rzhev",
+    "dailyReaders": 248,
+    "languages": 29
+  },
+  "battle-saipan-northern-mariana-islands": {
+    "article": "Battle of Saipan",
+    "dailyReaders": 564,
+    "languages": 32
+  },
+  "battle-san-jacinto-united-states": {
+    "article": "Battle of San Jacinto",
+    "dailyReaders": 363,
+    "languages": 35
+  },
+  "battle-san-juan-hill-cuba": {
+    "article": "Battle of San Juan Hill",
+    "dailyReaders": 224,
+    "languages": 9
+  },
+  "battle-saratoga-united-states": {
+    "article": "Battles of Saratoga",
+    "dailyReaders": 527,
+    "languages": 36
+  },
+  "battle-seringapatam-india": {
+    "article": "Siege of Seringapatam (1799)",
+    "dailyReaders": 104,
+    "languages": 15
+  },
+  "battle-shanhai-pass-china": {
+    "article": "Battle of Shanhai Pass",
+    "dailyReaders": 59,
+    "languages": 15
+  },
+  "battle-shiloh-united-states": {
+    "article": "Battle of Shiloh",
+    "dailyReaders": 645,
+    "languages": 31
+  },
+  "battle-stalingrad-russia": {
+    "article": "Battle of Stalingrad",
+    "dailyReaders": 3363,
+    "languages": 101
+  },
+  "battle-stamford-bridge-united-kingdom": {
+    "article": "Battle of Stamford Bridge",
+    "dailyReaders": 673,
+    "languages": 54
+  },
+  "battle-stirling-bridge-united-kingdom": {
+    "article": "Battle of Stirling Bridge",
+    "dailyReaders": 282,
+    "languages": 42
+  },
+  "battle-tannenberg-poland": {
+    "article": "Battle of Tannenberg",
+    "dailyReaders": 446,
+    "languages": 50
+  },
+  "battle-tarawa-kiribati": {
+    "article": "Battle of Tarawa",
+    "dailyReaders": 1597,
+    "languages": 35
+  },
+  "battle-tondibi-mali": {
+    "article": "Battle of Tondibi",
+    "dailyReaders": 43,
+    "languages": 12
+  },
+  "battle-tours-france": {
+    "article": "Battle of Tours",
+    "dailyReaders": 482,
+    "languages": 65
+  },
+  "battle-towton-united-kingdom": {
+    "article": "Battle of Towton",
+    "dailyReaders": 313,
+    "languages": 29
+  },
+  "battle-trenton-united-states": {
+    "article": "Battle of Trenton",
+    "dailyReaders": 445,
+    "languages": 32
+  },
+  "battle-tuyuti-paraguay": {
+    "article": "Battle of Tuyutí",
+    "dailyReaders": 32,
+    "languages": 12
+  },
+  "battle-valmy-france": {
+    "article": "Battle of Valmy",
+    "dailyReaders": 230,
+    "languages": 39
+  },
+  "battle-varna-bulgaria": {
+    "article": "Battle of Varna",
+    "dailyReaders": 259,
+    "languages": 47
+  },
+  "battle-vienna-austria": {
+    "article": "Battle of Vienna",
+    "dailyReaders": 1190,
+    "languages": 63
+  },
+  "battle-vitoria-spain": {
+    "article": "Battle of Vitoria",
+    "dailyReaders": 143,
+    "languages": 30
+  },
+  "battle-westerplatte-poland": {
+    "article": "Battle of Westerplatte",
+    "dailyReaders": 161,
+    "languages": 36
+  },
+  "battle-yarmouk-jordan-and-syria": {
+    "article": "Battle of the Yarmuk",
+    "dailyReaders": 394,
+    "languages": 60
   },
   "city-agadez-niger": {
     "article": "Agadez",
@@ -2419,6 +3554,11 @@
     "dailyReaders": 183,
     "languages": 30
   },
+  "disaster-aberfan-disaster-united-kingdom": {
+    "article": "Aberfan disaster",
+    "dailyReaders": 1731,
+    "languages": 28
+  },
   "disaster-agadir-earthquake-morocco": {
     "article": "1960 Agadir earthquake",
     "dailyReaders": 40,
@@ -2444,6 +3584,11 @@
     "dailyReaders": 40,
     "languages": 41
   },
+  "disaster-amizmiz-earthquake-morocco": {
+    "article": "2023 Al Haouz earthquake",
+    "dailyReaders": 70,
+    "languages": 59
+  },
   "disaster-anchorage-earthquake-united-states": {
     "article": "1964 Alaska earthquake",
     "dailyReaders": 583,
@@ -2464,6 +3609,11 @@
     "dailyReaders": 46,
     "languages": 28
   },
+  "disaster-avezzano-earthquake-italy": {
+    "article": "1915 Avezzano earthquake",
+    "dailyReaders": 12,
+    "languages": 15
+  },
   "disaster-bam-earthquake-iran": {
     "article": "2003 Bam earthquake",
     "dailyReaders": 62,
@@ -2474,6 +3624,11 @@
     "dailyReaders": 4277,
     "languages": 83
   },
+  "disaster-bangkok-floods-thailand": {
+    "article": "2011 Thailand floods",
+    "dailyReaders": 30,
+    "languages": 19
+  },
   "disaster-banqiao-flood-china": {
     "article": "1975 Banqiao Dam failure",
     "dailyReaders": 186,
@@ -2483,6 +3638,11 @@
     "article": "Cyclone Idai",
     "dailyReaders": 45,
     "languages": 25
+  },
+  "disaster-belize-city-hurricane-belize": {
+    "article": "Hurricane Hattie",
+    "dailyReaders": 31,
+    "languages": 15
   },
   "disaster-bhola-cyclone-bangladesh": {
     "article": "1970 Bhola cyclone",
@@ -2499,10 +3659,70 @@
     "dailyReaders": 16,
     "languages": 15
   },
+  "disaster-blatten-landslide-switzerland": {
+    "article": "2025 Blatten glacier collapse",
+    "dailyReaders": 45,
+    "languages": 7
+  },
+  "disaster-boumerdes-earthquake-algeria": {
+    "article": "2003 Boumerdès earthquake",
+    "dailyReaders": 11,
+    "languages": 12
+  },
+  "disaster-brisbane-floods-australia": {
+    "article": "2010–2011 Queensland floods",
+    "dailyReaders": 41,
+    "languages": 23
+  },
+  "disaster-brumadinho-dam-disaster-brazil": {
+    "article": "Brumadinho dam disaster",
+    "dailyReaders": 74,
+    "languages": 29
+  },
+  "disaster-bucharest-earthquake-romania": {
+    "article": "1977 Vrancea earthquake",
+    "dailyReaders": 63,
+    "languages": 25
+  },
+  "disaster-caracas-earthquake-venezuela": {
+    "article": "1812 Caracas earthquake",
+    "dailyReaders": 14,
+    "languages": 9
+  },
+  "disaster-catania-eruption-italy": {
+    "article": "1669 eruption of Mount Etna",
+    "dailyReaders": 21,
+    "languages": 7
+  },
+  "disaster-charleston-earthquake-united-states": {
+    "article": "1886 Charleston earthquake",
+    "dailyReaders": 51,
+    "languages": 8
+  },
+  "disaster-chillan-earthquake-chile": {
+    "article": "1939 Chillán earthquake",
+    "dailyReaders": 13,
+    "languages": 10
+  },
+  "disaster-chittagong-cyclone-bangladesh": {
+    "article": "1991 Bangladesh cyclone",
+    "dailyReaders": 75,
+    "languages": 17
+  },
+  "disaster-chlef-earthquake-algeria": {
+    "article": "1980 El Asnam earthquake",
+    "dailyReaders": 9,
+    "languages": 9
+  },
   "disaster-christchurch-earthquake-new-zealand": {
     "article": "2011 Christchurch earthquake",
     "dailyReaders": 502,
     "languages": 40
+  },
+  "disaster-concepcion-earthquake-chile": {
+    "article": "2010 Chile earthquake",
+    "dailyReaders": 169,
+    "languages": 52
   },
   "disaster-darwin-cyclone-australia": {
     "article": "Cyclone Tracy",
@@ -2514,6 +3734,11 @@
     "dailyReaders": 62,
     "languages": 9
   },
+  "disaster-dresden-flood-germany": {
+    "article": "2002 European floods",
+    "dailyReaders": 31,
+    "languages": 24
+  },
   "disaster-dust-bowl-united-states": {
     "article": "Dust Bowl",
     "dailyReaders": 1241,
@@ -2523,6 +3748,11 @@
     "article": "El Chichón",
     "dailyReaders": 30,
     "languages": 33
+  },
+  "disaster-erzincan-earthquake-turkey": {
+    "article": "1939 Erzincan earthquake",
+    "dailyReaders": 26,
+    "languages": 24
   },
   "disaster-florence-flood-italy": {
     "article": "1966 flood of the Arno",
@@ -2534,15 +3764,40 @@
     "dailyReaders": 68,
     "languages": 22
   },
+  "disaster-frank-slide-canada": {
+    "article": "Frank Slide",
+    "dailyReaders": 95,
+    "languages": 7
+  },
+  "disaster-galtur-avalanche-austria": {
+    "article": "1999 Galtür avalanche",
+    "dailyReaders": 18,
+    "languages": 7
+  },
   "disaster-galveston-hurricane-united-states": {
     "article": "1900 Galveston hurricane",
     "dailyReaders": 527,
     "languages": 26
   },
+  "disaster-gemona-earthquake-italy": {
+    "article": "1976 Friuli earthquake",
+    "dailyReaders": 18,
+    "languages": 16
+  },
+  "disaster-goldau-landslide-switzerland": {
+    "article": "Goldau",
+    "dailyReaders": 13,
+    "languages": 12
+  },
   "disaster-goma-eruption-dr-congo": {
     "article": "Mount Nyiragongo",
     "dailyReaders": 125,
     "languages": 57
+  },
+  "disaster-gonaives-flood-haiti": {
+    "article": "Hurricane Jeanne",
+    "dailyReaders": 50,
+    "languages": 15
   },
   "disaster-great-chicago-fire-united-states": {
     "article": "Great Chicago Fire",
@@ -2554,15 +3809,50 @@
     "dailyReaders": 977,
     "languages": 72
   },
+  "disaster-great-fire-of-meireki-japan": {
+    "article": "Great Fire of Meireki",
+    "dailyReaders": 128,
+    "languages": 21
+  },
   "disaster-great-fire-of-rome-italy": {
     "article": "Great Fire of Rome",
     "dailyReaders": 337,
     "languages": 56
   },
+  "disaster-great-fire-of-smyrna-turkey": {
+    "article": "Burning of Smyrna",
+    "dailyReaders": 138,
+    "languages": 29
+  },
+  "disaster-great-fire-of-thessaloniki-greece": {
+    "article": "Great Thessaloniki Fire of 1917",
+    "dailyReaders": 25,
+    "languages": 15
+  },
+  "disaster-great-yarmouth-flood-united-kingdom": {
+    "article": "North Sea flood of 1953",
+    "dailyReaders": 208,
+    "languages": 33
+  },
   "disaster-greenville-flood-united-states": {
     "article": "Great Mississippi Flood of 1927",
     "dailyReaders": 180,
     "languages": 15
+  },
+  "disaster-guatemala-city-earthquake-guatemala": {
+    "article": "1976 Guatemala earthquake",
+    "dailyReaders": 27,
+    "languages": 15
+  },
+  "disaster-haiyuan-earthquake-china": {
+    "article": "1920 Haiyuan earthquake",
+    "dailyReaders": 66,
+    "languages": 23
+  },
+  "disaster-hamburg-flood-germany": {
+    "article": "North Sea flood of 1962",
+    "dailyReaders": 22,
+    "languages": 12
   },
   "disaster-heimaey-eruption-iceland": {
     "article": "Eldfell",
@@ -2574,6 +3864,21 @@
     "dailyReaders": 53,
     "languages": 15
   },
+  "disaster-hinckley-fire-united-states": {
+    "article": "Great Hinckley Fire",
+    "dailyReaders": 58,
+    "languages": 8
+  },
+  "disaster-homestead-hurricane-united-states": {
+    "article": "Hurricane Andrew",
+    "dailyReaders": 472,
+    "languages": 29
+  },
+  "disaster-houston-flood-united-states": {
+    "article": "Hurricane Harvey",
+    "dailyReaders": 452,
+    "languages": 35
+  },
   "disaster-huaxian-earthquake-china": {
     "article": "1556 Shaanxi earthquake",
     "dailyReaders": 201,
@@ -2583,6 +3888,16 @@
     "article": "Huaynaputina",
     "dailyReaders": 47,
     "languages": 36
+  },
+  "disaster-hunga-tonga-eruption-tonga": {
+    "article": "2022 Hunga Tonga–Hunga Haʻapai eruption and tsunami",
+    "dailyReaders": 336,
+    "languages": 32
+  },
+  "disaster-irpinia-earthquake-italy": {
+    "article": "1980 Irpinia earthquake",
+    "dailyReaders": 85,
+    "languages": 18
   },
   "disaster-irrawaddy-delta-cyclone-myanmar": {
     "article": "Cyclone Nargis",
@@ -2594,10 +3909,25 @@
     "dailyReaders": 77,
     "languages": 36
   },
+  "disaster-jasper-wildfire-canada": {
+    "article": "2024 Jasper wildfire",
+    "dailyReaders": 40,
+    "languages": 2
+  },
+  "disaster-jiji-earthquake-taiwan": {
+    "article": "1999 Jiji earthquake",
+    "dailyReaders": 77,
+    "languages": 28
+  },
   "disaster-johnstown-flood-united-states": {
     "article": "Johnstown Flood",
     "dailyReaders": 540,
     "languages": 14
+  },
+  "disaster-joplin-tornado-united-states": {
+    "article": "Joplin tornado",
+    "dailyReaders": 1051,
+    "languages": 12
   },
   "disaster-kathmandu-earthquake-nepal": {
     "article": "April 2015 Nepal earthquake",
@@ -2608,6 +3938,16 @@
     "article": "2013 North India floods",
     "dailyReaders": 94,
     "languages": 15
+  },
+  "disaster-kefalonia-earthquake-greece": {
+    "article": "1953 Ionian earthquake",
+    "dailyReaders": 24,
+    "languages": 9
+  },
+  "disaster-killari-earthquake-india": {
+    "article": "1993 Latur earthquake",
+    "dailyReaders": 65,
+    "languages": 11
   },
   "disaster-kinglake-bushfire-australia": {
     "article": "Black Saturday bushfires",
@@ -2628,6 +3968,11 @@
     "article": "1883 eruption of Krakatoa",
     "dailyReaders": 1000,
     "languages": 32
+  },
+  "disaster-kumamoto-earthquakes-japan": {
+    "article": "2016 Kumamoto earthquakes",
+    "dailyReaders": 48,
+    "languages": 30
   },
   "disaster-la-palma-eruption-spain": {
     "article": "2021 Cumbre Vieja volcanic eruption",
@@ -2669,14 +4014,29 @@
     "dailyReaders": 408,
     "languages": 42
   },
+  "disaster-lynmouth-flood-united-kingdom": {
+    "article": "Lynmouth Flood",
+    "dailyReaders": 28,
+    "languages": 4
+  },
   "disaster-mallacoota-bushfire-australia": {
     "article": "2019–20 Australian bushfire season",
     "dailyReaders": 353,
     "languages": 46
   },
+  "disaster-malpasset-dam-failure-france": {
+    "article": "Malpasset Dam",
+    "dailyReaders": 47,
+    "languages": 15
+  },
   "disaster-managua-earthquake-nicaragua": {
     "article": "1972 Nicaragua earthquake",
     "dailyReaders": 41,
+    "languages": 15
+  },
+  "disaster-manjil-earthquake-iran": {
+    "article": "1990 Manjil–Rudbar earthquake",
+    "dailyReaders": 31,
     "languages": 15
   },
   "disaster-mati-wildfire-greece": {
@@ -2694,6 +4054,36 @@
     "dailyReaders": 215,
     "languages": 30
   },
+  "disaster-miami-hurricane-united-states": {
+    "article": "1926 Miami hurricane",
+    "dailyReaders": 63,
+    "languages": 6
+  },
+  "disaster-minoan-eruption-greece": {
+    "article": "Minoan eruption",
+    "dailyReaders": 275,
+    "languages": 33
+  },
+  "disaster-miyako-tsunami-japan": {
+    "article": "1896 Meiji Sanriku earthquake and tsunami",
+    "dailyReaders": 6,
+    "languages": 17
+  },
+  "disaster-mocoa-mudslide-colombia": {
+    "article": "2017 Mocoa landslide",
+    "dailyReaders": 4,
+    "languages": 13
+  },
+  "disaster-morbi-flood-india": {
+    "article": "1979 Machchhu dam failure",
+    "dailyReaders": 26,
+    "languages": 8
+  },
+  "disaster-mount-lamington-eruption-papua-new-guinea": {
+    "article": "1951 eruption of Mount Lamington",
+    "dailyReaders": 25,
+    "languages": 1
+  },
   "disaster-mount-pelee-eruption-martinique": {
     "article": "1902 eruption of Mount Pelée",
     "dailyReaders": 177,
@@ -2704,15 +4094,40 @@
     "dailyReaders": 1309,
     "languages": 27
   },
+  "disaster-murphysboro-tornado-united-states": {
+    "article": "1925 Tri-State tornado",
+    "dailyReaders": 399,
+    "languages": 15
+  },
   "disaster-muzaffarabad-earthquake-pakistan": {
     "article": "2005 Kashmir earthquake",
     "dailyReaders": 146,
     "languages": 43
   },
+  "disaster-nagoya-typhoon-japan": {
+    "article": "Typhoon Vera",
+    "dailyReaders": 26,
+    "languages": 13
+  },
+  "disaster-napier-earthquake-new-zealand": {
+    "article": "1931 Hawke's Bay earthquake",
+    "dailyReaders": 55,
+    "languages": 8
+  },
+  "disaster-new-madrid-earthquakes-united-states": {
+    "article": "1811–1812 New Madrid earthquakes",
+    "dailyReaders": 233,
+    "languages": 14
+  },
   "disaster-new-orleans-flood-united-states": {
     "article": "Hurricane Katrina",
     "dailyReaders": 3353,
     "languages": 72
+  },
+  "disaster-northridge-earthquake-united-states": {
+    "article": "1994 Northridge earthquake",
+    "dailyReaders": 574,
+    "languages": 20
   },
   "disaster-noto-earthquake-italy": {
     "article": "1693 Sicily earthquake",
@@ -2724,15 +4139,40 @@
     "dailyReaders": 233,
     "languages": 19
   },
+  "disaster-padang-earthquake-indonesia": {
+    "article": "2009 Sumatra earthquakes",
+    "dailyReaders": 13,
+    "languages": 25
+  },
+  "disaster-pago-pago-tsunami-american-samoa": {
+    "article": "2009 Samoa earthquake and tsunami",
+    "dailyReaders": 36,
+    "languages": 21
+  },
   "disaster-palu-tsunami-indonesia": {
     "article": "2018 Sulawesi earthquake and tsunami",
     "dailyReaders": 83,
     "languages": 33
   },
+  "disaster-paradip-cyclone-india": {
+    "article": "1999 Odisha cyclone",
+    "dailyReaders": 99,
+    "languages": 14
+  },
   "disaster-paradise-wildfire-united-states": {
     "article": "Camp Fire (2018)",
     "dailyReaders": 515,
     "languages": 11
+  },
+  "disaster-paris-flood-france": {
+    "article": "1910 Great Flood of Paris",
+    "dailyReaders": 36,
+    "languages": 16
+  },
+  "disaster-pedernales-earthquake-ecuador": {
+    "article": "2016 Ecuador earthquake",
+    "dailyReaders": 25,
+    "languages": 33
   },
   "disaster-pedrogao-grande-wildfire-portugal": {
     "article": "June 2017 Portugal wildfires",
@@ -2749,6 +4189,11 @@
     "dailyReaders": 374,
     "languages": 12
   },
+  "disaster-pisco-earthquake-peru": {
+    "article": "2007 Peru earthquake",
+    "dailyReaders": 25,
+    "languages": 34
+  },
   "disaster-port-au-prince-earthquake-haiti": {
     "article": "2010 Haiti earthquake",
     "dailyReaders": 727,
@@ -2763,6 +4208,11 @@
     "article": "2024 Rio Grande do Sul floods",
     "dailyReaders": 35,
     "languages": 18
+  },
+  "disaster-quetta-earthquake-pakistan": {
+    "article": "1935 Quetta earthquake",
+    "dailyReaders": 20,
+    "languages": 11
   },
   "disaster-rungholt-flood-germany": {
     "article": "Rungholt",
@@ -2789,6 +4239,11 @@
     "dailyReaders": 21,
     "languages": 11
   },
+  "disaster-skibbereen-famine-ireland": {
+    "article": "Great Famine (Ireland)",
+    "dailyReaders": 1995,
+    "languages": 67
+  },
   "disaster-skopje-earthquake-north-macedonia": {
     "article": "1963 Skopje earthquake",
     "dailyReaders": 45,
@@ -2804,10 +4259,20 @@
     "dailyReaders": 136,
     "languages": 42
   },
+  "disaster-st-francis-dam-failure-united-states": {
+    "article": "St. Francis Dam",
+    "dailyReaders": 271,
+    "languages": 8
+  },
   "disaster-sukkur-flood-pakistan": {
     "article": "2010 Pakistan floods",
     "dailyReaders": 23,
     "languages": 32
+  },
+  "disaster-tabas-earthquake-iran": {
+    "article": "1978 Tabas earthquake",
+    "dailyReaders": 7,
+    "languages": 10
   },
   "disaster-tacloban-typhoon-philippines": {
     "article": "Typhoon Haiyan",
@@ -2824,10 +4289,20 @@
     "dailyReaders": 294,
     "languages": 51
   },
+  "disaster-tarawera-eruption-new-zealand": {
+    "article": "1886 eruption of Mount Tarawera",
+    "dailyReaders": 42,
+    "languages": 9
+  },
   "disaster-tegucigalpa-hurricane-honduras": {
     "article": "Hurricane Mitch",
     "dailyReaders": 158,
     "languages": 31
+  },
+  "disaster-teresopolis-mudslides-brazil": {
+    "article": "January 2011 Rio de Janeiro floods and mudslides",
+    "dailyReaders": 5,
+    "languages": 22
   },
   "disaster-vajont-landslide-italy": {
     "article": "Vajont Dam",
@@ -2854,15 +4329,45 @@
     "dailyReaders": 805,
     "languages": 37
   },
+  "disaster-vina-del-mar-wildfire-chile": {
+    "article": "2024 Chilean wildfires",
+    "dailyReaders": 5,
+    "languages": 17
+  },
+  "disaster-volcan-de-fuego-eruption-guatemala": {
+    "article": "2018 Volcán de Fuego eruption",
+    "dailyReaders": 56,
+    "languages": 12
+  },
+  "disaster-wajima-earthquake-japan": {
+    "article": "2024 Noto earthquake",
+    "dailyReaders": 186,
+    "languages": 44
+  },
   "disaster-wenchuan-earthquake-china": {
     "article": "2008 Sichuan earthquake",
     "dailyReaders": 274,
     "languages": 53
   },
+  "disaster-whakaari-eruption-new-zealand": {
+    "article": "2019 Whakaari / White Island eruption",
+    "dailyReaders": 332,
+    "languages": 12
+  },
   "disaster-wuhan-flood-china": {
     "article": "1931 China floods",
     "dailyReaders": 348,
     "languages": 45
+  },
+  "disaster-yabucoa-hurricane-puerto-rico": {
+    "article": "Hurricane Maria",
+    "dailyReaders": 381,
+    "languages": 32
+  },
+  "disaster-yogyakarta-earthquake-indonesia": {
+    "article": "2006 Yogyakarta earthquake",
+    "dailyReaders": 24,
+    "languages": 21
   },
   "disaster-yokohama-earthquake-japan": {
     "article": "Great Kantō Earthquake",
@@ -2873,6 +4378,11 @@
     "article": "1970 Ancash earthquake",
     "dailyReaders": 55,
     "languages": 23
+  },
+  "disaster-yushu-earthquake-china": {
+    "article": "2010 Yushu earthquake",
+    "dailyReaders": 13,
+    "languages": 29
   },
   "disaster-zeeland-flood-netherlands": {
     "article": "North Sea flood of 1953",
@@ -4044,15 +5554,30 @@
     "dailyReaders": 435,
     "languages": 34
   },
+  "landmark-appomattox-court-house-united-states": {
+    "article": "Appomattox Court House National Historical Park",
+    "dailyReaders": 101,
+    "languages": 3
+  },
   "landmark-area-51-united-states": {
     "article": "Area 51",
     "dailyReaders": 3523,
     "languages": 66
   },
+  "landmark-arecibo-observatory-puerto-rico": {
+    "article": "Arecibo Observatory",
+    "dailyReaders": 383,
+    "languages": 41
+  },
   "landmark-arnhem-netherlands": {
     "article": "Battle of Arnhem",
     "dailyReaders": 315,
     "languages": 28
+  },
+  "landmark-auschwitz-poland": {
+    "article": "Auschwitz concentration camp",
+    "dailyReaders": 2334,
+    "languages": 105
   },
   "landmark-austerlitz-czech-republic": {
     "article": "Battle of Austerlitz",
@@ -4063,6 +5588,11 @@
     "article": "Battle of Ayacucho",
     "dailyReaders": 69,
     "languages": 31
+  },
+  "landmark-babi-yar-ukraine": {
+    "article": "Babi Yar",
+    "dailyReaders": 441,
+    "languages": 60
   },
   "landmark-babylon-iraq": {
     "article": "Babylon",
@@ -4079,6 +5609,16 @@
     "dailyReaders": 708,
     "languages": 39
   },
+  "landmark-ballarat-australia": {
+    "article": "Eureka Rebellion",
+    "dailyReaders": 132,
+    "languages": 21
+  },
+  "landmark-bandung-indonesia": {
+    "article": "Bandung Conference",
+    "dailyReaders": 214,
+    "languages": 50
+  },
   "landmark-bannockburn-united-kingdom": {
     "article": "Battle of Bannockburn",
     "dailyReaders": 520,
@@ -4094,15 +5634,45 @@
     "dailyReaders": 1797,
     "languages": 53
   },
+  "landmark-beirut-port-lebanon": {
+    "article": "2020 Beirut explosion",
+    "dailyReaders": 1153,
+    "languages": 81
+  },
+  "landmark-berlin-wall-germany": {
+    "article": "Berlin Wall",
+    "dailyReaders": 2005,
+    "languages": 124
+  },
+  "landmark-bhopal-india": {
+    "article": "Bhopal disaster",
+    "dailyReaders": 1630,
+    "languages": 65
+  },
   "landmark-bikini-atoll-marshall-islands": {
     "article": "Bikini Atoll",
     "dailyReaders": 953,
     "languages": 66
   },
+  "landmark-birka-sweden": {
+    "article": "Birka",
+    "dailyReaders": 55,
+    "languages": 50
+  },
   "landmark-blenheim-germany": {
     "article": "Battle of Blenheim",
     "dailyReaders": 285,
     "languages": 39
+  },
+  "landmark-bletchley-park-united-kingdom": {
+    "article": "Bletchley Park",
+    "dailyReaders": 520,
+    "languages": 38
+  },
+  "landmark-bodh-gaya-india": {
+    "article": "Bodh Gaya",
+    "dailyReaders": 361,
+    "languages": 63
   },
   "landmark-borodino-russia": {
     "article": "Battle of Borodino",
@@ -4129,6 +5699,11 @@
     "dailyReaders": 347,
     "languages": 29
   },
+  "landmark-bunce-island-sierra-leone": {
+    "article": "Bunce Island",
+    "dailyReaders": 24,
+    "languages": 16
+  },
   "landmark-cajamarca-peru": {
     "article": "Battle of Cajamarca",
     "dailyReaders": 117,
@@ -4139,10 +5714,25 @@
     "dailyReaders": 891,
     "languages": 66
   },
+  "landmark-canossa-italy": {
+    "article": "Road to Canossa",
+    "dailyReaders": 69,
+    "languages": 29
+  },
+  "landmark-canudos-brazil": {
+    "article": "War of Canudos",
+    "dailyReaders": 93,
+    "languages": 20
+  },
   "landmark-cape-coast-castle-ghana": {
     "article": "Cape Coast Castle",
     "dailyReaders": 139,
     "languages": 20
+  },
+  "landmark-cape-of-good-hope-south-africa": {
+    "article": "Cape of Good Hope",
+    "dailyReaders": 596,
+    "languages": 102
   },
   "landmark-cape-trafalgar-spain": {
     "article": "Battle of Trafalgar",
@@ -4159,20 +5749,55 @@
     "dailyReaders": 1597,
     "languages": 108
   },
+  "landmark-cave-of-altamira-spain": {
+    "article": "Cave of Altamira",
+    "dailyReaders": 219,
+    "languages": 74
+  },
   "landmark-chaeronea-greece": {
     "article": "Battle of Chaeronea (338 BC)",
     "dailyReaders": 148,
     "languages": 50
+  },
+  "landmark-chauvet-cave-france": {
+    "article": "Chauvet Cave",
+    "dailyReaders": 443,
+    "languages": 58
   },
   "landmark-chernobyl-ukraine": {
     "article": "Chernobyl disaster",
     "dailyReaders": 5884,
     "languages": 112
   },
+  "landmark-choeung-ek-cambodia": {
+    "article": "Choeung Ek",
+    "dailyReaders": 159,
+    "languages": 26
+  },
   "landmark-chuuk-lagoon-micronesia": {
     "article": "Chuuk Lagoon",
     "dailyReaders": 214,
     "languages": 33
+  },
+  "landmark-cobh-ireland": {
+    "article": "Cobh",
+    "dailyReaders": 170,
+    "languages": 42
+  },
+  "landmark-compiegne-france": {
+    "article": "Armistice of 11 November 1918",
+    "dailyReaders": 671,
+    "languages": 48
+  },
+  "landmark-coober-pedy-australia": {
+    "article": "Coober Pedy",
+    "dailyReaders": 441,
+    "languages": 46
+  },
+  "landmark-corinth-canal-greece": {
+    "article": "Corinth Canal",
+    "dailyReaders": 259,
+    "languages": 62
   },
   "landmark-corregidor-philippines": {
     "article": "Corregidor",
@@ -4184,10 +5809,40 @@
     "dailyReaders": 510,
     "languages": 50
   },
+  "landmark-cu-chi-tunnels-vietnam": {
+    "article": "Củ Chi tunnels",
+    "dailyReaders": 408,
+    "languages": 48
+  },
   "landmark-culloden-united-kingdom": {
     "article": "Battle of Culloden",
     "dailyReaders": 666,
     "languages": 40
+  },
+  "landmark-dachau-germany": {
+    "article": "Dachau concentration camp",
+    "dailyReaders": 997,
+    "languages": 63
+  },
+  "landmark-dandi-india": {
+    "article": "Salt March",
+    "dailyReaders": 327,
+    "languages": 51
+  },
+  "landmark-dealey-plaza-united-states": {
+    "article": "Assassination of John F. Kennedy",
+    "dailyReaders": 4206,
+    "languages": 59
+  },
+  "landmark-dejima-japan": {
+    "article": "Dejima",
+    "dailyReaders": 251,
+    "languages": 38
+  },
+  "landmark-derry-united-kingdom": {
+    "article": "Bloody Sunday (1972)",
+    "dailyReaders": 1130,
+    "languages": 51
   },
   "landmark-devils-island-french-guiana": {
     "article": "Devil's Island",
@@ -4214,6 +5869,21 @@
     "dailyReaders": 435,
     "languages": 91
   },
+  "landmark-ellis-island-united-states": {
+    "article": "Ellis Island",
+    "dailyReaders": 691,
+    "languages": 56
+  },
+  "landmark-elmina-castle-ghana": {
+    "article": "Elmina Castle",
+    "dailyReaders": 144,
+    "languages": 34
+  },
+  "landmark-fashoda-south-sudan": {
+    "article": "Fashoda Incident",
+    "dailyReaders": 128,
+    "languages": 41
+  },
   "landmark-fort-sumter-united-states": {
     "article": "Fort Sumter",
     "dailyReaders": 417,
@@ -4224,10 +5894,20 @@
     "dailyReaders": 1686,
     "languages": 66
   },
+  "landmark-gdansk-shipyard-poland": {
+    "article": "Gdańsk Shipyard",
+    "dailyReaders": 54,
+    "languages": 25
+  },
   "landmark-gettysburg-united-states": {
     "article": "Battle of Gettysburg",
     "dailyReaders": 1847,
     "languages": 57
+  },
+  "landmark-glenrowan-australia": {
+    "article": "Glenrowan, Victoria",
+    "dailyReaders": 32,
+    "languages": 12
   },
   "landmark-goose-green-falkland-islands": {
     "article": "Battle of Goose Green",
@@ -4244,20 +5924,85 @@
     "dailyReaders": 504,
     "languages": 69
   },
+  "landmark-grytviken-south-georgia": {
+    "article": "Grytviken",
+    "dailyReaders": 259,
+    "languages": 56
+  },
+  "landmark-guantanamo-bay-cuba": {
+    "article": "Guantanamo Bay detention camp",
+    "dailyReaders": 1601,
+    "languages": 57
+  },
+  "landmark-guernica-spain": {
+    "article": "Bombing of Guernica",
+    "dailyReaders": 373,
+    "languages": 43
+  },
+  "landmark-guiana-space-centre-french-guiana": {
+    "article": "Guiana Space Centre",
+    "dailyReaders": 197,
+    "languages": 51
+  },
+  "landmark-hadar-ethiopia": {
+    "article": "Hadar, Ethiopia",
+    "dailyReaders": 27,
+    "languages": 18
+  },
   "landmark-haldighati-india": {
     "article": "Battle of Haldighati",
     "dailyReaders": 204,
     "languages": 12
+  },
+  "landmark-halifax-harbour-canada": {
+    "article": "Halifax Explosion",
+    "dailyReaders": 1656,
+    "languages": 42
+  },
+  "landmark-hanford-site-united-states": {
+    "article": "Hanford Site",
+    "dailyReaders": 377,
+    "languages": 26
+  },
+  "landmark-harpers-ferry-united-states": {
+    "article": "John Brown's raid on Harpers Ferry",
+    "dailyReaders": 475,
+    "languages": 16
   },
   "landmark-hastings-battlefield-united-kingdom": {
     "article": "Battle of Hastings",
     "dailyReaders": 1346,
     "languages": 81
   },
+  "landmark-hedeby-germany": {
+    "article": "Hedeby",
+    "dailyReaders": 101,
+    "languages": 42
+  },
+  "landmark-hiroshima-japan": {
+    "article": "Atomic bombings of Hiroshima and Nagasaki",
+    "dailyReaders": 5007,
+    "languages": 93
+  },
   "landmark-horns-of-hattin-israel": {
     "article": "Battle of Hattin",
     "dailyReaders": 712,
     "languages": 61
+  },
+  "landmark-howland-island-united-states": {
+    "article": "Howland Island",
+    "dailyReaders": 259,
+    "languages": 81
+  },
+  "landmark-humberstone-chile": {
+    "article": "Humberstone and Santa Laura Saltpeter Works",
+    "dailyReaders": 15,
+    "languages": 32
+  },
+  "landmark-independence-hall-united-states": {
+    "article": "Independence Hall",
+    "dailyReaders": 266,
+    "languages": 47
   },
   "landmark-isandlwana-south-africa": {
     "article": "Battle of Isandlwana",
@@ -4269,15 +6014,40 @@
     "dailyReaders": 693,
     "languages": 56
   },
+  "landmark-jallianwala-bagh-india": {
+    "article": "Jallianwala Bagh massacre",
+    "dailyReaders": 826,
+    "languages": 58
+  },
   "landmark-jamestown-united-states": {
     "article": "Jamestown",
     "dailyReaders": 840,
     "languages": 59
   },
+  "landmark-jinggangshan-china": {
+    "article": "Jinggang Mountains",
+    "dailyReaders": 24,
+    "languages": 23
+  },
+  "landmark-jonestown-guyana": {
+    "article": "Jonestown",
+    "dailyReaders": 4850,
+    "languages": 40
+  },
+  "landmark-kalaupapa-united-states": {
+    "article": "Kalaupapa National Historical Park",
+    "dailyReaders": 20,
+    "languages": 4
+  },
   "landmark-karakorum-mongolia": {
     "article": "Karakorum",
     "dailyReaders": 391,
     "languages": 57
+  },
+  "landmark-katyn-russia": {
+    "article": "Katyn massacre",
+    "dailyReaders": 954,
+    "languages": 73
   },
   "landmark-kealakekua-bay-united-states": {
     "article": "Kealakekua Bay",
@@ -4289,6 +6059,16 @@
     "dailyReaders": 268,
     "languages": 33
   },
+  "landmark-kiel-canal-germany": {
+    "article": "Kiel Canal",
+    "dailyReaders": 198,
+    "languages": 64
+  },
+  "landmark-kimberley-mine-south-africa": {
+    "article": "Big Hole",
+    "dailyReaders": 99,
+    "languages": 29
+  },
   "landmark-knossos-greece": {
     "article": "Knossos",
     "dailyReaders": 482,
@@ -4299,15 +6079,60 @@
     "dailyReaders": 202,
     "languages": 21
   },
+  "landmark-kozhikode-india": {
+    "article": "Kozhikode",
+    "dailyReaders": 404,
+    "languages": 81
+  },
+  "landmark-la-higuera-bolivia": {
+    "article": "La Higuera",
+    "dailyReaders": 32,
+    "languages": 40
+  },
+  "landmark-la-isabela-dominican-republic": {
+    "article": "La Isabela",
+    "dailyReaders": 64,
+    "languages": 23
+  },
+  "landmark-lake-mungo-australia": {
+    "article": "Lake Mungo",
+    "dailyReaders": 54,
+    "languages": 14
+  },
+  "landmark-lakehurst-united-states": {
+    "article": "Hindenburg disaster",
+    "dailyReaders": 2359,
+    "languages": 28
+  },
   "landmark-lanse-aux-meadows-canada": {
     "article": "L'Anse aux Meadows",
     "dailyReaders": 487,
     "languages": 53
   },
+  "landmark-lascaux-france": {
+    "article": "Lascaux",
+    "dailyReaders": 507,
+    "languages": 68
+  },
+  "landmark-lidice-czech-republic": {
+    "article": "Lidice massacre",
+    "dailyReaders": 268,
+    "languages": 23
+  },
+  "landmark-lindisfarne-united-kingdom": {
+    "article": "Lindisfarne",
+    "dailyReaders": 623,
+    "languages": 46
+  },
   "landmark-little-bighorn-united-states": {
     "article": "Battle of the Little Bighorn",
     "dailyReaders": 1689,
     "languages": 50
+  },
+  "landmark-lockerbie-united-kingdom": {
+    "article": "Pan Am Flight 103",
+    "dailyReaders": 3176,
+    "languages": 45
   },
   "landmark-longwood-house-saint-helena": {
     "article": "Longwood House",
@@ -4319,15 +6144,30 @@
     "dailyReaders": 439,
     "languages": 46
   },
+  "landmark-lumbini-nepal": {
+    "article": "Lumbini",
+    "dailyReaders": 384,
+    "languages": 74
+  },
   "landmark-lutzen-germany": {
     "article": "Battle of Lützen (1632)",
     "dailyReaders": 154,
     "languages": 36
   },
+  "landmark-manzanar-united-states": {
+    "article": "Manzanar",
+    "dailyReaders": 189,
+    "languages": 24
+  },
   "landmark-manzikert-turkey": {
     "article": "Battle of Manzikert",
     "dailyReaders": 476,
     "languages": 63
+  },
+  "landmark-maralinga-australia": {
+    "article": "British nuclear tests at Maralinga",
+    "dailyReaders": 82,
+    "languages": 9
   },
   "landmark-marathon-greece": {
     "article": "Battle of Marathon",
@@ -4344,6 +6184,11 @@
     "dailyReaders": 313,
     "languages": 46
   },
+  "landmark-mayak-russia": {
+    "article": "Kyshtym disaster",
+    "dailyReaders": 420,
+    "languages": 32
+  },
   "landmark-megiddo-israel": {
     "article": "Tel Megiddo",
     "dailyReaders": 329,
@@ -4359,25 +6204,90 @@
     "dailyReaders": 405,
     "languages": 66
   },
+  "landmark-moncada-barracks-cuba": {
+    "article": "Attack on the Moncada Barracks",
+    "dailyReaders": 98,
+    "languages": 9
+  },
   "landmark-monte-cassino-italy": {
     "article": "Battle of Monte Cassino",
     "dailyReaders": 672,
     "languages": 47
+  },
+  "landmark-monte-verde-chile": {
+    "article": "Monte Verde",
+    "dailyReaders": 67,
+    "languages": 23
+  },
+  "landmark-moruroa-french-polynesia": {
+    "article": "Moruroa",
+    "dailyReaders": 66,
+    "languages": 43
+  },
+  "landmark-my-lai-vietnam": {
+    "article": "My Lai massacre",
+    "dailyReaders": 1476,
+    "languages": 60
   },
   "landmark-mycenae-greece": {
     "article": "Mycenae",
     "dailyReaders": 705,
     "languages": 83
   },
+  "landmark-nagasaki-japan": {
+    "article": "Atomic bombings of Hiroshima and Nagasaki",
+    "dailyReaders": 5007,
+    "languages": 93
+  },
   "landmark-nalanda-india": {
     "article": "Nalanda mahavihara",
     "dailyReaders": 368,
     "languages": 71
   },
+  "landmark-nanjing-china": {
+    "article": "Nanjing Massacre",
+    "dailyReaders": 3496,
+    "languages": 70
+  },
+  "landmark-neander-valley-germany": {
+    "article": "Neandertal (valley)",
+    "dailyReaders": 62,
+    "languages": 33
+  },
+  "landmark-nevada-test-site-united-states": {
+    "article": "Nevada Test Site",
+    "dailyReaders": 311,
+    "languages": 30
+  },
   "landmark-nineveh-iraq": {
     "article": "Nineveh",
     "dailyReaders": 856,
     "languages": 84
+  },
+  "landmark-norfolk-island-australia": {
+    "article": "Norfolk Island",
+    "dailyReaders": 972,
+    "languages": 129
+  },
+  "landmark-nuremberg-rally-grounds-germany": {
+    "article": "Nazi Party rally grounds",
+    "dailyReaders": 184,
+    "languages": 23
+  },
+  "landmark-ny-alesund-norway": {
+    "article": "Ny-Ålesund",
+    "dailyReaders": 196,
+    "languages": 37
+  },
+  "landmark-oak-ridge-united-states": {
+    "article": "Oak Ridge, Tennessee",
+    "dailyReaders": 312,
+    "languages": 52
+  },
+  "landmark-obersalzberg-germany": {
+    "article": "Obersalzberg",
+    "dailyReaders": 173,
+    "languages": 24
   },
   "landmark-olduvai-gorge-tanzania": {
     "article": "Olduvai Gorge",
@@ -4393,6 +6303,26 @@
     "article": "Omaha Beach",
     "dailyReaders": 792,
     "languages": 41
+  },
+  "landmark-oradour-sur-glane-france": {
+    "article": "Oradour-sur-Glane massacre",
+    "dailyReaders": 437,
+    "languages": 31
+  },
+  "landmark-ouidah-benin": {
+    "article": "Ouidah",
+    "dailyReaders": 82,
+    "languages": 41
+  },
+  "landmark-palos-de-la-frontera-spain": {
+    "article": "Palos de la Frontera",
+    "dailyReaders": 55,
+    "languages": 54
+  },
+  "landmark-panama-canal-panama": {
+    "article": "Panama Canal",
+    "dailyReaders": 1553,
+    "languages": 155
   },
   "landmark-panipat-india": {
     "article": "First Battle of Panipat",
@@ -4424,6 +6354,11 @@
     "dailyReaders": 780,
     "languages": 35
   },
+  "landmark-pitcairn-island-united-kingdom": {
+    "article": "Pitcairn Islands",
+    "dailyReaders": 1988,
+    "languages": 139
+  },
   "landmark-plains-of-abraham-canada": {
     "article": "Battle of the Plains of Abraham",
     "dailyReaders": 300,
@@ -4433,6 +6368,11 @@
     "article": "Battle of Plassey",
     "dailyReaders": 629,
     "languages": 55
+  },
+  "landmark-plesetsk-cosmodrome-russia": {
+    "article": "Plesetsk Cosmodrome",
+    "dailyReaders": 124,
+    "languages": 43
   },
   "landmark-plymouth-rock-united-states": {
     "article": "Plymouth Rock",
@@ -4449,6 +6389,21 @@
     "dailyReaders": 183,
     "languages": 30
   },
+  "landmark-porto-seguro-brazil": {
+    "article": "Porto Seguro",
+    "dailyReaders": 37,
+    "languages": 46
+  },
+  "landmark-potosi-bolivia": {
+    "article": "Cerro Rico",
+    "dailyReaders": 109,
+    "languages": 22
+  },
+  "landmark-potsdam-germany": {
+    "article": "Potsdam Conference",
+    "dailyReaders": 423,
+    "languages": 74
+  },
   "landmark-prokhorovka-russia": {
     "article": "Battle of Prokhorovka",
     "dailyReaders": 184,
@@ -4464,6 +6419,11 @@
     "dailyReaders": 260,
     "languages": 36
   },
+  "landmark-reggane-algeria": {
+    "article": "Gerboise Bleue (nuclear test)",
+    "dailyReaders": 71,
+    "languages": 16
+  },
   "landmark-roanoke-colony-united-states": {
     "article": "Roanoke Colony",
     "dailyReaders": 1702,
@@ -4473,6 +6433,11 @@
     "article": "Robben Island",
     "dailyReaders": 224,
     "languages": 68
+  },
+  "landmark-robinson-crusoe-island-chile": {
+    "article": "Robinson Crusoe Island",
+    "dailyReaders": 171,
+    "languages": 45
   },
   "landmark-rocroi-france": {
     "article": "Battle of Rocroi",
@@ -4484,15 +6449,40 @@
     "dailyReaders": 1106,
     "languages": 45
   },
+  "landmark-runnymede-united-kingdom": {
+    "article": "Runnymede",
+    "dailyReaders": 111,
+    "languages": 18
+  },
+  "landmark-rutli-switzerland": {
+    "article": "Rütli",
+    "dailyReaders": 13,
+    "languages": 19
+  },
+  "landmark-sagres-point-portugal": {
+    "article": "Sagres Point",
+    "dailyReaders": 9,
+    "languages": 7
+  },
   "landmark-salamis-strait-greece": {
     "article": "Battle of Salamis",
     "dailyReaders": 404,
     "languages": 66
   },
+  "landmark-salem-united-states": {
+    "article": "Salem witch trials",
+    "dailyReaders": 2103,
+    "languages": 53
+  },
   "landmark-san-salvador-island-the-bahamas": {
     "article": "San Salvador Island",
     "dailyReaders": 133,
     "languages": 40
+  },
+  "landmark-sarajevo-bosnia-and-herzegovina": {
+    "article": "Assassination of Archduke Franz Ferdinand",
+    "dailyReaders": 2044,
+    "languages": 64
   },
   "landmark-scapa-flow-united-kingdom": {
     "article": "Scapa Flow",
@@ -4509,40 +6499,110 @@
     "dailyReaders": 765,
     "languages": 47
   },
+  "landmark-sellafield-united-kingdom": {
+    "article": "Windscale fire",
+    "dailyReaders": 321,
+    "languages": 20
+  },
+  "landmark-selma-united-states": {
+    "article": "Selma to Montgomery marches",
+    "dailyReaders": 300,
+    "languages": 23
+  },
   "landmark-semipalatinsk-test-site-kazakhstan": {
     "article": "Semipalatinsk Test Site",
     "dailyReaders": 181,
     "languages": 36
+  },
+  "landmark-sharpeville-south-africa": {
+    "article": "Sharpeville massacre",
+    "dailyReaders": 232,
+    "languages": 43
+  },
+  "landmark-shimoda-japan": {
+    "article": "Shimoda, Shizuoka",
+    "dailyReaders": 39,
+    "languages": 40
   },
   "landmark-solferino-italy": {
     "article": "Battle of Solferino",
     "dailyReaders": 298,
     "languages": 40
   },
+  "landmark-solovetsky-islands-russia": {
+    "article": "Solovki prison camp",
+    "dailyReaders": 52,
+    "languages": 20
+  },
   "landmark-somme-battlefield-france": {
     "article": "Battle of the Somme",
     "dailyReaders": 1834,
     "languages": 66
+  },
+  "landmark-soweto-south-africa": {
+    "article": "Soweto uprising",
+    "dailyReaders": 209,
+    "languages": 38
   },
   "landmark-sparta-greece": {
     "article": "Sparta",
     "dailyReaders": 1667,
     "languages": 103
   },
+  "landmark-spinalonga-greece": {
+    "article": "Spinalonga",
+    "dailyReaders": 81,
+    "languages": 40
+  },
+  "landmark-spindletop-united-states": {
+    "article": "Spindletop",
+    "dailyReaders": 111,
+    "languages": 10
+  },
   "landmark-spion-kop-south-africa": {
     "article": "Battle of Spion Kop",
     "dailyReaders": 142,
     "languages": 14
+  },
+  "landmark-srebrenica-bosnia-and-herzegovina": {
+    "article": "Srebrenica massacre",
+    "dailyReaders": 839,
+    "languages": 70
+  },
+  "landmark-st-augustine-united-states": {
+    "article": "St. Augustine, Florida",
+    "dailyReaders": 843,
+    "languages": 71
+  },
+  "landmark-sterkfontein-south-africa": {
+    "article": "Sterkfontein",
+    "dailyReaders": 82,
+    "languages": 32
+  },
+  "landmark-suez-canal-egypt": {
+    "article": "Suez Canal",
+    "dailyReaders": 1418,
+    "languages": 170
   },
   "landmark-sutters-mill-united-states": {
     "article": "Sutter's Mill",
     "dailyReaders": 117,
     "languages": 9
   },
+  "landmark-sutton-hoo-united-kingdom": {
+    "article": "Sutton Hoo",
+    "dailyReaders": 615,
+    "languages": 39
+  },
   "landmark-taxila-pakistan": {
     "article": "Taxila",
     "dailyReaders": 277,
     "languages": 71
+  },
+  "landmark-tenerife-north-airport-spain": {
+    "article": "Tenerife airport disaster",
+    "dailyReaders": 2043,
+    "languages": 51
   },
   "landmark-teutoburg-forest-battlefield-germany": {
     "article": "Battle of the Teutoburg Forest",
@@ -4554,20 +6614,40 @@
     "dailyReaders": 1925,
     "languages": 51
   },
+  "landmark-theresienstadt-czech-republic": {
+    "article": "Theresienstadt Ghetto",
+    "dailyReaders": 208,
+    "languages": 38
+  },
   "landmark-thermopylae-greece": {
     "article": "Battle of Thermopylae",
     "dailyReaders": 1377,
     "languages": 80
+  },
+  "landmark-thingvellir-iceland": {
+    "article": "Þingvellir",
+    "dailyReaders": 134,
+    "languages": 55
   },
   "landmark-three-mile-island-united-states": {
     "article": "Three Mile Island accident",
     "dailyReaders": 1271,
     "languages": 39
   },
+  "landmark-titusville-oil-well-united-states": {
+    "article": "Drake Well",
+    "dailyReaders": 42,
+    "languages": 3
+  },
   "landmark-tobruk-libya": {
     "article": "Siege of Tobruk",
     "dailyReaders": 307,
     "languages": 33
+  },
+  "landmark-treblinka-poland": {
+    "article": "Treblinka extermination camp",
+    "dailyReaders": 659,
+    "languages": 59
   },
   "landmark-trinity-site-united-states": {
     "article": "Trinity (nuclear test)",
@@ -4584,6 +6664,11 @@
     "dailyReaders": 1325,
     "languages": 80
   },
+  "landmark-ujiji-tanzania": {
+    "article": "Ujiji",
+    "dailyReaders": 23,
+    "languages": 26
+  },
   "landmark-ur-iraq": {
     "article": "Ur",
     "dailyReaders": 871,
@@ -4599,10 +6684,25 @@
     "dailyReaders": 390,
     "languages": 19
   },
+  "landmark-varennes-france": {
+    "article": "Flight to Varennes",
+    "dailyReaders": 271,
+    "languages": 28
+  },
+  "landmark-veracruz-mexico": {
+    "article": "Veracruz (city)",
+    "dailyReaders": 199,
+    "languages": 80
+  },
   "landmark-verdun-france": {
     "article": "Battle of Verdun",
     "dailyReaders": 1341,
     "languages": 68
+  },
+  "landmark-vichy-france": {
+    "article": "Vichy France",
+    "dailyReaders": 2001,
+    "languages": 86
   },
   "landmark-vicksburg-united-states": {
     "article": "Siege of Vicksburg",
@@ -4613,6 +6713,16 @@
     "article": "Battle of Vimy Ridge",
     "dailyReaders": 298,
     "languages": 30
+  },
+  "landmark-vorkuta-russia": {
+    "article": "Vorkutlag",
+    "dailyReaders": 128,
+    "languages": 14
+  },
+  "landmark-vostochny-cosmodrome-russia": {
+    "article": "Vostochny Cosmodrome",
+    "dailyReaders": 92,
+    "languages": 39
   },
   "landmark-wagram-austria": {
     "article": "Battle of Wagram",
@@ -4634,6 +6744,36 @@
     "dailyReaders": 2973,
     "languages": 94
   },
+  "landmark-wittenberg-germany": {
+    "article": "Wittenberg",
+    "dailyReaders": 166,
+    "languages": 80
+  },
+  "landmark-wolfs-lair-poland": {
+    "article": "Wolf's Lair",
+    "dailyReaders": 630,
+    "languages": 44
+  },
+  "landmark-woodstock-festival-united-states": {
+    "article": "Woodstock",
+    "dailyReaders": 1249,
+    "languages": 59
+  },
+  "landmark-woomera-australia": {
+    "article": "RAAF Woomera Range Complex",
+    "dailyReaders": 51,
+    "languages": 19
+  },
+  "landmark-world-trade-center-united-states": {
+    "article": "September 11 attacks",
+    "dailyReaders": 8108,
+    "languages": 151
+  },
+  "landmark-worms-germany": {
+    "article": "Diet of Worms",
+    "dailyReaders": 330,
+    "languages": 32
+  },
   "landmark-wounded-knee-united-states": {
     "article": "Wounded Knee Massacre",
     "dailyReaders": 952,
@@ -4649,6 +6789,11 @@
     "dailyReaders": 342,
     "languages": 48
   },
+  "landmark-yalta-ukraine": {
+    "article": "Yalta Conference",
+    "dailyReaders": 971,
+    "languages": 88
+  },
   "landmark-yanan-china": {
     "article": "Yan'an",
     "dailyReaders": 134,
@@ -4658,6 +6803,16 @@
     "article": "Siege of Yorktown",
     "dailyReaders": 990,
     "languages": 44
+  },
+  "landmark-zhoukoudian-china": {
+    "article": "Zhoukoudian Peking Man Site",
+    "dailyReaders": 39,
+    "languages": 45
+  },
+  "landmark-zunyi-china": {
+    "article": "Zunyi Conference",
+    "dailyReaders": 84,
+    "languages": 15
   },
   "monument-abu-simbel-egypt": {
     "article": "Abu Simbel",
@@ -4669,10 +6824,35 @@
     "dailyReaders": 864,
     "languages": 93
   },
+  "monument-afsluitdijk-netherlands": {
+    "article": "Afsluitdijk",
+    "dailyReaders": 131,
+    "languages": 41
+  },
+  "monument-ahu-tongariki-chile": {
+    "article": "Ahu Tongariki",
+    "dailyReaders": 64,
+    "languages": 18
+  },
+  "monument-ait-benhaddou-morocco": {
+    "article": "Aït Benhaddou",
+    "dailyReaders": 260,
+    "languages": 63
+  },
   "monument-ajanta-caves-india": {
     "article": "Ajanta Caves",
     "dailyReaders": 593,
     "languages": 80
+  },
+  "monument-akashi-kaikyo-bridge-japan": {
+    "article": "Akashi Kaikyo Bridge",
+    "dailyReaders": 133,
+    "languages": 70
+  },
+  "monument-akosombo-dam-ghana": {
+    "article": "Akosombo Dam",
+    "dailyReaders": 57,
+    "languages": 37
   },
   "monument-alcatraz-island-united-states": {
     "article": "Alcatraz Island",
@@ -4684,35 +6864,105 @@
     "dailyReaders": 1236,
     "languages": 91
   },
+  "monument-amber-fort-india": {
+    "article": "Amber Fort",
+    "dailyReaders": 341,
+    "languages": 45
+  },
+  "monument-amphitheatre-of-el-jem-tunisia": {
+    "article": "Amphitheatre of El Jem",
+    "dailyReaders": 138,
+    "languages": 40
+  },
   "monument-angkor-wat-cambodia": {
     "article": "Angkor Wat",
     "dailyReaders": 2033,
     "languages": 135
+  },
+  "monument-aqueduct-of-segovia-spain": {
+    "article": "Aqueduct of Segovia",
+    "dailyReaders": 137,
+    "languages": 57
+  },
+  "monument-arc-de-triomphe-france": {
+    "article": "Arc de Triomphe",
+    "dailyReaders": 1101,
+    "languages": 85
   },
   "monument-aswan-dam-egypt": {
     "article": "Aswan High Dam",
     "dailyReaders": 273,
     "languages": 99
   },
+  "monument-ataturk-dam-turkey": {
+    "article": "Atatürk Dam",
+    "dailyReaders": 39,
+    "languages": 26
+  },
+  "monument-atomium-belgium": {
+    "article": "Atomium",
+    "dailyReaders": 270,
+    "languages": 52
+  },
+  "monument-avebury-united-kingdom": {
+    "article": "Avebury",
+    "dailyReaders": 196,
+    "languages": 42
+  },
   "monument-baalbek-lebanon": {
     "article": "Baalbek",
     "dailyReaders": 318,
     "languages": 78
+  },
+  "monument-basilica-of-our-lady-of-peace-ivory-coast": {
+    "article": "Basilica of Our Lady of Peace",
+    "dailyReaders": 124,
+    "languages": 46
+  },
+  "monument-belem-tower-portugal": {
+    "article": "Belém Tower",
+    "dailyReaders": 278,
+    "languages": 56
   },
   "monument-borobudur-indonesia": {
     "article": "Borobudur",
     "dailyReaders": 477,
     "languages": 91
   },
+  "monument-bosphorus-bridge-turkey": {
+    "article": "Bosphorus Bridge",
+    "dailyReaders": 123,
+    "languages": 57
+  },
+  "monument-boudhanath-nepal": {
+    "article": "Boudha Stupa",
+    "dailyReaders": 131,
+    "languages": 43
+  },
+  "monument-bran-castle-romania": {
+    "article": "Bran Castle",
+    "dailyReaders": 377,
+    "languages": 48
+  },
   "monument-brandenburg-gate-germany": {
     "article": "Brandenburg Gate",
     "dailyReaders": 776,
     "languages": 84
   },
+  "monument-brooklyn-bridge-united-states": {
+    "article": "Brooklyn Bridge",
+    "dailyReaders": 1383,
+    "languages": 83
+  },
   "monument-buckingham-palace-united-kingdom": {
     "article": "Buckingham Palace",
     "dailyReaders": 1241,
     "languages": 93
+  },
+  "monument-buddhas-of-bamiyan-afghanistan": {
+    "article": "Buddhas of Bamiyan",
+    "dailyReaders": 700,
+    "languages": 82
   },
   "monument-burj-khalifa-united-arab-emirates": {
     "article": "Burj Khalifa",
@@ -4729,15 +6979,30 @@
     "dailyReaders": 110,
     "languages": 35
   },
+  "monument-castel-del-monte-italy": {
+    "article": "Castel del Monte, Apulia",
+    "dailyReaders": 66,
+    "languages": 55
+  },
   "monument-chan-chan-peru": {
     "article": "Chan Chan",
     "dailyReaders": 66,
     "languages": 51
   },
+  "monument-chartres-cathedral-france": {
+    "article": "Chartres Cathedral",
+    "dailyReaders": 304,
+    "languages": 67
+  },
   "monument-chateau-de-chambord-france": {
     "article": "Château de Chambord",
     "dailyReaders": 254,
     "languages": 54
+  },
+  "monument-chateau-de-chenonceau-france": {
+    "article": "Château de Chenonceau",
+    "dailyReaders": 162,
+    "languages": 45
   },
   "monument-chichen-itza-mexico": {
     "article": "Chichen Itza",
@@ -4749,40 +7014,125 @@
     "dailyReaders": 1784,
     "languages": 93
   },
+  "monument-church-of-the-nativity-palestine": {
+    "article": "Church of the Nativity",
+    "dailyReaders": 472,
+    "languages": 63
+  },
+  "monument-cite-de-carcassonne-france": {
+    "article": "Cité de Carcassonne",
+    "dailyReaders": 87,
+    "languages": 37
+  },
+  "monument-cn-tower-canada": {
+    "article": "CN Tower",
+    "dailyReaders": 824,
+    "languages": 79
+  },
+  "monument-cologne-cathedral-germany": {
+    "article": "Cologne Cathedral",
+    "dailyReaders": 1586,
+    "languages": 84
+  },
   "monument-colosseum-italy": {
     "article": "Colosseum",
     "dailyReaders": 2593,
     "languages": 143
+  },
+  "monument-confederation-bridge-canada": {
+    "article": "Confederation Bridge",
+    "dailyReaders": 196,
+    "languages": 31
   },
   "monument-copan-honduras": {
     "article": "Copán",
     "dailyReaders": 131,
     "languages": 55
   },
+  "monument-crazy-horse-memorial-united-states": {
+    "article": "Crazy Horse Memorial",
+    "dailyReaders": 467,
+    "languages": 29
+  },
+  "monument-crimean-bridge-russia-and-ukraine": {
+    "article": "Crimean Bridge",
+    "dailyReaders": 617,
+    "languages": 67
+  },
   "monument-delphi-greece": {
     "article": "Delphi",
     "dailyReaders": 554,
     "languages": 80
+  },
+  "monument-dendera-temple-egypt": {
+    "article": "Dendera temple complex",
+    "dailyReaders": 117,
+    "languages": 31
+  },
+  "monument-diocletians-palace-croatia": {
+    "article": "Diocletian's Palace",
+    "dailyReaders": 217,
+    "languages": 50
   },
   "monument-dome-of-the-rock-jerusalem": {
     "article": "Dome of the Rock",
     "dailyReaders": 1030,
     "languages": 86
   },
+  "monument-edinburgh-castle-united-kingdom": {
+    "article": "Edinburgh Castle",
+    "dailyReaders": 491,
+    "languages": 57
+  },
   "monument-eiffel-tower-france": {
     "article": "Eiffel Tower",
     "dailyReaders": 3678,
     "languages": 177
+  },
+  "monument-el-escorial-spain": {
+    "article": "El Escorial",
+    "dailyReaders": 376,
+    "languages": 80
+  },
+  "monument-ellora-caves-india": {
+    "article": "Ellora Caves",
+    "dailyReaders": 479,
+    "languages": 73
+  },
+  "monument-empire-state-building-united-states": {
+    "article": "Empire State Building",
+    "dailyReaders": 2414,
+    "languages": 120
   },
   "monument-ephesus-turkey": {
     "article": "Ephesus",
     "dailyReaders": 877,
     "languages": 91
   },
+  "monument-faisal-mosque-pakistan": {
+    "article": "Faisal Mosque",
+    "dailyReaders": 152,
+    "languages": 55
+  },
   "monument-forbidden-city-china": {
     "article": "Forbidden City",
     "dailyReaders": 1453,
     "languages": 102
+  },
+  "monument-gariep-dam-south-africa": {
+    "article": "Gariep Dam",
+    "dailyReaders": 31,
+    "languages": 23
+  },
+  "monument-gateway-arch-united-states": {
+    "article": "Gateway Arch",
+    "dailyReaders": 802,
+    "languages": 38
+  },
+  "monument-glen-canyon-dam-united-states": {
+    "article": "Glen Canyon Dam",
+    "dailyReaders": 174,
+    "languages": 22
   },
   "monument-gobekli-tepe-turkey": {
     "article": "Göbekli Tepe",
@@ -4804,15 +7154,40 @@
     "dailyReaders": 234,
     "languages": 36
   },
+  "monument-grand-ethiopian-renaissance-dam-ethiopia": {
+    "article": "Grand Ethiopian Renaissance Dam",
+    "dailyReaders": 296,
+    "languages": 41
+  },
+  "monument-grand-palace-thailand": {
+    "article": "Grand Palace",
+    "dailyReaders": 222,
+    "languages": 47
+  },
+  "monument-great-belt-bridge-denmark": {
+    "article": "Great Belt Bridge",
+    "dailyReaders": 111,
+    "languages": 49
+  },
   "monument-great-mosque-of-djenne-mali": {
     "article": "Great Mosque of Djenné",
     "dailyReaders": 164,
     "languages": 57
   },
+  "monument-great-mosque-of-kairouan-tunisia": {
+    "article": "Great Mosque of Kairouan",
+    "dailyReaders": 71,
+    "languages": 44
+  },
   "monument-great-mosque-of-mecca-saudi-arabia": {
     "article": "Masjid al-Haram",
     "dailyReaders": 747,
     "languages": 105
+  },
+  "monument-great-pyramid-of-cholula-mexico": {
+    "article": "Great Pyramid of Cholula",
+    "dailyReaders": 280,
+    "languages": 27
   },
   "monument-great-wall-of-china-at-badaling-china": {
     "article": "Great Wall of China",
@@ -4824,6 +7199,31 @@
     "dailyReaders": 489,
     "languages": 73
   },
+  "monument-guggenheim-museum-bilbao-spain": {
+    "article": "Guggenheim Museum Bilbao",
+    "dailyReaders": 309,
+    "languages": 67
+  },
+  "monument-guri-dam-venezuela": {
+    "article": "Guri Dam",
+    "dailyReaders": 32,
+    "languages": 26
+  },
+  "monument-gyeongbokgung-south-korea": {
+    "article": "Gyeongbokgung",
+    "dailyReaders": 411,
+    "languages": 48
+  },
+  "monument-hadrians-villa-italy": {
+    "article": "Hadrian's Villa",
+    "dailyReaders": 146,
+    "languages": 49
+  },
+  "monument-hadrians-wall-at-housesteads-united-kingdom": {
+    "article": "Hadrian's Wall",
+    "dailyReaders": 1266,
+    "languages": 76
+  },
   "monument-hagia-sophia-turkey": {
     "article": "Hagia Sophia",
     "dailyReaders": 2247,
@@ -4833,6 +7233,16 @@
     "article": "Hampi",
     "dailyReaders": 361,
     "languages": 69
+  },
+  "monument-hangzhou-bay-bridge-china": {
+    "article": "Hangzhou Bay Bridge",
+    "dailyReaders": 42,
+    "languages": 34
+  },
+  "monument-hassan-ii-mosque-morocco": {
+    "article": "Hassan II Mosque",
+    "dailyReaders": 230,
+    "languages": 53
   },
   "monument-hattusa-turkey": {
     "article": "Hattusa",
@@ -4844,20 +7254,60 @@
     "dailyReaders": 544,
     "languages": 77
   },
+  "monument-hohenzollern-castle-germany": {
+    "article": "Hohenzollern Castle",
+    "dailyReaders": 410,
+    "languages": 46
+  },
+  "monument-hollywood-sign-united-states": {
+    "article": "Hollywood Sign",
+    "dailyReaders": 638,
+    "languages": 42
+  },
+  "monument-hong-kong-zhuhai-macau-bridge-china": {
+    "article": "Hong Kong–Zhuhai–Macau Bridge",
+    "dailyReaders": 326,
+    "languages": 46
+  },
   "monument-hoover-dam-united-states": {
     "article": "Hoover Dam",
     "dailyReaders": 1085,
     "languages": 70
+  },
+  "monument-humber-bridge-united-kingdom": {
+    "article": "Humber Bridge",
+    "dailyReaders": 189,
+    "languages": 34
   },
   "monument-itaipu-dam-brazil-and-paraguay": {
     "article": "Itaipu Dam",
     "dailyReaders": 286,
     "languages": 56
   },
+  "monument-itsukushima-shrine-japan": {
+    "article": "Itsukushima Shrine",
+    "dailyReaders": 262,
+    "languages": 69
+  },
+  "monument-kansai-airport-japan": {
+    "article": "Kansai International Airport",
+    "dailyReaders": 487,
+    "languages": 65
+  },
+  "monument-kariba-dam-zambia-and-zimbabwe": {
+    "article": "Kariba Dam",
+    "dailyReaders": 80,
+    "languages": 36
+  },
   "monument-karnak-egypt": {
     "article": "Karnak",
     "dailyReaders": 413,
     "languages": 65
+  },
+  "monument-katse-dam-lesotho": {
+    "article": "Katse Dam",
+    "dailyReaders": 16,
+    "languages": 16
   },
   "monument-kennedy-space-center-united-states": {
     "article": "Kennedy Space Center",
@@ -4869,10 +7319,50 @@
     "dailyReaders": 97,
     "languages": 63
   },
+  "monument-kinderdijk-netherlands": {
+    "article": "Kinderdijk",
+    "dailyReaders": 47,
+    "languages": 43
+  },
+  "monument-king-fahd-causeway-saudi-arabia-and-bahrain": {
+    "article": "King Fahd Causeway",
+    "dailyReaders": 113,
+    "languages": 41
+  },
+  "monument-kinkaku-ji-japan": {
+    "article": "Kinkaku-ji",
+    "dailyReaders": 278,
+    "languages": 62
+  },
+  "monument-konark-sun-temple-india": {
+    "article": "Konark Sun Temple",
+    "dailyReaders": 519,
+    "languages": 56
+  },
+  "monument-krak-des-chevaliers-syria": {
+    "article": "Krak des Chevaliers",
+    "dailyReaders": 267,
+    "languages": 75
+  },
+  "monument-kronborg-denmark": {
+    "article": "Kronborg",
+    "dailyReaders": 150,
+    "languages": 54
+  },
   "monument-kuelap-peru": {
     "article": "Kuélap",
     "dailyReaders": 31,
     "languages": 25
+  },
+  "monument-lahore-fort-pakistan": {
+    "article": "Lahore Fort",
+    "dailyReaders": 157,
+    "languages": 51
+  },
+  "monument-lake-pontchartrain-causeway-united-states": {
+    "article": "Lake Pontchartrain Causeway",
+    "dailyReaders": 697,
+    "languages": 36
   },
   "monument-lalibela-ethiopia": {
     "article": "Lalibela",
@@ -4889,25 +7379,90 @@
     "dailyReaders": 221,
     "languages": 67
   },
+  "monument-leshan-giant-buddha-china": {
+    "article": "Leshan Giant Buddha",
+    "dailyReaders": 297,
+    "languages": 65
+  },
   "monument-lincoln-memorial-united-states": {
     "article": "Lincoln Memorial",
     "dailyReaders": 445,
     "languages": 52
+  },
+  "monument-longmen-grottoes-china": {
+    "article": "Longmen Grottoes",
+    "dailyReaders": 119,
+    "languages": 49
   },
   "monument-machu-picchu-peru": {
     "article": "Machu Picchu",
     "dailyReaders": 2776,
     "languages": 133
   },
+  "monument-mackinac-bridge-united-states": {
+    "article": "Mackinac Bridge",
+    "dailyReaders": 336,
+    "languages": 27
+  },
+  "monument-malbork-castle-poland": {
+    "article": "Malbork Castle",
+    "dailyReaders": 350,
+    "languages": 56
+  },
+  "monument-maracana-stadium-brazil": {
+    "article": "Maracanã Stadium",
+    "dailyReaders": 408,
+    "languages": 84
+  },
+  "monument-marina-bay-sands-singapore": {
+    "article": "Marina Bay Sands",
+    "dailyReaders": 556,
+    "languages": 40
+  },
   "monument-masada-israel": {
     "article": "Masada",
     "dailyReaders": 576,
     "languages": 66
   },
+  "monument-meenakshi-temple-india": {
+    "article": "Meenakshi Temple",
+    "dailyReaders": 469,
+    "languages": 44
+  },
   "monument-merv-turkmenistan": {
     "article": "Merv",
     "dailyReaders": 402,
     "languages": 67
+  },
+  "monument-meteora-greece": {
+    "article": "Meteora",
+    "dailyReaders": 346,
+    "languages": 61
+  },
+  "monument-milad-tower-iran": {
+    "article": "Milad Tower",
+    "dailyReaders": 87,
+    "languages": 49
+  },
+  "monument-milan-cathedral-italy": {
+    "article": "Milan Cathedral",
+    "dailyReaders": 598,
+    "languages": 75
+  },
+  "monument-millau-viaduct-france": {
+    "article": "Millau Viaduct",
+    "dailyReaders": 339,
+    "languages": 72
+  },
+  "monument-minaret-of-jam-afghanistan": {
+    "article": "Minaret of Jam",
+    "dailyReaders": 97,
+    "languages": 73
+  },
+  "monument-mogao-caves-china": {
+    "article": "Mogao Caves",
+    "dailyReaders": 231,
+    "languages": 65
   },
   "monument-mohenjo-daro-pakistan": {
     "article": "Mohenjo-daro",
@@ -4929,6 +7484,11 @@
     "dailyReaders": 774,
     "languages": 93
   },
+  "monument-mosque-cathedral-of-cordoba-spain": {
+    "article": "Mosque–Cathedral of Córdoba",
+    "dailyReaders": 528,
+    "languages": 61
+  },
   "monument-mount-rushmore-united-states": {
     "article": "Mount Rushmore",
     "dailyReaders": 2427,
@@ -4938,6 +7498,11 @@
     "article": "Mỹ Sơn Sanctuary",
     "dailyReaders": 43,
     "languages": 51
+  },
+  "monument-naqsh-e-jahan-square-iran": {
+    "article": "Naqsh-e Jahan Square",
+    "dailyReaders": 74,
+    "languages": 65
   },
   "monument-nazca-lines-peru": {
     "article": "Nazca lines",
@@ -4953,6 +7518,36 @@
     "article": "Newgrange",
     "dailyReaders": 389,
     "languages": 46
+  },
+  "monument-notre-dame-de-paris-france": {
+    "article": "Notre-Dame de Paris",
+    "dailyReaders": 1451,
+    "languages": 116
+  },
+  "monument-oosterscheldekering-netherlands": {
+    "article": "Oosterscheldekering",
+    "dailyReaders": 40,
+    "languages": 18
+  },
+  "monument-oresund-bridge-denmark-and-sweden": {
+    "article": "Øresund Bridge",
+    "dailyReaders": 414,
+    "languages": 70
+  },
+  "monument-oriental-pearl-tower-china": {
+    "article": "Oriental Pearl Tower",
+    "dailyReaders": 262,
+    "languages": 51
+  },
+  "monument-palace-of-fontainebleau-france": {
+    "article": "Palace of Fontainebleau",
+    "dailyReaders": 199,
+    "languages": 55
+  },
+  "monument-palace-of-the-parliament-romania": {
+    "article": "Palace of the Parliament",
+    "dailyReaders": 417,
+    "languages": 44
   },
   "monument-palace-of-versailles-france": {
     "article": "Palace of Versailles",
@@ -4974,10 +7569,20 @@
     "dailyReaders": 386,
     "languages": 98
   },
+  "monument-pantheon-italy": {
+    "article": "Pantheon, Rome",
+    "dailyReaders": 1705,
+    "languages": 79
+  },
   "monument-persepolis-iran": {
     "article": "Persepolis",
     "dailyReaders": 862,
     "languages": 94
+  },
+  "monument-peterhof-palace-russia": {
+    "article": "Peterhof Palace",
+    "dailyReaders": 213,
+    "languages": 48
   },
   "monument-petra-jordan": {
     "article": "Petra",
@@ -4989,10 +7594,20 @@
     "dailyReaders": 830,
     "languages": 89
   },
+  "monument-philae-egypt": {
+    "article": "Philae temple complex",
+    "dailyReaders": 191,
+    "languages": 14
+  },
   "monument-pompeii-italy": {
     "article": "Pompeii",
     "dailyReaders": 1978,
     "languages": 106
+  },
+  "monument-pont-de-normandie-france": {
+    "article": "Pont de Normandie",
+    "dailyReaders": 28,
+    "languages": 35
   },
   "monument-pont-du-gard-france": {
     "article": "Pont du Gard",
@@ -5004,10 +7619,30 @@
     "dailyReaders": 422,
     "languages": 84
   },
+  "monument-prague-castle-czech-republic": {
+    "article": "Prague Castle",
+    "dailyReaders": 415,
+    "languages": 65
+  },
   "monument-prambanan-indonesia": {
     "article": "Prambanan",
     "dailyReaders": 169,
     "languages": 74
+  },
+  "monument-preah-vihear-temple-cambodia": {
+    "article": "Preah Vihear",
+    "dailyReaders": 83,
+    "languages": 48
+  },
+  "monument-prophets-mosque-saudi-arabia": {
+    "article": "Prophet's Mosque",
+    "dailyReaders": 536,
+    "languages": 83
+  },
+  "monument-pyramid-of-djoser-egypt": {
+    "article": "Pyramid of Djoser",
+    "dailyReaders": 415,
+    "languages": 54
   },
   "monument-pyramids-of-giza-egypt": {
     "article": "Great Pyramid of Giza",
@@ -5019,10 +7654,40 @@
     "dailyReaders": 60,
     "languages": 8
   },
+  "monument-qutb-minar-india": {
+    "article": "Qutb Minar",
+    "dailyReaders": 675,
+    "languages": 72
+  },
+  "monument-red-fort-india": {
+    "article": "Red Fort",
+    "dailyReaders": 595,
+    "languages": 75
+  },
+  "monument-red-pyramid-egypt": {
+    "article": "Red Pyramid",
+    "dailyReaders": 207,
+    "languages": 42
+  },
   "monument-registan-uzbekistan": {
     "article": "Registan",
     "dailyReaders": 95,
     "languages": 57
+  },
+  "monument-reims-cathedral-france": {
+    "article": "Reims Cathedral",
+    "dailyReaders": 270,
+    "languages": 59
+  },
+  "monument-rio-antirrio-bridge-greece": {
+    "article": "Rio–Antirrio Bridge",
+    "dailyReaders": 45,
+    "languages": 41
+  },
+  "monument-royal-palace-of-caserta-italy": {
+    "article": "Royal Palace of Caserta",
+    "dailyReaders": 174,
+    "languages": 52
   },
   "monument-sacsayhuaman-peru": {
     "article": "Sacsayhuamán",
@@ -5034,10 +7699,40 @@
     "dailyReaders": 3423,
     "languages": 103
   },
+  "monument-sanchi-india": {
+    "article": "Sanchi Stupa",
+    "dailyReaders": 314,
+    "languages": 52
+  },
+  "monument-sanssouci-germany": {
+    "article": "Sanssouci",
+    "dailyReaders": 235,
+    "languages": 51
+  },
+  "monument-santiago-de-compostela-cathedral-spain": {
+    "article": "Santiago de Compostela Cathedral",
+    "dailyReaders": 182,
+    "languages": 65
+  },
+  "monument-sardar-sarovar-dam-india": {
+    "article": "Sardar Sarovar Dam",
+    "dailyReaders": 123,
+    "languages": 17
+  },
   "monument-schonbrunn-palace-austria": {
     "article": "Schönbrunn Palace",
     "dailyReaders": 615,
     "languages": 65
+  },
+  "monument-seven-mile-bridge-united-states": {
+    "article": "Seven Mile Bridge",
+    "dailyReaders": 277,
+    "languages": 15
+  },
+  "monument-sheikh-zayed-grand-mosque-united-arab-emirates": {
+    "article": "Sheikh Zayed Grand Mosque",
+    "dailyReaders": 275,
+    "languages": 55
   },
   "monument-shwedagon-pagoda-myanmar": {
     "article": "Shwedagon Pagoda",
@@ -5049,6 +7744,16 @@
     "dailyReaders": 493,
     "languages": 61
   },
+  "monument-space-needle-united-states": {
+    "article": "Space Needle",
+    "dailyReaders": 523,
+    "languages": 44
+  },
+  "monument-spiral-jetty-united-states": {
+    "article": "Spiral Jetty",
+    "dailyReaders": 106,
+    "languages": 15
+  },
   "monument-st-peter-s-basilica-vatican-city": {
     "article": "St. Peter's Basilica",
     "dailyReaders": 1378,
@@ -5059,10 +7764,35 @@
     "dailyReaders": 3703,
     "languages": 150
   },
+  "monument-statue-of-unity-india": {
+    "article": "Statue of Unity",
+    "dailyReaders": 1172,
+    "languages": 69
+  },
   "monument-stonehenge-united-kingdom": {
     "article": "Stonehenge",
     "dailyReaders": 2657,
     "languages": 119
+  },
+  "monument-su-nuraxi-italy": {
+    "article": "Su Nuraxi (Barumini)",
+    "dailyReaders": 22,
+    "languages": 36
+  },
+  "monument-suez-canal-bridge-egypt": {
+    "article": "Suez Canal Bridge",
+    "dailyReaders": 26,
+    "languages": 23
+  },
+  "monument-sultan-omar-ali-saifuddin-mosque-brunei": {
+    "article": "Omar Ali Saifuddien Mosque",
+    "dailyReaders": 31,
+    "languages": 39
+  },
+  "monument-summer-palace-china": {
+    "article": "Summer Palace",
+    "dailyReaders": 295,
+    "languages": 59
   },
   "monument-sydney-opera-house-australia": {
     "article": "Sydney Opera House",
@@ -5073,6 +7803,21 @@
     "article": "Taj Mahal",
     "dailyReaders": 3410,
     "languages": 177
+  },
+  "monument-tarbela-dam-pakistan": {
+    "article": "Tarbela Dam",
+    "dailyReaders": 114,
+    "languages": 33
+  },
+  "monument-temple-of-edfu-egypt": {
+    "article": "Temple of Edfu",
+    "dailyReaders": 128,
+    "languages": 46
+  },
+  "monument-temple-of-heaven-china": {
+    "article": "Temple of Heaven",
+    "dailyReaders": 327,
+    "languages": 71
   },
   "monument-teotihuacan-mexico": {
     "article": "Teotihuacan",
@@ -5088,6 +7833,11 @@
     "article": "The Pentagon",
     "dailyReaders": 1644,
     "languages": 96
+  },
+  "monument-the-world-united-arab-emirates": {
+    "article": "The World (archipelago)",
+    "dailyReaders": 246,
+    "languages": 45
   },
   "monument-three-gorges-dam-china": {
     "article": "Three Gorges Dam",
@@ -5109,6 +7859,16 @@
     "dailyReaders": 226,
     "languages": 65
   },
+  "monument-tower-of-london-united-kingdom": {
+    "article": "Tower of London",
+    "dailyReaders": 1337,
+    "languages": 86
+  },
+  "monument-umayyad-mosque-syria": {
+    "article": "Umayyad Mosque",
+    "dailyReaders": 359,
+    "languages": 74
+  },
   "monument-uxmal-mexico": {
     "article": "Uxmal",
     "dailyReaders": 132,
@@ -5119,10 +7879,35 @@
     "dailyReaders": 608,
     "languages": 81
   },
+  "monument-valley-of-the-temples-italy": {
+    "article": "Valle dei Templi",
+    "dailyReaders": 90,
+    "languages": 34
+  },
+  "monument-vasco-da-gama-bridge-portugal": {
+    "article": "Vasco da Gama Bridge",
+    "dailyReaders": 113,
+    "languages": 51
+  },
   "monument-volubilis-morocco": {
     "article": "Volubilis",
     "dailyReaders": 157,
     "languages": 51
+  },
+  "monument-voortrekker-monument-south-africa": {
+    "article": "Voortrekker Monument",
+    "dailyReaders": 91,
+    "languages": 20
+  },
+  "monument-walt-disney-world-united-states": {
+    "article": "Walt Disney World",
+    "dailyReaders": 1198,
+    "languages": 49
+  },
+  "monument-washington-monument-united-states": {
+    "article": "Washington Monument",
+    "dailyReaders": 827,
+    "languages": 67
   },
   "monument-windsor-castle-united-kingdom": {
     "article": "Windsor Castle",

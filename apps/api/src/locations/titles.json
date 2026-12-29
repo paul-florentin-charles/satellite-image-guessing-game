@@ -11,6 +11,9 @@
     "ca": "Terratrèmol de Shaanxi",
     "it": "Terremoto dello Shaanxi del 1556"
   },
+  "1669 eruption of Mount Etna": {
+    "it": "Eruzione dell'Etna del 1669"
+  },
   "1692 Jamaica earthquake": {
     "es": "Terremoto de Jamaica de 1692"
   },
@@ -31,6 +34,16 @@
     "es": "Terremoto y Tsunami de Unzen de 1792",
     "it": "Eruzione del Monte Unzen del 1792"
   },
+  "1811–1812 New Madrid earthquakes": {
+    "fr": "Séismes de 1811-1812 à New Madrid",
+    "es": "Terremotos de Nueva Madrid",
+    "it": "Terremoti di New Madrid del 1811-1812"
+  },
+  "1812 Caracas earthquake": {
+    "fr": "Séisme de 1812 au Venezuela",
+    "es": "Terremoto de Venezuela de 1812",
+    "it": "Terremoto di Caracas del 1812"
+  },
   "1815 eruption of Mount Tambora": {
     "fr": "Éruption du Tambora en 1815",
     "es": "Erupción del Tambora de 1815",
@@ -42,10 +55,22 @@
     "ca": "Erupció del Krakatau de 1883",
     "it": "Eruzione del Krakatoa del 1883"
   },
+  "1886 Charleston earthquake": {
+    "fr": "Séisme de 1886 à Charleston",
+    "es": "Terremoto de Charleston de 1886"
+  },
+  "1886 eruption of Mount Tarawera": {
+    "fr": "Éruption du mont Tarawera en 1886",
+    "it": "Eruzione del Tarawera del 1886"
+  },
   "1887 Yellow River flood": {
     "fr": "Inondations de 1887 en Chine",
     "ca": "Inundacions de la Xina de 1887",
     "it": "Alluvione del Fiume Giallo del 1887"
+  },
+  "1896 Meiji Sanriku earthquake and tsunami": {
+    "fr": "Séisme de 1896 à Sanriku",
+    "es": "Terremoto de Sanriku de 1896"
   },
   "1900 Galveston hurricane": {
     "fr": "Ouragan de Galveston",
@@ -68,6 +93,28 @@
     "es": "Terremoto de Mesina de 1908",
     "it": "Terremoto di Messina del 1908"
   },
+  "1910 Great Flood of Paris": {
+    "fr": "Crue de la Seine de 1910",
+    "es": "Inundación de París de 1910",
+    "it": "Alluvione della Senna del 1910"
+  },
+  "1915 Avezzano earthquake": {
+    "fr": "Séisme du 13 janvier 1915 de la Marsica",
+    "ca": "Terratrèmol de la Marsica del 1915",
+    "it": "Terremoto della Marsica del 1915"
+  },
+  "1920 Haiyuan earthquake": {
+    "fr": "Séisme de 1920 à Haiyuan",
+    "es": "Terremoto de Haiyuan de 1920",
+    "it": "Terremoto di Haiyuan del 1920"
+  },
+  "1925 Tri-State tornado": {
+    "fr": "Tornade des trois États",
+    "es": "Tornado triestatal de 1925"
+  },
+  "1926 Miami hurricane": {
+    "fr": "Ouragan de Miami de 1926"
+  },
   "1928 Okeechobee hurricane": {
     "fr": "Ouragan Okeechobee",
     "es": "Huracán San Felipe II",
@@ -83,6 +130,20 @@
     "ca": "Inundacions de la Xina de 1931",
     "it": "Alluvione della Cina del 1931"
   },
+  "1931 Hawke's Bay earthquake": {
+    "fr": "Séisme de 1931 de Hawke's Bay"
+  },
+  "1935 Quetta earthquake": {
+    "es": "Terremoto de Quetta de 1935"
+  },
+  "1939 Chillán earthquake": {
+    "fr": "Séisme de 1939 à Chillàn",
+    "es": "Terremoto de Chillán de 1939"
+  },
+  "1939 Erzincan earthquake": {
+    "fr": "Séisme de 1939 à Erzincan",
+    "es": "Terremoto de Erzincan de 1939"
+  },
   "1946 Aleutian Islands earthquake": {
     "es": "Terremoto de las Islas Aleutianas de 1946",
     "it": "Terremoto delle Isole Aleutine del 1946"
@@ -92,6 +153,10 @@
     "es": "Terremoto de Asjabad de 1948",
     "ca": "Terratrèmol d'Aşgabat de 1948",
     "it": "Terremoto di Aşgabat del 1948"
+  },
+  "1951 eruption of Mount Lamington": {},
+  "1953 Ionian earthquake": {
+    "fr": "Séisme de 1953 à Céphalonie"
   },
   "1958 Lituya Bay earthquake and megatsunami": {
     "fr": "Mégatsunami de 1958 de la baie Lituya",
@@ -145,11 +210,41 @@
     "fr": "Effondrement du barrage de Banqiao",
     "es": "Colapso de la presa Banqiao"
   },
+  "1976 Friuli earthquake": {
+    "fr": "Séisme du 6 mai 1976 au Frioul",
+    "es": "Terremoto del Friul de 1976",
+    "ca": "Terratrèmol del Friül",
+    "it": "Terremoto del Friuli del 1976"
+  },
+  "1976 Guatemala earthquake": {
+    "fr": "Séisme de 1976 au Guatemala",
+    "es": "Terremoto de Guatemala de 1976"
+  },
   "1976 Tangshan earthquake": {
     "fr": "Séisme de 1976 à Tangshan",
     "es": "Terremoto de Tangshan",
     "ca": "Terratrèmol de Tangshan de 1976",
     "it": "Terremoto di Tangshan del 1976"
+  },
+  "1977 Vrancea earthquake": {
+    "fr": "Séismes de 1977 de Vrancea",
+    "es": "Terremoto de Vrancea de 1977",
+    "it": "Terremoto di Vrancea del 1977"
+  },
+  "1978 Tabas earthquake": {
+    "es": "Terremoto de Tabas de 1978"
+  },
+  "1979 Machchhu dam failure": {
+    "fr": "Catastrophe de Morvi"
+  },
+  "1980 El Asnam earthquake": {
+    "fr": "Séisme de 1980 à El Asnam",
+    "es": "Terremoto de El Asnam de 1980"
+  },
+  "1980 Irpinia earthquake": {
+    "fr": "Séisme du 23 novembre 1980 en Irpinia",
+    "es": "Terremoto de Irpinia de 1980",
+    "it": "Terremoto dell'Irpinia del 1980"
   },
   "1980 eruption of Mount St. Helens": {
     "fr": "Éruption du mont Saint Helens en 1980",
@@ -172,12 +267,42 @@
     "es": "Terremoto de Spitak de 1988",
     "it": "Terremoto dell'Armenia del 1988"
   },
+  "1990 Manjil–Rudbar earthquake": {
+    "fr": "Séisme de 1990 à Mandjil-Roudbar",
+    "es": "Terremoto de Manjil-Rudbar de 1990"
+  },
+  "1991 Bangladesh cyclone": {
+    "fr": "Cyclone Gorky",
+    "it": "Ciclone del Bangladesh del 1991"
+  },
   "1991 eruption of Mount Pinatubo": {
     "it": "Eruzione del Pinatubo del 1991"
+  },
+  "1993 Latur earthquake": {
+    "fr": "Séisme de 1993 de Latur",
+    "es": "Terremoto de Latur de 1993"
+  },
+  "1994 Northridge earthquake": {
+    "fr": "Séisme de 1994 à Northridge",
+    "es": "Terremoto de Northridge de 1994",
+    "it": "Terremoto di Northridge del 1994"
   },
   "1998 Papua New Guinea earthquake": {
     "fr": "Séisme de 1998 en Papouasie-Nouvelle-Guinée",
     "es": "Terremoto de Aitape"
+  },
+  "1999 Galtür avalanche": {
+    "it": "Valanga di Galtür"
+  },
+  "1999 Jiji earthquake": {
+    "fr": "Séisme de 1999 à Chichi",
+    "es": "Terremoto de Chichi de 1999",
+    "ca": "Terratrèmol de Chichi del 1999",
+    "it": "Terremoto di Jiji del 1999"
+  },
+  "1999 Odisha cyclone": {
+    "fr": "Cyclone d'Orissa",
+    "it": "Ciclone dell'Orissa del 1999"
   },
   "1999 İzmit earthquake": {
     "fr": "Séisme de 1999 à Izmit",
@@ -188,10 +313,19 @@
     "es": "Terremoto de Guyarat de 2001",
     "it": "Terremoto del Gujarat del 2001"
   },
+  "2002 European floods": {
+    "fr": "Inondations européennes de 2002",
+    "es": "Inundaciones europeas de 2002",
+    "it": "Alluvione europea dell'agosto 2002"
+  },
   "2003 Bam earthquake": {
     "fr": "Séisme de 2003 à Bam",
     "es": "Terremoto de Bam de 2003",
     "it": "Terremoto di Bam del 2003"
+  },
+  "2003 Boumerdès earthquake": {
+    "fr": "Séisme de 2003 à Boumerdès",
+    "es": "Terremoto de Bumerdés de 2003"
   },
   "2004 Indian Ocean earthquake and tsunami": {
     "fr": "Séisme et tsunami de 2004 dans l'océan Indien",
@@ -205,6 +339,15 @@
     "ca": "Terratrèmol del Caixmir de 2005",
     "it": "Terremoto del Kashmir del 2005"
   },
+  "2006 Yogyakarta earthquake": {
+    "fr": "Séisme de mai 2006 à Java",
+    "es": "Terremoto de Java de mayo de 2006"
+  },
+  "2007 Peru earthquake": {
+    "fr": "Séisme de 2007 au Pérou",
+    "es": "Terremoto del Perú de 2007",
+    "it": "Terremoto del Perù del 2007"
+  },
   "2008 Sichuan earthquake": {
     "fr": "Séisme de 2008 au Sichuan",
     "es": "Terremoto de Sichuan de 2008",
@@ -216,6 +359,23 @@
     "es": "Terremoto de L'Aquila de 2009",
     "ca": "Terratrèmol de L'Aquila de 2009",
     "it": "Terremoto dell'Aquila del 2009"
+  },
+  "2009 Samoa earthquake and tsunami": {
+    "fr": "Séisme de 2009 aux Samoa",
+    "es": "Terremoto de Samoa de 2009",
+    "it": "Terremoto delle Samoa del 2009"
+  },
+  "2009 Sumatra earthquakes": {
+    "fr": "Séisme de 2009 à Sumatra",
+    "es": "Terremoto de Sumatra de 2009",
+    "ca": "Terratrèmol de Sumatra del 2009",
+    "it": "Terremoto di Sumatra del 2009"
+  },
+  "2010 Chile earthquake": {
+    "fr": "Séisme de 2010 au Chili",
+    "es": "Terremoto de Chile de 2010",
+    "ca": "Terratrèmol de Xile de 2010",
+    "it": "Terremoto del Cile del 2010"
   },
   "2010 Haiti earthquake": {
     "fr": "Séisme de 2010 en Haïti",
@@ -229,11 +389,25 @@
     "ca": "Inundacions del Pakistan de 2010",
     "it": "Alluvione del Pakistan del 2010"
   },
+  "2010 Yushu earthquake": {
+    "fr": "Séisme de 2010 de Yushu",
+    "es": "Terremoto de Yushu de 2010",
+    "it": "Terremoto dello Yushu del 2010"
+  },
+  "2010–2011 Queensland floods": {
+    "fr": "Inondations au Queensland en 2010-2011",
+    "ca": "Inundacions d'Austràlia del 2010-2011",
+    "it": "Inondazioni nel Queensland (2010-2011)"
+  },
   "2011 Christchurch earthquake": {
     "fr": "Séisme de 2011 en Nouvelle-Zélande",
     "es": "Terremoto de Christchurch de febrero de 2011",
     "ca": "Terratrèmol de Christchurch del febrer de 2011",
     "it": "Terremoto di Christchurch del 2011"
+  },
+  "2011 Thailand floods": {
+    "fr": "Inondations de 2011 en Thaïlande",
+    "es": "Inundaciones de Tailandia de 2011"
   },
   "2011 Tōhoku earthquake and tsunami": {
     "fr": "Séisme de 2011 de la côte Pacifique du Tōhoku",
@@ -244,10 +418,26 @@
   "2013 North India floods": {
     "es": "Inundaciones del norte de India de 2013"
   },
+  "2016 Ecuador earthquake": {
+    "fr": "Séisme de 2016 en Équateur",
+    "es": "Terremoto de Ecuador de 2016",
+    "ca": "Terratrèmol de l'Equador d'abril de 2016",
+    "it": "Terremoto dell'Ecuador del 2016"
+  },
   "2016 Fort McMurray wildfire": {
     "fr": "Incendie de Fort McMurray",
     "es": "Incendio forestal de Fort McMurray",
     "ca": "Incendi forestal de Fort McMurray"
+  },
+  "2016 Kumamoto earthquakes": {
+    "fr": "Séismes de 2016 de Kumamoto",
+    "es": "Terremoto de Kumamoto de 2016",
+    "ca": "Terratrèmols de Kumamoto del 2016",
+    "it": "Terremoto di Kumamoto del 2016"
+  },
+  "2017 Mocoa landslide": {
+    "fr": "Tragédie de Mocoa",
+    "es": "Tragedia de Mocoa"
   },
   "2018 Attica wildfires": {
     "fr": "Feux de forêt de l'été 2018 en Attique",
@@ -259,11 +449,25 @@
     "es": "Terremoto de Célebes de 2018",
     "it": "Terremoto e maremoto di Sulawesi del 2018"
   },
+  "2018 Volcán de Fuego eruption": {
+    "fr": "Éruption du Volcán de Fuego en juin 2018",
+    "es": "Erupción del volcán de Fuego de 2018"
+  },
+  "2019 Whakaari / White Island eruption": {
+    "es": "Erupción de Isla Whakaari/White de 2019",
+    "it": "Eruzione del vulcano Whakaari / White Island del 9 dicembre 2019"
+  },
   "2019–20 Australian bushfire season": {
     "fr": "Feux de brousse de 2019-2020 en Australie",
     "es": "Temporada de incendios forestales de Australia 2019-2020",
     "ca": "Incendis forestals d'Austràlia (2019-2020)",
     "it": "Incendi in Australia del 2019-2020"
+  },
+  "2020 Beirut explosion": {
+    "fr": "Explosions au port de Beyrouth de 2020",
+    "es": "Explosiones en el puerto de Beirut de 2020",
+    "ca": "Explosió del port de Beirut",
+    "it": "Esplosione di Beirut"
   },
   "2021 Cumbre Vieja volcanic eruption": {
     "fr": "Éruption volcanique de La Palma de 2021",
@@ -274,6 +478,18 @@
     "fr": "Inondations de juillet 2021 en Europe",
     "es": "Inundaciones en Europa Central de 2021",
     "it": "Alluvioni in Europa del luglio 2021"
+  },
+  "2022 Hunga Tonga–Hunga Haʻapai eruption and tsunami": {
+    "fr": "Éruption du Hunga Tonga en 2022",
+    "es": "Erupción del Hunga Tonga de 2022",
+    "ca": "Erupció de l'Hunga Tonga del 2022",
+    "it": "Eruzione dell'Hunga Tonga del 2022"
+  },
+  "2023 Al Haouz earthquake": {
+    "fr": "Séisme de 2023 au Maroc",
+    "es": "Terremoto de Marrakech-Safí de 2023",
+    "ca": "Terratrèmol de Marràqueix-Safi de 2023",
+    "it": "Terremoto in Marrakech-Safi del 2023"
   },
   "2023 Hawaii wildfires": {
     "fr": "Feux de forêt de 2023 à Hawaï",
@@ -286,6 +502,16 @@
     "ca": "Terratrèmols de Turquia, Síria i el Kurdistan del 2023",
     "it": "Terremoto in Turchia e Siria del 2023"
   },
+  "2024 Chilean wildfires": {
+    "fr": "Feux de forêt de 2024 au Chili",
+    "es": "Incendios forestales en Chile de 2024"
+  },
+  "2024 Jasper wildfire": {},
+  "2024 Noto earthquake": {
+    "fr": "Séisme de 2024 dans la péninsule de Noto",
+    "es": "Terremoto de la península de Noto de 2024",
+    "it": "Terremoto della penisola di Noto del 2024"
+  },
   "2024 Rio Grande do Sul floods": {
     "fr": "Inondations au Brésil en 2024",
     "es": "Inundaciones de Río Grande del Sur de 2024",
@@ -297,9 +523,19 @@
     "ca": "Gota freda de 2024 al País Valencià",
     "it": "Alluvione della Spagna del 2024"
   },
+  "2025 Blatten glacier collapse": {
+    "fr": "Effondrement du glacier du Birch",
+    "es": "Colapso del glaciar Birch de 2025"
+  },
   "ANZAC Cove": {
     "fr": "Baie Anzac",
     "es": "Cala ANZAC"
+  },
+  "Aberfan disaster": {
+    "fr": "Catastrophe d'Aberfan",
+    "es": "Catástrofe de Aberfan",
+    "ca": "Catàstrofe d'Aberfan",
+    "it": "Disastro di Aberfan"
   },
   "Absheron Peninsula": {
     "fr": "Péninsule d'Abşeron",
@@ -312,6 +548,12 @@
     "es": "Abu Simbel",
     "ca": "Abu Simbel",
     "it": "Abu Simbel"
+  },
+  "Abydos, Egypt": {
+    "fr": "Abydos (Égypte)",
+    "es": "Abidos",
+    "ca": "Abidos",
+    "it": "Abido (Egitto)"
   },
   "Aceh": {
     "fr": "Aceh",
@@ -367,17 +609,50 @@
     "ca": "Afganistan",
     "it": "Afghanistan"
   },
+  "Afsluitdijk": {
+    "fr": "Afsluitdijk",
+    "es": "Afsluitdijk",
+    "ca": "Afsluitdijk",
+    "it": "Afsluitdijk"
+  },
   "Agadez": {
     "fr": "Agadez",
     "es": "Agadez",
     "ca": "Agadez",
     "it": "Agadez"
   },
+  "Ahu Tongariki": {
+    "fr": "Ahu Tongariki",
+    "es": "Ahu Tongariki"
+  },
+  "Ai-Khanoum": {
+    "fr": "Aï Khanoum",
+    "es": "Alejandría de Oxiana",
+    "ca": "Ai-Khanum",
+    "it": "Ai-Khanum"
+  },
   "Ajanta Caves": {
     "fr": "Ajantâ",
     "es": "Ajantā",
     "ca": "Coves d'Ajanta",
     "it": "Grotte di Ajanta"
+  },
+  "Akashi Kaikyo Bridge": {
+    "fr": "Pont du détroit d'Akashi",
+    "es": "Puente del estrecho de Akashi",
+    "ca": "Pont Akashi-Kaikyo",
+    "it": "Ponte dello stretto di Akashi"
+  },
+  "Akosombo Dam": {
+    "fr": "Barrage d'Akosombo",
+    "es": "Presa de Akosombo",
+    "it": "Diga di Akosombo"
+  },
+  "Akrotiri (prehistoric city)": {
+    "fr": "Akrotiri (Santorin)",
+    "es": "Acrotiri (Santorini)",
+    "ca": "Akrotiri (Santorí)",
+    "it": "Akrotiri (Santorini)"
   },
   "Aktau": {
     "fr": "Aktaou",
@@ -468,6 +743,12 @@
     "ca": "Massís de l'Altai",
     "it": "Monti Altaj"
   },
+  "Amarna": {
+    "fr": "Amarna",
+    "es": "Amarna",
+    "ca": "Al-Amārna",
+    "it": "Amarna"
+  },
   "Amazon River": {
     "fr": "Amazone (fleuve)",
     "es": "Río Amazonas",
@@ -479,11 +760,22 @@
     "es": "Selva amazónica",
     "ca": "Selva amazònica"
   },
+  "Amber Fort": {
+    "fr": "Fort d'Amber",
+    "es": "Fuerte Amber",
+    "it": "Forte Amber"
+  },
   "Ambrym": {
     "fr": "Ambrym",
     "es": "Ambrym",
     "ca": "Ambrym",
     "it": "Ambrym"
+  },
+  "Amphitheatre of El Jem": {
+    "fr": "Amphithéâtre d'El Jem",
+    "es": "Anfiteatro de El Djem",
+    "ca": "Amfiteatre d'El Djem",
+    "it": "Anfiteatro romano di El Jem"
   },
   "Amsterdam": {
     "fr": "Amsterdam",
@@ -514,6 +806,12 @@
     "es": "Anchorage",
     "ca": "Anchorage",
     "it": "Anchorage"
+  },
+  "Ancient Corinth": {
+    "fr": "Histoire de Corinthe dans l'Antiquité",
+    "es": "Antigua Corinto",
+    "ca": "Antiga Corint",
+    "it": "Corinto (città antica)"
   },
   "Andalusia": {
     "fr": "Andalousie",
@@ -609,17 +907,38 @@
     "ca": "Mont Cook",
     "it": "Aoraki/Monte Cook"
   },
+  "Apamea, Syria": {
+    "fr": "Apamée",
+    "es": "Apamea (Siria)",
+    "ca": "Apamea",
+    "it": "Apamea"
+  },
   "Apennine Mountains": {
     "fr": "Apennins",
     "es": "Apeninos",
     "ca": "Apenins",
     "it": "Appennini"
   },
+  "Aphrodisias": {
+    "fr": "Aphrodisias",
+    "es": "Afrodisias",
+    "ca": "Afrodísias de Cària",
+    "it": "Afrodisia (Caria)"
+  },
+  "Apollonia (Illyria)": {
+    "fr": "Apollonia d'Illyrie",
+    "es": "Apolonia de Iliria",
+    "ca": "Apol·lònia d'Il·líria",
+    "it": "Apollonia (Albania)"
+  },
   "Appalachian Mountains": {
     "fr": "Appalaches",
     "es": "Apalaches",
     "ca": "Apalatxes",
     "it": "Appalachi"
+  },
+  "Appomattox Court House National Historical Park": {
+    "fr": "Parc historique national d'Appomattox Court House"
   },
   "April 2015 Nepal earthquake": {
     "fr": "Séismes de 2015 au Népal",
@@ -632,6 +951,18 @@
     "es": "Apulia",
     "ca": "Pulla",
     "it": "Puglia"
+  },
+  "Aqueduct of Segovia": {
+    "fr": "Aqueduc de Ségovie",
+    "es": "Acueducto de Segovia",
+    "ca": "Aqüeducte de Segòvia",
+    "it": "Acquedotto di Segovia"
+  },
+  "Aquileia": {
+    "fr": "Aquilée",
+    "es": "Aquilea (Italia)",
+    "ca": "Aquileia",
+    "it": "Aquileia"
   },
   "Arabian Peninsula": {
     "fr": "Arabie",
@@ -675,6 +1006,12 @@
     "ca": "Aravalli",
     "it": "Monti Aravalli"
   },
+  "Arc de Triomphe": {
+    "fr": "Arc de triomphe de l'Étoile",
+    "es": "Arco de Triunfo de París",
+    "ca": "Arc de Triomf de l'Étoile",
+    "it": "Arco di Trionfo (Parigi)"
+  },
   "Ardennes": {
     "fr": "Ardenne",
     "es": "Ardenas (región)",
@@ -686,6 +1023,10 @@
     "es": "Área 51",
     "ca": "Àrea 51",
     "it": "Area 51"
+  },
+  "Arecibo Observatory": {
+    "fr": "Observatoire astronomique d'Arecibo",
+    "es": "Observatorio de Arecibo"
   },
   "Arenal Volcano": {
     "fr": "Arenal (volcan)",
@@ -716,6 +1057,12 @@
     "ca": "Tragèdia d'Armero",
     "it": "Eruzione del Nevado del Ruiz del 1985"
   },
+  "Armistice of 11 November 1918": {
+    "fr": "Armistice du 11 novembre 1918",
+    "es": "Armisticio del 11 de noviembre de 1918",
+    "ca": "Armistici de Compiègne",
+    "it": "Armistizio di Compiègne"
+  },
   "Arnhem Land": {
     "fr": "Terre d'Arnhem",
     "es": "Tierra de Arnhem",
@@ -740,6 +1087,24 @@
     "ca": "Assam",
     "it": "Assam"
   },
+  "Assassination of Archduke Franz Ferdinand": {
+    "fr": "Attentat de Sarajevo",
+    "es": "Atentado de Sarajevo",
+    "ca": "Assassinat de Sarajevo",
+    "it": "Attentato di Sarajevo"
+  },
+  "Assassination of John F. Kennedy": {
+    "fr": "Assassinat de John F. Kennedy",
+    "es": "Asesinato de John F. Kennedy",
+    "ca": "Atemptat contra John F. Kennedy",
+    "it": "Assassinio di John Fitzgerald Kennedy"
+  },
+  "Assur": {
+    "fr": "Assur (ville)",
+    "es": "Aššur",
+    "ca": "Assur",
+    "it": "Assur (città antica)"
+  },
   "Astana": {
     "fr": "Astana",
     "es": "Astaná",
@@ -758,6 +1123,11 @@
     "ca": "Desert d'Atacama",
     "it": "Deserto di Atacama"
   },
+  "Atatürk Dam": {
+    "fr": "Barrage Atatürk",
+    "es": "Embalse de Atatürk",
+    "it": "Diga di Atatürk"
+  },
   "Athens": {
     "fr": "Athènes",
     "es": "Atenas",
@@ -770,6 +1140,24 @@
     "ca": "Serralada de l'Atles",
     "it": "Atlante (catena montuosa)"
   },
+  "Atomic bombings of Hiroshima and Nagasaki": {
+    "fr": "Bombardements atomiques d'Hiroshima et de Nagasaki",
+    "es": "Bombardeos atómicos de Hiroshima y Nagasaki",
+    "ca": "Bombardejos atòmics d'Hiroshima i Nagasaki",
+    "it": "Bombardamenti atomici di Hiroshima e Nagasaki"
+  },
+  "Atomium": {
+    "fr": "Atomium",
+    "es": "Atomium",
+    "ca": "Atomium",
+    "it": "Atomium"
+  },
+  "Attack on the Moncada Barracks": {
+    "fr": "Attaque de la caserne de Moncada",
+    "es": "Asalto al Cuartel Moncada",
+    "ca": "Assalt a la caserna Moncada",
+    "it": "Assalto alla caserma Moncada"
+  },
   "Auckland": {
     "fr": "Auckland",
     "es": "Auckland",
@@ -780,6 +1168,12 @@
     "fr": "Séisme du 24 août 2016 en Italie",
     "es": "Terremoto de Italia central de agosto de 2016",
     "ca": "Terratrèmol d'Itàlia central d'agost de 2016"
+  },
+  "Auschwitz concentration camp": {
+    "fr": "Auschwitz",
+    "es": "Campo de concentración de Auschwitz",
+    "ca": "Auschwitz",
+    "it": "Campo di concentramento di Auschwitz"
   },
   "Australia": {
     "fr": "Australie",
@@ -799,6 +1193,12 @@
     "ca": "Península d'Avalon",
     "it": "Penisola di Avalon"
   },
+  "Avebury": {
+    "fr": "Avebury",
+    "es": "Avebury",
+    "ca": "Avebury",
+    "it": "Avebury"
+  },
   "Axum": {
     "fr": "Aksoum",
     "es": "Axum (ciudad)",
@@ -810,6 +1210,12 @@
     "es": "Región de Aysén del General Carlos Ibáñez del Campo",
     "ca": "Regió d'Aysén",
     "it": "Regione di Aysén"
+  },
+  "Ayutthaya Historical Park": {
+    "fr": "Parc historique d'Ayutthaya",
+    "es": "Parque histórico de Ayutthaya",
+    "ca": "Ayutthaya",
+    "it": "Parco storico di Ayutthaya"
   },
   "Azerbaijan": {
     "fr": "Azerbaïdjan",
@@ -829,11 +1235,23 @@
     "ca": "Aïr",
     "it": "Aïr"
   },
+  "Aït Benhaddou": {
+    "fr": "Ksar d'Aït-ben-Haddou",
+    "es": "Ksar de Ait Ben Hadu",
+    "ca": "Ksar d'Aït-Ben-Haddou",
+    "it": "Ait-Ben-Haddou"
+  },
   "Baalbek": {
     "fr": "Baalbek",
     "es": "Baalbek",
     "ca": "Baalbek",
     "it": "Baalbek"
+  },
+  "Babi Yar": {
+    "fr": "Babi Yar",
+    "es": "Babi Yar",
+    "ca": "Babi Iar",
+    "it": "Babij Jar"
   },
   "Babylon": {
     "fr": "Babylone",
@@ -851,6 +1269,12 @@
     "es": "Bahía de Baffin",
     "ca": "Badia de Baffin",
     "it": "Baia di Baffin"
+  },
+  "Bagan": {
+    "fr": "Bagan",
+    "es": "Bagan",
+    "ca": "Bagan",
+    "it": "Bagan"
   },
   "Bahia": {
     "fr": "Bahia",
@@ -922,6 +1346,12 @@
     "ca": "Mar de Banda",
     "it": "Mar di Banda"
   },
+  "Bandung Conference": {
+    "fr": "Conférence de Bandung",
+    "es": "Conferencia de Bandung",
+    "ca": "Conferència de Bandung",
+    "it": "Conferenza di Bandung"
+  },
   "Bangkok": {
     "fr": "Bangkok",
     "es": "Bangkok",
@@ -975,6 +1405,12 @@
     "ca": "Muntanyes Barisan",
     "it": "Bukit Barisan"
   },
+  "Basilica of Our Lady of Peace": {
+    "fr": "Basilique Notre-Dame-de-la-Paix de Yamoussoukro",
+    "es": "Basílica de Nuestra Señora de la Paz (Yamusukro)",
+    "ca": "Basílica de Nostra Senyora de la Pau",
+    "it": "Basilica di Nostra Signora della Pace"
+  },
   "Basilicata": {
     "fr": "Basilicate",
     "es": "Basilicata",
@@ -993,11 +1429,23 @@
     "ca": "Estret de Bass",
     "it": "Stretto di Bass"
   },
+  "Battle for Caen": {
+    "fr": "Bataille de Caen",
+    "es": "Batalla de Caen",
+    "ca": "Batalla de Caen (1944)",
+    "it": "Battaglia di Caen (1944)"
+  },
   "Battle of Actium": {
     "fr": "Bataille d'Actium",
     "es": "Batalla de Accio",
     "ca": "Batalla d'Àccium",
     "it": "Battaglia di Azio"
+  },
+  "Battle of Adrianople": {
+    "fr": "Bataille d'Andrinople (378)",
+    "es": "Batalla de Adrianópolis",
+    "ca": "Batalla d'Adrianòpolis (378)",
+    "it": "Battaglia di Adrianopoli (378)"
   },
   "Battle of Adwa": {
     "fr": "Bataille d'Adoua",
@@ -1011,11 +1459,35 @@
     "ca": "Batalla d'Azincourt",
     "it": "Battaglia di Azincourt"
   },
+  "Battle of Ain Jalut": {
+    "fr": "Bataille d'Aïn Djalout",
+    "es": "Batalla de Ain Yalut",
+    "ca": "Batalla d'Ayn Jalut",
+    "it": "Battaglia di Ayn Jalut"
+  },
+  "Battle of Alcácer Quibir": {
+    "fr": "Bataille des Trois Rois",
+    "es": "Batalla de Alcazarquivir",
+    "ca": "Batalla de Kasr al-Kabir",
+    "it": "Battaglia di Alcazarquivir"
+  },
   "Battle of Alesia": {
     "fr": "Siège d'Alésia",
     "es": "Batalla de Alesia",
     "ca": "Batalla d'Alèsia",
     "it": "Battaglia di Alesia"
+  },
+  "Battle of Aljubarrota": {
+    "fr": "Bataille d'Aljubarrota",
+    "es": "Batalla de Aljubarrota",
+    "ca": "Batalla d'Aljubarrota",
+    "it": "Battaglia di Aljubarrota"
+  },
+  "Battle of Almansa": {
+    "fr": "Bataille d'Almansa",
+    "es": "Batalla de Almansa",
+    "ca": "Batalla d'Almansa",
+    "it": "Battaglia di Almansa"
   },
   "Battle of Antietam": {
     "fr": "Bataille d'Antietam",
@@ -1029,9 +1501,20 @@
     "ca": "Desembarcament d'Anzio",
     "it": "Sbarco di Anzio"
   },
+  "Battle of Arcole": {
+    "fr": "Bataille du pont d'Arcole",
+    "es": "Batalla del puente de Arcole",
+    "it": "Battaglia del ponte di Arcole"
+  },
   "Battle of Arnhem": {
     "fr": "Bataille d'Arnhem",
     "es": "Batalla de Arnhem"
+  },
+  "Battle of Attu": {
+    "fr": "Bataille d'Attu",
+    "es": "Batalla de Attu",
+    "ca": "Batalla d'Attu",
+    "it": "Battaglia di Attu"
   },
   "Battle of Austerlitz": {
     "fr": "Bataille d'Austerlitz",
@@ -1045,6 +1528,12 @@
     "ca": "Batalla d'Ayacucho",
     "it": "Battaglia di Ayacucho"
   },
+  "Battle of Bailén": {
+    "fr": "Bataille de Bailén",
+    "es": "Batalla de Bailén",
+    "ca": "Batalla de Bailèn",
+    "it": "Battaglia di Bailén"
+  },
   "Battle of Balaclava": {
     "fr": "Bataille de Balaklava",
     "es": "Batalla de Balaclava",
@@ -1057,11 +1546,37 @@
     "ca": "Batalla de Bannockburn",
     "it": "Battaglia di Bannockburn"
   },
+  "Battle of Beersheba (1917)": {
+    "fr": "Bataille de Beer-Sheva (1917)",
+    "es": "Batalla de Beerseba (1917)"
+  },
+  "Battle of Belleau Wood": {
+    "fr": "Bataille du bois Belleau",
+    "es": "Batalla del bosque de Belleau",
+    "it": "Battaglia di Bosco Belleau"
+  },
+  "Battle of Berezina": {
+    "fr": "Bataille de la Bérézina",
+    "es": "Batalla del Berézina",
+    "ca": "Batalla del Berézina",
+    "it": "Battaglia della Beresina"
+  },
+  "Battle of Bir Hakeim": {
+    "fr": "Bataille de Bir Hakeim",
+    "es": "Batalla de Bir Hakeim",
+    "ca": "Batalla de Bir Hakeim",
+    "it": "Battaglia di Bir Hacheim"
+  },
   "Battle of Blenheim": {
     "fr": "Bataille de Höchstädt (1704)",
     "es": "Batalla de Höchstädt (1704)",
     "ca": "Batalla de Blenheim",
     "it": "Battaglia di Blenheim"
+  },
+  "Battle of Blood River": {
+    "fr": "Bataille de Blood River",
+    "es": "Batalla del Río Sangriento",
+    "it": "Battaglia di Blood River"
   },
   "Battle of Borodino": {
     "fr": "Bataille de la Moskova",
@@ -1075,16 +1590,40 @@
     "ca": "Batalla de Bosworth Field",
     "it": "Battaglia di Bosworth Field"
   },
+  "Battle of Bouvines": {
+    "fr": "Bataille de Bouvines",
+    "es": "Batalla de Bouvines",
+    "ca": "Batalla de Bouvines",
+    "it": "Battaglia di Bouvines"
+  },
   "Battle of Boyacá": {
     "fr": "Bataille de Boyacá",
     "es": "Batalla de Boyacá",
     "ca": "Batalla de Boyacá",
     "it": "Battaglia di Boyacá"
   },
+  "Battle of Bukit Timah": {},
+  "Battle of Bunker Hill": {
+    "fr": "Bataille de Bunker Hill",
+    "es": "Batalla de Bunker Hill",
+    "ca": "Batalla de Bunker Hill",
+    "it": "Battaglia di Bunker Hill"
+  },
+  "Battle of Buxar": {
+    "fr": "Bataille de Buxar",
+    "es": "Batalla de Buxar",
+    "it": "Battaglia di Buxar"
+  },
   "Battle of Cajamarca": {
     "fr": "Bataille de Cajamarca",
     "es": "Captura de Atahualpa",
     "it": "Battaglia di Cajamarca"
+  },
+  "Battle of Cambrai (1917)": {
+    "fr": "Bataille de Cambrai (1917)",
+    "es": "Batalla de Cambrai (1917)",
+    "ca": "Batalla de Cambrai (1917)",
+    "it": "Battaglia di Cambrai"
   },
   "Battle of Cannae": {
     "fr": "Bataille de Cannes",
@@ -1098,17 +1637,55 @@
     "ca": "Batalla de Caporetto",
     "it": "Battaglia di Caporetto"
   },
+  "Battle of Carabobo": {
+    "fr": "Bataille de Carabobo (1821)",
+    "es": "Batalla de Carabobo (1821)",
+    "it": "Battaglia di Carabobo"
+  },
+  "Battle of Carrhae": {
+    "fr": "Bataille de Carrhes",
+    "es": "Batalla de Carras",
+    "ca": "Batalla de Carres",
+    "it": "Battaglia di Carre"
+  },
   "Battle of Chaeronea (338 BC)": {
     "fr": "Bataille de Chéronée (338 av. J.-C.)",
     "es": "Batalla de Queronea",
     "ca": "Batalla de Queronea (338 aC)",
     "it": "Battaglia di Cheronea (338 a.C.)"
   },
+  "Battle of Chaldiran": {
+    "fr": "Bataille de Tchaldiran",
+    "es": "Batalla de Chaldiran",
+    "it": "Battaglia di Cialdiran"
+  },
+  "Battle of Chickamauga": {
+    "fr": "Bataille de Chickamauga",
+    "es": "Batalla de Chickamauga",
+    "ca": "Batalla de Chickamauga",
+    "it": "Battaglia di Chickamauga"
+  },
+  "Battle of Chosin Reservoir": {
+    "fr": "Bataille du réservoir de Chosin",
+    "es": "Batalla del embalse de Chosin",
+    "it": "Battaglia del bacino di Chosin"
+  },
+  "Battle of Covadonga": {
+    "fr": "Bataille de Covadonga",
+    "es": "Batalla de Covadonga",
+    "ca": "Batalla de Covadonga",
+    "it": "Battaglia di Covadonga"
+  },
   "Battle of Crécy": {
     "fr": "Bataille de Crécy",
     "es": "Batalla de Crécy",
     "ca": "Batalla de Crécy",
     "it": "Battaglia di Crécy"
+  },
+  "Battle of Cuito Cuanavale": {
+    "fr": "Bataille de Cuito Cuanavale",
+    "es": "Batalla de Cuito Cuanavale",
+    "ca": "Batalla de Cuito Cuanavale"
   },
   "Battle of Culloden": {
     "fr": "Bataille de Culloden",
@@ -1121,6 +1698,33 @@
     "es": "Batalla de Dien Bien Phu",
     "ca": "Batalla de Dien Bien Phu",
     "it": "Battaglia di Dien Bien Phu"
+  },
+  "Battle of Eylau": {
+    "fr": "Bataille d'Eylau",
+    "es": "Batalla de Eylau",
+    "it": "Battaglia di Eylau"
+  },
+  "Battle of Flodden": {
+    "fr": "Bataille de Flodden Field",
+    "es": "Batalla de Flodden Field",
+    "it": "Battaglia di Flodden Field"
+  },
+  "Battle of Fontenoy": {
+    "fr": "Bataille de Fontenoy",
+    "es": "Batalla de Fontenoy",
+    "ca": "Batalla de Fontenoy",
+    "it": "Battaglia di Fontenoy"
+  },
+  "Battle of Fredericksburg": {
+    "fr": "Bataille de Fredericksburg",
+    "es": "Batalla de Fredericksburg",
+    "ca": "Batalla de Fredericksburg",
+    "it": "Battaglia di Fredericksburg"
+  },
+  "Battle of Gela (1943)": {
+    "fr": "Bataille de Gela",
+    "es": "Batalla de Gela (1943)",
+    "it": "Battaglia di Gela (1943)"
   },
   "Battle of Gettysburg": {
     "fr": "Bataille de Gettysburg",
@@ -1140,6 +1744,11 @@
     "it": "Battaglia di Grunwald"
   },
   "Battle of Haldighati": {},
+  "Battle of Hamburger Hill": {
+    "fr": "Bataille d'Hamburger Hill",
+    "es": "Batalla de la Colina de la Hamburguesa",
+    "it": "Battaglia di Hamburger Hill"
+  },
   "Battle of Hastings": {
     "fr": "Bataille d'Hastings",
     "es": "Batalla de Hastings",
@@ -1152,17 +1761,142 @@
     "ca": "Batalla de Hattin",
     "it": "Battaglia di Hattin"
   },
+  "Battle of Huế": {
+    "fr": "Bataille de Huế",
+    "es": "Batalla de Huế",
+    "it": "Battaglia di Huế"
+  },
+  "Battle of Hürtgen Forest": {
+    "fr": "Bataille de la forêt de Hürtgen",
+    "es": "Batalla del Bosque de Hürtgen",
+    "ca": "Batalla del Bosc de Hürtgen",
+    "it": "Battaglia della Foresta di Hürtgen"
+  },
+  "Battle of Imphal": {
+    "fr": "Bataille d'Imphal",
+    "es": "Batalla de Imfal",
+    "ca": "Batalla d'Imphal",
+    "it": "Battaglia di Imphal"
+  },
+  "Battle of Inchon": {
+    "fr": "Bataille d'Incheon",
+    "es": "Batalla de Incheon",
+    "ca": "Batalla d'Inchon",
+    "it": "Battaglia di Incheon"
+  },
   "Battle of Isandlwana": {
     "fr": "Bataille d'Isandhlwana",
     "es": "Batalla de Isandlwana",
     "ca": "Batalla d'Isandhlwana",
     "it": "Battaglia di Isandlwana"
   },
+  "Battle of Jena–Auerstedt": {
+    "fr": "Bataille d'Iéna",
+    "es": "Batalla de Jena",
+    "ca": "Batalla de Jena",
+    "it": "Battaglia di Jena"
+  },
+  "Battle of Junín": {
+    "fr": "Bataille de Junín",
+    "es": "Batalla de Junín",
+    "it": "Battaglia di Junín"
+  },
+  "Battle of Kadesh": {
+    "fr": "Bataille de Qadesh",
+    "es": "Batalla de Qadesh",
+    "ca": "Batalla de Cadeix",
+    "it": "Battaglia di Qadeš"
+  },
+  "Battle of Karbala": {
+    "fr": "Bataille de Kerbala",
+    "es": "Batalla de Kerbala",
+    "ca": "Batalla de Karbala",
+    "it": "Battaglia di Kerbela"
+  },
+  "Battle of Kasserine Pass": {
+    "fr": "Bataille de Kasserine",
+    "es": "Batalla del paso de Kasserine",
+    "ca": "Batalla del Pas de Kasserine",
+    "it": "Battaglia del passo di Kasserine"
+  },
+  "Battle of Kohima": {
+    "fr": "Bataille de Kohima",
+    "es": "Batalla de Kohima",
+    "ca": "Batalla de Kohima",
+    "it": "Battaglia di Kohima"
+  },
+  "Battle of Kulikovo": {
+    "fr": "Bataille de Koulikovo",
+    "es": "Batalla de Kulikovo",
+    "ca": "Batalla de Kulikovo",
+    "it": "Battaglia di Kulikovo"
+  },
+  "Battle of Kwajalein": {
+    "fr": "Bataille de Kwajalein",
+    "it": "Battaglia di Kwajalein"
+  },
+  "Battle of Lake Trasimene": {
+    "fr": "Bataille du lac Trasimène",
+    "es": "Batalla del Lago Trasimeno",
+    "ca": "Batalla del llac Trasimè",
+    "it": "Battaglia del lago Trasimeno"
+  },
+  "Battle of Las Navas de Tolosa": {
+    "fr": "Bataille de Las Navas de Tolosa",
+    "es": "Batalla de las Navas de Tolosa",
+    "ca": "Batalla de Las Navas de Tolosa",
+    "it": "Battaglia di Las Navas de Tolosa"
+  },
+  "Battle of Lechfeld": {
+    "fr": "Bataille du Lechfeld",
+    "es": "Batalla de Lechfeld",
+    "ca": "Batalla de Lechfeld",
+    "it": "Battaglia di Lechfeld"
+  },
+  "Battle of Leipzig": {
+    "fr": "Bataille de Leipzig (1813)",
+    "es": "Batalla de Leipzig",
+    "ca": "Batalla de Leipzig",
+    "it": "Battaglia di Lipsia"
+  },
+  "Battle of Lepanto": {
+    "fr": "Bataille de Lépante",
+    "es": "Batalla de Lepanto",
+    "ca": "Batalla de Lepant (1571)",
+    "it": "Battaglia di Lepanto"
+  },
+  "Battle of Leuctra": {
+    "fr": "Bataille de Leuctres",
+    "es": "Batalla de Leuctra",
+    "ca": "Batalla de Leuctra",
+    "it": "Battaglia di Leuttra"
+  },
+  "Battle of Long Tan": {
+    "fr": "Bataille de Long Tan"
+  },
   "Battle of Lützen (1632)": {
     "fr": "Bataille de Lützen (1632)",
     "es": "Batalla de Lützen (1632)",
     "ca": "Batalla de Lützen (1632)",
     "it": "Battaglia di Lützen (1632)"
+  },
+  "Battle of Mactan": {
+    "fr": "Bataille de Mactan",
+    "es": "Batalla de Mactán",
+    "ca": "Batalla de Mactan",
+    "it": "Battaglia di Mactan"
+  },
+  "Battle of Maipú": {
+    "fr": "Bataille de Maipú",
+    "es": "Batalla de Maipú",
+    "it": "Battaglia di Maipú"
+  },
+  "Battle of Maleme": {},
+  "Battle of Malplaquet": {
+    "fr": "Bataille de Malplaquet",
+    "es": "Batalla de Malplaquet",
+    "ca": "Batalla de Malplaquet",
+    "it": "Battaglia di Malplaquet"
   },
   "Battle of Manzikert": {
     "fr": "Bataille de Manzikert",
@@ -1194,11 +1928,63 @@
     "ca": "Batalla de Montecassino",
     "it": "Battaglia di Cassino"
   },
+  "Battle of Myeongnyang": {
+    "fr": "Bataille de Myong-Yang",
+    "es": "Batalla de Myeongnyang",
+    "it": "Battaglia di Myeongnyang"
+  },
+  "Battle of Nagashino": {
+    "fr": "Bataille de Nagashino",
+    "es": "Batalla de Nagashino",
+    "ca": "Batalla de Nagashino",
+    "it": "Battaglia di Nagashino"
+  },
+  "Battle of Narva (1700)": {
+    "fr": "Bataille de Narva (1700)",
+    "es": "Batalla de Narva (1700)",
+    "ca": "Batalla de Narva (1700)",
+    "it": "Battaglia di Narva (1700)"
+  },
+  "Battle of Naseby": {
+    "fr": "Bataille de Naseby",
+    "es": "Batalla de Naseby",
+    "it": "Battaglia di Naseby"
+  },
+  "Battle of New Orleans": {
+    "fr": "Bataille de La Nouvelle-Orléans",
+    "es": "Batalla de Nueva Orleans",
+    "ca": "Batalla de Nova Orleans",
+    "it": "Battaglia di New Orleans"
+  },
+  "Battle of Nicopolis": {
+    "fr": "Bataille de Nicopolis",
+    "es": "Batalla de Nicópolis",
+    "ca": "Batalla de Nicòpolis (1396)",
+    "it": "Battaglia di Nicopoli"
+  },
+  "Battle of Okinawa": {
+    "fr": "Bataille d'Okinawa",
+    "es": "Batalla de Okinawa",
+    "ca": "Batalla d'Okinawa",
+    "it": "Battaglia di Okinawa"
+  },
+  "Battle of Omdurman": {
+    "fr": "Bataille d'Omdurman",
+    "es": "Batalla de Omdurmán (1898)",
+    "ca": "Batalla d'Omdurman",
+    "it": "Battaglia di Omdurman"
+  },
   "Battle of Passchendaele": {
     "fr": "Bataille de Passchendaele",
     "es": "Tercera batalla de Ypres",
     "ca": "Batalla de Passendale",
     "it": "Battaglia di Passchendaele"
+  },
+  "Battle of Pavia": {
+    "fr": "Bataille de Pavie (1525)",
+    "es": "Batalla de Pavía",
+    "ca": "Batalla de Pavia",
+    "it": "Battaglia di Pavia (1525)"
   },
   "Battle of Peleliu": {
     "fr": "Bataille de Peleliu",
@@ -1206,11 +1992,35 @@
     "ca": "Batalla de Peleliu",
     "it": "Battaglia di Peleliu"
   },
+  "Battle of Pharsalus": {
+    "fr": "Bataille de Pharsale",
+    "es": "Batalla de Farsalia",
+    "ca": "Batalla de Farsàlia",
+    "it": "Battaglia di Farsalo"
+  },
+  "Battle of Pichincha": {
+    "fr": "Bataille de Pichincha",
+    "es": "Batalla de Pichincha",
+    "ca": "Batalla del Pichincha",
+    "it": "Battaglia di Pichincha"
+  },
   "Battle of Plassey": {
     "fr": "Bataille de Plassey",
     "es": "Batalla de Plassey",
     "ca": "Batalla de Plassey",
     "it": "Battaglia di Plassey"
+  },
+  "Battle of Plataea": {
+    "fr": "Bataille de Platées",
+    "es": "Batalla de Platea",
+    "ca": "Batalla de Platea",
+    "it": "Battaglia di Platea"
+  },
+  "Battle of Poitiers": {
+    "fr": "Bataille de Poitiers (1356)",
+    "es": "Batalla de Poitiers (1356)",
+    "ca": "Batalla de Poitiers",
+    "it": "Battaglia di Poitiers (1356)"
   },
   "Battle of Poltava": {
     "fr": "Bataille de Poltava",
@@ -1223,11 +2033,28 @@
     "es": "Batalla de Prójorovka",
     "it": "Battaglia di Prochorovka"
   },
+  "Battle of Puebla": {
+    "fr": "Bataille de Puebla",
+    "es": "Batalla de Puebla",
+    "ca": "Batalla de Puebla",
+    "it": "Battaglia di Puebla"
+  },
   "Battle of Red Cliffs": {
     "fr": "Bataille de la Falaise rouge",
     "es": "Batalla de los Acantilados Rojos",
     "ca": "Batalla dels Penya-segats Rojos",
     "it": "Battaglia di Chibi"
+  },
+  "Battle of Remagen": {
+    "fr": "Bataille de Remagen",
+    "es": "Batalla de Remagen",
+    "it": "Battaglia di Remagen"
+  },
+  "Battle of Rivoli": {
+    "fr": "Bataille de Rivoli (1797)",
+    "es": "Batalla de Rívoli",
+    "ca": "Batalla de Rivoli",
+    "it": "Battaglia di Rivoli"
   },
   "Battle of Rocroi": {
     "fr": "Bataille de Rocroi",
@@ -1235,11 +2062,39 @@
     "ca": "Batalla de Rocroi",
     "it": "Battaglia di Rocroi"
   },
+  "Battle of Roncevaux Pass": {
+    "fr": "Bataille de Roncevaux (778)",
+    "es": "Batalla de Roncesvalles",
+    "ca": "Batalla de Roncesvalls",
+    "it": "Battaglia di Roncisvalle"
+  },
+  "Battle of Rorke's Drift": {
+    "fr": "Bataille de Rorke's Drift",
+    "es": "Batalla de Rorke's Drift",
+    "ca": "Batalla de Rorke's Drift",
+    "it": "Battaglia di Rorke's Drift"
+  },
+  "Battle of Saipan": {
+    "fr": "Bataille de Saipan",
+    "es": "Batalla de Saipán",
+    "ca": "Batalla de Saipan",
+    "it": "Battaglia di Saipan"
+  },
   "Battle of Salamis": {
     "fr": "Bataille de Salamine",
     "es": "Batalla de Salamina",
     "ca": "Batalla de Salamina",
     "it": "Battaglia di Salamina"
+  },
+  "Battle of San Jacinto": {
+    "fr": "Bataille de San Jacinto (1836)",
+    "es": "Batalla de San Jacinto (1836)",
+    "ca": "Batalla de San Jacinto",
+    "it": "Battaglia di San Jacinto"
+  },
+  "Battle of San Juan Hill": {
+    "fr": "Bataille de San Juan",
+    "es": "Batalla de las Colinas de San Juan"
   },
   "Battle of Sedan": {
     "fr": "Bataille de Sedan",
@@ -1253,6 +2108,17 @@
     "ca": "Batalla de Sekigahara",
     "it": "Battaglia di Sekigahara"
   },
+  "Battle of Shanhai Pass": {
+    "fr": "Bataille de la passe de Shanhai",
+    "es": "Batalla del paso Shanhai",
+    "it": "Battaglia del passo Shanhai"
+  },
+  "Battle of Shiloh": {
+    "fr": "Bataille de Shiloh",
+    "es": "Batalla de Shiloh",
+    "ca": "Batalla de Shiloh",
+    "it": "Battaglia di Shiloh"
+  },
   "Battle of Solferino": {
     "fr": "Bataille de Solférino",
     "es": "Batalla de Solferino",
@@ -1264,11 +2130,58 @@
     "es": "Batalla de Spion Kop",
     "it": "Battaglia di Spion Kop"
   },
+  "Battle of Stalingrad": {
+    "fr": "Bataille de Stalingrad",
+    "es": "Batalla de Stalingrado",
+    "ca": "Batalla de Stalingrad",
+    "it": "Battaglia di Stalingrado"
+  },
+  "Battle of Stamford Bridge": {
+    "fr": "Bataille de Stamford Bridge",
+    "es": "Batalla de Stamford Bridge",
+    "ca": "Batalla de Stamford Bridge",
+    "it": "Battaglia di Stamford Bridge"
+  },
+  "Battle of Stirling Bridge": {
+    "fr": "Bataille du pont de Stirling",
+    "es": "Batalla del Puente de Stirling",
+    "ca": "Batalla del pont de Stirling",
+    "it": "Battaglia di Stirling Bridge"
+  },
+  "Battle of Tannenberg": {
+    "fr": "Bataille de Tannenberg (1914)",
+    "es": "Batalla de Tannenberg (1914)",
+    "ca": "Batalla de Tannenberg (1914)",
+    "it": "Battaglia di Tannenberg (1914)"
+  },
+  "Battle of Tarawa": {
+    "fr": "Bataille de Tarawa",
+    "es": "Batalla de Tarawa",
+    "ca": "Batalla de Tarawa",
+    "it": "Battaglia di Tarawa"
+  },
   "Battle of Thermopylae": {
     "fr": "Bataille des Thermopyles",
     "es": "Batalla de las Termópilas",
     "ca": "Batalla de les Termòpiles (480 aC)",
     "it": "Battaglia delle Termopili"
+  },
+  "Battle of Tondibi": {
+    "fr": "Bataille de Tondibi",
+    "es": "Batalla de Tondibi",
+    "ca": "Batalla de Tondibi",
+    "it": "Battaglia di Tondibi"
+  },
+  "Battle of Tours": {
+    "fr": "Bataille de Poitiers (732)",
+    "es": "Batalla de Poitiers (732)",
+    "ca": "Batalla de Poitiers (732)",
+    "it": "Battaglia di Poitiers (732)"
+  },
+  "Battle of Towton": {
+    "fr": "Bataille de Towton",
+    "es": "Batalla de Towton",
+    "it": "Battaglia di Towton"
   },
   "Battle of Trafalgar": {
     "fr": "Bataille de Trafalgar",
@@ -1276,16 +2189,51 @@
     "ca": "Batalla de Trafalgar",
     "it": "Battaglia di Trafalgar"
   },
+  "Battle of Trenton": {
+    "fr": "Bataille de Trenton",
+    "es": "Batalla de Trenton",
+    "ca": "Batalla de Trenton",
+    "it": "Battaglia di Trenton"
+  },
+  "Battle of Tuyutí": {
+    "fr": "Bataille de Tuyutí",
+    "es": "Batalla de Tuyutí",
+    "it": "Battaglia di Tuyutí"
+  },
+  "Battle of Valmy": {
+    "fr": "Bataille de Valmy",
+    "es": "Batalla de Valmy",
+    "ca": "Batalla de Valmy",
+    "it": "Battaglia di Valmy"
+  },
+  "Battle of Varna": {
+    "fr": "Bataille de Varna",
+    "es": "Batalla de Varna",
+    "ca": "Batalla de Varna",
+    "it": "Battaglia di Varna"
+  },
   "Battle of Verdun": {
     "fr": "Bataille de Verdun",
     "es": "Batalla de Verdún",
     "ca": "Batalla de Verdun",
     "it": "Battaglia di Verdun"
   },
+  "Battle of Vienna": {
+    "fr": "Bataille de Vienne",
+    "es": "Batalla de Kahlenberg",
+    "ca": "Setge de Viena (1683)",
+    "it": "Battaglia di Vienna"
+  },
   "Battle of Vimy Ridge": {
     "fr": "Bataille de la crête de Vimy",
     "es": "Batalla de la cresta de Vimy",
     "it": "Battaglia del crinale di Vimy"
+  },
+  "Battle of Vitoria": {
+    "fr": "Bataille de Vitoria",
+    "es": "Batalla de Vitoria",
+    "ca": "Batalla de Vitòria",
+    "it": "Battaglia di Vitoria"
   },
   "Battle of Wagram": {
     "fr": "Bataille de Wagram",
@@ -1299,17 +2247,34 @@
     "ca": "Batalla de Waterloo",
     "it": "Battaglia di Waterloo"
   },
+  "Battle of Westerplatte": {
+    "fr": "Bataille de Westerplatte",
+    "es": "Batalla de Westerplatte",
+    "it": "Battaglia della Westerplatte"
+  },
   "Battle of the Alamo": {
     "fr": "Siège de Fort Alamo",
     "es": "Batalla de El Álamo",
     "ca": "Setge d'El Álamo",
     "it": "Battaglia di Alamo"
   },
+  "Battle of the Boyne": {
+    "fr": "Bataille de la Boyne",
+    "es": "Batalla del Boyne",
+    "ca": "Batalla del Boyne",
+    "it": "Battaglia del Boyne"
+  },
   "Battle of the Little Bighorn": {
     "fr": "Bataille de Little Bighorn",
     "es": "Batalla de Little Bighorn",
     "ca": "Batalla de Little Bighorn",
     "it": "Battaglia del Little Bighorn"
+  },
+  "Battle of the Milvian Bridge": {
+    "fr": "Bataille du pont Milvius",
+    "es": "Batalla del Puente Milvio",
+    "ca": "Batalla del Pont Milvi",
+    "it": "Battaglia di Ponte Milvio"
   },
   "Battle of the Nile": {
     "fr": "Bataille d'Aboukir (1798)",
@@ -1334,6 +2299,30 @@
     "es": "Batalla del bosque de Teutoburgo",
     "ca": "Batalla del bosc de Teutoburg",
     "it": "Battaglia della foresta di Teutoburgo"
+  },
+  "Battle of the Yarmuk": {
+    "fr": "Bataille du Yarmouk",
+    "es": "Batalla de Yarmuk",
+    "ca": "Batalla del Yarmuk",
+    "it": "Battaglia dello Yarmuk"
+  },
+  "Battles of Lexington and Concord": {
+    "fr": "Batailles de Lexington et de Concord",
+    "es": "Batallas de Lexington y Concord",
+    "ca": "Batalles de Lexington i Concord",
+    "it": "Battaglia di Lexington"
+  },
+  "Battles of Rzhev": {
+    "fr": "Bataille de Rjev",
+    "es": "Batallas de Rzhev",
+    "ca": "Batalles de Rjev",
+    "it": "Battaglia di Ržev"
+  },
+  "Battles of Saratoga": {
+    "fr": "Batailles de Saratoga",
+    "es": "Batalla de Saratoga",
+    "ca": "Batalla de Saratoga",
+    "it": "Battaglia di Saratoga"
   },
   "Bavaria": {
     "fr": "Bavière",
@@ -1401,6 +2390,12 @@
     "ca": "Belukha",
     "it": "Belucha"
   },
+  "Belém Tower": {
+    "fr": "Tour de Belém",
+    "es": "Torre de Belém",
+    "ca": "Torre de Belém",
+    "it": "Torre di Belém"
+  },
   "Ben Nevis": {
     "fr": "Ben Nevis",
     "es": "Ben Nevis",
@@ -1425,6 +2420,12 @@
     "ca": "Berlín",
     "it": "Berlino"
   },
+  "Berlin Wall": {
+    "fr": "Mur de Berlin",
+    "es": "Muro de Berlín",
+    "ca": "Mur de Berlín",
+    "it": "Muro di Berlino"
+  },
   "Betpak-Dala": {
     "fr": "Steppe de la Faim (Kazakhstan)",
     "es": "Betpak-Dala",
@@ -1435,6 +2436,12 @@
     "es": "Río Betsiboka",
     "ca": "Riu Betsiboka",
     "it": "Betsiboka (fiume)"
+  },
+  "Bhopal disaster": {
+    "fr": "Catastrophe de Bhopal",
+    "es": "Desastre de Bhopal",
+    "ca": "Desastre de Bhopal",
+    "it": "Disastro di Bhopal"
   },
   "Bhutan": {
     "fr": "Bhoutan",
@@ -1448,6 +2455,17 @@
     "ca": "Bosc de Białowieża",
     "it": "Foresta di Białowieża"
   },
+  "Bibracte": {
+    "fr": "Bibracte",
+    "es": "Bibracte",
+    "ca": "Bibracte",
+    "it": "Bibracte"
+  },
+  "Big Hole": {
+    "fr": "Big Hole (Afrique du Sud)",
+    "es": "Big Hole",
+    "it": "Big Hole"
+  },
   "Bikini Atoll": {
     "fr": "Bikini (atoll)",
     "es": "Atolón Bikini",
@@ -1459,6 +2477,12 @@
     "es": "Bioko",
     "ca": "Bioko",
     "it": "Bioko"
+  },
+  "Birka": {
+    "fr": "Birka",
+    "es": "Birka",
+    "ca": "Birka",
+    "it": "Birka"
   },
   "Bishkek": {
     "fr": "Bichkek",
@@ -1501,11 +2525,28 @@
     "ca": "Mar Negra",
     "it": "Mar Nero"
   },
+  "Bletchley Park": {
+    "fr": "Bletchley Park",
+    "es": "Bletchley Park",
+    "ca": "Bletchley Park",
+    "it": "Bletchley Park"
+  },
+  "Bloody Sunday (1972)": {
+    "fr": "Bloody Sunday (1972)",
+    "es": "Domingo Sangriento (1972)",
+    "ca": "Diumenge Sagnant (1972)",
+    "it": "Bloody Sunday (1972)"
+  },
   "Bobo-Dioulasso": {
     "fr": "Bobo-Dioulasso",
     "es": "Bobo-Dioulasso",
     "ca": "Bobo-Dioulasso",
     "it": "Bobo-Dioulasso"
+  },
+  "Bodh Gaya": {
+    "fr": "Bodhgaya",
+    "es": "Bodh Gaya",
+    "it": "Bodh Gaya"
   },
   "Bohai Sea": {
     "fr": "Golfe de Bohai",
@@ -1518,6 +2559,12 @@
     "es": "Bolivia",
     "ca": "Bolívia",
     "it": "Bolivia"
+  },
+  "Bombing of Guernica": {
+    "fr": "Bombardement de Guernica",
+    "es": "Bombardeo de Guernica",
+    "ca": "Bombardeig de Guernica",
+    "it": "Bombardamento di Guernica"
   },
   "Bonneville Salt Flats": {
     "fr": "Bonneville Salt Flats",
@@ -1573,6 +2620,18 @@
     "ca": "Bòsnia i Hercegovina",
     "it": "Bosnia ed Erzegovina"
   },
+  "Bosphorus Bridge": {
+    "fr": "Pont des Martyrs du 15-Juillet",
+    "es": "Puente del Bósforo",
+    "ca": "Pont dels màrtirs del 15 de juliol",
+    "it": "Ponte dei Martiri del 15 luglio"
+  },
+  "Bosra": {
+    "fr": "Bosra",
+    "es": "Bosra",
+    "ca": "Bosra",
+    "it": "Bosra"
+  },
   "Boston": {
     "fr": "Boston",
     "es": "Boston",
@@ -1591,6 +2650,11 @@
     "ca": "Botswana",
     "it": "Botswana"
   },
+  "Boudha Stupa": {
+    "fr": "Bodnath",
+    "es": "Boudhanath",
+    "it": "Boudhanath"
+  },
   "Bougainville Island": {
     "fr": "Île Bougainville",
     "es": "Isla Bougainville (Salomón)",
@@ -1602,6 +2666,12 @@
     "es": "Brahmaputra",
     "ca": "Brahmaputra",
     "it": "Brahmaputra"
+  },
+  "Bran Castle": {
+    "fr": "Château de Bran",
+    "es": "Castillo de Bran",
+    "ca": "Castell de Bran",
+    "it": "Castello di Bran"
   },
   "Brandenburg Gate": {
     "fr": "Porte de Brandebourg",
@@ -1632,17 +2702,32 @@
     "ca": "Colúmbia Britànica",
     "it": "Columbia Britannica"
   },
+  "British nuclear tests at Maralinga": {
+    "fr": "Essais nucléaires britanniques à Maralinga"
+  },
   "Brittany": {
     "fr": "Bretagne",
     "es": "Bretaña (región histórica)",
     "ca": "Bretanya",
     "it": "Bretagna"
   },
+  "Brooklyn Bridge": {
+    "fr": "Pont de Brooklyn",
+    "es": "Puente de Brooklyn",
+    "ca": "Pont de Brooklyn",
+    "it": "Ponte di Brooklyn"
+  },
   "Brooks Range": {
     "fr": "Chaîne Brooks",
     "es": "Cordillera de Brooks",
     "ca": "Serralada Brooks",
     "it": "Monti Brooks"
+  },
+  "Brumadinho dam disaster": {
+    "fr": "Rupture du barrage de Brumadinho",
+    "es": "Rotura de la presa de Brumadinho",
+    "ca": "Col·lapse de la presa de Brumadinho",
+    "it": "Disastro ambientale di Brumadinho"
   },
   "Brunei": {
     "fr": "Brunei",
@@ -1662,6 +2747,12 @@
     "ca": "Budapest",
     "it": "Budapest"
   },
+  "Buddhas of Bamiyan": {
+    "fr": "Bouddhas de Bâmiyân",
+    "es": "Budas de Bāmiyān",
+    "ca": "Budes de Bamian",
+    "it": "Buddha di Bamiyan"
+  },
   "Budongo Forest": {},
   "Buenos Aires": {
     "fr": "Buenos Aires",
@@ -1674,6 +2765,12 @@
     "es": "Bulgaria",
     "ca": "Bulgària",
     "it": "Bulgaria"
+  },
+  "Bunce Island": {
+    "fr": "Île de Bunce",
+    "es": "Isla Bunce",
+    "ca": "Bunce",
+    "it": "Isola di Bunce"
   },
   "Burj Khalifa": {
     "fr": "Burj Khalifa",
@@ -1692,11 +2789,22 @@
     "es": "Ferrocarril de Birmania",
     "it": "Ferrovia della Birmania"
   },
+  "Burning of Smyrna": {
+    "fr": "Incendie de Smyrne",
+    "es": "Incendio de Esmirna",
+    "it": "Incendio di Smirne"
+  },
   "Burundi": {
     "fr": "Burundi",
     "es": "Burundi",
     "ca": "Burundi",
     "it": "Burundi"
+  },
+  "Butrint": {
+    "fr": "Butrint",
+    "es": "Butrinto",
+    "ca": "Butrot",
+    "it": "Butrinto"
   },
   "Bwindi Impenetrable National Park": {
     "fr": "Forêt impénétrable de Bwindi",
@@ -1704,16 +2812,34 @@
     "ca": "Parc Nacional del Bosc Impenetrable de Bwindi",
     "it": "Parco nazionale impenetrabile di Bwindi"
   },
+  "Byblos": {
+    "fr": "Byblos",
+    "es": "Biblos",
+    "ca": "Biblos",
+    "it": "Biblo"
+  },
   "Bōsō Peninsula": {
     "fr": "Péninsule de Bōsō",
     "es": "Península de Bōsō",
     "it": "Penisola di Bōsō"
+  },
+  "CN Tower": {
+    "fr": "Tour CN",
+    "es": "CN Tower",
+    "ca": "Torre CN",
+    "it": "CN Tower"
   },
   "Cabinda Province": {
     "fr": "Cabinda",
     "es": "Provincia de Cabinda",
     "ca": "Província de Cabinda",
     "it": "Provincia di Cabinda"
+  },
+  "Caesarea Maritima": {
+    "fr": "Caesarea Maritima",
+    "es": "Cesarea Marítima",
+    "ca": "Cesarea de Palestina",
+    "it": "Cesarea marittima"
   },
   "Cahokia": {
     "fr": "Cahokia",
@@ -1832,6 +2958,18 @@
     "ca": "Península del Cap York",
     "it": "Penisola di Capo York"
   },
+  "Cape of Good Hope": {
+    "fr": "Cap de Bonne-Espérance",
+    "es": "Cabo de Buena Esperanza",
+    "ca": "Cap de Bona Esperança",
+    "it": "Capo di Buona Speranza"
+  },
+  "Caracol": {
+    "fr": "Caracol (Belize)",
+    "es": "El Caracol (Belice)",
+    "ca": "El Caracol (Belize)",
+    "it": "El Caracol"
+  },
   "Caral": {
     "fr": "Caral",
     "es": "Caral",
@@ -1855,6 +2993,12 @@
     "es": "Alineamientos de Carnac",
     "ca": "Alineaments de Carnac",
     "it": "Allineamenti di Carnac"
+  },
+  "Carnuntum": {
+    "fr": "Carnuntum",
+    "es": "Carnuntum",
+    "ca": "Carnunt",
+    "it": "Carnunto"
   },
   "Carrauntoohil": {
     "fr": "Carrauntuohil",
@@ -1886,6 +3030,12 @@
     "ca": "Mar Càspia",
     "it": "Mar Caspio"
   },
+  "Castel del Monte, Apulia": {
+    "fr": "Castel del Monte",
+    "es": "Castel del Monte",
+    "ca": "Castel del Monte",
+    "it": "Castel del Monte"
+  },
   "Castile and León": {
     "fr": "Castille-et-León",
     "es": "Castilla y León",
@@ -1904,6 +3054,12 @@
     "ca": "Muntanyes del Caucas",
     "it": "Catena del Caucaso"
   },
+  "Cave of Altamira": {
+    "fr": "Grotte d'Altamira",
+    "es": "Cueva de Altamira",
+    "ca": "Cova d'Altamira",
+    "it": "Grotta di Altamira"
+  },
   "Celebes Sea": {
     "fr": "Mer de Célèbes",
     "es": "Mar de Célebes",
@@ -1921,6 +3077,18 @@
     "es": "Centro-Valle del Loira",
     "ca": "Centre-Vall del Loira",
     "it": "Centro-Valle della Loira"
+  },
+  "Cerro Rico": {
+    "fr": "Cerro Rico",
+    "es": "Cerro Rico",
+    "ca": "Cerro Rico",
+    "it": "Cerro Rico"
+  },
+  "Chaco Culture National Historical Park": {
+    "fr": "Chaco Culture National Historical Park",
+    "es": "Cañón del Chaco",
+    "ca": "Parc Històric Nacional de la Cultura Chaco",
+    "it": "Parco nazionale storico della cultura Chaco"
   },
   "Chad": {
     "fr": "Tchad",
@@ -1958,6 +3126,24 @@
     "ca": "Chao Phraya",
     "it": "Chao Phraya"
   },
+  "Chartres Cathedral": {
+    "fr": "Cathédrale Notre-Dame de Chartres",
+    "es": "Catedral de Chartres",
+    "ca": "Catedral de Chartres",
+    "it": "Cattedrale di Chartres"
+  },
+  "Chauvet Cave": {
+    "fr": "Grotte Chauvet",
+    "es": "Cueva de Chauvet",
+    "ca": "Cova de Chauvet",
+    "it": "Grotta Chauvet"
+  },
+  "Chavín de Huántar": {
+    "fr": "Chavín de Huántar",
+    "es": "Chavín de Huántar",
+    "ca": "Chavín de Huántar",
+    "it": "Chavín de Huantar"
+  },
   "Chechnya": {
     "fr": "Tchétchénie",
     "es": "Chechenia",
@@ -1975,6 +3161,12 @@
     "es": "Montes Cherski",
     "ca": "Txerski",
     "it": "Monti Čerskij"
+  },
+  "Chersonesus": {
+    "fr": "Chersonèse (cité grecque)",
+    "es": "Quersoneso (ciudad)",
+    "ca": "Quersonès",
+    "it": "Chersoneso Taurica"
   },
   "Chesapeake Bay": {
     "fr": "Baie de Chesapeake",
@@ -2053,6 +3245,17 @@
     "ca": "Chocó",
     "it": "Dipartimento di Chocó"
   },
+  "Choeung Ek": {
+    "fr": "Choeung Ek",
+    "es": "Memorial Choeung Ek",
+    "it": "Choeung Ek"
+  },
+  "Choquequirao": {
+    "fr": "Choquequirao",
+    "es": "Choquequirao",
+    "ca": "Choquequirao",
+    "it": "Choquequirao"
+  },
   "Christ the Redeemer (statue)": {
     "fr": "Statue du Christ Rédempteur",
     "es": "Cristo Redentor",
@@ -2065,6 +3268,12 @@
     "ca": "Districte autònom de Txukotka",
     "it": "Circondario autonomo della Čukotka"
   },
+  "Church of the Nativity": {
+    "fr": "Basilique de la Nativité de Bethléem",
+    "es": "Basílica de la Natividad",
+    "ca": "Basílica de la Nativitat",
+    "it": "Basilica della Natività"
+  },
   "Chuuk Lagoon": {
     "fr": "Îles Truk",
     "es": "Islas Chuuk",
@@ -2076,9 +3285,44 @@
     "ca": "Castell de Chambord",
     "it": "Castello di Chambord"
   },
+  "Château de Chenonceau": {
+    "fr": "Château de Chenonceau",
+    "es": "Castillo de Chenonceau",
+    "it": "Castello di Chenonceau"
+  },
+  "Cité de Carcassonne": {
+    "fr": "Cité de Carcassonne",
+    "es": "Ciudadela de Carcasona",
+    "ca": "Ciutat fortificada de Carcassona",
+    "it": "Città fortificata storica di Carcassonne"
+  },
+  "Ciudad Perdida": {
+    "fr": "Ciudad Perdida",
+    "es": "Ciudad Perdida",
+    "ca": "Ciutat Perduda",
+    "it": "Ciudad Perdida"
+  },
+  "Coba": {
+    "fr": "Cobá",
+    "es": "Cobá",
+    "ca": "Cobá",
+    "it": "Cobá"
+  },
+  "Cobh": {
+    "fr": "Cobh",
+    "es": "Cobh",
+    "ca": "Cobh",
+    "it": "Cobh"
+  },
   "Cobourg Peninsula": {
     "fr": "Péninsule de Cobourg",
     "es": "Península de Cobourg"
+  },
+  "Cologne Cathedral": {
+    "fr": "Cathédrale de Cologne",
+    "es": "Catedral de Colonia",
+    "ca": "Catedral de Colònia",
+    "it": "Duomo di Colonia"
   },
   "Colombia": {
     "fr": "Colombie",
@@ -2119,6 +3363,10 @@
     "ca": "Comores",
     "it": "Comore"
   },
+  "Confederation Bridge": {
+    "fr": "Pont de la Confédération",
+    "it": "Confederation Bridge"
+  },
   "Congo Basin": {
     "fr": "Bassin versant du Congo",
     "es": "Cuenca del Congo",
@@ -2130,6 +3378,17 @@
     "es": "Río Congo",
     "ca": "Riu Congo",
     "it": "Congo (fiume)"
+  },
+  "Conímbriga": {
+    "fr": "Conimbriga",
+    "es": "Conímbriga",
+    "ca": "Conímbriga",
+    "it": "Conimbriga"
+  },
+  "Coober Pedy": {
+    "fr": "Coober Pedy",
+    "es": "Coober Pedy",
+    "it": "Coober Pedy"
   },
   "Copenhagen": {
     "fr": "Copenhague",
@@ -2160,6 +3419,12 @@
     "es": "Cordillera Blanca",
     "ca": "Serralada Blanca",
     "it": "Cordillera Blanca"
+  },
+  "Corinth Canal": {
+    "fr": "Canal de Corinthe",
+    "es": "Canal de Corinto",
+    "ca": "Canal de Corint",
+    "it": "Canale di Corinto"
   },
   "Cornwall": {
     "fr": "Cornouailles",
@@ -2207,6 +3472,11 @@
     "ca": "Crater Lake",
     "it": "Lago Crater"
   },
+  "Crazy Horse Memorial": {
+    "fr": "Mémorial Crazy Horse",
+    "es": "Monumento a Caballo Loco",
+    "it": "Crazy Horse Memorial"
+  },
   "Crete": {
     "fr": "Crète",
     "es": "Creta",
@@ -2218,6 +3488,12 @@
     "es": "Crimea",
     "ca": "Crimea",
     "it": "Crimea"
+  },
+  "Crimean Bridge": {
+    "fr": "Pont de Crimée",
+    "es": "Puente de Crimea",
+    "ca": "Pont de Crimea",
+    "it": "Ponte di Crimea"
   },
   "Croatia": {
     "fr": "Croatie",
@@ -2276,6 +3552,18 @@
     "es": "República Checa",
     "ca": "Txèquia",
     "it": "Repubblica Ceca"
+  },
+  "Củ Chi tunnels": {
+    "fr": "Tunnels de Củ Chi",
+    "es": "Túneles de Cuchi",
+    "ca": "Túnel de Cu Chi",
+    "it": "Tunnel di Cu Chi"
+  },
+  "Dachau concentration camp": {
+    "fr": "Camp de concentration de Dachau",
+    "es": "Campo de concentración de Dachau",
+    "ca": "Camp de concentració de Dachau",
+    "it": "Campo di concentramento di Dachau"
   },
   "Dagestan": {
     "fr": "Daghestan",
@@ -2348,6 +3636,16 @@
     "ca": "Vall de la Mort",
     "it": "Valle della Morte"
   },
+  "Defense of Brest Fortress": {
+    "fr": "Bataille de Brest-Litovsk (1941)",
+    "es": "Batalla de la Fortaleza de Brest"
+  },
+  "Dejima": {
+    "fr": "Dejima",
+    "es": "Dejima",
+    "ca": "Dejima",
+    "it": "Dejima"
+  },
   "Delaware Bay": {
     "fr": "Baie de la Delaware",
     "es": "Bahía de Delaware",
@@ -2358,6 +3656,12 @@
     "es": "Península Delmarva",
     "ca": "Península Delmarva",
     "it": "Delmarva"
+  },
+  "Delos": {
+    "fr": "Délos",
+    "es": "Delos",
+    "ca": "Delos",
+    "it": "Delo"
   },
   "Delphi": {
     "fr": "Delphes",
@@ -2376,6 +3680,12 @@
     "es": "Denali",
     "ca": "Denali",
     "it": "Monte McKinley"
+  },
+  "Dendera temple complex": {
+    "fr": "Temple d'Hathor (Dendérah)",
+    "es": "Templo de Dendera",
+    "ca": "Temple d'Hator de Dandara",
+    "it": "Tempio di Dendera"
   },
   "Denmark": {
     "fr": "Danemark (pays constitutif)",
@@ -2405,6 +3715,24 @@
     "ca": "Dhaulagiri",
     "it": "Dhaulagiri I"
   },
+  "Dholavira": {
+    "fr": "Dholavira",
+    "es": "Dholavira",
+    "ca": "Dholavira",
+    "it": "Dholavira"
+  },
+  "Dieppe Raid": {
+    "fr": "Raid de Dieppe",
+    "es": "Batalla de Dieppe",
+    "ca": "Raid de Dieppe",
+    "it": "Raid su Dieppe"
+  },
+  "Diet of Worms": {
+    "fr": "Diète de Worms",
+    "es": "Dieta de Worms",
+    "ca": "Dieta de Worms",
+    "it": "Dieta di Worms (1521)"
+  },
   "Dinaric Alps": {
     "fr": "Alpes dinariques",
     "es": "Alpes dináricos",
@@ -2417,6 +3745,12 @@
     "ca": "Corca Dhuibhne",
     "it": "Penisola di Dingle"
   },
+  "Diocletian's Palace": {
+    "fr": "Palais de Dioclétien",
+    "es": "Palacio de Diocleciano",
+    "ca": "Palau de Dioclecià",
+    "it": "Palazzo di Diocleziano"
+  },
   "Djerba": {
     "fr": "Djerba",
     "es": "Yerba (Túnez)",
@@ -2428,6 +3762,12 @@
     "es": "Yibuti",
     "ca": "Djibouti",
     "it": "Gibuti"
+  },
+  "Djémila": {
+    "fr": "Djemila",
+    "es": "Djémila",
+    "ca": "Djémila",
+    "it": "Djémila"
   },
   "Dnieper": {
     "fr": "Dniepr",
@@ -2477,12 +3817,19 @@
     "ca": "Riu Don",
     "it": "Don (fiume Russia)"
   },
+  "Dougga": {
+    "fr": "Dougga",
+    "es": "Dougga",
+    "ca": "Dougga",
+    "it": "Thugga"
+  },
   "Douro": {
     "fr": "Douro",
     "es": "Duero",
     "ca": "Duero",
     "it": "Duero"
   },
+  "Drake Well": {},
   "Drakensberg": {
     "fr": "Drakensberg (chaîne de montagnes)",
     "es": "Drakensberg",
@@ -2519,6 +3866,12 @@
     "ca": "Evacuació de Dunkerque",
     "it": "Operazione Dynamo"
   },
+  "Dura-Europos": {
+    "fr": "Doura Europos",
+    "es": "Dura Europos",
+    "ca": "Dura Europos",
+    "it": "Dura Europos"
+  },
   "Dust Bowl": {
     "fr": "Dust Bowl",
     "es": "Dust Bowl",
@@ -2549,6 +3902,12 @@
     "ca": "Ghats Orientals",
     "it": "Ghati orientali"
   },
+  "Ebla": {
+    "fr": "Ebla",
+    "es": "Ebla",
+    "ca": "Ebla",
+    "it": "Ebla"
+  },
   "Ebro": {
     "fr": "Èbre",
     "es": "Ebro",
@@ -2558,11 +3917,23 @@
   "Ebro Delta": {
     "fr": "Delta de l'Èbre"
   },
+  "Ecbatana": {
+    "fr": "Ecbatane",
+    "es": "Ecbatana",
+    "ca": "Ecbàtana",
+    "it": "Ecbatana"
+  },
   "Ecuador": {
     "fr": "Équateur (pays)",
     "es": "Ecuador",
     "ca": "Equador",
     "it": "Ecuador"
+  },
+  "Edinburgh Castle": {
+    "fr": "Château d'Édimbourg",
+    "es": "Castillo de Edimburgo",
+    "ca": "Castell d'Edimburg",
+    "it": "Castello di Edimburgo"
   },
   "Egypt": {
     "fr": "Égypte",
@@ -2591,11 +3962,35 @@
     "fr": "El Djouf",
     "es": "El Djouf"
   },
+  "El Escorial": {
+    "fr": "Escurial",
+    "es": "Real Monasterio de San Lorenzo de El Escorial",
+    "ca": "Monestir d'El Escorial",
+    "it": "Monastero dell'Escorial"
+  },
+  "El Fuerte de Samaipata": {
+    "fr": "Fuerte de Samaipata",
+    "es": "Fuerte de Samaipata",
+    "ca": "Fort de Samaipata",
+    "it": "Forte di Samaipata"
+  },
+  "El Mirador": {
+    "fr": "El Mirador",
+    "es": "El Mirador (ciudad maya)",
+    "ca": "El Mirador (ciutat maia)",
+    "it": "El Mirador"
+  },
   "El Salvador": {
     "fr": "Salvador",
     "es": "El Salvador",
     "ca": "El Salvador",
     "it": "El Salvador"
+  },
+  "El Tajín": {
+    "fr": "El Tajín",
+    "es": "El Tajín",
+    "ca": "El Tajín",
+    "it": "El Tajín"
   },
   "El Yunque National Forest": {
     "fr": "Forêt nationale d'El Yunque",
@@ -2621,11 +4016,41 @@
     "ca": "Eldfell",
     "it": "Eldfell"
   },
+  "Ellis Island": {
+    "fr": "Ellis Island",
+    "es": "Isla Ellis",
+    "ca": "Ellis Island",
+    "it": "Ellis Island"
+  },
+  "Ellora Caves": {
+    "fr": "Ellorâ",
+    "es": "Ellora",
+    "ca": "Ellora",
+    "it": "Grotte di Ellora"
+  },
+  "Elmina Castle": {
+    "fr": "Saint-Georges-de-la-Mine",
+    "es": "San Jorge de la Mina",
+    "ca": "Sant Jordi de la Mina",
+    "it": "Castello di Elmina"
+  },
   "Emi Koussi": {
     "fr": "Emi Koussi",
     "es": "Emi Koussi",
     "ca": "Emi Koussi",
     "it": "Emi Koussi"
+  },
+  "Empire State Building": {
+    "fr": "Empire State Building",
+    "es": "Empire State Building",
+    "ca": "Empire State Building",
+    "it": "Empire State Building"
+  },
+  "Empúries": {
+    "fr": "Empúries",
+    "es": "Ampurias",
+    "ca": "Empúries",
+    "it": "Empúries"
   },
   "Encarnación, Paraguay": {
     "fr": "Encarnación",
@@ -2656,6 +4081,12 @@
     "es": "Éfeso",
     "ca": "Efes",
     "it": "Efeso"
+  },
+  "Epidaurus": {
+    "fr": "Épidaure (cité antique)",
+    "es": "Epidauro",
+    "ca": "Epidaure",
+    "it": "Epidauro"
   },
   "Equatorial Guinea": {
     "fr": "Guinée équatoriale",
@@ -2738,6 +4169,11 @@
     "ca": "Eufrates",
     "it": "Eufrate"
   },
+  "Eureka Rebellion": {
+    "fr": "Révolte d'Eureka",
+    "es": "Eureka Stockade",
+    "ca": "Rebel·lió de l'Eureka"
+  },
   "Extremadura": {
     "fr": "Estrémadure",
     "es": "Extremadura",
@@ -2755,11 +4191,29 @@
     "es": "Península de Eyre",
     "it": "Penisola di Eyre"
   },
+  "Faisal Mosque": {
+    "fr": "Mosquée Faisal",
+    "es": "Mezquita Faisal",
+    "ca": "Mesquita Faysal",
+    "it": "Moschea Faysal"
+  },
   "Fars province": {
     "fr": "Province du Fars",
     "es": "Provincia de Fars",
     "ca": "Província de Fars",
     "it": "Fars (provincia)"
+  },
+  "Fashoda Incident": {
+    "fr": "Crise de Fachoda",
+    "es": "Incidente de Fachoda",
+    "ca": "Incident de Fashoda",
+    "it": "Crisi di Fascioda"
+  },
+  "Fatehpur Sikri": {
+    "fr": "Fatehpur-Sikri",
+    "es": "Fatehpur Sikri",
+    "ca": "Fatehpur Sikri",
+    "it": "Fatehpur Sikri"
   },
   "Federated States of Micronesia": {
     "fr": "États fédérés de Micronésie",
@@ -2778,6 +4232,12 @@
     "es": "Finlandia",
     "ca": "Finlàndia",
     "it": "Finlandia"
+  },
+  "First Battle of Bull Run": {
+    "fr": "Première bataille de Bull Run",
+    "es": "Primera batalla de Bull Run",
+    "ca": "Primera batalla de Bull Run",
+    "it": "Prima battaglia di Bull Run"
   },
   "First Battle of Panipat": {
     "fr": "Première bataille de Panipat",
@@ -2802,6 +4262,12 @@
     "es": "Flandes",
     "ca": "Flandes",
     "it": "Fiandre"
+  },
+  "Flight to Varennes": {
+    "fr": "Fuite de Varennes",
+    "es": "Fuga de Varennes",
+    "ca": "Fugida a Varennes",
+    "it": "Fuga di Varennes"
   },
   "Flinders Ranges": {
     "fr": "Chaînons Flinders",
@@ -2874,6 +4340,10 @@
     "es": "Francia",
     "ca": "França",
     "it": "Francia"
+  },
+  "Frank Slide": {
+    "fr": "Éboulement de Frank",
+    "es": "Deslizamiento de Frank"
   },
   "Fraser River": {
     "fr": "Fleuve Fraser",
@@ -2953,11 +4423,22 @@
     "ca": "Gao",
     "it": "Gao (Mali)"
   },
+  "Gaochang": {
+    "fr": "Gaochang",
+    "es": "Ruinas de Gaochang",
+    "ca": "Gaochang",
+    "it": "Gaochang"
+  },
   "Gargano": {
     "fr": "Gargano",
     "es": "Gargano",
     "ca": "Gargano",
     "it": "Gargano"
+  },
+  "Gariep Dam": {
+    "fr": "Barrage de Gariep",
+    "es": "Embalse de Gariep",
+    "it": "Diga di Gariep"
   },
   "Garonne": {
     "fr": "Garonne",
@@ -2971,6 +4452,17 @@
     "ca": "Península de Gaspé",
     "it": "Penisola Gaspé"
   },
+  "Gateway Arch": {
+    "fr": "Gateway Arch",
+    "es": "Arco Gateway",
+    "it": "Gateway Arch"
+  },
+  "Gdańsk Shipyard": {
+    "fr": "Chantiers navals de Gdańsk",
+    "es": "Astillero de Gdansk",
+    "ca": "Drassanes de Gdańsk",
+    "it": "Cantiere navale di Danzica"
+  },
   "Geneva": {
     "fr": "Genève",
     "es": "Ginebra",
@@ -2982,6 +4474,11 @@
     "es": "Georgia",
     "ca": "Geòrgia",
     "it": "Georgia"
+  },
+  "Gerboise Bleue (nuclear test)": {
+    "fr": "Gerboise bleue",
+    "es": "Gerboise Bleue",
+    "it": "Gerboise bleue"
   },
   "Gerlachovský štít": {
     "fr": "Gerlachovský štít",
@@ -3019,6 +4516,20 @@
     "ca": "Estuari de la Gironda",
     "it": "Estuario della Gironda"
   },
+  "Glanum": {
+    "fr": "Glanum",
+    "es": "Glanum",
+    "ca": "Glanum",
+    "it": "Glanum"
+  },
+  "Glen Canyon Dam": {
+    "fr": "Barrage de Glen Canyon",
+    "es": "Presa del Cañón de Glen",
+    "ca": "Presa de Glen Canyon"
+  },
+  "Glenrowan, Victoria": {
+    "fr": "Glenrowan"
+  },
   "Gobi Desert": {
     "fr": "Désert de Gobi",
     "es": "Desierto de Gobi",
@@ -3030,6 +4541,10 @@
     "es": "Río Godavari",
     "ca": "Godàvari",
     "it": "Godavari"
+  },
+  "Goldau": {
+    "fr": "Goldau",
+    "it": "Goldau"
   },
   "Golden Gate Bridge": {
     "fr": "Pont du Golden Gate",
@@ -3050,6 +4565,12 @@
     "fr": "Golmud",
     "es": "Golmud",
     "it": "Golmud"
+  },
+  "Gordion": {
+    "fr": "Gordion",
+    "es": "Gordio",
+    "ca": "Gòrdion",
+    "it": "Gordio (città antica)"
   },
   "Gorée": {
     "fr": "Île de Gorée",
@@ -3092,6 +4613,17 @@
     "ca": "Gran Est",
     "it": "Grand Est"
   },
+  "Grand Ethiopian Renaissance Dam": {
+    "fr": "Grand barrage de la Renaissance",
+    "es": "Gran Presa del Renacimiento Etíope",
+    "ca": "Presa del Renaixement",
+    "it": "Grand Ethiopian Renaissance Dam"
+  },
+  "Grand Palace": {
+    "fr": "Palais royal (Bangkok)",
+    "es": "Gran Palacio de Bangkok",
+    "it": "Grande palazzo reale"
+  },
   "Grand Teton": {
     "fr": "Grand Teton",
     "es": "Grand Teton",
@@ -3118,6 +4650,12 @@
     "fr": "Forêt pluviale de Great Bear",
     "ca": "Bosc Humit del Gran Os"
   },
+  "Great Belt Bridge": {
+    "fr": "Liaison du Grand Belt",
+    "es": "Puente del Gran Belt",
+    "ca": "Pont del Gran Belt",
+    "it": "Storebæltsforbindelsen"
+  },
   "Great Chicago Fire": {
     "fr": "Grand incendie de Chicago",
     "es": "Gran incendio de Chicago",
@@ -3130,17 +4668,34 @@
     "ca": "Serralades Australianes",
     "it": "Grande Catena Divisoria"
   },
+  "Great Famine (Ireland)": {
+    "fr": "Grande famine irlandaise",
+    "es": "Gran hambruna irlandesa",
+    "ca": "Gran fam irlandesa",
+    "it": "Grande carestia irlandese"
+  },
   "Great Fire of London": {
     "fr": "Grand incendie de Londres",
     "es": "Gran incendio de Londres",
     "ca": "Gran incendi de Londres",
     "it": "Grande incendio di Londra"
   },
+  "Great Fire of Meireki": {
+    "fr": "Grand incendie de Meireki",
+    "es": "Gran incendio de Meireki",
+    "ca": "Gran incendi de Meireki",
+    "it": "Grande incendio di Meireki"
+  },
   "Great Fire of Rome": {
     "fr": "Grand incendie de Rome",
     "es": "Gran incendio de Roma",
     "ca": "Gran incendi de Roma",
     "it": "Grande incendio di Roma"
+  },
+  "Great Hinckley Fire": {
+    "fr": "Grand Feu Hinckley",
+    "es": "Gran incendio de Hinckley",
+    "it": "Grande incendio di Hinckley"
   },
   "Great Kantō Earthquake": {
     "fr": "Séisme de 1923 du Kantō",
@@ -3159,6 +4714,18 @@
     "es": "Gran Mezquita de Djenné",
     "ca": "Gran mesquita de Djenné",
     "it": "Grande moschea di Djenné"
+  },
+  "Great Mosque of Kairouan": {
+    "fr": "Grande mosquée de Kairouan",
+    "es": "Gran Mezquita de Keruán",
+    "ca": "Gran Mesquita de Kairuan",
+    "it": "Grande moschea di Qayrawan"
+  },
+  "Great Pyramid of Cholula": {
+    "fr": "Grande Pyramide de Cholula",
+    "es": "Gran Pirámide de Cholula",
+    "ca": "Gran Piràmide de Cholula",
+    "it": "Piramide di Cholula"
   },
   "Great Pyramid of Giza": {
     "fr": "Pyramide de Khéops",
@@ -3209,6 +4776,10 @@
     "fr": "Monts Great Smoky",
     "es": "Montañas Great Smoky",
     "it": "Great Smoky Mountains"
+  },
+  "Great Thessaloniki Fire of 1917": {
+    "fr": "Incendie de Thessalonique",
+    "it": "Incendio di Salonicco"
   },
   "Great Victoria Desert": {
     "fr": "Grand désert de Victoria",
@@ -3263,6 +4834,18 @@
     "es": "Bosque de Grunewald",
     "it": "Grunewald (foresta)"
   },
+  "Grytviken": {
+    "fr": "Grytviken",
+    "es": "Grytviken",
+    "ca": "Grytviken",
+    "it": "Grytviken"
+  },
+  "Guadalcanal campaign": {
+    "fr": "Bataille de Guadalcanal",
+    "es": "Campaña de Guadalcanal",
+    "ca": "Campanya de Guadalcanal",
+    "it": "Campagna di Guadalcanal"
+  },
   "Guadalquivir": {
     "fr": "Guadalquivir",
     "es": "Guadalquivir",
@@ -3287,11 +4870,29 @@
     "ca": "Guangdong",
     "it": "Guangdong"
   },
+  "Guantanamo Bay detention camp": {
+    "fr": "Camp de Guantánamo",
+    "es": "Centro de detención de Guantánamo",
+    "ca": "Centre de detenció de Guantánamo",
+    "it": "Campo di prigionia di Guantánamo"
+  },
   "Guatemala": {
     "fr": "Guatemala",
     "es": "Guatemala",
     "ca": "Guatemala",
     "it": "Guatemala"
+  },
+  "Guggenheim Museum Bilbao": {
+    "fr": "Musée Guggenheim (Bilbao)",
+    "es": "Museo Guggenheim Bilbao",
+    "ca": "Museu Guggenheim (Bilbao)",
+    "it": "Guggenheim Museum Bilbao"
+  },
+  "Guiana Space Centre": {
+    "fr": "Centre spatial guyanais",
+    "es": "Puerto espacial de Kourou",
+    "ca": "Port Espacial Europeu de Kourou",
+    "it": "Centro spaziale guyanese"
   },
   "Guinea": {
     "fr": "Guinée",
@@ -3461,6 +5062,11 @@
     "ca": "Gurbantünggüt",
     "it": "Deserto Gurbantünggüt"
   },
+  "Guri Dam": {
+    "fr": "Barrage de Guri",
+    "es": "Central Hidroeléctrica Simón Bolívar",
+    "it": "Diga di Guri"
+  },
   "Guyana": {
     "fr": "Guyana",
     "es": "Guyana",
@@ -3473,11 +5079,34 @@
     "ca": "Península de Guida",
     "it": "Penisola di Gyda"
   },
+  "Gyeongbokgung": {
+    "fr": "Gyeongbokgung",
+    "es": "Gyeongbokgung",
+    "it": "Gyeongbokgung"
+  },
   "Göbekli Tepe": {
     "fr": "Göbekli Tepe",
     "es": "Göbekli Tepe",
     "ca": "Göbekli Tepe",
     "it": "Göbekli Tepe"
+  },
+  "Hadar, Ethiopia": {
+    "fr": "Hadar (Éthiopie)",
+    "es": "Hadar (Etiopía)",
+    "ca": "Hadar (Etiòpia)",
+    "it": "Hadar (Etiopia)"
+  },
+  "Hadrian's Villa": {
+    "fr": "Villa d'Hadrien",
+    "es": "Villa Adriana",
+    "ca": "Vil·la Hadriana",
+    "it": "Villa Adriana"
+  },
+  "Hadrian's Wall": {
+    "fr": "Mur d'Hadrien",
+    "es": "Muro de Adriano",
+    "ca": "Mur d'Hadrià",
+    "it": "Vallo di Adriano"
   },
   "Hagia Sophia": {
     "fr": "Sainte-Sophie (Constantinople)",
@@ -3515,6 +5144,11 @@
     "ca": "Half Dome",
     "it": "Half Dome"
   },
+  "Halifax Explosion": {
+    "fr": "Explosion d'Halifax",
+    "es": "Explosión de Halifax",
+    "it": "Esplosione di Halifax"
+  },
   "Halmahera": {
     "fr": "Halmahera",
     "es": "Halmahera",
@@ -3531,6 +5165,18 @@
     "ca": "Hampi",
     "it": "Hampi"
   },
+  "Hanford Site": {
+    "fr": "Complexe nucléaire de Hanford",
+    "es": "Hanford Site",
+    "ca": "Hanford Site",
+    "it": "Hanford Site"
+  },
+  "Hangzhou Bay Bridge": {
+    "fr": "Pont de la baie de Hangzhou",
+    "es": "Puente de la bahía de Hangzhou",
+    "ca": "Pont de la badia de Hangzhou",
+    "it": "Ponte della Baia di Hangzhou"
+  },
   "Harappa": {
     "fr": "Harappa",
     "es": "Harappa",
@@ -3543,6 +5189,18 @@
     "ca": "Harz",
     "it": "Harz"
   },
+  "Hassan II Mosque": {
+    "fr": "Mosquée Hassan-II",
+    "es": "Mezquita Hassan II",
+    "ca": "Mesquita de Hassan II",
+    "it": "Moschea di Hassan II"
+  },
+  "Hatra": {
+    "fr": "Hatra",
+    "es": "Hatra",
+    "ca": "Hatra",
+    "it": "Hatra"
+  },
   "Hattusa": {
     "fr": "Hattusa",
     "es": "Hattusa",
@@ -3554,6 +5212,18 @@
     "es": "La Habana",
     "ca": "L'Havana",
     "it": "L'Avana"
+  },
+  "Hedeby": {
+    "fr": "Hedeby",
+    "es": "Hedeby",
+    "ca": "Hedeby",
+    "it": "Hedeby"
+  },
+  "Hegra": {
+    "fr": "Madâin Sâlih",
+    "es": "Mada'in Saleh",
+    "ca": "Madaïn Sàlih",
+    "it": "Mada'in Salih"
   },
   "Heilongjiang": {
     "fr": "Heilongjiang",
@@ -3573,6 +5243,18 @@
     "ca": "Hèlsinki",
     "it": "Helsinki"
   },
+  "Herculaneum": {
+    "fr": "Herculanum",
+    "es": "Herculano",
+    "ca": "Herculà",
+    "it": "Scavi archeologici di Ercolano"
+  },
+  "Hierapolis": {
+    "fr": "Hiérapolis",
+    "es": "Hierápolis",
+    "ca": "Hieràpolis de Frígia",
+    "it": "Ierapoli"
+  },
   "Himalayas": {
     "fr": "Himalaya",
     "es": "Himalaya",
@@ -3584,6 +5266,11 @@
     "es": "Castillo de Himeji",
     "ca": "Castell de Himeji",
     "it": "Castello di Himeji"
+  },
+  "Hindenburg disaster": {
+    "fr": "Accident du Hindenburg",
+    "es": "Accidente del Hindenburg",
+    "ca": "Desastre del Hindenburg"
   },
   "Hindu Kush": {
     "fr": "Hindou Kouch",
@@ -3597,11 +5284,23 @@
     "ca": "Hispaniola",
     "it": "Hispaniola"
   },
+  "Histria (ancient city)": {
+    "fr": "Histria (site archéologique)",
+    "es": "Istros",
+    "ca": "Istròpolis",
+    "it": "Histria"
+  },
   "Hoggar Mountains": {
     "fr": "Hoggar",
     "es": "Ahaggar",
     "ca": "Ahaggar",
     "it": "Ahaggar"
+  },
+  "Hohenzollern Castle": {
+    "fr": "Château de Hohenzollern",
+    "es": "Castillo de Hohenzollern",
+    "ca": "Castell Hohenzollern",
+    "it": "Castello di Hohenzollern"
   },
   "Hoia-Baciu Forest": {
     "ca": "Bosc Hoia",
@@ -3612,6 +5311,11 @@
     "es": "Hokkaidō",
     "ca": "Hokkaido",
     "it": "Hokkaidō"
+  },
+  "Hollywood Sign": {
+    "fr": "Panneau Hollywood",
+    "es": "Hollywood Sign",
+    "it": "Scritta Hollywood"
   },
   "Honduras": {
     "fr": "Honduras",
@@ -3625,6 +5329,12 @@
     "ca": "Hong Kong",
     "it": "Hong Kong"
   },
+  "Hong Kong–Zhuhai–Macau Bridge": {
+    "fr": "Pont Hong Kong-Zhuhai-Macao",
+    "es": "Puente Hong Kong-Zhuhai-Macao",
+    "ca": "Pont Hong Kong-Zhuhai-Macau",
+    "it": "Ponte Hong Kong-Zhuhai-Macao"
+  },
   "Hoover Dam": {
     "fr": "Barrage Hoover",
     "es": "Presa Hoover",
@@ -3636,6 +5346,12 @@
     "es": "Jotán (ciudad)",
     "ca": "Hotan",
     "it": "Hotan"
+  },
+  "Howland Island": {
+    "fr": "Île Howland",
+    "es": "Isla Howland",
+    "ca": "Illa Howland",
+    "it": "Isola Howland"
   },
   "Huascarán": {
     "fr": "Huascarán",
@@ -3665,22 +5381,60 @@
     "ca": "Humber",
     "it": "Humber"
   },
+  "Humber Bridge": {
+    "fr": "Pont du Humber",
+    "es": "Puente del Humber",
+    "it": "Humber Bridge"
+  },
+  "Humberstone and Santa Laura Saltpeter Works": {
+    "fr": "Usines de salpêtre de Humberstone et de Santa Laura",
+    "es": "Oficinas salitreras de Humberstone y Santa Laura",
+    "ca": "Mines de nitre de Humberstone i Santa Laura",
+    "it": "Raffinerie di salnitro di Humberstone e Santa Laura"
+  },
   "Hungary": {
     "fr": "Hongrie",
     "es": "Hungría",
     "ca": "Hongria",
     "it": "Ungheria"
   },
+  "Hurricane Andrew": {
+    "fr": "Ouragan Andrew",
+    "es": "Huracán Andrew",
+    "ca": "Huracà Andrew",
+    "it": "Uragano Andrew"
+  },
   "Hurricane Dorian": {
     "fr": "Ouragan Dorian",
     "es": "Huracán Dorian",
     "it": "Uragano Dorian"
+  },
+  "Hurricane Harvey": {
+    "fr": "Ouragan Harvey",
+    "es": "Huracán Harvey",
+    "it": "Uragano Harvey"
+  },
+  "Hurricane Hattie": {
+    "fr": "Ouragan Hattie",
+    "es": "Huracán Hattie-Simone",
+    "ca": "Huracà Hattie",
+    "it": "Uragano Hattie"
+  },
+  "Hurricane Jeanne": {
+    "fr": "Ouragan Jeanne",
+    "es": "Huracán Jeanne"
   },
   "Hurricane Katrina": {
     "fr": "Ouragan Katrina",
     "es": "Huracán Katrina",
     "ca": "Huracà Katrina",
     "it": "Uragano Katrina"
+  },
+  "Hurricane Maria": {
+    "fr": "Ouragan Maria",
+    "es": "Huracán María",
+    "ca": "Huracà Maria",
+    "it": "Uragano Maria"
   },
   "Hurricane Mitch": {
     "fr": "Ouragan Mitch",
@@ -3718,6 +5472,12 @@
     "ca": "Illimani",
     "it": "Illimani"
   },
+  "Independence Hall": {
+    "fr": "Independence Hall",
+    "es": "Independence Hall",
+    "ca": "Independence Hall",
+    "it": "Independence Hall"
+  },
   "India": {
     "fr": "Inde",
     "es": "India",
@@ -3746,6 +5506,11 @@
     "es": "Delta del río Indo",
     "ca": "Delta de l'Indus",
     "it": "Delta dell'Indo"
+  },
+  "Ingapirca": {
+    "fr": "Ingapirca",
+    "es": "Ingapirca",
+    "ca": "Ingapirca"
   },
   "Inner Mongolia": {
     "fr": "Mongolie-Intérieure",
@@ -3852,11 +5617,23 @@
     "ca": "Itaipú",
     "it": "Diga di Itaipú"
   },
+  "Italica": {
+    "fr": "Italica (Espagne)",
+    "es": "Itálica",
+    "ca": "Itàlica",
+    "it": "Italica"
+  },
   "Italy": {
     "fr": "Italie",
     "es": "Italia",
     "ca": "Itàlia",
     "it": "Italia"
+  },
+  "Itsukushima Shrine": {
+    "fr": "Itsukushima-jinja",
+    "es": "Santuario Itsukushima",
+    "ca": "Santuari d'Itsukushima",
+    "it": "Santuario di Itsukushima"
   },
   "Ituri Rainforest": {
     "fr": "Forêt de l'Ituri",
@@ -3891,6 +5668,12 @@
     "ca": "Península d'Izu",
     "it": "Penisola di Izu"
   },
+  "Jallianwala Bagh massacre": {
+    "fr": "Massacre d'Amritsar",
+    "es": "Masacre de Amritsar",
+    "ca": "Massacre d'Amritsar",
+    "it": "Massacro di Amritsar"
+  },
   "Jamaica": {
     "fr": "Jamaïque",
     "es": "Jamaica",
@@ -3908,6 +5691,12 @@
     "es": "Jamestown (Virginia)",
     "ca": "Jamestown (Virgínia)",
     "it": "Jamestown (Virginia)"
+  },
+  "January 2011 Rio de Janeiro floods and mudslides": {
+    "fr": "Pluies diluviennes de janvier 2011 au Brésil",
+    "es": "Inundaciones y deslizamientos de tierra en Río de Janeiro en enero de 2011",
+    "ca": "Inundacions i esllavissades de fang de Rio de Janeiro de 2011",
+    "it": "Alluvione del Brasile del 2011"
   },
   "January 2025 Southern California wildfires": {
     "fr": "Incendies de 2025 à Los Angeles",
@@ -3938,16 +5727,47 @@
     "ca": "Jerash",
     "it": "Jerash"
   },
+  "Jiaohe ruins": {
+    "fr": "Ruines de Jiaohe",
+    "es": "Ruinas de Jiaohe",
+    "ca": "Jiaohe"
+  },
+  "Jinggang Mountains": {
+    "fr": "Massif du Jinggang",
+    "es": "Montes Jinggang",
+    "it": "Monti Jinggang"
+  },
+  "John Brown's raid on Harpers Ferry": {
+    "fr": "Raid de John Brown contre Harpers Ferry",
+    "it": "Raid di John Brown contro Harpers Ferry"
+  },
   "Johnstown Flood": {
     "fr": "Inondation de Johnstown de 1889",
     "es": "Inundación de Johnstown",
     "it": "Grande inondazione del 1889"
+  },
+  "Jonestown": {
+    "fr": "Jonestown (Barima-Waini)",
+    "es": "Jonestown",
+    "ca": "Jonestown (Guyana)",
+    "it": "Jonestown (Guyana)"
+  },
+  "Joplin tornado": {
+    "fr": "Tornade de 2011 à Joplin",
+    "es": "Tornado de Joplin de 2011",
+    "it": "Tornado di Joplin del 2011"
   },
   "Jordan": {
     "fr": "Jordanie",
     "es": "Jordania",
     "ca": "Jordània",
     "it": "Giordania"
+  },
+  "Joya de Cerén": {
+    "fr": "Joya de Cerén",
+    "es": "Joya de Cerén",
+    "ca": "Joya de Cerén",
+    "it": "Joya de Cerén"
   },
   "Jujuy Province": {
     "fr": "Province de Jujuy",
@@ -4001,6 +5821,9 @@
     "ca": "Kalahari",
     "it": "Kalahari"
   },
+  "Kalaupapa National Historical Park": {
+    "it": "Parco nazionale storico di Kalaupapa"
+  },
   "Kaliningrad Oblast": {
     "fr": "Oblast de Kaliningrad",
     "es": "Óblast de Kaliningrado",
@@ -4043,6 +5866,12 @@
     "ca": "Península de Kanin",
     "it": "Penisola di Kanin"
   },
+  "Kansai International Airport": {
+    "fr": "Aéroport international du Kansai",
+    "es": "Aeropuerto Internacional de Kansai",
+    "ca": "Aeroport Internacional de Kansai",
+    "it": "Aeroporto Internazionale del Kansai"
+  },
   "Kara Sea": {
     "fr": "Mer de Kara",
     "es": "Mar de Kara",
@@ -4078,6 +5907,18 @@
     "es": "Desierto de Karakum",
     "ca": "Karakum",
     "it": "Deserto del Karakum"
+  },
+  "Kargil War": {
+    "fr": "Conflit de Kargil",
+    "es": "Guerra de Kargil",
+    "ca": "Guerra de Kargil",
+    "it": "Guerra di Kargil"
+  },
+  "Kariba Dam": {
+    "fr": "Barrage de Kariba",
+    "es": "Presa de Kariba",
+    "ca": "Presa de Kariba",
+    "it": "Diga di Kariba"
   },
   "Karnak": {
     "fr": "Karnak",
@@ -4115,11 +5956,22 @@
     "ca": "Katla",
     "it": "Katla"
   },
+  "Katse Dam": {
+    "fr": "Barrage de Katse",
+    "es": "Presa de Katse",
+    "ca": "Presa de Katse"
+  },
   "Kattegat": {
     "fr": "Cattégat",
     "es": "Kattegat",
     "ca": "Kattegat",
     "it": "Kattegat"
+  },
+  "Katyn massacre": {
+    "fr": "Massacre de Katyń",
+    "es": "Masacre de Katin",
+    "ca": "Massacre de Katin",
+    "it": "Massacro di Katyn'"
   },
   "Kazakhstan": {
     "fr": "Kazakhstan",
@@ -4171,11 +6023,22 @@
     "ca": "Illes Kerguelen",
     "it": "Isole Kerguelen"
   },
+  "Kerma": {
+    "fr": "Kerma",
+    "es": "Kerma",
+    "ca": "Kerma"
+  },
   "Khajuraho": {
     "fr": "Khajurâho",
     "es": "Khajuraho",
     "ca": "Khajuraho",
     "it": "Khajuraho"
+  },
+  "Khami": {
+    "fr": "Khami",
+    "es": "Khami",
+    "ca": "Khami",
+    "it": "Khami"
   },
   "Khan Tengri": {
     "fr": "Khan Tengri",
@@ -4206,11 +6069,41 @@
     "es": "Parque nacional de Kibale",
     "it": "Parco nazionale di Kibale"
   },
+  "Kiel Canal": {
+    "fr": "Canal de Kiel",
+    "es": "Canal de Kiel",
+    "ca": "Canal de Kiel",
+    "it": "Canale di Kiel"
+  },
   "Kielder Forest": {},
   "Kii Peninsula": {
     "fr": "Péninsule de Kii",
     "es": "Península de Kii",
     "it": "Penisola di Kii"
+  },
+  "Kilwa Kisiwani": {
+    "fr": "Kilwa Kisiwani",
+    "es": "Kilwa Kisiwani",
+    "ca": "Kilwa Kisiwani",
+    "it": "Kilwa Kisiwani"
+  },
+  "Kinderdijk": {
+    "fr": "Kinderdijk",
+    "es": "Kinderdijk",
+    "it": "Kinderdijk"
+  },
+  "King Fahd Causeway": {
+    "fr": "Chaussée du roi Fahd",
+    "es": "Calzada del Rey Fahd",
+    "ca": "Calçada del rei Fahd",
+    "it": "Ponte Re Fahd"
+  },
+  "Kingdom of Mapungubwe": {},
+  "Kinkaku-ji": {
+    "fr": "Kinkaku-ji",
+    "es": "Kinkaku-ji",
+    "ca": "Kinkaku-ji",
+    "it": "Kinkaku-ji"
   },
   "Kintyre": {
     "fr": "Kintyre",
@@ -4266,6 +6159,12 @@
     "ca": "Illa Kodiak",
     "it": "Isola Kodiak"
   },
+  "Koh Ker": {
+    "fr": "Koh Ker",
+    "es": "Koh Ker",
+    "ca": "Koh Ker",
+    "it": "Koh Ker"
+  },
   "Kokoda Track campaign": {
     "fr": "Campagne de la piste Kokoda",
     "es": "Campaña del Sendero de Kokoda",
@@ -4282,6 +6181,12 @@
     "es": "Río Kolimá",
     "ca": "Kolimà (riu)",
     "it": "Kolyma"
+  },
+  "Konark Sun Temple": {
+    "fr": "Temple de Sūrya (Konārak)",
+    "es": "Templo de Suria (Konark)",
+    "ca": "Temple del Sol de Konark",
+    "it": "Tempio del Sole di Konarak"
   },
   "Kongur Tagh": {
     "fr": "Kongur",
@@ -4305,6 +6210,24 @@
     "es": "Parque nacional de Korup",
     "it": "Parco nazionale di Korup"
   },
+  "Koumbi Saleh": {
+    "fr": "Koumbi Saleh",
+    "es": "Kumbi Saleh",
+    "ca": "Kunbi Salih",
+    "it": "Koumbi Saleh"
+  },
+  "Kozhikode": {
+    "fr": "Calicut",
+    "es": "Kozhikode",
+    "ca": "Kozhikode",
+    "it": "Kozhikode"
+  },
+  "Krak des Chevaliers": {
+    "fr": "Krak des Chevaliers",
+    "es": "Crac de los Caballeros",
+    "ca": "Krak dels Cavallers",
+    "it": "Krak dei Cavalieri"
+  },
   "Krakatoa": {
     "fr": "Krakatoa",
     "es": "Krakatoa",
@@ -4322,6 +6245,12 @@
     "es": "Río Krishná",
     "ca": "Riu Krishna",
     "it": "Krishna (fiume)"
+  },
+  "Kronborg": {
+    "fr": "Château de Kronborg",
+    "es": "Castillo de Kronborg",
+    "ca": "Castell de Kronborg",
+    "it": "Castello di Kronborg"
   },
   "Kronotsky": {
     "fr": "Kronotski",
@@ -4376,6 +6305,12 @@
     "ca": "Kirguizstan",
     "it": "Kirghizistan"
   },
+  "Kyshtym disaster": {
+    "fr": "Catastrophe nucléaire de Kychtym",
+    "es": "Accidente de Kyshtym",
+    "ca": "Accident nuclear de Kixtim",
+    "it": "Incidente di Kyštym"
+  },
   "Kyzylkum Desert": {
     "fr": "Désert du Kyzylkoum",
     "es": "Kyzyl Kum",
@@ -4395,17 +6330,40 @@
     "ca": "La Guajira",
     "it": "Dipartimento di La Guajira"
   },
+  "La Higuera": {
+    "fr": "La Higuera (Bolivie)",
+    "es": "La Higuera (Bolivia)",
+    "ca": "La Higuera",
+    "it": "La Higuera (Bolivia)"
+  },
+  "La Isabela": {
+    "fr": "La Isabela",
+    "es": "La Isabela",
+    "ca": "La Isabela",
+    "it": "La Isabela"
+  },
   "La Paz": {
     "fr": "La Paz",
     "es": "La Paz",
     "ca": "La Paz",
     "it": "La Paz"
   },
+  "La Venta": {
+    "fr": "La Venta (Mexique)",
+    "es": "La Venta",
+    "it": "La Venta"
+  },
   "Labrador Sea": {
     "fr": "Mer du Labrador",
     "es": "Mar de Labrador",
     "ca": "Mar de Labrador",
     "it": "Mare del Labrador"
+  },
+  "Lahore Fort": {
+    "fr": "Fort de Lahore",
+    "es": "Fuerte de Lahore",
+    "ca": "Fort de Lahore",
+    "it": "Forte di Lahore"
   },
   "Lake Albert (Africa)": {
     "fr": "Lac Albert",
@@ -4551,6 +6509,11 @@
     "ca": "Llac Michigan",
     "it": "Lago Michigan"
   },
+  "Lake Mungo": {
+    "fr": "Lac Mungo",
+    "es": "Lago Mungo",
+    "it": "Lago Mungo"
+  },
   "Lake Mweru": {
     "fr": "Lac Moero",
     "es": "Lago Moero",
@@ -4614,6 +6577,12 @@
     "es": "Lago Peipus",
     "ca": "Peipus",
     "it": "Lago dei Ciudi"
+  },
+  "Lake Pontchartrain Causeway": {
+    "fr": "Chaussée du lac Pontchartrain",
+    "es": "Calzada del lago Pontchartrain",
+    "ca": "Calçada del llac Pontchartrain",
+    "it": "Lake Pontchartrain Causeway"
   },
   "Lake Sevan": {
     "fr": "Lac Sevan",
@@ -4723,6 +6692,11 @@
     "ca": "Lalibela",
     "it": "Lalibela"
   },
+  "Lamanai": {
+    "fr": "Lamanai",
+    "es": "Lamanai",
+    "it": "Lamanai"
+  },
   "Landes forest": {
     "fr": "Forêt des landes de Gascogne",
     "es": "Bosque de las Landas",
@@ -4757,6 +6731,12 @@
     "es": "Las Vegas",
     "ca": "Las Vegas",
     "it": "Las Vegas"
+  },
+  "Lascaux": {
+    "fr": "Grotte de Lascaux",
+    "es": "Cueva de Lascaux",
+    "ca": "Coves de Lascaux",
+    "it": "Grotte di Lascaux"
   },
   "Latvia": {
     "fr": "Lettonie",
@@ -4816,6 +6796,12 @@
     "ca": "Lesbos",
     "it": "Lesbo"
   },
+  "Leshan Giant Buddha": {
+    "fr": "Grand Bouddha de Leshan",
+    "es": "Gran Buda de Leshan",
+    "ca": "Gran Buda de Leshan",
+    "it": "Buddha gigante di Leshan"
+  },
   "Lesotho": {
     "fr": "Lesotho",
     "es": "Lesoto",
@@ -4852,6 +6838,12 @@
     "ca": "Licancabur",
     "it": "Monte Licancabur"
   },
+  "Lidice massacre": {
+    "fr": "Massacre de Lidice",
+    "es": "Masacre de Lídice",
+    "ca": "Massacre de Lidice",
+    "it": "Massacro di Lidice"
+  },
   "Liechtenstein": {
     "fr": "Liechtenstein",
     "es": "Liechtenstein",
@@ -4881,6 +6873,12 @@
     "es": "Monumento a Lincoln",
     "ca": "Lincoln Memorial",
     "it": "Lincoln Memorial"
+  },
+  "Lindisfarne": {
+    "fr": "Lindisfarne",
+    "es": "Lindisfarne",
+    "ca": "Lindisfarne",
+    "it": "Lindisfarne"
   },
   "Lisbon": {
     "fr": "Lisbonne",
@@ -4936,6 +6934,12 @@
     "ca": "Long Island",
     "it": "Long Island"
   },
+  "Longmen Grottoes": {
+    "fr": "Grottes de Longmen",
+    "es": "Grutas de Longmen",
+    "ca": "Grutes de Longmen",
+    "it": "Grotte di Longmen"
+  },
   "Longwood House": {
     "fr": "Longwood House",
     "es": "Longwood House",
@@ -4964,6 +6968,12 @@
     "ca": "Los Angeles",
     "it": "Los Angeles"
   },
+  "Lothal": {
+    "fr": "Lothal",
+    "es": "Lothal",
+    "ca": "Lothal",
+    "it": "Lothal"
+  },
   "Lough Neagh": {
     "fr": "Lough Neagh",
     "es": "Lago Neagh",
@@ -4975,6 +6985,12 @@
     "es": "Luisiana",
     "ca": "Louisiana",
     "it": "Louisiana"
+  },
+  "Loulan": {
+    "fr": "Loulan",
+    "es": "Reino Loulan",
+    "ca": "Loulan",
+    "it": "Loulan"
   },
   "Lower Saxony": {
     "fr": "Basse-Saxe",
@@ -4994,6 +7010,12 @@
     "ca": "Luleå",
     "it": "Luleå"
   },
+  "Lumbini": {
+    "fr": "Lumbini",
+    "es": "Lumbini",
+    "ca": "Lumbini",
+    "it": "Lumbini"
+  },
   "Lut Desert": {
     "fr": "Dacht-e Lout",
     "es": "Desierto de Lut",
@@ -5006,6 +7028,7 @@
     "ca": "Luxemburg",
     "it": "Lussemburgo"
   },
+  "Lynmouth Flood": {},
   "Lyon": {
     "fr": "Lyon",
     "es": "Lyon",
@@ -5035,6 +7058,11 @@
     "es": "Río Mackenzie",
     "ca": "Riu Mackenzie",
     "it": "Mackenzie"
+  },
+  "Mackinac Bridge": {
+    "fr": "Pont Mackinac",
+    "es": "Puente del Estrecho de Mackinac",
+    "it": "Mackinac Bridge"
   },
   "Madagascar": {
     "fr": "Madagascar",
@@ -5119,6 +7147,12 @@
     "ca": "Malàisia",
     "it": "Malaysia"
   },
+  "Malbork Castle": {
+    "fr": "Forteresse teutonique de Marienbourg",
+    "es": "Castillo de Malbork",
+    "ca": "Castell de Malbork",
+    "it": "Castello di Malbork"
+  },
   "Maldives": {
     "fr": "Maldives",
     "es": "Maldivas",
@@ -5136,6 +7170,10 @@
     "es": "Mallorca",
     "ca": "Mallorca",
     "it": "Maiorca"
+  },
+  "Malpasset Dam": {
+    "fr": "Barrage de Malpasset",
+    "it": "Diga di Malpasset"
   },
   "Malta": {
     "fr": "Malte",
@@ -5167,16 +7205,44 @@
     "ca": "Parc Nacional del Manu",
     "it": "Parco nazionale di Manu"
   },
+  "Manzanar": {
+    "fr": "Manzanar",
+    "es": "Manzanar",
+    "it": "Manzanar"
+  },
   "Mar Chiquita Lake": {
     "fr": "Mar Chiquita",
     "es": "Laguna Mar Chiquita (Córdoba)",
     "it": "Mar Chiquita"
+  },
+  "Maracanã Stadium": {
+    "fr": "Stade Maracanã",
+    "es": "Estadio de Maracaná",
+    "ca": "Estadi Maracanã",
+    "it": "Stadio Maracanã"
   },
   "Marco Polo Bridge incident": {
     "fr": "Incident du pont Marco-Polo",
     "es": "Incidente del Puente de Marco Polo",
     "ca": "Incident del pont Marco Polo",
     "it": "Incidente del ponte di Marco Polo"
+  },
+  "Mari, Syria": {
+    "fr": "Mari (Syrie)",
+    "es": "Mari (ciudad)",
+    "ca": "Mari (Mesopotàmia)",
+    "it": "Mari (città antica)"
+  },
+  "Marib": {
+    "fr": "Marib",
+    "es": "Marib",
+    "ca": "Marib",
+    "it": "Ma'rib"
+  },
+  "Marina Bay Sands": {
+    "fr": "Marina Bay Sands",
+    "es": "Marina Bay Sands",
+    "it": "Marina Bay Sands"
   },
   "Maritsa": {
     "fr": "Maritsa",
@@ -5266,6 +7332,11 @@
     "ca": "Maurici",
     "it": "Mauritius"
   },
+  "Mayapan": {
+    "fr": "Mayapan",
+    "es": "Mayapán",
+    "it": "Mayapan"
+  },
   "Mayon": {
     "fr": "Mayon",
     "es": "Monte Mayón",
@@ -5277,6 +7348,11 @@
     "es": "Mar Mediterráneo",
     "ca": "Mar Mediterrània",
     "it": "Mar Mediterraneo"
+  },
+  "Meenakshi Temple": {
+    "fr": "Temple de Mînâkshî",
+    "es": "Templo de Meenakshi Amman",
+    "it": "Tempio di Meenakshi"
   },
   "Mekong": {
     "fr": "Mékong",
@@ -5302,6 +7378,12 @@
     "ca": "Península de Melville",
     "it": "Penisola di Melville"
   },
+  "Memphis, Egypt": {
+    "fr": "Memphis (Égypte)",
+    "es": "Menfis",
+    "ca": "Memfis",
+    "it": "Menfi (Egitto)"
+  },
   "Mendoza Province": {
     "fr": "Province de Mendoza",
     "es": "Provincia de Mendoza",
@@ -5319,6 +7401,17 @@
     "es": "Parque nacional de Mesa Verde",
     "ca": "Parc Nacional de Mesa Verde",
     "it": "Parco nazionale di Mesa Verde"
+  },
+  "Messene": {
+    "fr": "Messène",
+    "es": "Mesene",
+    "ca": "Messene"
+  },
+  "Meteora": {
+    "fr": "Météores",
+    "es": "Meteora",
+    "ca": "Els Meteors",
+    "it": "Meteora (Grecia)"
   },
   "Mexico": {
     "fr": "Mexique",
@@ -5350,11 +7443,46 @@
     "ca": "Midway (atol)",
     "it": "Atollo di Midway"
   },
+  "Milad Tower": {
+    "fr": "Borj-e Milad",
+    "es": "Torre Milad",
+    "it": "Torre Milad"
+  },
+  "Milan Cathedral": {
+    "fr": "Dôme de Milan",
+    "es": "Catedral de Milán",
+    "ca": "Catedral de Milà",
+    "it": "Duomo di Milano"
+  },
+  "Miletus": {
+    "fr": "Milet",
+    "es": "Mileto",
+    "ca": "Milet",
+    "it": "Mileto (Asia Minore)"
+  },
+  "Millau Viaduct": {
+    "fr": "Viaduc de Millau",
+    "es": "Viaducto de Millau",
+    "ca": "Viaducte de Millau",
+    "it": "Viadotto di Millau"
+  },
+  "Minaret of Jam": {
+    "fr": "Djâm",
+    "es": "Minarete de Jam",
+    "ca": "Minaret de Jam",
+    "it": "Minareto di Jam"
+  },
   "Minas Gerais": {
     "fr": "Minas Gerais",
     "es": "Minas Gerais",
     "ca": "Minas Gerais",
     "it": "Minas Gerais"
+  },
+  "Minoan eruption": {
+    "fr": "Éruption minoenne",
+    "es": "Erupción minoica",
+    "ca": "Erupció minoica",
+    "it": "Eruzione minoica"
   },
   "Misiones Province": {
     "fr": "Province de Misiones",
@@ -5385,11 +7513,23 @@
     "ca": "Misti",
     "it": "El Misti"
   },
+  "Mitla": {
+    "fr": "Mitla",
+    "es": "Mitla",
+    "ca": "Mitla",
+    "it": "Mitla"
+  },
   "Mjøsa": {
     "fr": "Mjøsa",
     "es": "Mjøsa",
     "ca": "Mjøsa",
     "it": "Mjøsa"
+  },
+  "Mogao Caves": {
+    "fr": "Grottes de Mogao",
+    "es": "Cuevas de Mogao",
+    "ca": "Coves de Mogao",
+    "it": "Grotte di Mogao"
   },
   "Mohenjo-daro": {
     "fr": "Mohenjo-daro",
@@ -5484,6 +7624,12 @@
     "ca": "Mont Rosa",
     "it": "Monte Rosa"
   },
+  "Monte Verde": {
+    "fr": "Monte Verde",
+    "es": "Monte Verde",
+    "ca": "Monte Verde",
+    "it": "Monte Verde (Cile)"
+  },
   "Monte Viso": {
     "fr": "Mont Viso",
     "es": "Monviso",
@@ -5520,11 +7666,23 @@
     "ca": "Marroc",
     "it": "Marocco"
   },
+  "Moruroa": {
+    "fr": "Moruroa",
+    "es": "Mururoa",
+    "ca": "Moruroa",
+    "it": "Mururoa"
+  },
   "Moscow": {
     "fr": "Moscou",
     "es": "Moscú",
     "ca": "Moscou",
     "it": "Mosca (Russia)"
+  },
+  "Mosque–Cathedral of Córdoba": {
+    "fr": "Mosquée-cathédrale de Cordoue",
+    "es": "Mezquita-catedral de Córdoba",
+    "ca": "Mesquita de Còrdova",
+    "it": "Grande moschea di Cordova"
   },
   "Mount Agung": {
     "fr": "Agung",
@@ -5835,6 +7993,12 @@
     "ca": "Canal de Moçambic",
     "it": "Canale del Mozambico"
   },
+  "Mrauk U": {
+    "fr": "Mrauk U",
+    "es": "Mrauk U",
+    "ca": "Mrohaung",
+    "it": "Mrauk U"
+  },
   "Muir Woods National Monument": {
     "fr": "Monument national des bois Muir",
     "it": "Muir Woods National Monument"
@@ -5882,6 +8046,12 @@
     "fr": "Mwanza",
     "es": "Mwanza",
     "it": "Mwanza"
+  },
+  "My Lai massacre": {
+    "fr": "Massacre de Mỹ Lai",
+    "es": "Matanza de Mỹ Lai",
+    "ca": "Massacre de Mỹ Lai",
+    "it": "Massacro di Mỹ Lai"
   },
   "Myanmar": {
     "fr": "Birmanie",
@@ -5966,17 +8136,41 @@
     "ca": "Llac Nam",
     "it": "Lago Namtso"
   },
+  "Nan Madol": {
+    "fr": "Nan Madol",
+    "es": "Nan Madol",
+    "ca": "Nan Madol",
+    "it": "Nan Madol"
+  },
   "Nanga Parbat": {
     "fr": "Nanga Parbat",
     "es": "Nanga Parbat",
     "ca": "Nanga Parbat",
     "it": "Nanga Parbat"
   },
+  "Nanjing Massacre": {
+    "fr": "Massacre de Nankin",
+    "es": "Masacre de Nankín",
+    "ca": "Massacre de Nanquín",
+    "it": "Massacro di Nanchino"
+  },
+  "Napata": {
+    "fr": "Napata",
+    "es": "Napata",
+    "ca": "Nàpata",
+    "it": "Napata"
+  },
   "Naples": {
     "fr": "Naples",
     "es": "Nápoles",
     "ca": "Nàpols",
     "it": "Napoli"
+  },
+  "Naqsh-e Jahan Square": {
+    "fr": "Place Naghch-e Djahan",
+    "es": "Plaza de Naqsh-e Yahán",
+    "ca": "Plaça Naqsh-e Jahan",
+    "it": "Piazza Naqsh-e jahàn"
   },
   "Narmada River": {
     "fr": "Narmada",
@@ -6001,6 +8195,17 @@
     "es": "Líneas de Nazca",
     "ca": "Línies de Nazca",
     "it": "Linee di Nazca"
+  },
+  "Nazi Party rally grounds": {
+    "fr": "Reichsparteitagsgelände",
+    "es": "Campo Zeppelín",
+    "ca": "Camp Zeppelin",
+    "it": "Reichsparteitagsgelände"
+  },
+  "Neandertal (valley)": {
+    "fr": "Vallée de Neander",
+    "es": "Valle de Neander",
+    "it": "Valle di Neander"
   },
   "Negev": {
     "fr": "Néguev",
@@ -6036,6 +8241,11 @@
     "es": "Nevada",
     "ca": "Nevada",
     "it": "Nevada"
+  },
+  "Nevada Test Site": {
+    "fr": "Site d'essais du Nevada",
+    "es": "Emplazamiento de pruebas de Nevada",
+    "it": "Nevada Test Site"
   },
   "Nevado del Ruiz": {
     "fr": "Nevado del Ruiz",
@@ -6155,11 +8365,40 @@
     "ca": "Delta del Nil",
     "it": "Delta del Nilo"
   },
+  "Nimrud": {
+    "fr": "Nimroud",
+    "es": "Nimrud",
+    "ca": "Nimrud",
+    "it": "Nimrud"
+  },
   "Nineveh": {
     "fr": "Ninive",
     "es": "Nínive",
     "ca": "Nínive",
     "it": "Ninive"
+  },
+  "Nippur": {
+    "fr": "Nippur",
+    "es": "Nippur",
+    "ca": "Nippur",
+    "it": "Nippur"
+  },
+  "Nisa, Turkmenistan": {
+    "fr": "Nisa (Turkménistan)",
+    "es": "Nisa (Turkmenistán)",
+    "ca": "Nasa",
+    "it": "Nisa (città)"
+  },
+  "Nivelle offensive": {
+    "fr": "Offensive Nivelle",
+    "es": "Ofensiva de Nivelle",
+    "it": "Offensiva Nivelle"
+  },
+  "Norfolk Island": {
+    "fr": "Île Norfolk",
+    "es": "Isla Norfolk",
+    "ca": "Illa Norfolk",
+    "it": "Isola Norfolk"
   },
   "Norilsk": {
     "fr": "Norilsk",
@@ -6197,6 +8436,7 @@
     "ca": "Inundació dels Països Baixos del 1953",
     "it": "Inondazione causata dal Mare del Nord nel 1953"
   },
+  "North Sea flood of 1962": {},
   "Northern Cape": {
     "fr": "Cap-Nord",
     "es": "Provincia del Cabo Septentrional",
@@ -6232,6 +8472,12 @@
     "es": "Península de Noto",
     "ca": "Península de Noto",
     "it": "Penisola di Noto"
+  },
+  "Notre-Dame de Paris": {
+    "fr": "Cathédrale Notre-Dame de Paris",
+    "es": "Catedral de Notre Dame de París",
+    "ca": "Notre-Dame de París",
+    "it": "Cattedrale di Notre-Dame"
   },
   "Nouakchott": {
     "fr": "Nouakchott",
@@ -6269,6 +8515,12 @@
     "ca": "Desert de Núbia",
     "it": "Deserto di Nubia"
   },
+  "Numantia": {
+    "fr": "Numance",
+    "es": "Numancia",
+    "ca": "Numància (Hispània)",
+    "it": "Numanzia"
+  },
   "Nunavut": {
     "fr": "Nunavut",
     "es": "Nunavut",
@@ -6281,11 +8533,23 @@
     "ca": "Nuuk",
     "it": "Nuuk"
   },
+  "Ny-Ålesund": {
+    "fr": "Ny-Ålesund",
+    "es": "Ny-Ålesund",
+    "ca": "Ny-Ålesund",
+    "it": "Ny-Ålesund"
+  },
   "Nyungwe Forest": {
     "fr": "Parc national de Nyungwe",
     "es": "Parque nacional de Nyungwe",
     "ca": "Bosc de Nyungwe",
     "it": "Parco nazionale di Nyungwe"
+  },
+  "Oak Ridge, Tennessee": {
+    "fr": "Oak Ridge (Tennessee)",
+    "es": "Oak Ridge (Tennessee)",
+    "ca": "Oak Ridge (Tennessee)",
+    "it": "Oak Ridge (Tennessee)"
   },
   "Oaxaca": {
     "fr": "Oaxaca (État)",
@@ -6298,6 +8562,12 @@
     "es": "Río Obi",
     "ca": "Obi",
     "it": "Ob'"
+  },
+  "Obersalzberg": {
+    "fr": "Obersalzberg",
+    "es": "Obersalzberg",
+    "ca": "Obersalzberg",
+    "it": "Obersalzberg"
   },
   "Ocala National Forest": {
     "fr": "Forêt nationale d'Ocala"
@@ -6366,6 +8636,12 @@
     "es": "Arenal de Oleshky",
     "it": "Sabbie di Oleshky"
   },
+  "Ollantaytambo": {
+    "fr": "Ollantaytambo",
+    "es": "Ollantaytambo",
+    "ca": "Ollantaytambo",
+    "it": "Ollantaytambo"
+  },
   "Olympia, Greece": {
     "fr": "Olympie",
     "es": "Olimpia",
@@ -6390,11 +8666,28 @@
     "ca": "Oman",
     "it": "Oman"
   },
+  "Omar Ali Saifuddien Mosque": {
+    "fr": "Mosquée Omar Ali Saifuddin",
+    "es": "Mezquita del Sultán Omar Ali Saifuddin",
+    "it": "Moschea Omar Ali Saifuddien"
+  },
   "Ontario": {
     "fr": "Ontario",
     "es": "Ontario",
     "ca": "Ontario",
     "it": "Ontario"
+  },
+  "Oosterscheldekering": {
+    "fr": "Oosterscheldekering",
+    "es": "Barrera del Escalda Oriental",
+    "ca": "Oosterscheldekering",
+    "it": "Oosterscheldekering"
+  },
+  "Oradour-sur-Glane massacre": {
+    "fr": "Massacre d'Oradour-sur-Glane",
+    "es": "Masacre de Oradour-sur-Glane",
+    "ca": "Massacre d'Orador de Glana",
+    "it": "Massacro di Oradour-sur-Glane"
   },
   "Orange River": {
     "fr": "Orange (fleuve)",
@@ -6406,6 +8699,18 @@
     "fr": "Désert d'Ordos",
     "ca": "Ordos",
     "it": "Deserto di Ordos"
+  },
+  "Ordu-Baliq": {
+    "fr": "Ordu-Baliq",
+    "es": "Ordu-Baliq",
+    "ca": "Ordu-Baliq",
+    "it": "Ordu-Baliq"
+  },
+  "Oriental Pearl Tower": {
+    "fr": "Perle de l'Orient",
+    "es": "Torre Perla Oriental",
+    "ca": "Torre Perla Oriental",
+    "it": "Oriental Pearl Tower"
   },
   "Orinoco": {
     "fr": "Orénoque",
@@ -6428,6 +8733,12 @@
     "ca": "Oix (Kirguizstan)",
     "it": "Oš"
   },
+  "Ostia Antica": {
+    "fr": "Ostie",
+    "es": "Ostia",
+    "ca": "Òstia",
+    "it": "Ostia (città antica)"
+  },
   "Otago": {
     "fr": "Otago",
     "es": "Región de Otago",
@@ -6437,6 +8748,18 @@
   "Otago Peninsula": {
     "fr": "Péninsule d'Otago",
     "es": "Península de Otago"
+  },
+  "Otrar": {
+    "fr": "Otrar",
+    "es": "Otrar",
+    "ca": "Otrar",
+    "it": "Otrar"
+  },
+  "Ouidah": {
+    "fr": "Ouidah",
+    "es": "Ouidah",
+    "ca": "Ouidah",
+    "it": "Ouidah"
   },
   "Oulu": {
     "fr": "Oulu",
@@ -6455,6 +8778,18 @@
     "es": "Oahu",
     "ca": "Oahu",
     "it": "Oahu"
+  },
+  "Pachacamac": {
+    "fr": "Pachacamac (site archéologique)",
+    "es": "Pachacámac (sitio arqueológico)",
+    "ca": "Pachacamac (jaciment arqueològic)",
+    "it": "Pachacamac (città)"
+  },
+  "Paestum": {
+    "fr": "Paestum",
+    "es": "Paestum",
+    "ca": "Paestum",
+    "it": "Paestum"
   },
   "Paimpont forest": {
     "fr": "Forêt de Paimpont",
@@ -6478,11 +8813,23 @@
     "es": "Pakse",
     "it": "Pakse"
   },
+  "Palace of Fontainebleau": {
+    "fr": "Château de Fontainebleau",
+    "es": "Palacio de Fontainebleau",
+    "ca": "Castell de Fontainebleau",
+    "it": "Castello di Fontainebleau"
+  },
   "Palace of Versailles": {
     "fr": "Château de Versailles",
     "es": "Palacio de Versalles",
     "ca": "Palau de Versalles",
     "it": "Reggia di Versailles"
+  },
+  "Palace of the Parliament": {
+    "fr": "Palais du Parlement (Bucarest)",
+    "es": "Palacio del Parlamento Rumano",
+    "ca": "Palau del Parlament",
+    "it": "Palazzo del Parlamento (Bucarest)"
   },
   "Palatinate Forest": {
     "fr": "Forêt palatine",
@@ -6524,11 +8871,23 @@
     "ca": "Palmira",
     "it": "Palmira"
   },
+  "Palos de la Frontera": {
+    "fr": "Palos de la Frontera",
+    "es": "Palos de la Frontera",
+    "ca": "Palos de la Frontera",
+    "it": "Palos de la Frontera"
+  },
   "Pamir Mountains": {
     "fr": "Pamir",
     "es": "Cordillera del Pamir",
     "ca": "Pamir",
     "it": "Pamir"
+  },
+  "Pan Am Flight 103": {
+    "fr": "Attentat de Lockerbie",
+    "es": "Vuelo 103 de Pan Am",
+    "ca": "Vol 103 de Pan Am",
+    "it": "Volo Pan Am 103"
   },
   "Panama": {
     "fr": "Panama",
@@ -6536,11 +8895,23 @@
     "ca": "Panamà",
     "it": "Panama"
   },
+  "Panama Canal": {
+    "fr": "Canal de Panama",
+    "es": "Canal de Panamá",
+    "ca": "Canal de Panamà",
+    "it": "Canale di Panama"
+  },
   "Panmunjom": {
     "fr": "Panmunjeom",
     "es": "Panmunjom",
     "ca": "Panmunjeom",
     "it": "Panmunjeom"
+  },
+  "Pantheon, Rome": {
+    "fr": "Panthéon (Rome)",
+    "es": "Panteón de Agripa",
+    "ca": "Panteó de Roma",
+    "it": "Pantheon (Roma)"
   },
   "Papua New Guinea": {
     "fr": "Papouasie-Nouvelle-Guinée",
@@ -6594,6 +8965,12 @@
     "ca": "Paricutín",
     "it": "Parícutin"
   },
+  "Pasargadae": {
+    "fr": "Pasargades",
+    "es": "Pasargada",
+    "ca": "Pasàrgades (ciutat)",
+    "it": "Pasargade"
+  },
   "Patagonia": {
     "fr": "Patagonie",
     "es": "Patagonia",
@@ -6627,6 +9004,12 @@
   "Peenemünde Army Research Center": {
     "it": "Centro di ricerca militare di Peenemünde"
   },
+  "Pella": {
+    "fr": "Pella (cité antique)",
+    "es": "Pela (Grecia)",
+    "ca": "Pel·la (Macedònia)",
+    "it": "Pella (antica città macedone)"
+  },
   "Peloponnese": {
     "fr": "Péloponnèse",
     "es": "Peloponeso",
@@ -6638,6 +9021,12 @@
     "es": "Isla de Pemba",
     "ca": "Pemba (illa)",
     "it": "Pemba (isola)"
+  },
+  "Perga": {
+    "fr": "Pergé",
+    "es": "Perge",
+    "ca": "Perge",
+    "it": "Perge"
   },
   "Pergamon": {
     "fr": "Pergame",
@@ -6673,6 +9062,12 @@
     "fr": "Incendie de Peshtigo",
     "it": "Incendio di Peshtigo"
   },
+  "Peterhof Palace": {
+    "fr": "Palais de Peterhof",
+    "es": "Palacio de Peterhof",
+    "ca": "Palau de Peterhof",
+    "it": "Reggia di Peterhof"
+  },
   "Petra": {
     "fr": "Pétra",
     "es": "Petra",
@@ -6690,6 +9085,23 @@
     "es": "Petropávlovsk-Kamchatski",
     "ca": "Petropàvlovsk-Kamtxatski",
     "it": "Petropavlovsk-Kamčatskij"
+  },
+  "Phaistos": {
+    "fr": "Phaistos",
+    "es": "Festo",
+    "ca": "Festos",
+    "it": "Festo"
+  },
+  "Philae temple complex": {
+    "fr": "Temple d'Isis (Philæ)",
+    "es": "Templo de Isis (File)",
+    "it": "Templi di File"
+  },
+  "Philippi": {
+    "fr": "Philippes",
+    "es": "Filipos (ciudad)",
+    "ca": "Filipos",
+    "it": "Filippi"
   },
   "Philippines": {
     "fr": "Philippines",
@@ -6745,11 +9157,23 @@
     "ca": "Pindos (muntanyes)",
     "it": "Pindo"
   },
+  "Pitcairn Islands": {
+    "fr": "Îles Pitcairn",
+    "es": "Islas Pitcairn",
+    "ca": "Illes Pitcairn",
+    "it": "Isole Pitcairn"
+  },
   "Piton de la Fournaise": {
     "fr": "Piton de la Fournaise",
     "es": "Pitón de la Fournaise",
     "ca": "Piton de la Fournaise",
     "it": "Piton de la Fournaise"
+  },
+  "Plesetsk Cosmodrome": {
+    "fr": "Cosmodrome de Plessetsk",
+    "es": "Cosmódromo de Plesetsk",
+    "ca": "Cosmòdrom de Plessetsk",
+    "it": "Cosmodromo di Pleseck"
   },
   "Plymouth Rock": {
     "fr": "Plymouth Rock",
@@ -6774,11 +9198,23 @@
     "ca": "Polònia",
     "it": "Polonia"
   },
+  "Polonnaruwa": {
+    "fr": "Polonnâruvâ",
+    "es": "Polonnaruwa",
+    "ca": "Polonnaruwa",
+    "it": "Polonnaruwa"
+  },
   "Pompeii": {
     "fr": "Pompéi",
     "es": "Pompeya",
     "ca": "Pompeia",
     "it": "Pompei (città antica)"
+  },
+  "Pont de Normandie": {
+    "fr": "Pont de Normandie",
+    "es": "Puente de Normandía",
+    "ca": "Pont de Normandia",
+    "it": "Ponte di Normandia"
   },
   "Pont du Gard": {
     "fr": "Pont du Gard",
@@ -6820,6 +9256,12 @@
     "ca": "Porto",
     "it": "Porto (Portogallo)"
   },
+  "Porto Seguro": {
+    "fr": "Porto Seguro",
+    "es": "Porto Seguro",
+    "ca": "Porto Seguro",
+    "it": "Porto Seguro"
+  },
   "Portugal": {
     "fr": "Portugal",
     "es": "Portugal",
@@ -6831,6 +9273,18 @@
     "es": "Potala",
     "ca": "Palau de Potala",
     "it": "Palazzo del Potala"
+  },
+  "Potsdam Conference": {
+    "fr": "Conférence de Potsdam",
+    "es": "Conferencia de Potsdam",
+    "ca": "Conferència de Potsdam",
+    "it": "Conferenza di Potsdam"
+  },
+  "Poverty Point": {
+    "fr": "Poverty Point",
+    "es": "Poverty Point",
+    "ca": "Poverty Point",
+    "it": "Poverty Point"
   },
   "Poyang Lake": {
     "fr": "Lac Poyang",
@@ -6844,17 +9298,41 @@
     "ca": "Praga",
     "it": "Praga"
   },
+  "Prague Castle": {
+    "fr": "Château de Prague",
+    "es": "Castillo de Praga",
+    "ca": "Castell de Praga",
+    "it": "Castello di Praga"
+  },
   "Prambanan": {
     "fr": "Temple de Prambanan",
     "es": "Prambanan",
     "ca": "Prambanan",
     "it": "Prambanan"
   },
+  "Preah Vihear": {
+    "fr": "Temple de Preah Vihear",
+    "es": "Templo de Preah Vihear",
+    "ca": "Preah Vihear",
+    "it": "Tempio Preah Vihear"
+  },
+  "Priene": {
+    "fr": "Priène",
+    "es": "Priene",
+    "ca": "Priene",
+    "it": "Priene"
+  },
   "Prince Edward Island": {
     "fr": "Île-du-Prince-Édouard",
     "es": "Isla del Príncipe Eduardo",
     "ca": "Illa del Príncep Eduard",
     "it": "Isola del Principe Edoardo"
+  },
+  "Prophet's Mosque": {
+    "fr": "Mosquée du Prophète",
+    "es": "Mezquita del Profeta",
+    "ca": "Mesquita del Profeta",
+    "it": "Moschea del Profeta"
   },
   "Puerto Montt": {
     "fr": "Puerto Montt",
@@ -6885,6 +9363,12 @@
     "es": "Punta Arenas",
     "ca": "Punta Arenas",
     "it": "Punta Arenas"
+  },
+  "Pyramid of Djoser": {
+    "fr": "Complexe funéraire de Djéser",
+    "es": "Pirámide escalonada de Zoser",
+    "ca": "Piràmide esglaonada de Djoser",
+    "it": "Piramide di Djoser"
   },
   "Pyramids of Meroë": {
     "es": "Pirámides de Meroe",
@@ -6938,6 +9422,23 @@
     "ca": "Quintana Roo",
     "it": "Quintana Roo"
   },
+  "Quiriguá": {
+    "fr": "Quiriguá",
+    "es": "Quiriguá",
+    "ca": "Quiriguá",
+    "it": "Quiriguá"
+  },
+  "Qutb Minar": {
+    "fr": "Qûtb Minâr",
+    "es": "Qutab Minar",
+    "ca": "Qutab Minar",
+    "it": "Qutb Minar"
+  },
+  "RAAF Woomera Range Complex": {
+    "fr": "Zone interdite de Woomera",
+    "es": "Woomera Test Range",
+    "ca": "Woomera"
+  },
   "Rajasthan": {
     "fr": "Rajasthan",
     "es": "Rajastán",
@@ -6954,6 +9455,18 @@
     "es": "Monte Ras Dejen",
     "ca": "Ras Dashan",
     "it": "Ras Dascian"
+  },
+  "Red Fort": {
+    "fr": "Fort Rouge (Delhi)",
+    "es": "Fuerte rojo de Delhi",
+    "ca": "Fort Vermell",
+    "it": "Forte rosso"
+  },
+  "Red Pyramid": {
+    "fr": "Pyramide rouge",
+    "es": "Pirámide Roja",
+    "ca": "Piràmide roja",
+    "it": "Piramide rossa"
   },
   "Red River Delta": {
     "fr": "Delta du fleuve Rouge",
@@ -6978,6 +9491,12 @@
     "fr": "Désert du Registan",
     "es": "Desierto de Registán",
     "it": "Rigestan"
+  },
+  "Reims Cathedral": {
+    "fr": "Cathédrale Notre-Dame de Reims",
+    "es": "Catedral de Reims",
+    "ca": "Catedral de Reims",
+    "it": "Cattedrale di Reims"
   },
   "Reindeer Lake": {
     "fr": "Lac Reindeer",
@@ -7061,11 +9580,23 @@
     "ca": "Rio de Janeiro",
     "it": "Rio de Janeiro"
   },
+  "Rio–Antirrio Bridge": {
+    "fr": "Pont Rion-Antirion",
+    "es": "Puente de Río-Antirio",
+    "ca": "Pont Rio-Antírrio",
+    "it": "Ponte Rion Antirion"
+  },
   "River Shannon": {
     "fr": "Shannon (fleuve)",
     "es": "Río Shannon",
     "ca": "Riu Shannon",
     "it": "Shannon (fiume)"
+  },
+  "Road to Canossa": {
+    "fr": "Pénitence de Canossa",
+    "es": "Humillación de Canossa",
+    "ca": "Humiliació de Canossa",
+    "it": "Umiliazione di Canossa"
   },
   "Roanoke Colony": {
     "fr": "Colonie de Roanoke",
@@ -7078,6 +9609,12 @@
     "es": "Isla Robben",
     "ca": "Robben Island",
     "it": "Robben Island"
+  },
+  "Robinson Crusoe Island": {
+    "fr": "Île Robinson Crusoé",
+    "es": "Isla Robinson Crusoe",
+    "ca": "Illa Robinson Crusoe",
+    "it": "Isola di Robinson Crusoe"
   },
   "Rock of Gibraltar": {
     "fr": "Rocher de Gibraltar",
@@ -7121,6 +9658,12 @@
     "ca": "Incident OVNI de Roswell",
     "it": "Caso Roswell"
   },
+  "Royal Palace of Caserta": {
+    "fr": "Palais de Caserte",
+    "es": "Palacio Real de Caserta",
+    "ca": "Palau Reial de Caserta",
+    "it": "Reggia di Caserta"
+  },
   "Rub' al Khali": {
     "fr": "Rub al-Khali",
     "es": "Desierto de Rub al-Jali",
@@ -7133,10 +9676,19 @@
     "ca": "Rufiji (riu)",
     "it": "Rufiji"
   },
+  "Ruins of Gedi": {
+    "fr": "Ruines de Gedi",
+    "es": "Ruinas de Gede",
+    "it": "Rovine di Gede"
+  },
   "Rungholt": {
     "fr": "Rungholt",
     "es": "Rungholt",
     "it": "Rungholt"
+  },
+  "Runnymede": {
+    "ca": "Runnymede",
+    "it": "Runnymede"
   },
   "Russia": {
     "fr": "Russie",
@@ -7168,6 +9720,10 @@
     "ca": "Riu de la Plata",
     "it": "Río de la Plata"
   },
+  "Rütli": {
+    "fr": "Grütli",
+    "it": "Grütli"
+  },
   "Saaremaa": {
     "fr": "Saaremaa",
     "es": "Saaremaa",
@@ -7186,6 +9742,12 @@
     "ca": "Sabah",
     "it": "Sabah"
   },
+  "Sabratha": {
+    "fr": "Sabratha (Libye)",
+    "es": "Sabratha",
+    "ca": "Sabratha",
+    "it": "Sabrata"
+  },
   "Sacsayhuamán": {
     "fr": "Saqsaywaman",
     "es": "Sacsayhuamán",
@@ -7197,6 +9759,9 @@
     "es": "Templo Expiatorio de la Sagrada Familia",
     "ca": "Temple Expiatori de la Sagrada Família",
     "it": "Sagrada Família"
+  },
+  "Sagres Point": {
+    "es": "Punta de Sagres"
   },
   "Sahara": {
     "fr": "Sahara",
@@ -7258,11 +9823,22 @@
     "ca": "Salar de Uyuni",
     "it": "Salar de Uyuni"
   },
+  "Salem witch trials": {
+    "fr": "Procès des sorcières de Salem",
+    "es": "Juicios de Salem",
+    "ca": "Judici a les Bruixes de Salem",
+    "it": "Processo alle streghe di Salem"
+  },
   "Salento": {
     "fr": "Salento",
     "es": "Península salentina",
     "ca": "Salento",
     "it": "Salento"
+  },
+  "Salona": {
+    "fr": "Salone",
+    "es": "Salona",
+    "ca": "Salona (Dalmàcia)"
   },
   "Salonga National Park": {
     "fr": "Parc national de la Salonga",
@@ -7275,6 +9851,12 @@
     "ca": "Regne de Saloum",
     "it": "Regno di Saloum"
   },
+  "Salt March": {
+    "fr": "Marche du sel",
+    "es": "Marcha de la sal",
+    "ca": "Marxa de la sal",
+    "it": "Marcia del sale"
+  },
   "Salton Sea": {
     "fr": "Salton Sea",
     "es": "Lago Salton",
@@ -7286,6 +9868,12 @@
     "es": "Río Saluén",
     "ca": "Salween",
     "it": "Saluen"
+  },
+  "Samarra": {
+    "fr": "Samarra",
+    "es": "Samarra",
+    "ca": "Samarra",
+    "it": "Samarra"
   },
   "Samoa": {
     "fr": "Samoa",
@@ -7317,11 +9905,22 @@
     "ca": "Watling",
     "it": "San Salvador (Bahamas)"
   },
+  "Sanchi Stupa": {
+    "es": "Gran estupa de Sanchi",
+    "ca": "Sanchi (jaciment budista)",
+    "it": "Monumenti buddisti presso Sanchi"
+  },
   "Sangay": {
     "fr": "Sangay",
     "es": "Volcán Sangay",
     "ca": "Sangay",
     "it": "Sangay"
+  },
+  "Sanssouci": {
+    "fr": "Palais de Sanssouci",
+    "es": "Palacio de Sanssouci",
+    "ca": "Sanssouci",
+    "it": "Palazzo di Sanssouci"
   },
   "Santa Cruz Province, Argentina": {
     "fr": "Province de Santa Cruz",
@@ -7339,11 +9938,23 @@
     "es": "Santarén (Pará)",
     "it": "Santarém (Pará)"
   },
+  "Santiago de Compostela Cathedral": {
+    "fr": "Cathédrale de Saint-Jacques-de-Compostelle",
+    "es": "Catedral de Santiago de Compostela",
+    "ca": "Catedral de Santiago de Compostel·la",
+    "it": "Cattedrale di Santiago di Compostela"
+  },
   "Santorini": {
     "fr": "Santorin",
     "es": "Santorini",
     "ca": "Santorí",
     "it": "Santorini"
+  },
+  "Sanxingdui": {
+    "fr": "Sanxingdui",
+    "es": "Sanxingdui",
+    "ca": "Sanxingdui",
+    "it": "Sanxingdui"
   },
   "Sarawak": {
     "fr": "Sarawak",
@@ -7351,11 +9962,20 @@
     "ca": "Sarawak",
     "it": "Sarawak"
   },
+  "Sardar Sarovar Dam": {
+    "fr": "Barrage de Sardar Sarovar"
+  },
   "Sardinia": {
     "fr": "Sardaigne",
     "es": "Cerdeña",
     "ca": "Sardenya",
     "it": "Sardegna"
+  },
+  "Sardis": {
+    "fr": "Sardes",
+    "es": "Sardes",
+    "ca": "Sardes",
+    "it": "Sardi (città antica)"
   },
   "Saskatchewan": {
     "fr": "Saskatchewan",
@@ -7386,6 +10006,12 @@
     "es": "Sajonia",
     "ca": "Saxònia",
     "it": "Sassonia"
+  },
+  "Sbeitla": {
+    "fr": "Sbeïtla",
+    "es": "Sbeitla",
+    "ca": "Sbeitla",
+    "it": "Sbeitla"
   },
   "Scandinavian Mountains": {
     "fr": "Alpes scandinaves",
@@ -7470,6 +10096,18 @@
     "ca": "Selengà",
     "it": "Selenga"
   },
+  "Selinunte": {
+    "fr": "Sélinonte",
+    "es": "Selinunte",
+    "ca": "Selinunt",
+    "it": "Selinunte"
+  },
+  "Selma to Montgomery marches": {
+    "fr": "Marches de Selma à Montgomery",
+    "es": "Marcha de Selma a Montgomery",
+    "ca": "Marxes de Selma a Montgomery",
+    "it": "Marce da Selma a Montgomery"
+  },
   "Semey": {
     "fr": "Semeï",
     "es": "Semey",
@@ -7500,11 +10138,21 @@
     "ca": "Seül",
     "it": "Seul"
   },
+  "September 11 attacks": {
+    "fr": "Attentats du 11 septembre 2001",
+    "es": "Atentados del 11 de septiembre de 2001",
+    "ca": "Atemptats de l'11 de setembre de 2001",
+    "it": "Attentati dell'11 settembre 2001"
+  },
   "Serbia": {
     "fr": "Serbie",
     "es": "Serbia",
     "ca": "Sèrbia",
     "it": "Serbia"
+  },
+  "Seven Mile Bridge": {
+    "fr": "Seven Mile Bridge",
+    "it": "Seven Mile Bridge"
   },
   "Severn Estuary": {
     "fr": "Estuaire de la Severn",
@@ -7545,6 +10193,12 @@
     "ca": "Shanghai",
     "it": "Shanghai"
   },
+  "Sharpeville massacre": {
+    "fr": "Massacre de Sharpeville",
+    "es": "Matanza de Sharpeville",
+    "ca": "Massacre de Sharpeville",
+    "it": "Massacro di Sharpeville"
+  },
   "Sharqiya Sands": {
     "fr": "Wahiba Sands",
     "es": "Arenas de al-Wahiba",
@@ -7557,6 +10211,12 @@
     "ca": "Xatt al-Arab",
     "it": "Shatt al-'Arab"
   },
+  "Sheikh Zayed Grand Mosque": {
+    "fr": "Mosquée Cheikh Zayed",
+    "es": "Mezquita Sheikh Zayed",
+    "ca": "Mesquita de Xeic Zayed",
+    "it": "Gran moschea dello Sceicco Zayed"
+  },
   "Sherwood Forest": {
     "fr": "Forêt de Sherwood",
     "es": "Bosque de Sherwood",
@@ -7568,6 +10228,12 @@
     "es": "Región de Shikoku",
     "ca": "Shikoku",
     "it": "Shikoku"
+  },
+  "Shimoda, Shizuoka": {
+    "fr": "Shimoda",
+    "es": "Shimoda",
+    "ca": "Shimoda",
+    "it": "Shimoda"
   },
   "Shirakami-Sanchi": {
     "fr": "Shirakami-Sanchi",
@@ -7605,6 +10271,12 @@
     "ca": "Sicília",
     "it": "Sicilia"
   },
+  "Side, Turkey": {
+    "fr": "Sidé",
+    "es": "Side (ciudad)",
+    "ca": "Side",
+    "it": "Side"
+  },
   "Siege of Bastogne": {
     "fr": "Siège de Bastogne",
     "es": "Asedio de Bastoña",
@@ -7615,6 +10287,27 @@
     "fr": "Bataille de Khe Sanh",
     "es": "Sitio de Khe Sanh",
     "it": "Assedio di Khe Sanh"
+  },
+  "Siege of Kut": {
+    "fr": "Siège de Kut-el-Amara",
+    "es": "Asedio de Kut",
+    "it": "Assedio di Kut"
+  },
+  "Siege of Orléans (1428–1429)": {
+    "fr": "Siège d'Orléans (1428-1429)",
+    "es": "Sitio de Orleans",
+    "ca": "Setge d'Orleans",
+    "it": "Assedio di Orléans"
+  },
+  "Siege of Port Arthur": {
+    "fr": "Siège de Port-Arthur",
+    "es": "Asedio de Port Arthur",
+    "it": "Assedio di Port Arthur"
+  },
+  "Siege of Seringapatam (1799)": {
+    "fr": "Siège de Seringapatam (1799)",
+    "es": "Asedio de Seringapatam",
+    "it": "Assedio di Seringapatam (1799)"
   },
   "Siege of Tobruk": {
     "fr": "Siège de Tobrouk",
@@ -7724,6 +10417,12 @@
     "ca": "Skagerrak",
     "it": "Skagerrak"
   },
+  "Skara Brae": {
+    "fr": "Skara Brae",
+    "es": "Skara Brae",
+    "ca": "Skara Brae",
+    "it": "Skara Brae"
+  },
   "Skåne County": {
     "fr": "Comté de Scanie",
     "es": "Provincia de Escania",
@@ -7775,6 +10474,11 @@
     "es": "Mar de Salomón",
     "ca": "Mar de Salomó",
     "it": "Mar delle Salomone"
+  },
+  "Solovki prison camp": {
+    "fr": "SLON",
+    "es": "Campo de trabajos de Solovkí",
+    "it": "SLON"
   },
   "Solway Firth": {
     "fr": "Solway Firth",
@@ -7872,6 +10576,18 @@
     "ca": "Carpats del Sud",
     "it": "Alpi Transilvaniche"
   },
+  "Soweto uprising": {
+    "fr": "Soulèvement de Soweto",
+    "es": "Masacre de Soweto",
+    "ca": "Protestes de Soweto",
+    "it": "Scontri di Soweto"
+  },
+  "Space Needle": {
+    "fr": "Space Needle",
+    "es": "Space Needle",
+    "ca": "Space Needle",
+    "it": "Space Needle"
+  },
   "Spain": {
     "fr": "Espagne",
     "es": "España",
@@ -7884,11 +10600,34 @@
     "ca": "Esparta",
     "it": "Sparta"
   },
+  "Spinalonga": {
+    "fr": "Spinalónga",
+    "es": "Spinalonga",
+    "ca": "Spinalonga",
+    "it": "Spinalonga"
+  },
+  "Spindletop": {
+    "fr": "Spindletop",
+    "es": "Spindletop",
+    "it": "Spindletop"
+  },
+  "Spiral Jetty": {
+    "fr": "Spiral Jetty",
+    "es": "Spiral Jetty",
+    "ca": "Spiral Jetty",
+    "it": "Spiral Jetty"
+  },
   "Spitsbergen": {
     "fr": "Spitzberg",
     "es": "Spitsbergen",
     "ca": "Spitsbergen",
     "it": "Spitsbergen"
+  },
+  "Srebrenica massacre": {
+    "fr": "Génocide de Srebrenica",
+    "es": "Masacre de Srebrenica",
+    "ca": "Matança de Srebrenica",
+    "it": "Genocidio di Srebrenica"
   },
   "Sredinny Range": {
     "fr": "Chaîne Centrale (Kamtchatka)",
@@ -7902,10 +10641,20 @@
     "ca": "Sri Lanka",
     "it": "Sri Lanka"
   },
+  "St. Augustine, Florida": {
+    "fr": "Saint Augustine",
+    "es": "San Agustín (Florida)",
+    "ca": "Saint Augustine",
+    "it": "St. Augustine (Florida)"
+  },
   "St. Elizabeth's flood (1421)": {
     "fr": "Raz-de-marée de la Sainte-Élisabeth en 1421",
     "es": "Inundación de Santa Isabel (1421)",
     "it": "Inondazione di Santa Elisabetta (1421)"
+  },
+  "St. Francis Dam": {
+    "fr": "Barrage de St. Francis",
+    "it": "Diga St. Francis"
   },
   "St. Lawrence River": {
     "fr": "Fleuve Saint-Laurent",
@@ -7931,11 +10680,29 @@
     "ca": "Estàtua de la Llibertat",
     "it": "Statua della Libertà"
   },
+  "Statue of Unity": {
+    "fr": "Statue de l'Unité",
+    "es": "Estatua de la Unidad",
+    "ca": "Estàtua de la Unitat",
+    "it": "Statua dell'Unità"
+  },
+  "Sterkfontein": {
+    "fr": "Sterkfontein",
+    "es": "Sterkfontein",
+    "ca": "Jaciment de Sterkfontein",
+    "it": "Sterkfontein"
+  },
   "Stewart Island": {
     "fr": "Île Stewart (Nouvelle-Zélande)",
     "es": "Isla Stewart",
     "ca": "Illa Stewart",
     "it": "Isola Stewart"
+  },
+  "Stobi": {
+    "fr": "Stobi",
+    "es": "Stobi",
+    "ca": "Estobos",
+    "it": "Stobi"
   },
   "Stockholm": {
     "fr": "Stockholm",
@@ -7967,6 +10734,12 @@
     "ca": "Desert de Strzelecki",
     "it": "Deserto di Strzelecki"
   },
+  "Su Nuraxi (Barumini)": {
+    "fr": "Su Nuraxi",
+    "es": "Su Nuraxi",
+    "ca": "Su Nuraxi",
+    "it": "Su Nuraxi"
+  },
   "Sudan": {
     "fr": "Soudan",
     "es": "Sudán",
@@ -7979,11 +10752,29 @@
     "ca": "Sudets",
     "it": "Sudeti"
   },
+  "Suez Canal": {
+    "fr": "Canal de Suez",
+    "es": "Canal de Suez",
+    "ca": "Canal de Suez",
+    "it": "Canale di Suez"
+  },
+  "Suez Canal Bridge": {
+    "fr": "Pont du Canal de Suez",
+    "es": "Puente del Canal de Suez",
+    "ca": "Pont del canal de Suez",
+    "it": "Ponte sul Canale di Suez"
+  },
   "Sugarloaf Mountain": {
     "fr": "Mont du Pain de Sucre",
     "es": "Pan de Azúcar (Brasil)",
     "ca": "Pão de Açúcar",
     "it": "Pan di Zucchero (Rio de Janeiro)"
+  },
+  "Sukhothai Historical Park": {
+    "fr": "Sukhothaï",
+    "es": "Parque histórico de Sujotai",
+    "ca": "Parc històric de Sukhothai",
+    "it": "Parco storico di Sukhothai"
   },
   "Sulu Sea": {
     "fr": "Mer de Sulu",
@@ -7997,6 +10788,12 @@
     "ca": "Sumba",
     "it": "Sumba (isola)"
   },
+  "Summer Palace": {
+    "fr": "Palais d'Été",
+    "es": "Palacio de Verano",
+    "ca": "Palau d'Estiu de Pequín",
+    "it": "Palazzo d'Estate (Pechino)"
+  },
   "Sundarbans": {
     "fr": "Sundarbans",
     "es": "Sundarbans",
@@ -8009,10 +10806,22 @@
     "ca": "Surinam",
     "it": "Suriname"
   },
+  "Susa": {
+    "fr": "Suse (Iran)",
+    "es": "Susa",
+    "ca": "Susa (Iran)",
+    "it": "Susa (città antica)"
+  },
   "Sutter's Mill": {
     "fr": "Sutter's Mill",
     "es": "Sutter's Mill",
     "it": "Sutter's Mill"
+  },
+  "Sutton Hoo": {
+    "fr": "Sutton Hoo",
+    "es": "Sutton Hoo",
+    "ca": "Sutton Hoo",
+    "it": "Sutton Hoo"
   },
   "Suva": {
     "fr": "Suva",
@@ -8186,11 +10995,22 @@
     "ca": "Desert Tanami",
     "it": "Deserto di Tanami"
   },
+  "Tanis": {
+    "fr": "Tanis",
+    "es": "Tanis (Egipto)",
+    "ca": "Tanis",
+    "it": "Tani (Egitto)"
+  },
   "Tanzania": {
     "fr": "Tanzanie",
     "es": "Tanzania",
     "ca": "Tanzània",
     "it": "Tanzania"
+  },
+  "Tarbela Dam": {
+    "fr": "Barrage de Tarbela",
+    "es": "Presa de Tarbela",
+    "it": "Diga di Tarbela"
   },
   "Tarkine": {
     "fr": "Tarkine"
@@ -8266,6 +11086,30 @@
     "es": "Megido",
     "ca": "Meguidó",
     "it": "Megiddo"
+  },
+  "Tell es-Sultan": {
+    "fr": "Tell es-Sultan",
+    "es": "Tell es-Sultan",
+    "ca": "Tell es-Sultan",
+    "it": "Tell es-Sultan"
+  },
+  "Temple of Edfu": {
+    "fr": "Temple d'Horus (Edfou)",
+    "es": "Templo de Edfu",
+    "ca": "Temple d'Edfú",
+    "it": "Tempio di Edfu"
+  },
+  "Temple of Heaven": {
+    "fr": "Temple du Ciel",
+    "es": "Templo del Cielo",
+    "ca": "Temple del Cel",
+    "it": "Tempio del Cielo"
+  },
+  "Tenerife airport disaster": {
+    "fr": "Collision de l'aéroport de Tenerife",
+    "es": "Desastre aéreo de Tenerife",
+    "ca": "Accident aeri de Tenerife",
+    "it": "Disastro aereo di Tenerife"
   },
   "Tengger Desert": {
     "fr": "Tengger (Chine)",
@@ -8347,6 +11191,18 @@
     "fr": "The Wash",
     "es": "Estuario del Wash",
     "it": "The Wash (estuario)"
+  },
+  "The World (archipelago)": {
+    "fr": "The World (archipel)",
+    "es": "The World (islas)",
+    "ca": "El Món (Dubai)",
+    "it": "The World (arcipelago)"
+  },
+  "Theresienstadt Ghetto": {
+    "fr": "Ghetto et camp de concentration de Theresienstadt",
+    "es": "Gueto de Theresienstadt",
+    "ca": "Theresienstadt",
+    "it": "Campo di concentramento di Theresienstadt"
   },
   "Thessaloniki": {
     "fr": "Thessalonique",
@@ -8449,6 +11305,12 @@
     "ca": "Timor Oriental",
     "it": "Timor Est"
   },
+  "Tipasa": {
+    "fr": "Tipasa de Maurétanie",
+    "es": "Tipasa de Mauretania",
+    "ca": "Tipasa",
+    "it": "Tipasa di Mauretania"
+  },
   "Tisza": {
     "fr": "Tisza",
     "es": "Tisza",
@@ -8530,6 +11392,12 @@
     "ca": "Toubkal",
     "it": "Jbel Toubkal"
   },
+  "Tower of London": {
+    "fr": "Tour de Londres",
+    "es": "Torre de Londres",
+    "ca": "Torre de Londres",
+    "it": "Torre di Londra"
+  },
   "Townsville": {
     "fr": "Townsville",
     "es": "Townsville",
@@ -8541,6 +11409,12 @@
     "es": "Tratado de Waitangi",
     "ca": "Tractat de Waitangi",
     "it": "Trattato di Waitangi"
+  },
+  "Treblinka extermination camp": {
+    "fr": "Centre d'extermination de Treblinka",
+    "es": "Campo de exterminio de Treblinka",
+    "ca": "Camp de concentració de Treblinka",
+    "it": "Campo di sterminio di Treblinka"
   },
   "Trieste": {
     "fr": "Trieste",
@@ -8578,6 +11452,18 @@
     "es": "Troya",
     "ca": "Troia",
     "it": "Troia"
+  },
+  "Tula (Mesoamerican site)": {
+    "fr": "Tula",
+    "es": "Tollan-Xicocotitlan",
+    "ca": "Tula",
+    "it": "Tula (sito archeologico)"
+  },
+  "Tulum": {
+    "fr": "Tulum",
+    "es": "Tulum",
+    "ca": "Tulum (jaciment arqueològic)",
+    "it": "Tulum (sito archeologico)"
   },
   "Tungurahua": {
     "fr": "Tungurahua",
@@ -8633,6 +11519,17 @@
     "ca": "Tifó Haiyan",
     "it": "Tifone Haiyan"
   },
+  "Typhoon Vera": {
+    "fr": "Typhon Vera",
+    "es": "Tifón Vera",
+    "ca": "Tifó Vera"
+  },
+  "Tyre, Lebanon": {
+    "fr": "Tyr",
+    "es": "Tiro",
+    "ca": "Tir",
+    "it": "Tiro (città libanese moderna)"
+  },
   "Tyrol (state)": {
     "fr": "Tyrol (land)",
     "es": "Tirol (estado)",
@@ -8656,6 +11553,17 @@
     "es": "Uganda",
     "ca": "Uganda",
     "it": "Uganda"
+  },
+  "Ugarit": {
+    "fr": "Ougarit",
+    "es": "Ugarit",
+    "ca": "Ugarit",
+    "it": "Ugarit"
+  },
+  "Ujiji": {
+    "fr": "Ujiji",
+    "es": "Ujiji",
+    "it": "Ujiji"
   },
   "Ukraine": {
     "fr": "Ukraine",
@@ -8685,6 +11593,12 @@
     "es": "Uluru",
     "ca": "Uluru",
     "it": "Uluṟu"
+  },
+  "Umayyad Mosque": {
+    "fr": "Grande mosquée des Omeyyades",
+    "es": "Mezquita de los Omeyas",
+    "ca": "Mesquita dels Omeies",
+    "it": "Grande moschea degli Omayyadi"
   },
   "Umbria": {
     "fr": "Ombrie",
@@ -8816,6 +11730,12 @@
     "ca": "Península Valdés",
     "it": "Penisola di Valdés"
   },
+  "Valle dei Templi": {
+    "fr": "Vallée des Temples",
+    "es": "Valle de los Templos",
+    "ca": "Vall dels Temples",
+    "it": "Valle dei Templi"
+  },
   "Valley Forge": {
     "fr": "Valley Forge",
     "es": "Valley Forge",
@@ -8856,6 +11776,12 @@
     "es": "Tragedia de Vargas",
     "it": "Tragedia di Vargas"
   },
+  "Vasco da Gama Bridge": {
+    "fr": "Pont Vasco de Gama",
+    "es": "Puente Vasco da Gama",
+    "ca": "Pont Vasco da Gama",
+    "it": "Ponte Vasco da Gama"
+  },
   "Vatican City": {
     "fr": "Vatican",
     "es": "Ciudad del Vaticano",
@@ -8880,11 +11806,29 @@
     "ca": "Venècia",
     "it": "Venezia"
   },
+  "Veracruz (city)": {
+    "fr": "Veracruz",
+    "es": "Veracruz",
+    "ca": "Veracruz",
+    "it": "Veracruz"
+  },
+  "Vergina": {
+    "fr": "Vergína",
+    "es": "Vergina",
+    "ca": "Vergina",
+    "it": "Verghina"
+  },
   "Verkhoyansk Range": {
     "fr": "Monts de Verkhoïansk",
     "es": "Cordillera Verjoyansk",
     "ca": "Serralada de Verkhoiansk",
     "it": "Monti di Verchojansk"
+  },
+  "Vichy France": {
+    "fr": "Régime de Vichy",
+    "es": "Francia de Vichy",
+    "ca": "Govern de Vichy",
+    "it": "Governo di Vichy"
   },
   "Victoria (state)": {
     "fr": "Victoria (État)",
@@ -8919,6 +11863,12 @@
     "fr": "Villarrica (volcan)",
     "es": "Volcán Villarrica",
     "it": "Villarrica (vulcano)"
+  },
+  "Vindolanda": {
+    "fr": "Vindolanda",
+    "es": "Vindolanda",
+    "ca": "Vindolanda",
+    "it": "Vindolanda"
   },
   "Vistula": {
     "fr": "Vistule",
@@ -8959,11 +11909,25 @@
     "ca": "Volúbilis",
     "it": "Volubilis"
   },
+  "Voortrekker Monument": {
+    "fr": "Voortrekker Monument",
+    "es": "Monumento al voortrekker"
+  },
+  "Vorkutlag": {
+    "fr": "Vorkoutlag",
+    "es": "Gulag de Vorkutá"
+  },
   "Vosges": {
     "fr": "Massif des Vosges",
     "es": "Cordillera de los Vosgos",
     "ca": "Vosges (serralada)",
     "it": "Vosgi"
+  },
+  "Vostochny Cosmodrome": {
+    "fr": "Cosmodrome Vostotchny",
+    "es": "Cosmódromo Vostochni",
+    "ca": "Cosmòdrom Oriental",
+    "it": "Cosmodromo Vostočnyj"
   },
   "Vänern": {
     "fr": "Vänern",
@@ -9005,6 +11969,18 @@
     "ca": "Valònia",
     "it": "Vallonia"
   },
+  "Walt Disney World": {
+    "fr": "Walt Disney World Resort",
+    "es": "Walt Disney World Resort",
+    "ca": "Walt Disney World Resort",
+    "it": "Walt Disney World Resort"
+  },
+  "War of Canudos": {
+    "fr": "Guerre de Canudos",
+    "es": "Guerra de Canudos",
+    "ca": "Guerra de Canudos",
+    "it": "Guerra di Canudos"
+  },
   "Warmian–Masurian Voivodeship": {
     "fr": "Voïvodie de Varmie-Mazurie",
     "es": "Voivodato de Varmia y Masuria",
@@ -9016,6 +11992,12 @@
     "es": "Cordillera Wasatch",
     "ca": "Serralada Wasatch",
     "it": "Monti Wasatch"
+  },
+  "Washington Monument": {
+    "fr": "Washington Monument",
+    "es": "Monumento a Washington",
+    "ca": "Monument a Washington",
+    "it": "Monumento a Washington"
   },
   "Washington, D.C.": {
     "fr": "Washington (district de Columbia)",
@@ -9074,11 +12056,35 @@
     "ca": "Windhoek",
     "it": "Windhoek"
   },
+  "Windscale fire": {
+    "fr": "Incendie de Windscale",
+    "es": "Incendio de Windscale",
+    "ca": "Foc de Windscale",
+    "it": "Incidente di Windscale"
+  },
   "Windsor Castle": {
     "fr": "Château de Windsor",
     "es": "Castillo de Windsor",
     "ca": "Castell de Windsor",
     "it": "Castello di Windsor"
+  },
+  "Wittenberg": {
+    "fr": "Wittemberg",
+    "es": "Wittenberg",
+    "ca": "Wittenberg",
+    "it": "Wittenberg"
+  },
+  "Wolf's Lair": {
+    "fr": "Wolfsschanze",
+    "es": "Guarida del Lobo",
+    "ca": "Wolfsschanze",
+    "it": "Tana del Lupo"
+  },
+  "Woodstock": {
+    "fr": "Festival de Woodstock",
+    "es": "Festival de Woodstock",
+    "ca": "Festival de Woodstock",
+    "it": "Festival di Woodstock"
   },
   "Wounded Knee Massacre": {
     "fr": "Massacre de Wounded Knee",
@@ -9091,11 +12097,23 @@
     "es": "Memorial nacional a los hermanos Wright",
     "it": "Wright Brothers National Memorial"
   },
+  "Xanthos": {
+    "fr": "Xanthe (Lycie)",
+    "es": "Janto (ciudad)",
+    "ca": "Xantos (ciutat)",
+    "it": "Xanthos"
+  },
   "Xinjiang": {
     "fr": "Xinjiang",
     "es": "Sinkiang",
     "ca": "Xinjiang",
     "it": "Xinjiang"
+  },
+  "Xochicalco": {
+    "fr": "Xochicalco",
+    "es": "Zona arqueológica de Xochicalco",
+    "ca": "Xochicalco",
+    "it": "Xochicalco"
   },
   "Yakushima": {
     "fr": "Yaku-shima",
@@ -9108,6 +12126,12 @@
     "es": "Yakutsk",
     "ca": "Iakutsk",
     "it": "Jakutsk"
+  },
+  "Yalta Conference": {
+    "fr": "Conférence de Yalta",
+    "es": "Conferencia de Yalta",
+    "ca": "Conferència de Ialta",
+    "it": "Conferenza di Jalta"
   },
   "Yamal Peninsula": {
     "fr": "Péninsule de Yamal",
@@ -9132,6 +12156,11 @@
     "es": "Parque nacional Yasuní",
     "ca": "Parc Nacional Yasuní",
     "it": "Parco nazionale Yasuní"
+  },
+  "Yaxchilan": {
+    "fr": "Yaxchilan",
+    "es": "Yaxchilán",
+    "it": "Yaxchilán"
   },
   "Yellow River": {
     "fr": "Fleuve Jaune",
@@ -9173,6 +12202,12 @@
     "es": "Ereván",
     "ca": "Yerevan",
     "it": "Erevan"
+  },
+  "Yinxu": {
+    "fr": "Yin Xu",
+    "es": "Yin Xu",
+    "ca": "Yin Xu",
+    "it": "Yin Xu"
   },
   "Yucatán": {
     "fr": "Yucatán",
@@ -9238,6 +12273,18 @@
     "ca": "Zelanda",
     "it": "Zelanda"
   },
+  "Zeugma (Commagene)": {
+    "fr": "Zeugma (cité antique)",
+    "es": "Zeugma (ciudad)",
+    "ca": "Zeugma (Commagena)",
+    "it": "Zeugma (città)"
+  },
+  "Zhoukoudian Peking Man Site": {
+    "fr": "Zhoukoudian",
+    "es": "Zhoukoudian",
+    "ca": "Zhoukoudian",
+    "it": "Zhoukoudian"
+  },
   "Zimbabwe": {
     "fr": "Zimbabwe",
     "es": "Zimbabue",
@@ -9256,10 +12303,31 @@
     "ca": "Zugspitze",
     "it": "Zugspitze"
   },
+  "Zunyi Conference": {
+    "es": "Reunión de Zunyi"
+  },
+  "Çatalhöyük": {
+    "fr": "Çatal Höyük",
+    "es": "Çatalhöyük",
+    "ca": "Çatalhöyük",
+    "it": "Çatalhöyük"
+  },
   "Öland": {
     "fr": "Öland",
     "es": "Olandia",
     "ca": "Öland",
     "it": "Öland"
+  },
+  "Øresund Bridge": {
+    "fr": "Pont de l'Øresund",
+    "es": "Puente de Øresund",
+    "ca": "Pont de l'Øresund",
+    "it": "Ponte di Øresund"
+  },
+  "Þingvellir": {
+    "fr": "Þingvellir",
+    "es": "Þingvellir",
+    "ca": "Þingvellir",
+    "it": "Parco nazionale Þingvellir"
   }
 }
