@@ -485,7 +485,13 @@ export const peninsulas = places('peninsula', [
     80,
   ],
   ['peninsula-inishowen-ireland', 'Inishowen, Ireland', 55.2, -7.3, 60],
-  ['peninsula-hel-peninsula-poland', 'Hel Peninsula, Poland', 54.69, 18.6, 44],
+  [
+    'peninsula-hel-peninsula-poland',
+    'Hel Peninsula, Poland',
+    54.703,
+    18.67,
+    44,
+  ],
   [
     'peninsula-curonian-spit-lithuania-and-russia',
     'Curonian Spit, Lithuania and Russia',
@@ -808,8 +814,8 @@ export const peninsulas = places('peninsula', [
   [
     'peninsula-zamboanga-peninsula-philippines',
     'Zamboanga Peninsula, Philippines',
-    7.6,
-    122.6,
+    7.85,
+    122.5,
     240,
   ],
   [

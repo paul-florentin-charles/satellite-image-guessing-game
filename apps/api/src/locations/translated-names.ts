@@ -196,6 +196,7 @@ Kiritimati|=|=|=|=
 Shikoku||=||
 Karpathos||||Karpathos
 Masirah Island|Île de Masirah|Isla de Masira|Illa de Masira|Isola di Masira
+Santiago Island|Île de Santiago|Isla de Santiago|Illa de Santiago|Isola di Santiago
 Italian Peninsula|Péninsule italienne|Península itálica|Península Itàlica|Penisola italiana
 Korean Peninsula|Péninsule coréenne|Península de Corea|Península de Corea|Penisola coreana
 Arabian Peninsula|Péninsule Arabique|Península arábiga|Península Aràbiga|
@@ -1181,7 +1182,7 @@ Savernake Forest|Forêt de Savernake|Bosque de Savernake|Bosc de Savernake|Fores
 Ashdown Forest|Forêt d'Ashdown|Bosque de Ashdown|Bosc d'Ashdown|Foresta di Ashdown
 Thetford Forest|Forêt de Thetford|Bosque de Thetford|Bosc de Thetford|Foresta di Thetford
 Caledonian Forest|Forêt calédonienne|Bosque caledonio|Bosc caledonià|Foresta caledoniana
-Hoge Veluwe|Veluwe|Veluwe|Veluwe|Veluwe
+Veluwe|=|=|=|=
 Hoge Kempen|=|=|=|=
 Tuchola Forest|Forêt de Tuchola|Bosque de Tuchola|Bosc de Tuchola|Foresta di Tuchola
 Knyszyn Forest|Forêt de Knyszyn|Bosque de Knyszyn|Bosc de Knyszyn|Foresta di Knyszyn
