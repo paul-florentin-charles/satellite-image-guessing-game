@@ -318,6 +318,13 @@ export const fr: Texts = {
 
   challenge: {
     name: 'Défi',
+    steps: (n) => `${n} parties, l’une après l’autre`,
+    toGoOn: (points) => `${points} points pour continuer`,
+    lastGame: 'La dernière partie',
+    rule: (points, max, next) =>
+      `Il faut au moins **${points}** points sur ${max} pour passer à **${next}**. Avec moins, le défi s’arrête ici.`,
+    lastRule:
+      'Plus de minimum à atteindre : **chaque point compte** pour votre total.',
     notRanked:
       'Sans limites de temps, un défi ne compte pas pour les classements.',
     menuHelp: 'Un défi pour les classements',

@@ -1151,7 +1151,6 @@ async function startChallenge() {
   )
   // The levels come by themselves.
   expect(screen.getAllByRole('radio').length).toBe(2)
-  screen.getByText('Points it takes to go on')
   await click('Start')
   expect(api.createChallenge).toHaveBeenCalledWith({
     mode: 'find',
@@ -1208,18 +1207,21 @@ test('leaving a challenge between two games needs a confirmation', async () => {
   await screen.findByRole('button', { name: 'Play' })
 })
 
-test('describes each level of a challenge, by pointing at it or pressing it', async () => {
+test('a challenge shows its games as steps, described one at a time', async () => {
   render(<App />)
   await click('Challenge')
   await click('Next')
-  const isShown = (text: RegExp) =>
-    screen.getByText(text).classList.contains('shown')
-  expect(isShown(/The best known places/)).toBe(true)
-  await user.hover(screen.getByRole('button', { name: /^Hard/ }))
-  expect(isShown(/Less known places/)).toBe(true)
-  expect(isShown(/The best known places/)).toBe(false)
-  fireEvent.click(screen.getByRole('button', { name: /^Extreme/ }))
-  expect(isShown(/The map has no borders/)).toBe(true)
-  // Neither starts the challenge.
+  const unfolded = () =>
+    screen
+      .getAllByRole('button', { expanded: true })
+      .map((step) => step.textContent)
+  screen.getByText('5 games, one after the other')
+  expect(unfolded()).toEqual(['1Easy800 points to go on'])
+  screen.getByText(/The best known places/)
+  fireEvent.click(screen.getByRole('button', { name: /Extreme/ }))
+  expect(unfolded()).toEqual(['5ExtremeThe last game'])
+  fireEvent.click(screen.getByRole('button', { name: /Extreme/ }))
+  expect(screen.queryAllByRole('button', { expanded: true })).toEqual([])
+  // None of this starts the challenge.
   expect(api.createChallenge).not.toHaveBeenCalled()
 })

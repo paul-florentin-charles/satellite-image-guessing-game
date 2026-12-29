@@ -333,6 +333,12 @@ export const en = {
 
   challenge: {
     name: 'Challenge',
+    steps: (n: number) => `${n} games, one after the other`,
+    toGoOn: (points: string) => `${points} points to go on`,
+    lastGame: 'The last game',
+    rule: (points: string, max: string, next: string) =>
+      `Score at least **${points}** of ${max} points to reach **${next}**. With fewer, the challenge ends here.`,
+    lastRule: 'Nothing more to reach: **every point counts** for your total.',
     notRanked:
       'Without time limits, a challenge does not count for the leaderboards.',
     menuHelp: 'A challenge for the leaderboards',

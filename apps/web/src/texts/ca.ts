@@ -316,6 +316,12 @@ export const ca: Texts = {
 
   challenge: {
     name: 'Repte',
+    steps: (n) => `${n} partides, l’una rere l’altra`,
+    toGoOn: (points) => `${points} punts per continuar`,
+    lastGame: 'L’última partida',
+    rule: (points, max, next) =>
+      `Aconsegueix almenys **${points}** de ${max} punts per passar a **${next}**. Amb menys, el repte s’acaba aquí.`,
+    lastRule: 'Ja no hi ha cap mínim: **cada punt compta** per al teu total.',
     notRanked:
       'Sense límits de temps, un repte no compta per a les classificacions.',
     menuHelp: 'Un repte per a les classificacions',

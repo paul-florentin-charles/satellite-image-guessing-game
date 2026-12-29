@@ -315,6 +315,12 @@ export const it: Texts = {
 
   challenge: {
     name: 'Sfida',
+    steps: (n) => `${n} partite, una dopo l’altra`,
+    toGoOn: (points) => `${points} punti per proseguire`,
+    lastGame: 'L’ultima partita',
+    rule: (points, max, next) =>
+      `Ottieni almeno **${points}** punti su ${max} per passare a **${next}**. Con meno, la sfida finisce qui.`,
+    lastRule: 'Non c’è più un minimo: **ogni punto conta** per il tuo totale.',
     notRanked: 'Senza limiti di tempo, una sfida non conta per le classifiche.',
     menuHelp: 'Una sfida per le classifiche',
     help: (games, rounds, points) =>

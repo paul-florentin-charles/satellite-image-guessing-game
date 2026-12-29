@@ -288,14 +288,118 @@ button:disabled {
   margin: 0;
 }
 
-.challenge-ladder {
+.challenge-steps {
   display: grid;
   gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
   color: var(--muted);
   text-align: center;
 }
 
-.challenge-ladder strong {
+.challenge-steps h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.challenge-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.challenge-steps li {
+  position: relative;
+}
+
+/* Leads from each number to the next. */
+.challenge-steps li:not(:last-child)::before {
+  position: absolute;
+  top: 36px;
+  bottom: -8px;
+  left: 23px;
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.step-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.step-button:hover {
+  background: light-dark(#f3f4f6, #323a48);
+}
+
+.step-points {
+  white-space: normal;
+  margin-left: auto;
+  color: var(--muted);
+  text-align: right;
+}
+
+.step-number {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.unfolded .step-number {
+  border-color: var(--guess);
+  background: var(--guess);
+  color: #fff;
+}
+
+/* Unfolds to the height of its text. */
+.step-help {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.unfolded .step-help {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.step-help > div {
+  overflow: hidden;
+  padding-left: 52px;
+  font-size: 0.9rem;
+}
+
+.step-help p {
+  margin: 0 0 8px;
+}
+
+.step-help strong {
   color: var(--text);
 }
 
@@ -316,24 +420,6 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 10px;
   text-align: center;
-}
-
-.score-box[aria-pressed="true"] {
-  border-color: var(--guess);
-  background: light-dark(#eff6ff, #1e3a6b);
-}
-
-.level-help {
-  display: grid;
-}
-
-.level-help small {
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-
-.level-help .shown {
-  visibility: visible;
 }
 
 /* Apart from what is safe to press. */
@@ -1248,6 +1334,7 @@ dialog form,
 }
 
 .icon-down {
+  flex: none;
   transition: transform 0.2s;
 }
 
@@ -1992,6 +2079,13 @@ dialog form,
 
 /* Only for those who did not ask their system for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  .step-help {
+    transition:
+      grid-template-rows 0.3s ease,
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
   .orbit {
     animation: orbit 1.6s linear infinite;
   }
