@@ -44,6 +44,34 @@ const WORKS = {
     ca: 'Plutarc, Vida d’Alexandre',
     it: 'Plutarco, Vita di Alessandro',
   },
+  greenlanders: {
+    en: 'Saga of the Greenlanders',
+    fr: 'Saga des Groenlandais',
+    es: 'Saga de los groenlandeses',
+    ca: 'Saga dels groenlandesos',
+    it: 'Saga dei Groenlandesi',
+  },
+  erik: {
+    en: 'Saga of Erik the Red',
+    fr: 'Saga d’Érik le Rouge',
+    es: 'Saga de Erik el Rojo',
+    ca: 'Saga d’Eric el Roig',
+    it: 'Saga di Erik il Rosso',
+  },
+  nature: {
+    en: 'M. Kuitems et al., Nature, 2021',
+    fr: 'M. Kuitems et al., Nature, 2021',
+    es: 'M. Kuitems et al., Nature, 2021',
+    ca: 'M. Kuitems et al., Nature, 2021',
+    it: 'M. Kuitems et al., Nature, 2021',
+  },
+  mysteries: {
+    en: 'Great Unsolved Mysteries in Canadian History',
+    fr: 'Great Unsolved Mysteries in Canadian History',
+    es: 'Great Unsolved Mysteries in Canadian History',
+    ca: 'Great Unsolved Mysteries in Canadian History',
+    it: 'Great Unsolved Mysteries in Canadian History',
+  },
   heritage: {
     en: 'UNESCO World Heritage',
     fr: 'Patrimoine mondial de l’UNESCO',
@@ -241,6 +269,24 @@ export function plutarch(chapter: number, last?: number): SourceData {
     },
   }
 }
+
+/**
+ * Both sagas, translated by Reeves (1890). Wikisource has them only in
+ * English. The part is the heading to look for in the page.
+ */
+export const greenlanders = (heading: string) =>
+  english(
+    'greenlanders',
+    wikiUrl('en.wikisource', 'The Finding of Wineland the Good/Chapter 3'),
+    `“${heading}”`,
+  )
+
+export const erikSaga = (heading: string) =>
+  english(
+    'erik',
+    wikiUrl('en.wikisource', 'The Finding of Wineland the Good/Chapter 2'),
+    `“${heading}”`,
+  )
 
 /** Used by several parts of the Odyssey. */
 export const odysseyGeography = wikipedia({

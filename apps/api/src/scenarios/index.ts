@@ -11,11 +11,12 @@ import { odyssey } from './odyssey.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import shapesData from './shapes.json' with { type: 'json' }
 import { sourcesIn } from './sources.ts'
+import { vinland } from './vinland.ts'
 
 /** Written by: npm run scenario-shapes */
 const outlines = shapesData as unknown as Record<string, Shape | undefined>
 
-const scenarios: ScenarioData[] = [odyssey, alexander]
+const scenarios: ScenarioData[] = [odyssey, alexander, vinland]
 
 export interface PicturedStop extends Coordinates {
   id: string

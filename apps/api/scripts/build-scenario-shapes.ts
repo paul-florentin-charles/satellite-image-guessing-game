@@ -3,10 +3,14 @@
 import { writeFile } from 'node:fs/promises'
 import type { Position, Shape } from '@game/core'
 import * as turf from '@turf/turf'
+import type { MultiPolygon, Polygon } from 'geojson'
 import { scenarioIslands } from '../src/scenarios/index.ts'
 
 /** Simplified by the server, in degrees. */
 const DETAIL = '0.0008'
+/** Coasts of very large islands would be too much to download. */
+const LARGE_KM2 = 50_000
+const LARGE_DETAIL = 0.02
 
 const url = new URL('https://nominatim.openstreetmap.org/lookup')
 url.search = new URLSearchParams({
@@ -32,7 +36,11 @@ const lines = scenarioIslands.map(({ id, island }) => {
   if (!match?.geojson.type.endsWith('Polygon')) {
     throw new Error(`${id}: ${island} has no outline`)
   }
-  const { type, coordinates } = match.geojson
+  const outline = match.geojson as Polygon | MultiPolygon
+  const { type, coordinates } =
+    turf.area(outline) > LARGE_KM2 * 1e6
+      ? turf.simplify(outline, { tolerance: LARGE_DETAIL })
+      : outline
   const all = (
     type === 'Polygon' ? [coordinates] : coordinates
   ) as Position[][][]
