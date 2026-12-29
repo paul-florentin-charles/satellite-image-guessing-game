@@ -101,7 +101,7 @@ export const fr: ScenarioTexts<OdysseyStop> = {
         'Éole enferme les vents dans une outre. En vue d’Ithaque, l’équipage l’ouvre, et la tempête les ramène au point de départ.',
       story: [
         'Éole, le maître des vents, vit sur une île flottante avec ses six fils et ses six filles. Pendant un mois, il régale ses hôtes et les interroge sur la guerre.',
-        'En cadeau d’adieu, il enferme tous les vents dangereux dans une outre de cuir. Seul le doux vent d’ouest reste libre, pour pousser les navires jusqu’à Ithaque.',
+        'En cadeau d’adieu, il enferme tous les vents dangereux dans une outre de cuir. Seul le doux vent d’ouest reste libre : venu de l’ouest, il pousse les navires vers l’est, jusqu’à Ithaque.',
       ],
       quest:
         '**Trouvez l’île d’Éole**, dans un groupe d’îles volcaniques qui porte son nom.',

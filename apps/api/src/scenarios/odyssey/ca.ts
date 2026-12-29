@@ -101,7 +101,7 @@ export const ca: ScenarioTexts<OdysseyStop> = {
         'Èol tanca els vents en un bot. A la vista d’Ítaca, la tripulació l’obre i la tempesta els retorna al punt de partida.',
       story: [
         'Èol, el senyor dels vents, viu en una illa flotant amb els seus sis fills i les seves sis filles. Durant un mes obsequia els seus hostes i els pregunta per la guerra.',
-        'Com a regal de comiat, tanca tots els vents perillosos en un bot de cuir. Només queda lliure el suau vent de l’oest, per dur els vaixells a casa.',
+        'Com a regal de comiat, tanca tots els vents perillosos en un bot de cuir. Només queda lliure el suau vent de l’oest: bufa des de l’oest i empeny els vaixells cap a l’est, fins a Ítaca.',
       ],
       quest:
         '**Troba l’illa d’Èol**, en un grup d’illes volcàniques que porta el seu nom.',

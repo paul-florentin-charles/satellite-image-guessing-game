@@ -101,7 +101,7 @@ export const en: ScenarioTexts<OdysseyStop> = {
         'Aeolus locks the winds in a bag. In sight of Ithaca, the crew opens it, and the storm blows them all the way back.',
       story: [
         'Aeolus, the keeper of the winds, lives on a floating island with his six sons and six daughters. For a month he feasts his guests and asks about the war.',
-        'As a farewell gift, he locks all the dangerous winds in a leather bag. Only the gentle west wind stays free, to blow the ships home.',
+        'As a farewell gift, he locks all the dangerous winds in a leather bag. Only the gentle west wind stays free: blowing from the west, it pushes the ships eastwards, to Ithaca.',
       ],
       quest:
         '**Find the island of Aeolus**, in a group of volcanic islands that bears his name.',

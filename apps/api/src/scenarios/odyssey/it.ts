@@ -101,7 +101,7 @@ export const it: ScenarioTexts<OdysseyStop> = {
         'Eolo chiude i venti in un otre. In vista di Itaca, l’equipaggio lo apre e la tempesta li riporta al punto di partenza.',
       story: [
         'Eolo, il custode dei venti, vive su un’isola galleggiante con i suoi sei figli e le sue sei figlie. Per un mese festeggia i suoi ospiti e chiede loro della guerra.',
-        'Come dono d’addio, chiude tutti i venti pericolosi in un otre di cuoio. Solo il dolce vento dell’ovest resta libero, per portare a casa le navi.',
+        'Come dono d’addio, chiude tutti i venti pericolosi in un otre di cuoio. Solo il dolce vento dell’ovest resta libero: soffia da ovest e spinge le navi verso est, fino a Itaca.',
       ],
       quest:
         '**Trova l’isola di Eolo**, in un gruppo di isole vulcaniche che porta il suo nome.',

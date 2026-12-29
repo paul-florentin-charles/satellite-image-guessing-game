@@ -101,7 +101,7 @@ export const es: ScenarioTexts<OdysseyStop> = {
         'Eolo encierra los vientos en un odre. A la vista de Ítaca, la tripulación lo abre y la tormenta los devuelve al punto de partida.',
       story: [
         'Eolo, el señor de los vientos, vive en una isla flotante con sus seis hijos y sus seis hijas. Durante un mes agasaja a sus huéspedes y les pregunta por la guerra.',
-        'Como regalo de despedida, encierra todos los vientos peligrosos en un odre de cuero. Solo queda libre el suave viento del oeste, para llevar los barcos a casa.',
+        'Como regalo de despedida, encierra todos los vientos peligrosos en un odre de cuero. Solo queda libre el suave viento del oeste: sopla desde el oeste y empuja los barcos hacia el este, hasta Ítaca.',
       ],
       quest:
         '**Encuentra la isla de Eolo**, en un grupo de islas volcánicas que lleva su nombre.',
