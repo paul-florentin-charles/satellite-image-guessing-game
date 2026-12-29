@@ -1360,6 +1360,7 @@ dialog form,
   stroke-width: 1.5;
 }
 
+.in-progress .icon,
 .completed .icon {
   width: 18px;
   height: 18px;
@@ -1813,6 +1814,7 @@ dialog form,
 }
 
 .scenario-facts,
+.in-progress,
 .completed {
   display: flex;
   flex-wrap: wrap;
@@ -1820,10 +1822,18 @@ dialog form,
   gap: 4px 14px;
 }
 
+.in-progress,
 .completed {
   gap: 4px;
-  color: light-dark(#15803d, #4ade80);
   font-weight: 600;
+}
+
+.in-progress {
+  color: light-dark(#92400e, #fbbf24);
+}
+
+.completed {
+  color: light-dark(#166534, #4ade80);
 }
 
 .scenario .lesson-text {

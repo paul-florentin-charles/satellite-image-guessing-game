@@ -289,6 +289,7 @@ export const es: Texts = {
     choose: '¿Qué historia?',
     help: 'Sigue una historia de lugar en lugar y encuentra cada uno en el mapa',
     stops: (n) => `${n} lugares por encontrar`,
+    inProgress: (n, of) => `En curso: etapa ${n} / ${of}`,
     completed: 'Completado',
     sources: 'Fuentes:',
     howItWorks:

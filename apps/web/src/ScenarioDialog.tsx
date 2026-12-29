@@ -4,7 +4,7 @@ import { fetchScenarios } from './api.ts'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
-import { completedScenarios } from './memory.ts'
+import { completedScenarios, scenarioAnswers } from './memory.ts'
 
 interface Props {
   onStart: (scenarioId: string) => void
@@ -67,27 +67,39 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
               role="radiogroup"
               aria-labelledby="scenario-title"
             >
-              {scenarios.map(({ id, title, summary, stopCount }) => (
-                <label key={id} className="mode">
-                  <input
-                    type="radio"
-                    name="Scenario"
-                    checked={chosen === id}
-                    onChange={() => setSelected(id)}
-                  />
-                  <strong>{title}</strong>
-                  <span>{summary}</span>
-                  <small className="scenario-facts">
-                    {t.scenario.stops(stopCount)}
-                    {completed.includes(id) && (
-                      <span className="completed">
-                        <ButtonIcon name="check" />
-                        {t.scenario.completed}
-                      </span>
-                    )}
-                  </small>
-                </label>
-              ))}
+              {scenarios.map(({ id, title, summary, stopCount }) => {
+                const reached = scenarioAnswers(id).length
+                return (
+                  <label key={id} className="mode">
+                    <input
+                      type="radio"
+                      name="Scenario"
+                      checked={chosen === id}
+                      onChange={() => setSelected(id)}
+                    />
+                    <strong>{title}</strong>
+                    <span>{summary}</span>
+                    <small className="scenario-facts">
+                      {t.scenario.stops(stopCount)}
+                      {reached > 0 && (
+                        <span className="in-progress">
+                          <ButtonIcon name="route" />
+                          {t.scenario.inProgress(
+                            Math.min(reached + 1, stopCount),
+                            stopCount,
+                          )}
+                        </span>
+                      )}
+                      {completed.includes(id) && (
+                        <span className="completed">
+                          <ButtonIcon name="check" />
+                          {t.scenario.completed}
+                        </span>
+                      )}
+                    </small>
+                  </label>
+                )
+              })}
             </div>
           ) : (
             <Loading />

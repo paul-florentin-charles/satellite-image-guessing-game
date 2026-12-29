@@ -289,6 +289,7 @@ export const ca: Texts = {
     choose: 'Quina història?',
     help: 'Segueix una història de lloc en lloc i troba cadascun al mapa',
     stops: (n) => `${n} llocs per trobar`,
+    inProgress: (n, of) => `En curs: etapa ${n} / ${of}`,
     completed: 'Completat',
     sources: 'Fonts:',
     howItWorks:

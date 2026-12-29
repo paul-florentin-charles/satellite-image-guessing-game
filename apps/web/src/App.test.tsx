@@ -1004,7 +1004,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Menu')
   await click('Leave story')
   await click('Scenarios')
-  await screen.findByText('A tale')
+  await screen.findByText('In progress: stop 2 / 2')
   await click('Start')
   await click('Continue at stop 2')
   screen.getByText('Find Far')
