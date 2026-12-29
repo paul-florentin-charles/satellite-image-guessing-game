@@ -1324,8 +1324,8 @@ dialog form,
 }
 
 .play-button .icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   fill: currentColor;
 }
 
@@ -1728,8 +1728,8 @@ dialog form,
 }
 
 .home-play {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 330px));
   justify-content: center;
   gap: 20px 16px;
   margin: 12px 0 20px;
@@ -1740,7 +1740,6 @@ dialog form,
   --art: #fff;
   position: relative;
   display: flex;
-  flex: 0 1 330px;
   align-items: center;
   gap: 14px;
   overflow: hidden;
@@ -1755,9 +1754,13 @@ dialog form,
 
 /* Alone on its line, above the two others. */
 .play-button {
-  flex-basis: 676px;
-  gap: 20px;
-  padding: 26px 28px;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  justify-content: center;
+  justify-self: center;
+  width: 400px;
+  max-width: 100%;
+  padding: 18px 24px;
   background: linear-gradient(120deg, #1e3a8a, #1d4ed8 55%, #0369a1);
 }
 
@@ -1823,25 +1826,21 @@ dialog form,
 }
 
 .play-button .mode-icon {
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
 }
 
-.play-button .mode-text {
-  font-size: 1.0625rem;
-}
-
 .play-button .mode-name {
-  font-size: 1.75rem;
-  line-height: 1.15;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .play-button .mode-art {
-  right: 12px;
-  width: 190px;
-  height: 190px;
-  stroke-width: 2;
+  right: -24px;
+  width: 150px;
+  height: 150px;
+  stroke-width: 2.5;
 }
 
 .home-start,
@@ -2272,19 +2271,16 @@ dialog form,
   }
 
   .mode-card {
-    flex: 0 1 320px;
     padding: 14px 16px;
   }
 
-  .play-button {
-    gap: 14px;
-    padding-block: 22px;
+  .home-play {
+    grid-template-columns: minmax(0, 320px);
   }
 
-  .play-button .mode-art {
-    right: -14px;
-    width: 150px;
-    height: 150px;
+  .play-button {
+    width: 100%;
+    padding-block: 18px;
   }
 
   /* As wide as the longest text, which depends on the language. */
