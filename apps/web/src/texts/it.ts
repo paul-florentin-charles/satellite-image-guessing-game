@@ -324,6 +324,8 @@ export const it: Texts = {
     steps: (n) => `${n} partite, una dopo l’altra`,
     toGoOn: (points) => `${points} punti per proseguire`,
     lastGame: 'L’ultima partita',
+    needed: (points) => `${points} necessari`,
+    notReached: 'Non raggiunto',
     rule: (points, max, next) =>
       `Ottieni almeno **${points}** punti su ${max} per passare a **${next}**. Con meno, la sfida finisce qui.`,
     lastRule: 'Non c’è più un minimo: **ogni punto conta** per il tuo totale.',

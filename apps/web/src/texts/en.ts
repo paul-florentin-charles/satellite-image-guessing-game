@@ -343,6 +343,8 @@ export const en = {
     steps: (n: number) => `${n} games, one after the other`,
     toGoOn: (points: string) => `${points} points to go on`,
     lastGame: 'The last game',
+    needed: (points: string) => `${points} needed`,
+    notReached: 'Not reached',
     rule: (points: string, max: string, next: string) =>
       `Score at least **${points}** of ${max} points to reach **${next}**. With fewer, the challenge ends here.`,
     lastRule: 'Nothing more to reach: **every point counts** for your total.',

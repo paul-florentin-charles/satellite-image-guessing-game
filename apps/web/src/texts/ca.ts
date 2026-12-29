@@ -325,6 +325,8 @@ export const ca: Texts = {
     steps: (n) => `${n} partides, l’una rere l’altra`,
     toGoOn: (points) => `${points} punts per continuar`,
     lastGame: 'L’última partida',
+    needed: (points) => `Calen ${points}`,
+    notReached: 'No assolit',
     rule: (points, max, next) =>
       `Aconsegueix almenys **${points}** de ${max} punts per passar a **${next}**. Amb menys, el repte s’acaba aquí.`,
     lastRule: 'Ja no hi ha cap mínim: **cada punt compta** per al teu total.',

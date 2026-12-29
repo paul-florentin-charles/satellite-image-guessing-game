@@ -416,6 +416,23 @@ button:disabled {
   text-align: center;
 }
 
+.score-box small {
+  color: var(--muted);
+}
+
+/* Where the challenge ended. */
+.score-box.failed {
+  --muted: var(--danger);
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  padding: 7px 13px;
+}
+
+.score-box.unreached {
+  border-style: dashed;
+  color: var(--muted);
+}
+
 /* Apart from what is safe to press. */
 .clear {
   display: grid;

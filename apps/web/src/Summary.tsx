@@ -109,13 +109,26 @@ export function Summary({
             </RichText>
           </p>
           <ol className="challenge-scores">
-            {challenge.scores.map((score, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: the games never change places
-              <li key={i} className="score-box">
-                <small>{t.difficulties[levelOf(i)]}</small>
-                <strong>{formatNumber(score)}</strong>
-              </li>
-            ))}
+            {CHALLENGE_LEVELS.map(({ difficulty, pass }, i) => {
+              const score = challenge.scores[i]
+              const state =
+                score === undefined ? 'unreached' : score < pass ? 'failed' : ''
+              return (
+                <li key={difficulty} className={`score-box ${state}`}>
+                  <small>{t.difficulties[difficulty]}</small>
+                  <strong>
+                    {score === undefined ? '–' : formatNumber(score)}
+                  </strong>
+                  <small className="score-goal">
+                    {score === undefined
+                      ? t.challenge.notReached
+                      : pass > 0
+                        ? t.challenge.needed(formatNumber(pass))
+                        : t.challenge.lastGame}
+                  </small>
+                </li>
+              )
+            })}
           </ol>
           <h2>{t.difficulties[levelOf(challenge.number - 1)]}</h2>
         </>

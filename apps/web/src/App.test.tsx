@@ -1245,6 +1245,10 @@ test('a challenge ends with too few points', async () => {
   await finishGame(799)
   await screen.findByText('799 / 5,000 points')
   screen.getByText(/^The challenge ends here/)
+  // The games that were not reached are listed as well.
+  screen.getByText('800 needed')
+  screen.getByText('Extreme')
+  expect(screen.getAllByText('Not reached')).toHaveLength(4)
   expect(screen.queryByRole('button', { name: 'Next game' })).toBeNull()
   // Nothing is lost by leaving now.
   await click('Menu')
