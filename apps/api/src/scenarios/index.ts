@@ -7,6 +7,7 @@ import type {
   Shape,
 } from '@game/core'
 import { alexander } from './alexander.ts'
+import { mozart } from './mozart.ts'
 import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
@@ -17,7 +18,7 @@ import { vinland } from './vinland.ts'
 /** Written by: npm run scenario-shapes */
 const outlines = shapesData as unknown as Record<string, Shape | undefined>
 
-const scenarios: ScenarioData[] = [odyssey, alexander, vinland]
+const scenarios: ScenarioData[] = [odyssey, alexander, vinland, mozart]
 
 export interface PicturedStop extends Coordinates {
   id: string

@@ -261,6 +261,141 @@ def drone(notes, seconds=LOOP_SECONDS + 4, bright=500):
     return fade(band(total, None, bright), 2, 2) / len(notes)
 
 
+# Instruments of the time of Mozart. Each plays one note: its frequency in Hz,
+# how long the key or the bow is held, and how strongly, up to 1.
+
+
+def plucked(frequency, seconds, bright, ring, where):
+    """A string of metal, stopped by felt when the key goes up."""
+    rate = RATE * 2
+    period = rate / frequency
+    whole = int(period - 1)
+    part = period - 1 - whole
+    soft = 0.5 * (1 - bright)
+    loop = np.convolve([soft, 1 - 2 * soft, soft], [1 - part, part])
+    decay = 0.001 ** (1 / (frequency * ring))
+    pluck = np.zeros(int(rate * (seconds + 0.25)))
+    burst = random.uniform(-1, 1, int(period) + 1)
+    pluck[: len(burst)] = burst - burst.mean()
+    comb = max(1, int(period * where))
+    pluck[comb:] -= 0.8 * pluck[:-comb].copy()
+    feedback = np.zeros(whole + 4)
+    feedback[0] = 1
+    feedback[whole : whole + 4] = -decay * loop
+    string = resample_poly(lfilter([1], feedback, pluck), 1, 2)
+    return fade(string / (np.abs(string).max() + 1e-9), 0.001, 0.2)
+
+
+def harpsichord(frequency, seconds, strength=0.8):
+    """Two strings for each key, one an octave higher. All notes are as loud."""
+    ring = np.clip(900 / frequency, 1.2, 6)
+    low = plucked(frequency, seconds, 0.93, ring, 0.12)
+    high = plucked(frequency * 2.0015, seconds, 0.9, ring * 0.6, 0.15)
+    sound = low + 0.4 * high[: len(low)]
+    sound = 0.7 * sound + 0.5 * band(sound, 250, 900)
+    return band(sound, 60, 9000) * (0.85 + 0.15 * strength)
+
+
+def clavichord(frequency, seconds, strength=0.7):
+    """Struck by brass, very soft, with the finger still on the string."""
+    string = plucked(frequency, seconds, 0.62, np.clip(500 / frequency, 0.7, 3), 0.3)
+    return band(string, 90, 4200) * strength
+
+
+def organ(stops, reed=0.0):
+    """Stops are (pitch as a multiple, loudness). 0.5 is a pipe of 16 feet."""
+
+    def play(frequency, seconds, strength=0.8):
+        size = int((seconds + 0.12) * RATE)
+        time = np.arange(size) / RATE
+        total = np.zeros(size)
+        for multiple, loud in stops:
+            base = frequency * multiple * (1 + random.uniform(-0.0008, 0.0008))
+            for h, weight in ((1, 1), (2, 0.42), (3, 0.3), (4, 0.12), (5, 0.1), (6, 0.04)):
+                if base * h > 9000:
+                    break
+                total += loud * weight * np.sin(2 * np.pi * base * h * time + h)
+        for h in range(1, 20 if reed else 0):
+            if frequency * h < 5000:
+                total += reed * h**-0.6 * np.sin(2 * np.pi * frequency * h * time)
+        # The wind reaches the pipe with a small puff.
+        puff = band(random.normal(size=size), frequency, min(9000, frequency * 5))
+        total += 0.35 * puff * np.exp(-time * 45)
+        return fade(total / (sum(loud for _, loud in stops) + reed), 0.03, 0.09)
+
+    return play
+
+
+BODY = ((280, 90, 0.9), (460, 120, 1.0), (1100, 500, 0.9), (2700, 900, 0.7))
+
+
+def violins(players=3, vibrato=0.0025, detune=0.0022):
+    """Bowed strings, one or a group. Low notes are those of the cello."""
+
+    def play(frequency, seconds, strength=0.7):
+        attack = min(0.075, seconds * 0.35)
+        size = int((seconds + 0.1) * RATE)
+        time = np.arange(size) / RATE
+        # Low notes come from a larger body.
+        larger = 0.55 if frequency < 190 else 1
+        total = np.zeros(size)
+        for _ in range(players):
+            speed = random.uniform(4.8, 5.8)
+            swing = np.sin(2 * np.pi * speed * time + random.uniform(0, 6))
+            wide = vibrato * np.clip(time / 0.3 - 0.3, 0, 1)
+            own = frequency * (1 + random.normal() * detune)
+            phase = 2 * np.pi * np.cumsum(own * (1 + wide * swing + drift(size, 6, 0.0008))) / RATE
+            # Each harmonic from the one before, which is faster than its sine.
+            turn = np.exp(1j * phase)
+            wave = np.ones(size, complex)
+            for h in range(1, int(min(26, 8500 / frequency)) + 1):
+                wave *= turn
+                at = frequency * h
+                body = 0.25 + sum(
+                    w / (1 + ((at - f * larger) / (b * larger)) ** 2) for f, b, w in BODY
+                )
+                total += body * h**-0.95 * (wave * np.exp(1j * h)).imag
+        total /= np.abs(total).max() + 1e-9
+        total += 0.03 * band(random.normal(size=size), 1500, 6000)
+        swell = 0.86 + 0.14 * np.sin(np.pi * np.clip(time / max(seconds, 0.1), 0, 1))
+        return fade(total * swell, attack, 0.1) * strength
+
+    return play
+
+
+def pipe(weights, air, vibrato, attack=0.045):
+    """A wind instrument, by how loud its harmonics are."""
+
+    def play(frequency, seconds, strength=0.7):
+        size = int((seconds + 0.07) * RATE)
+        time = np.arange(size) / RATE
+        wide = vibrato * np.clip(time / 0.4 - 0.4, 0, 1)
+        pitch = frequency * (1 + wide * np.sin(2 * np.pi * 5 * time) + drift(size, 5, 0.0012))
+        tone = harmonics(pitch, [(h, w) for h, w in weights(frequency) if h * frequency < 9000])
+        breath = band(random.normal(size=size), frequency, min(9000, frequency * 4))
+        tone = tone / (np.abs(tone).max() + 1e-9) + air * breath
+        return fade(tone, min(attack, seconds * 0.4), 0.07) * strength
+
+    return play
+
+
+traverso = pipe(lambda f: [(1, 1), (2, 0.4), (3, 0.13), (4, 0.05)], 0.09, 0.004)
+oboe = pipe(
+    lambda f: [
+        (h, h**-0.4 * (0.12 + sum(np.exp(-(((h * f - c) / w) ** 2)) for c, w in ((1050, 450), (2800, 700)))))
+        for h in range(1, 16)
+    ],
+    0.02,
+    0.004,
+)
+horn = pipe(
+    lambda f: [(h, h**-0.9 * (0.15 + np.exp(-(((h * f - 420) / 380) ** 2)))) for h in range(1, 14)],
+    0.012,
+    0.0,
+    0.07,
+)
+
+
 # Mixing
 
 

@@ -79,6 +79,27 @@ const WORKS = {
     ca: 'Patrimoni Mundial de la UNESCO',
     it: 'Patrimonio mondiale dell’UNESCO',
   },
+  jahn: {
+    en: 'Otto Jahn, Life of Mozart',
+    fr: 'Otto Jahn, Life of Mozart',
+    es: 'Otto Jahn, Life of Mozart',
+    ca: 'Otto Jahn, Life of Mozart',
+    it: 'Otto Jahn, Life of Mozart',
+  },
+  barrington: {
+    en: 'Daines Barrington, Philosophical Transactions, 1770',
+    fr: 'Daines Barrington, Philosophical Transactions, 1770',
+    es: 'Daines Barrington, Philosophical Transactions, 1770',
+    ca: 'Daines Barrington, Philosophical Transactions, 1770',
+    it: 'Daines Barrington, Philosophical Transactions, 1770',
+  },
+  finebooks: {
+    en: 'Fine Books & Collections, 2026',
+    fr: 'Fine Books & Collections, 2026',
+    es: 'Fine Books & Collections, 2026',
+    ca: 'Fine Books & Collections, 2026',
+    it: 'Fine Books & Collections, 2026',
+  },
   wikipedia: {
     en: 'Wikipedia',
     fr: 'Wikipédia',
@@ -287,6 +308,31 @@ export const erikSaga = (heading: string) =>
     wikiUrl('en.wikisource', 'The Finding of Wineland the Good/Chapter 2'),
     `“${heading}”`,
   )
+
+/**
+ * The first volume (1882), on Project Gutenberg. It quotes the letters of
+ * Mozart's father and the memories of his sister. The pages are those of the
+ * book, which the text shows in brackets.
+ */
+export const jahn = (pages: string) =>
+  english('jahn', 'https://www.gutenberg.org/ebooks/43411', `p. ${pages}`)
+
+/** The report of the man who tested the boy in London. */
+export const barrington = english(
+  'barrington',
+  wikiUrl(
+    'en.wikisource',
+    'Philosophical Transactions of the Royal Society (1665-1886)/Volume 60/Account of a very remarkable young Musician',
+  ),
+)
+
+export const mozartTour = wikipedia({
+  en: 'Mozart family grand tour',
+  fr: 'Tournée européenne de la famille Mozart',
+  es: 'Viaje de la familia Mozart',
+  ca: 'El gran viatge de la família Mozart',
+  it: 'Viaggio in Europa della famiglia Mozart',
+})
 
 /** Used by several parts of the Odyssey. */
 export const odysseyGeography = wikipedia({
