@@ -1,4 +1,5 @@
 import { webcrypto } from 'node:crypto'
+import { brotliDecompressSync, gunzipSync } from 'node:zlib'
 import {
   CHALLENGE_LEVELS,
   categoriesOf,
@@ -568,7 +569,7 @@ test('progress counts finished games of this player only', async () => {
 
 test('good guesses raise the points round after round', async () => {
   const { post } = await startGame(undefined, { difficulty: 'easy' })
-  const scores = []
+  const scores: [number, number][] = []
   for (const round of [0, 1, 2]) {
     await post(`${round}/start`)
     const { score, multiplier } = (await post(`${round}/guess`, perfect)).json()
@@ -749,4 +750,33 @@ test('scenarios tell their whole story, with images', async () => {
   const { id } = scenario.stops[0]
   expect((await get(`/api/places/${id}/full`)).statusCode).toBe(200)
   expect((await get('/api/scenarios/none')).statusCode).toBe(404)
+})
+
+test('long texts are compressed as the browser accepts, images never', async () => {
+  const app = createApp({ db, readImage: async () => Buffer.alloc(5000) })
+  const get = (url: string, encodings?: string) =>
+    app.inject({
+      url,
+      headers: encodings ? { 'accept-encoding': encodings } : {},
+    })
+  const url = '/api/scenarios/odyssey'
+  const plain = await get(url)
+  expect(plain.headers['content-encoding']).toBeUndefined()
+
+  const brotli = await get(url, 'gzip, deflate, br')
+  expect(brotli.headers['content-encoding']).toBe('br')
+  expect(brotli.headers['content-length']).toBe(
+    String(brotli.rawPayload.length),
+  )
+  expect(brotliDecompressSync(brotli.rawPayload).toString()).toBe(plain.body)
+
+  const gzip = await get(url, 'gzip;q=1.0, br;q=0')
+  expect(gzip.headers['content-encoding']).toBe('gzip')
+  expect(gunzipSync(gzip.rawPayload).toString()).toBe(plain.body)
+
+  for (const other of ['/api/me', '/api/places/city-paris-france/full']) {
+    const response = await get(other, 'br')
+    expect(response.statusCode).toBe(200)
+    expect(response.headers['content-encoding']).toBeUndefined()
+  }
 })

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import type {
   Coordinates,
   Language,
@@ -11,12 +12,13 @@ import { mozart } from './mozart.ts'
 import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
-import shapesData from './shapes.json' with { type: 'json' }
 import { sourcesIn } from './sources.ts'
 import { vinland } from './vinland.ts'
 
 /** Written by: npm run scenario-shapes */
-const outlines = shapesData as unknown as Record<string, Shape | undefined>
+const outlines: Record<string, Shape | undefined> = JSON.parse(
+  readFileSync(new URL('./shapes.json', import.meta.url), 'utf8'),
+)
 
 const scenarios: ScenarioData[] = [odyssey, alexander, vinland, mozart]
 
@@ -68,12 +70,8 @@ function routeTo(scenario: ScenarioData, key: string): ScenarioStop['route'] {
   return stop && start ? [[start.lon, start.lat], ...stop.route] : []
 }
 
-export function findScenario(
-  id: string,
-  language: Language,
-): Scenario | undefined {
-  const scenario = scenarios.find((s) => s.id === id)
-  if (!scenario) return
+function describe(scenario: ScenarioData, language: Language): Scenario {
+  const { id } = scenario
   const texts = scenario.texts[language]
   const { title, travellers } = texts
   const { intro, ending, stops, notes } = withNotes(
@@ -114,6 +112,21 @@ export function findScenario(
       return [placed]
     }),
   }
+}
+
+/** They never change, so each is put together once. */
+const described = new Map<string, Scenario>()
+
+export function findScenario(
+  id: string,
+  language: Language,
+): Scenario | undefined {
+  const scenario = scenarios.find((s) => s.id === id)
+  if (!scenario) return
+  const key = `${id}/${language}`
+  const found = described.get(key) ?? describe(scenario, language)
+  described.set(key, found)
+  return found
 }
 
 export const scenarioSummaries = (language: Language): ScenarioSummary[] =>

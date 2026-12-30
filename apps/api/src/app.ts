@@ -42,6 +42,7 @@ import {
 } from '@game/core'
 import Fastify, { type FastifyError, type FastifyRequest } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
+import { compress } from './compress.ts'
 import type { Database } from './db/database.ts'
 import {
   canStart,
@@ -275,6 +276,7 @@ export function createApp({
 }: AppOptions) {
   const app = Fastify()
   const auth = createAuth(db, google)
+  app.addHook('onSend', compress)
 
   // Messages of the database and others may contain the id of the place.
   app.setErrorHandler((error: FastifyError, _request, reply) => {
