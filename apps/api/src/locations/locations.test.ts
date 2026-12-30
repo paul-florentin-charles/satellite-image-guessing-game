@@ -1,5 +1,6 @@
 import {
   CATEGORIES,
+  type Category,
   COUNTRY_SHOWN,
   DIFFICULTIES,
   GAME_MODES,
@@ -11,7 +12,7 @@ import { expect, test } from 'vitest'
 import { placesOfLevel } from '../pick-locations.ts'
 import { COUNTRIES } from './countries.ts'
 import { locations, nameToFind, prompt, withoutCountry } from './index.ts'
-import { fame, PLAIN_IMAGES, places } from './location.ts'
+import { fame, known, PLAIN_IMAGES, places } from './location.ts'
 import { shapes } from './shapes.ts'
 
 test('location ids are unique and safe as file names', () => {
@@ -43,34 +44,70 @@ test.each(locations)('$name has usable coordinates and width', (l) => {
   expect(distanceMeters, 'its shape is elsewhere').toBeLessThan(5000)
 })
 
-test('famous places and wide images are easier', () => {
-  // About as well known as each other.
-  const levels = (sfaxKm: number, otherKm: number) =>
-    places('city', [
-      ['city-sfax-tunisia', 'Sfax', 0, 0, sfaxKm],
-      ['city-aktau-kazakhstan', 'Other', 0, 0, otherKm],
-      ['city-paris-france', 'Paris, France', 0, 0, 12],
-    ]).map((l) => l.difficulty.guess)
-  expect(levels(10, 5000)).toEqual(['hard', 'medium', 'easy'])
-  expect(levels(5000, 10)).toEqual(['medium', 'hard', 'easy'])
+test('wide images of nature are easier, those of cities are not', () => {
+  const order = (category: Category, id: string, widthKm: number) => {
+    const rows = locations
+      .filter((l) => l.category === category)
+      .map(({ id: other, name }) => {
+        const width = other === id ? widthKm : 100
+        return [other, name, 0, 0, width] as [
+          string,
+          string,
+          number,
+          number,
+          number,
+        ]
+      })
+    const place = places(category, rows).find((l) => l.id === id)
+    return DIFFICULTIES.indexOf(place?.difficulty.guess ?? 'easy')
+  }
+  const sevan = 'lake-lake-sevan-armenia'
+  expect(order('lake', sevan, 5000)).toBeLessThan(order('lake', sevan, 8))
+  const sfax = 'city-sfax-tunisia'
+  expect(order('city', sfax, 5000)).toBe(order('city', sfax, 8))
+})
+
+test('easy places are household names, wherever the player is from', () => {
+  const level = (id: string) =>
+    locations.find((l) => l.id === id)?.difficulty.guess
+  for (const id of [
+    'city-new-york-united-states',
+    'city-rome-italy',
+    'country-egypt',
+    'monument-eiffel-tower-france',
+    'peak-mount-everest-nepal-and-china',
+  ]) {
+    expect(level(id), id).toBe('easy')
+  }
+  // Were easy when only English readers counted.
+  expect(level('city-tbilisi-georgia')).not.toBe('easy')
+  expect(level('disaster-zeeland-flood-netherlands')).not.toBe('easy')
+})
+
+test('a river is easier to recognise next to a famous town', () => {
+  const order = (id: string) =>
+    DIFFICULTIES.indexOf(
+      locations.find((l) => l.id === id)?.difficulty.guess ?? 'easy',
+    )
+  expect(order('river-nile-at-aswan-egypt')).toBeLessThan(
+    order('river-nile-at-qena-egypt'),
+  )
 })
 
 test('how well known a place is limits its difficulty', () => {
   for (const { id, name, category, difficulty } of locations) {
-    // All of them are well read: only their order counts.
+    // All of them are well known: only their order counts.
     if (category === 'country') continue
-    const readers = fame[id]?.dailyReaders ?? 0
     if (PLAIN_IMAGES.has(id)) {
       expect(['hard', 'very-hard', 'extreme'], name).toContain(difficulty.guess)
     }
     for (const mode of GAME_MODES) {
       if (mode === 'guess' && PLAIN_IMAGES.has(id)) continue
-      const level = difficulty[mode]
-      const order = DIFFICULTIES.indexOf(level)
-      if (readers >= 700) expect(order, name).toBeLessThanOrEqual(1)
-      if (readers >= 300) expect(order, name).toBeLessThanOrEqual(2)
-      if (readers < 200) expect(order, name).toBeGreaterThanOrEqual(1)
-      if (readers < 50) expect(order, name).toBeGreaterThanOrEqual(2)
+      const order = DIFFICULTIES.indexOf(difficulty[mode])
+      if (known(id) >= 8.8) expect(order, name).toBeLessThanOrEqual(1)
+      if (known(id) >= 7.5) expect(order, name).toBeLessThanOrEqual(2)
+      if (known(id) < 6.4) expect(order, name).toBeGreaterThanOrEqual(1)
+      if (known(id) < 5) expect(order, name).toBeGreaterThanOrEqual(2)
     }
   }
 })

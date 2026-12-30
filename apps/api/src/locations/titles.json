@@ -1043,12 +1043,6 @@
     "ca": "Anchorage",
     "it": "Anchorage"
   },
-  "Ancient Corinth": {
-    "fr": "Histoire de Corinthe dans l'Antiquité",
-    "es": "Antigua Corinto",
-    "ca": "Antiga Corint",
-    "it": "Corinto (città antica)"
-  },
   "Andalusia": {
     "fr": "Andalousie",
     "es": "Andalucía",
@@ -5046,6 +5040,12 @@
     "es": "Corfú",
     "ca": "Corfú",
     "it": "Corfù"
+  },
+  "Corinth": {
+    "fr": "Histoire de Corinthe dans l'Antiquité",
+    "es": "Antigua Corinto",
+    "ca": "Antiga Corint",
+    "it": "Corinto (città antica)"
   },
   "Corinth Canal": {
     "fr": "Canal de Corinthe",
@@ -12773,10 +12773,6 @@
     "ca": "Mont Blanc",
     "it": "Monte Bianco"
   },
-  "Mont Forel": {
-    "fr": "Mont Forel",
-    "it": "Monte Forel"
-  },
   "Mont Ventoux": {
     "fr": "Mont Ventoux",
     "es": "Mont Ventoux",
@@ -14198,12 +14194,6 @@
     "es": "Newgrange",
     "ca": "Newgrange",
     "it": "Newgrange"
-  },
-  "Newtontoppen": {
-    "fr": "Newtontoppen",
-    "es": "Newtontoppen",
-    "ca": "Newtontoppen",
-    "it": "Newtontoppen"
   },
   "Ngorongoro Conservation Area": {
     "fr": "Aire de conservation du Ngorongoro",

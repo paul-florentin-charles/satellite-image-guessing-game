@@ -18,7 +18,14 @@ export async function get<T>(
   const response = await fetch(`https://${host}/w/api.php?${query}`, {
     headers: { 'user-agent': 'node-script/1.0' },
     signal: AbortSignal.timeout(60_000),
+  }).catch((error: unknown) => {
+    if (attempt >= ATTEMPTS) throw error
   })
+  if (!response) {
+    console.log(`${host} did not answer`)
+    await sleep(10_000)
+    return get(host, params, attempt + 1)
+  }
   if (response.status === 429 && attempt < ATTEMPTS) {
     const seconds = Number(response.headers.get('retry-after')) || 10
     console.log(`${host} asks to wait ${seconds} s`)

@@ -1,9 +1,23 @@
-// Measures how well known each location is, from its English Wikipedia
-// article: daily readers and the number of languages it exists in. The result
-// feeds the difficulty. Locations already measured are kept; use --force to
-// measure them all again.
-import { readFileSync } from 'node:fs'
-import { writeFile } from 'node:fs/promises'
+// Measures how well known each location is, from its Wikipedia articles: how
+// many readers come from a search engine, from how many other articles they
+// follow a link to it, both in six languages, its daily readers in English, and the number of
+// languages it exists in. The result feeds the difficulty. Locations already
+// measured are kept; use --force to measure them all again. Reads about 650 MB
+// for the searches, whatever the number of places, which takes minutes.
+import {
+  createReadStream,
+  createWriteStream,
+  existsSync,
+  readFileSync,
+} from 'node:fs'
+import { rename, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import type { ReadableStream } from 'node:stream/web'
+import { createGunzip } from 'node:zlib'
 import { distanceMeters } from '@game/core'
 import { type Location, locations } from '../src/locations/index.ts'
 import type { Fame } from '../src/locations/location.ts'
@@ -1227,44 +1241,117 @@ async function fetchPages(titles: string[]): Promise<Map<string, Page>> {
   )
 }
 
-async function fetchLanguages(items: string[]): Promise<Map<string, number>> {
+/** Several, or places that Americans read about would seem the best known. */
+const WIKIS = ['en', 'fr', 'es', 'it', 'de', 'pt'] as const
+type Wiki = (typeof WIKIS)[number]
+
+/** Of Wikipedia's clickstream: https://dumps.wikimedia.org/other/clickstream */
+const MONTH = '2026-11'
+
+/** Its titles, by site such as "frwiki". */
+type Articles = Map<string, string>
+
+/** By English title. */
+async function fetchArticles(titles: string[]): Promise<Map<string, Articles>> {
   const { entities } = await get<{
-    entities: Record<string, { sitelinks?: Record<string, unknown> }>
+    entities: Record<string, { sitelinks?: Record<string, { title: string }> }>
   }>('www.wikidata.org', {
     action: 'wbgetentities',
     props: 'sitelinks',
-    ids: items.join('|'),
+    sites: 'enwiki',
+    titles: titles.join('|'),
   })
   const notLanguages = /^(commons|species|meta|wikidata|abstract|sources)wiki$/
   return new Map(
-    Object.entries(entities).map(([item, { sitelinks = {} }]) => [
-      item,
-      Object.keys(sitelinks).filter(
-        (site) => site.endsWith('wiki') && !notLanguages.test(site),
-      ).length,
+    Object.values(entities).map(({ sitelinks = {} }) => [
+      sitelinks.enwiki?.title ?? '',
+      new Map(
+        Object.entries(sitelinks).flatMap(([site, { title }]) =>
+          site.endsWith('wiki') && !notLanguages.test(site)
+            ? [[site, title] as const]
+            : [],
+        ),
+      ),
     ]),
   )
 }
 
+/** Kept in the temporary folder of the system, as they are large. */
+async function clickstream(wiki: Wiki): Promise<string> {
+  const name = `clickstream-${wiki}wiki-${MONTH}.tsv.gz`
+  const file = join(tmpdir(), name)
+  if (existsSync(file)) return file
+  const { body, status } = await fetch(
+    `https://dumps.wikimedia.org/other/clickstream/${MONTH}/${name}`,
+    { headers: { 'user-agent': 'node-script/1.0' } },
+  )
+  if (status !== 200 || !body) throw new Error(`${name}: ${status}`)
+  await pipeline(
+    Readable.fromWeb(body as ReadableStream),
+    createWriteStream(`${file}.part`),
+  )
+  await rename(`${file}.part`, file)
+  return file
+}
+
+interface Interest {
+  searches: number
+  mentions: number
+}
+
+/** How readers came to these articles in a month. */
+async function fetchInterest(
+  wiki: Wiki,
+  titles: string[],
+): Promise<Map<string, Interest>> {
+  const interest = new Map(
+    titles.map((title) => [
+      title.replaceAll(' ', '_'),
+      { searches: 0, mentions: 0 },
+    ]),
+  )
+  const file = createReadStream(await clickstream(wiki))
+  // Each line: where from, the article, "link" if from another one, how often.
+  for await (const line of createInterface({
+    input: file.pipe(createGunzip()),
+  })) {
+    const [from, article = '', type, count] = line.split('\t')
+    const own = interest.get(article)
+    if (!own) continue
+    if (from === 'other-search') own.searches = Number(count)
+    if (type === 'link') own.mentions += 1
+  }
+  return interest
+}
+
+/** So that one language alone cannot make a place famous. */
+const geometricMean = (values: number[]) =>
+  Math.round(
+    2 **
+      (values.reduce((sum, value) => sum + Math.log2(value + 1), 0) /
+        values.length) -
+      1,
+  )
+
 const force = process.argv.includes('--force')
-const known: Record<string, Fame> = JSON.parse(readFileSync(fameFile, 'utf8'))
+const known: Record<string, Partial<Fame> & Pick<Fame, 'article'>> = JSON.parse(
+  readFileSync(fameFile, 'utf8'),
+)
 const fame = new Map(
   Object.entries(known).filter(([id]) => locations.some((l) => l.id === id)),
 )
-const todo = locations.filter((l) => force || !fame.has(l.id))
-console.log(`${todo.length} of ${locations.length} places to measure`)
 
-for (let i = 0; i < todo.length; i += BATCH) {
-  const batch = todo.slice(i, i + BATCH)
+const unread = locations.filter((l) => force || !fame.has(l.id))
+console.log(`${unread.length} of ${locations.length} articles to find`)
+for (let i = 0; i < unread.length; i += BATCH) {
+  const batch = unread.slice(i, i + BATCH)
   const pages = await fetchPages([...new Set(batch.map(articleOf))])
-  const items = [...pages.values()].flatMap(
-    (page) => page.pageprops?.wikibase_item ?? [],
-  )
-  const languages = await fetchLanguages([...new Set(items)])
   for (const location of batch) {
     const page = pages.get(articleOf(location))
-    const item = page?.pageprops?.wikibase_item
-    if (!page || !item || page.pageprops?.disambiguation !== undefined) {
+    if (
+      !page?.pageprops?.wikibase_item ||
+      page.pageprops.disambiguation !== undefined
+    ) {
       console.error(`${location.id}: no article "${articleOf(location)}"`)
       process.exitCode = 1
       continue
@@ -1288,7 +1375,47 @@ for (let i = 0; i < todo.length; i += BATCH) {
       dailyReaders: median(
         Object.values(page.pageviews ?? {}).flatMap((views) => views ?? []),
       ),
-      languages: languages.get(item) ?? 0,
+    })
+  }
+}
+
+const unsearched = [...fame].filter(([, f]) => f.searches === undefined)
+console.log(`${unsearched.length} to measure in ${WIKIS.length} languages`)
+if (unsearched.length > 0) {
+  const titles = [...new Set(unsearched.map(([, { article }]) => article))]
+  const articles = new Map<string, Articles>()
+  for (let i = 0; i < titles.length; i += BATCH) {
+    for (const [title, own] of await fetchArticles(titles.slice(i, i + BATCH)))
+      articles.set(title, own)
+  }
+  const measured: Map<string, Interest>[] = []
+  // One after the other: more downloads at once are refused.
+  for (const wiki of WIKIS) {
+    const own = [...articles.values()].flatMap(
+      (sites) => sites.get(`${wiki}wiki`) ?? [],
+    )
+    measured.push(await fetchInterest(wiki, own))
+    console.log(`${wiki}: ${own.length} articles`)
+  }
+  for (const [id, f] of unsearched) {
+    const own = articles.get(f.article)
+    if (!own) {
+      console.error(`${id}: nothing on Wikidata for "${f.article}"`)
+      process.exitCode = 1
+      continue
+    }
+    const mean = (what: keyof Interest) =>
+      geometricMean(
+        measured.map((interest, i) => {
+          const title = own.get(`${WIKIS[i]}wiki`)?.replaceAll(' ', '_')
+          return interest.get(title ?? '')?.[what] ?? 0
+        }),
+      )
+    fame.set(id, {
+      ...f,
+      languages: own.size,
+      searches: mean('searches'),
+      mentions: mean('mentions'),
     })
   }
 }

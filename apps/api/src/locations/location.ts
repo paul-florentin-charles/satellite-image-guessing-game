@@ -33,29 +33,60 @@ export interface Fame {
   dailyReaders: number
   /** Number of languages with an article about it. */
   languages: number
+  /**
+   * Readers who came from a search engine in a month, and articles from which
+   * readers followed a link to it: the geometric mean of six languages.
+   */
+  searches: number
+  mentions: number
 }
 
 export const fame: Record<string, Fame | undefined> = fameData
 
-const SIZE_WEIGHT = 0.15
+/**
+ * How well known a place is, on one scale for all categories: 1 more is about
+ * twice as well known. Searches count most, as they are what people ask for by
+ * themselves. English readers count least: they are mostly American.
+ */
+export function known(id: string): number {
+  const { searches, mentions, languages, dailyReaders } =
+    fame[id] ?? NOT_MEASURED
+  return (
+    Math.log2(searches + 1) * 0.45 +
+    Math.log2(mentions + 1) * 0.2 +
+    Math.log2(languages + 1) * 0.2 +
+    Math.log2(dailyReaders + 1) * 0.15
+  )
+}
+
+const NOT_MEASURED = { searches: 0, mentions: 0, languages: 0, dailyReaders: 0 }
+
+/** Being ten times as large counts as much as being twice as well known. */
+const SIZE_WEIGHT = 0.3
+
+/** Higher is easier. A large city is no easier than a small one. */
+const easiness = (id: string, category: Category, sizeKm: number): number =>
+  known(id) + (category === 'city' ? 0 : Math.log2(sizeKm) * SIZE_WEIGHT)
+
+/** For a town by a river that is not one of our cities. */
+const SMALL_TOWN = 5
 
 /**
- * Higher is easier. Mostly how well known the place is: being ten times as
- * large counts for less than having twice the readers, or languages.
+ * What helps to recognise the image. That of a river shows one stretch, so the
+ * town there counts as much as the river: Vienna for "Danube at Vienna".
  */
-function easiness(id: string, sizeKm: number): number {
-  const { dailyReaders = 0, languages = 0 } = fame[id] ?? {}
-  return (
-    Math.log2(dailyReaders + 1) +
-    Math.log2(languages + 1) +
-    Math.log2(sizeKm) * SIZE_WEIGHT
-  )
+function easinessOfImage(id: string, category: Category, widthKm: number) {
+  // Behind the others, not to take the few easy places from them.
+  if (PLAIN_IMAGES.has(id)) return easiness(id, category, widthKm) - 3
+  if (category !== 'river') return easiness(id, category, widthKm)
+  const town = id.replace(/^river-.*?-at-/, 'city-')
+  return (known(id) + (fame[town] ? known(town) : SMALL_TOWN)) / 2
 }
 
 /**
  * A place gets the first level that it fits: in the easiest part of its
- * category, and known well enough whatever its category, by daily readers.
- * Or it is so well known that nothing harder would do.
+ * category, and known well enough whatever its category. Or it is so well
+ * known that nothing harder would do.
  */
 const LEVELS: {
   level: Difficulty
@@ -63,17 +94,25 @@ const LEVELS: {
   atLeast: number
   alwaysFrom: number
 }[] = [
-  { level: 'easy', part: 0.3, atLeast: 200, alwaysFrom: Infinity },
-  { level: 'medium', part: 0.6, atLeast: 50, alwaysFrom: 700 },
-  { level: 'hard', part: 0.8, atLeast: 0, alwaysFrom: 300 },
-  { level: 'very-hard', part: 0.9, atLeast: 0, alwaysFrom: Infinity },
+  { level: 'easy', part: 0.12, atLeast: 6.4, alwaysFrom: 10 },
+  { level: 'medium', part: 0.37, atLeast: 5, alwaysFrom: 8.8 },
+  { level: 'hard', part: 0.67, atLeast: 0, alwaysFrom: 7.5 },
+  { level: 'very-hard', part: 0.85, atLeast: 0, alwaysFrom: Infinity },
 ]
 
+/** Fewer would come back in every game. */
+const FEWEST = 14
+
 /**
- * Everyone reads about every country, even about the ones few could place. So
- * only the order counts, without limits in daily readers.
+ * Everyone searches for every country, even for the ones few could place. So
+ * only the order counts, and more of them are easy.
  */
-const RANKED_ONLY: Category[] = ['country']
+const COUNTRY_PARTS: Partial<Record<Difficulty, number>> = {
+  easy: 0.2,
+  medium: 0.5,
+  hard: 0.75,
+  'very-hard': 0.9,
+}
 
 /** The difficulty of each id, from how much easier than others it is. */
 function rank(
@@ -83,12 +122,13 @@ function rank(
   const sorted = [...easiness].sort(([, a], [, b]) => b - a)
   return new Map(
     sorted.map(([id], index) => {
-      const readers = fame[id]?.dailyReaders ?? 0
-      const fit = LEVELS.find(({ part, atLeast, alwaysFrom }) =>
-        RANKED_ONLY.includes(category)
-          ? index / sorted.length < part
-          : readers >= alwaysFrom ||
-            (index / sorted.length < part && readers >= atLeast),
+      const share = index / sorted.length
+      const fit = LEVELS.find(({ level, part, atLeast, alwaysFrom }) =>
+        category === 'country'
+          ? share < (COUNTRY_PARTS[level] ?? 1)
+          : known(id) >= alwaysFrom ||
+            (known(id) >= atLeast &&
+              (share < part || (level === 'easy' && index < FEWEST))),
       )
       return [id, fit?.level ?? 'extreme']
     }),
@@ -303,11 +343,16 @@ type Row = [
  */
 export function places(category: Category, rows: Row[]): Location[] {
   const guess = rank(
-    new Map(rows.map(([id, , , , widthKm]) => [id, easiness(id, widthKm)])),
+    new Map(
+      rows.map(([id, , , , widthKm]) => [
+        id,
+        easinessOfImage(id, category, widthKm),
+      ]),
+    ),
     category,
   )
   const find = rank(
-    new Map(rows.map(([id]) => [id, easiness(id, placeKm(id))])),
+    new Map(rows.map(([id]) => [id, easiness(id, category, placeKm(id))])),
     category,
   )
   return rows.map(([id, name, lat, lon, widthKm, ownArticle]) => ({
