@@ -128,9 +128,10 @@ VOWELS = {
 WIDTHS = [110, 130, 180, 260]
 
 
-def voice(notes, vowels="oa", vibrato=0.011, breath=0.05, deep=1.0):
+def voice(notes, vowels="oa", vibrato=0.011, breath=0.05, deep=1.0, tuned=1.0):
     """Someone singing without words, sliding from note to note."""
     pitch, level = gliding(notes, 0.16)
+    pitch = pitch * tuned
     size = len(pitch)
     time = np.arange(size) / RATE
     wave = np.sin(2 * np.pi * np.cumsum(5.3 + drift(size, 2, 0.25)) / RATE)
@@ -141,17 +142,24 @@ def voice(notes, vowels="oa", vibrato=0.011, breath=0.05, deep=1.0):
     # Moves back and forth between two vowels.
     blend = 0.5 - 0.5 * np.cos(2 * np.pi * time / 6.1)
     sung = np.zeros(size)
+    # The shape of the mouth changes slowly: a few hundred times a second is enough.
+    every = np.append(np.arange(0, size, 128), size - 1)
+    slow_pitch, slow_blend = pitch[every], blend[every]
+    turn = np.exp(1j * phase)
+    wheel = np.ones(size, dtype=complex)
     for h in range(1, int(7000 / pitch.min()) + 1):
-        frequency = pitch * h
-        weight = np.zeros(size)
-        for vowel, share in ((vowels[0], 1 - blend), (vowels[-1], blend)):
+        frequency = slow_pitch * h
+        weight = np.zeros(len(every))
+        for vowel, share in ((vowels[0], 1 - slow_blend), (vowels[-1], slow_blend)):
             for f, w, width in zip(*VOWELS[vowel], WIDTHS):
                 f = f * deep
                 weight += share * w / (1 + ((frequency - f) / width) ** 2)
         # The fundamental carries a high voice.
         weight += 0.35 if h == 1 else 0
         weight *= np.clip((9000 - frequency) / 2500, 0, 1)
-        sung += weight * h**-0.7 * np.sin(h * phase)
+        # Turning once more is the next harmonic, much faster than its sine.
+        wheel *= turn
+        sung += np.interp(np.arange(size), every, weight * h**-0.7) * wheel.imag
     air = band(random.normal(size=size), 1500, 6500)
     sung /= np.abs(sung).max() + 1e-9
     swell = 0.8 + 0.2 * np.sin(2 * np.pi * time / 7.3)
@@ -243,6 +251,86 @@ def drum(low=70, seconds=0.9, strength=1.0, skin=0.25):
     hit = np.sin(2 * np.pi * np.cumsum(pitch) / RATE) * np.exp(-time * 5 / seconds)
     noise = band(random.normal(size=len(time)), 200, 2600) * np.exp(-time * 38)
     return fade((hit + skin * noise) * strength, 0.001, 0.08)
+
+
+def salpinx(notes, strength=0.8):
+    """The Greek war trumpet, long and straight: only harmonics, such as A3, E4, A4, E5."""
+    pitch, level = gliding(notes, 0.035)
+    size = len(pitch)
+    # The lips take a moment to find the note.
+    pitch = pitch * (1 + drift(size, 6, 0.0025))
+    swell = band(level, None, 5, 1)
+    brass = np.zeros(size)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    for h in range(1, int(9000 / pitch.max()) + 1):
+        at = pitch * h
+        body = 0.35 + np.exp(-(((at - 1300) / 700) ** 2)) + 0.5 * np.exp(-(((at - 2600) / 900) ** 2))
+        # Louder is brighter.
+        brass += body * h**-0.55 * swell ** (0.6 + h * 0.18) * np.sin(h * phase)
+    brass = np.tanh(1.6 * brass / (np.abs(brass).max() + 1e-9))
+    air = band(random.normal(size=size), 700, 5000)
+    return fade((brass + 0.015 * air) * level * strength, 0.02, 0.12)
+
+
+def clang(strength=0.8):
+    """Iron on iron, or on the bronze of a shield: never the same twice."""
+    size = int(random.uniform(0.35, 0.9) * RATE)
+    time = np.arange(size) / RATE
+    low = random.uniform(500, 1100)
+    hit = np.zeros(size)
+    for _ in range(16):
+        # A blade has no harmonics, only partials anywhere.
+        frequency = low * random.uniform(1, 9)
+        if frequency < 10000:
+            die = random.uniform(9, 40) * (0.6 + frequency / 6000)
+            hit += random.uniform(0.3, 1) * np.sin(2 * np.pi * frequency * time) * np.exp(-die * time)
+    hit /= np.abs(hit).max() + 1e-9
+    scrape = band(random.normal(size=size), 2500, 9000) * np.exp(-time * random.uniform(25, 70))
+    thud = np.sin(2 * np.pi * random.uniform(110, 190) * time) * np.exp(-time * 35)
+    return fade((hit + 0.35 * scrape + 0.6 * thud) * strength, 0.0006, 0.06)
+
+
+def shout(syllables=True, high=1.0):
+    """One man yelling. The Greeks charged with "alalalai!"."""
+    size = int(random.uniform(1.3, 2.3) * RATE)
+    time = np.arange(size) / RATE
+    part = time / time[-1]
+    pitch = random.uniform(165, 265) * high * (1 + 0.45 * np.sin(np.pi * part**0.6))
+    pitch = pitch * (1 + drift(size, 30, 0.012))
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    size_of_head = random.uniform(0.9, 1.08)
+    yell = np.zeros(size)
+    for h in range(1, int(6500 / pitch.max()) + 1):
+        weight = 0.06
+        for f, w, width in zip(*VOWELS["a"], WIDTHS):
+            weight = weight + w / (1 + ((pitch * h - f * size_of_head) / (1.4 * width)) ** 2)
+        yell += weight * h**-0.35 * np.sin(h * phase)
+    yell = np.tanh(2.2 * yell / (np.abs(yell).max() + 1e-9))
+    yell += 0.12 * band(random.normal(size=size), 900, 5000)
+    if syllables:
+        # The tongue closes for each L.
+        speed = random.uniform(5, 6.5)
+        yell *= 0.3 + 0.7 * np.abs(np.sin(np.pi * speed * time)) ** 0.6
+    return fade(yell * np.sin(np.pi * part**0.7) ** 0.5, 0.06, 0.35)
+
+
+def elephant(strength=0.8):
+    """Trumpeting through the trunk, computed: no free recording was found."""
+    size = int(random.uniform(1.3, 1.9) * RATE)
+    time = np.arange(size) / RATE
+    part = time / time[-1]
+    pitch = random.uniform(330, 420) * (1 + 0.75 * np.sin(np.pi * part**0.55) ** 1.5)
+    pitch = pitch * (1 + drift(size, 25, 0.015))
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    blast = np.zeros(size)
+    for h in range(1, int(8000 / pitch.max()) + 1):
+        body = 0.2 + np.exp(-(((pitch * h - 1200) / 600) ** 2)) + 0.7 * np.exp(-(((pitch * h - 3000) / 900) ** 2))
+        blast += body * h**-0.3 * np.sin(h * phase)
+    # The flutter of the lips makes it rough.
+    flutter = 0.65 + 0.35 * np.sin(2 * np.pi * np.cumsum(62 + drift(size, 8, 9)) / RATE)
+    blast = np.tanh(2.5 * flutter * blast / (np.abs(blast).max() + 1e-9))
+    blast += 0.15 * band(random.normal(size=size), 600, 5000)
+    return fade(blast * np.sin(np.pi * part**0.6) ** 0.4 * strength, 0.05, 0.3)
 
 
 def drone(notes, seconds=LOOP_SECONDS + 4, bright=500):

@@ -2,12 +2,15 @@
 
 Python scripts that compose and mix one loop for each part of a scenario, into `apps/web/public/sounds`. You only need them to change a sound: the finished files are in the repository.
 
-- `synth.py`: the instruments (lyre, bowed lyre, aulos, pan pipes, flute, horn, drums, voices; for Mozart harpsichord, clavichord, organ, strings, flute, oboe and horn) and the mixing. All computed, so the music is our own.
+- `synth.py`: the instruments (lyre, bowed lyre, aulos, salpinx, pan pipes, flute, horn, drums, voices; for Mozart harpsichord, clavichord, organ, strings, flute, oboe and horn) and the mixing. All computed, so the music is our own.
 - `odyssey.py`: the melodies and the mix of each stop. The ending is after the Seikilos epitaph, the oldest song that survives whole (1st or 2nd century).
 - `vinland.py`: the same for the road to Vinland. No tune of the Viking Age survives. The opening, the last wedding and the ending are after _Drømde mik en drøm i nat_, the oldest known song of the Nordic countries (Codex Runicus, about 1300): its pitches are as [written there](https://en.wikipedia.org/wiki/Dr%C3%B8mde_mik_en_dr%C3%B8m_i_nat), without lengths, so the rhythm is ours. The other tunes are our own.
   - After [finds of the time](https://viking.no/who-were-the-vikings/everyday-life/music/musical-instruments): the lyre, the bone flute (Birka), the pan pipes (York; Brattahlíð uses only their five notes) and the wooden horn (Oseberg).
   - Later or uncertain: the bowed lyre and the singing in fifths are medieval, and no drum of the Vikings has been found.
-- `alexander.py`: only the opening, which also plays in the list. The tune is our own, in the Greek Dorian mode, for aulos, lyre and frame drum.
+- `alexander.py`: the same for Alexander, as a story of war. One war tune of our own, mostly in the Greek modes, comes back on the march, in battle and at the end.
+  - Of the time: the aulos, which led armies on the march, the salpinx, the trumpet that gave the signals, the lyre, and the war cry "alalalai". Siwa uses the chromatic scale of the Greeks.
+  - Ours, for the effect: the large war drums (Greeks marched to the aulos) and the singing in chorus.
+  - Computed, as no free recording was found: the war cries, the elephants and the clash of weapons. The steps of the army and of its horses are cut from recordings, one by one, to fall on the beat.
 - `mozart.py`: music that Mozart wrote until 1766, played from its notes, read by `notation.py`.
   - The notes come from the scores in the Wikipedia articles on the [Nannerl Notenbuch](https://en.wikipedia.org/wiki/Nannerl_Notenbuch) (K. 1f, 2, 3, 4, 5 and 5a, complete, mostly without repeats), [Symphony No. 1](https://en.wikipedia.org/wiki/Symphony_No._1_(Mozart)) (London, Dijon), [No. 4](https://fr.wikipedia.org/wiki/Symphonie_no_4_de_Mozart) (Donaueschingen) and [No. 5](https://fr.wikipedia.org/wiki/Symphonie_no_5_de_Mozart) (The Hague), and of the [Wilhelmus](https://en.wikipedia.org/wiki/Wilhelmus) (Haarlem), the song he used in The Hague.
   - Ours: who plays what, and the accompaniment where those articles only show the melody: No. 4, No. 5, the outer movements of No. 1 and the Wilhelmus, and the upper strings in the last four bars of the Andante of No. 1.
@@ -15,7 +18,7 @@ Python scripts that compose and mix one loop for each part of a scenario, into `
 
 ## Recordings
 
-All from [BigSoundBank](https://bigsoundbank.com/licenses.html), by Joseph Sardin and others, under CC0: free for any use, also commercial, without credit. Checked on the page of each sound on 2026-12-29. Save them as `<name>.ogg`, from `https://bigsoundbank.com/UPLOAD/ogg/<number>.ogg`:
+All from [BigSoundBank](https://bigsoundbank.com/licenses.html), by Joseph Sardin and others, under CC0: free for any use, also commercial, without credit. Checked on the page of each sound on 2026-12-29 and 30. Save them as `<name>.ogg`, from `https://bigsoundbank.com/UPLOAD/ogg/<number>.ogg`:
 
 | Name       | Sound                                                                   |
 | ---------- | ----------------------------------------------------------------------- |
@@ -59,6 +62,17 @@ All from [BigSoundBank](https://bigsoundbank.com/licenses.html), by Joseph Sardi
 | `cow1`     | [2382](https://bigsoundbank.com/cow-moos-2-s2382.html)                  |
 | `cow2`     | [2384](https://bigsoundbank.com/cow-moos-4-s2384.html)                  |
 | `trees`    | [1450](https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html)     |
+| `gallop`   | [0611](https://bigsoundbank.com/horse-gallop-s0611.html)                |
+| `hooves`   | [1854](https://bigsoundbank.com/horse-walking-on-a-path-s1854.html)     |
+| `neigh1`   | [0863](https://bigsoundbank.com/horse-neighing-3-s0863.html)            |
+| `neigh2`   | [0859](https://bigsoundbank.com/neighing-horse-2-s0859.html)            |
+| `neigh3`   | [1541](https://bigsoundbank.com/horse-neighing-4-s1541.html)            |
+| `snort`    | [0286](https://bigsoundbank.com/breath-of-a-horse-2-s0286.html)         |
+| `march1`   | [3023](https://bigsoundbank.com/marching-in-1-s3023.html)               |
+| `target`   | [0548](https://bigsoundbank.com/an-arrow-on-a-target-s0548.html)        |
+| `whoosh1`  | [0572](https://bigsoundbank.com/whoosh-1-s0572.html)                    |
+| `whoosh2`  | [0573](https://bigsoundbank.com/whoosh-2-s0573.html)                    |
+| `nail`     | [0005](https://bigsoundbank.com/nail-and-hammer-1-s0005.html)           |
 
 ## Use
 
@@ -68,7 +82,7 @@ Needs Python with `numpy`, `scipy` and `soundfile`.
 RECORDINGS=<folder of the recordings> python tools/scenario-sounds/odyssey.py apps/web/public/sounds sirens
 ```
 
-Without names, it makes all of them, in a few minutes.
+Without names, it makes all of them, in a few minutes. Those with a choir take the longest.
 
 ## Another scenario
 
