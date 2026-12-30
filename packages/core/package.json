@@ -8,6 +8,6 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "geographiclib-geodesic": "^2.2.0"
+    "geographiclib-geodesic": "^2.3.0"
   }
 }
