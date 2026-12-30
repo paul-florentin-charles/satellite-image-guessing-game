@@ -273,6 +273,7 @@ export const en = {
     rounds: 'Rounds',
     averageDistance: 'Average distance',
     averageScore: 'Average score',
+    allLevels: 'All levels',
     all: 'All',
     note: 'Average scores leave out what guesses in a row add.',
     earned: (date: string) => `Earned on ${date}`,

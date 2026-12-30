@@ -256,6 +256,7 @@ export const fr: Texts = {
     rounds: 'Manches',
     averageDistance: 'Distance moyenne',
     averageScore: 'Score moyen',
+    allLevels: 'Tous les niveaux',
     all: 'Total',
     note: 'Les scores moyens ne comptent pas ce qu’ajoutent les bonnes réponses d’affilée.',
     earned: (date) => `Obtenu le ${date}`,

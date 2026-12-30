@@ -1,6 +1,7 @@
 import {
   CATEGORIES,
   type Category,
+  DIFFICULTIES,
   type Difficulty,
   type GameMode,
   isGroup,
@@ -330,8 +331,16 @@ const roundStatistics = (rounds: TimedRound[]): RoundStatistics => ({
  * One mode at a time: distances are to the centre of the image in one, and
  * to the edge of the place in the other.
  */
-export function statistics(all: PlayedGame[], mode: GameMode): Statistics {
-  const games = all.filter((g) => g.mode === mode)
+export function statistics(
+  all: PlayedGame[],
+  mode: GameMode,
+  difficulty?: Difficulty,
+): Statistics {
+  const games = all.filter(
+    (g) =>
+      g.mode === mode &&
+      (difficulty === undefined || g.difficulty === difficulty),
+  )
   const rounds = games.flatMap(({ timed, rounds }) =>
     rounds.map((r) => ({ ...r, timed })),
   )
@@ -348,16 +357,35 @@ export function statistics(all: PlayedGame[], mode: GameMode): Statistics {
   }
 }
 
+export interface ModeStatistics extends Statistics {
+  /**
+   * Only levels played, the easiest first. Early games of all levels at once
+   * are in none.
+   */
+  levels: ({ difficulty: Difficulty } & Statistics)[]
+}
+
+const modeStatistics = (
+  games: PlayedGame[],
+  mode: GameMode,
+): ModeStatistics => ({
+  ...statistics(games, mode),
+  levels: DIFFICULTIES.map((difficulty) => ({
+    difficulty,
+    ...statistics(games, mode, difficulty),
+  })).filter((level) => level.games > 0),
+})
+
 /** Everything the player's progress page shows. */
 export interface Progress {
   achievements: Achievement[]
-  statistics: Record<GameMode, Statistics>
+  statistics: Record<GameMode, ModeStatistics>
 }
 
 export const progress = (games: PlayedGame[]): Progress => ({
   achievements: achievements(games),
   statistics: {
-    guess: statistics(games, 'guess'),
-    find: statistics(games, 'find'),
+    guess: modeStatistics(games, 'guess'),
+    find: modeStatistics(games, 'find'),
   },
 })

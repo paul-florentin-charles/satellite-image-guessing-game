@@ -1,9 +1,12 @@
 import {
+  DIFFICULTIES,
+  type Difficulty,
   GAME_MODES,
   type GameMode,
+  type ModeStatistics,
   type Statistics as StatisticsData,
 } from '@game/core'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
@@ -24,6 +27,7 @@ const distance = (meters: number | null) =>
 export function Progress({ onBack }: { onBack: () => void }) {
   const { data, failed } = useData(progressData)
   const [mode, setMode] = useState<GameMode>('guess')
+  const [level, setLevel] = useState<Difficulty>()
 
   const earned = data?.achievements.filter((a) => a.earned).length
   return (
@@ -41,7 +45,16 @@ export function Progress({ onBack }: { onBack: () => void }) {
             selected={mode}
             onSelect={setMode}
           />
-          <Statistics data={data.statistics[mode]} />
+          <Choice
+            title={t.playDialog.difficulty}
+            choices={[
+              [undefined, t.progress.allLevels] as const,
+              ...DIFFICULTIES.map((d) => [d, t.difficulties[d]] as const),
+            ]}
+            selected={level}
+            onSelect={setLevel}
+          />
+          <StatisticsOf data={data.statistics[mode]} level={level} />
           <h2>
             {t.progress.achievements(earned ?? 0, data.achievements.length)}
           </h2>
@@ -60,8 +73,50 @@ export function Progress({ onBack }: { onBack: () => void }) {
   )
 }
 
-function Statistics({ data }: { data: StatisticsData }) {
-  if (data.games === 0) return <p>{t.history.empty}</p>
+function StatisticsOf(props: {
+  data: ModeStatistics
+  level: Difficulty | undefined
+}) {
+  const { data, level } = props
+  const shown = level ? data.levels.find((l) => l.difficulty === level) : data
+  if (!shown || shown.games === 0) return <p>{t.history.empty}</p>
+  return (
+    <Statistics data={shown}>
+      {!level && data.levels.length > 0 && <Levels levels={data.levels} />}
+    </Statistics>
+  )
+}
+
+/** Next to each other, to compare them. */
+function Levels({ levels }: Pick<ModeStatistics, 'levels'>) {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>{t.playDialog.difficulty}</th>
+          <th>{t.progress.games}</th>
+          <th>{t.progress.bestScore}</th>
+          <th>{t.progress.averageDistance}</th>
+          <th>{t.progress.averageScore}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {levels.map((level) => (
+          <tr key={level.difficulty}>
+            <td>{t.difficulties[level.difficulty]}</td>
+            <td>{formatNumber(level.games)}</td>
+            <td>{points(level.bestScore)}</td>
+            <td>{distance(level.averageMeters)}</td>
+            <td>{points(level.averageScore)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
+  const { data, children } = props
   return (
     <>
       <dl className="figures">
@@ -72,6 +127,7 @@ function Statistics({ data }: { data: StatisticsData }) {
           value={`${formatNumber(data.averageSeconds, 1)} s`}
         />
       </dl>
+      {children}
       <table>
         <thead>
           <tr>

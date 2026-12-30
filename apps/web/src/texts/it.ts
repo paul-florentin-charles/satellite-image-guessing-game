@@ -254,6 +254,7 @@ export const it: Texts = {
     rounds: 'Turni',
     averageDistance: 'Distanza media',
     averageScore: 'Punteggio medio',
+    allLevels: 'Tutti i livelli',
     all: 'Totale',
     note: 'I punteggi medi non contano ciò che aggiungono le buone risposte di fila.',
     earned: (date) => `Ottenuto il ${date}`,

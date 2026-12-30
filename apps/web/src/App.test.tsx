@@ -755,14 +755,26 @@ const played: PlayedGame = {
   ],
 }
 
-test('shows statistics per mode, and achievements', async () => {
-  vi.mocked(api.fetchProgress).mockResolvedValue(progress([played]))
+test('shows statistics per mode and level, and achievements', async () => {
+  const easy = { ...played, id: 'game-0', difficulty: 'easy' as const }
+  vi.mocked(api.fetchProgress).mockResolvedValue(
+    progress([played, { ...easy, score: 321 }]),
+  )
   render(<App />)
   await click('Your progress')
   await screen.findByText('456')
   screen.getByText('Seas and gulfs')
   screen.getByText('Achievements: 1 of 22')
   screen.getByText('Earned on Dec 27, 2026')
+  // The level is in a table next to the others, or alone.
+  screen.getByRole('cell', { name: '321' })
+  await user.click(screen.getByRole('radio', { name: 'Easy' }))
+  screen.getByText('321')
+  expect(screen.queryByText('456')).toBeNull()
+  await user.click(screen.getByRole('radio', { name: 'Hard' }))
+  screen.getByText('No finished games yet.')
+  await user.click(screen.getByRole('radio', { name: 'All levels' }))
+  screen.getByText('456')
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
 })

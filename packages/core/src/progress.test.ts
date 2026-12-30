@@ -46,6 +46,7 @@ test('a new player has earned nothing', () => {
     averageSeconds: 0,
     bestScore: null,
     categories: [],
+    levels: [],
   })
 })
 
@@ -188,6 +189,25 @@ test('statistics keep modes apart, and the best score to the current scoring', (
       { category: 'city', rounds: 1, averageScore: 150, averageMeters: 0 },
     ],
   })
+})
+
+test('statistics are split by level, only those played', () => {
+  const { guess, find } = progress([
+    game({ difficulty: 'hard', score: 200 }),
+    game({ difficulty: 'easy', score: 800, rounds: [round()] }),
+    game({ difficulty: 'easy', score: 600, rounds: [round()] }),
+    // From when a game could mix all levels.
+    game({ score: 900 }),
+    game({ mode: 'find', difficulty: 'extreme' }),
+  ]).statistics
+  expect(guess.games).toBe(4)
+  expect(
+    guess.levels.map((l) => [l.difficulty, l.games, l.rounds, l.bestScore]),
+  ).toEqual([
+    ['easy', 2, 2, 800],
+    ['hard', 1, 2, 200],
+  ])
+  expect(find.levels.map((l) => l.difficulty)).toEqual(['extreme'])
 })
 
 test('averages compare games scored differently', () => {
