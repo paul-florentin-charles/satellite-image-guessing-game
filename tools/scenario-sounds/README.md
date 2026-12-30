@@ -7,6 +7,7 @@ Python scripts that compose and mix one loop for each part of a scenario, into `
 - `vinland.py`: the same for the road to Vinland. No tune of the Viking Age survives. The opening, the last wedding and the ending are after _Drømde mik en drøm i nat_, the oldest known song of the Nordic countries (Codex Runicus, about 1300): its pitches are as [written there](https://en.wikipedia.org/wiki/Dr%C3%B8mde_mik_en_dr%C3%B8m_i_nat), without lengths, so the rhythm is ours. The other tunes are our own.
   - After [finds of the time](https://viking.no/who-were-the-vikings/everyday-life/music/musical-instruments): the lyre, the bone flute (Birka), the pan pipes (York; Brattahlíð uses only their five notes) and the wooden horn (Oseberg).
   - Later or uncertain: the bowed lyre and the singing in fifths are medieval, and no drum of the Vikings has been found.
+- `alexander.py`: only the opening, which also plays in the list. The tune is our own, in the Greek Dorian mode, for aulos, lyre and frame drum.
 
 ## Recordings
 
@@ -67,4 +68,4 @@ Without names, it makes all of them, in a few minutes.
 
 ## Another scenario
 
-Write a file like `odyssey.py`, with an `intro`, an `ending` and the key of each stop, and set `hasSounds` in the scenario. A test checks that no file is missing. Each file must repeat after exactly 40 seconds (`LOOP_SECONDS`, also in `apps/web/src/sounds.ts`).
+Every scenario needs at least an `intro`, which also plays in the list. For the whole story, write a file like `odyssey.py`, with an `intro`, an `ending` and the key of each stop, and set `hasSounds` in the scenario. A test checks that no file is missing. Each file must repeat after exactly 40 seconds (`LOOP_SECONDS`, also in `apps/web/src/sounds.ts`).

@@ -26,6 +26,7 @@ import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { RouteLine } from './RouteLine.tsx'
 import { Screen } from './Screen.tsx'
+import { soundUrl } from './scenario-files.ts'
 import { playBackground, playSound, preloadBackground } from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
@@ -54,8 +55,6 @@ function legTo(stop: ScenarioStop) {
   if (stop.route.length === 0) return []
   return smoothPath([...stop.route.map(([lon, lat]) => ({ lat, lon })), stop])
 }
-
-const soundUrl = (name: string) => `/sounds/${name}.mp3`
 
 /** Tells a story from place to place. The player finds each on the map. */
 export function Scenario({ scenario, onExit }: Props) {
@@ -117,10 +116,11 @@ export function Scenario({ scenario, onExit }: Props) {
   const sound = stage === 'stops' ? stop.id : `${scenario.id}-${stage}`
   const nextSound = stage === 'intro' ? stop.id : next?.id
   useEffect(() => {
-    if (!scenario.hasSounds) return
-    playBackground(soundUrl(sound))
-    if (nextSound) preloadBackground(soundUrl(nextSound))
-  }, [scenario.hasSounds, sound, nextSound])
+    // All have music for the beginning, which already plays in the list.
+    const playing = scenario.hasSounds || stage === 'intro'
+    playBackground(playing ? soundUrl(sound) : undefined)
+    if (scenario.hasSounds && nextSound) preloadBackground(soundUrl(nextSound))
+  }, [scenario.hasSounds, stage, sound, nextSound])
   useEffect(() => () => playBackground(undefined), [])
 
   useEffect(() => {

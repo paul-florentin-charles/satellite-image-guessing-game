@@ -29,7 +29,7 @@ import { Menu } from './Menu.tsx'
 import { learnedPlaces, rememberLearned, rememberTutorial } from './memory.ts'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
-import { playSound } from './sounds.ts'
+import { playBackground, playSound } from './sounds.ts'
 import { withTimeLimits } from './time-limits.ts'
 import { keepSame, useNewLanguage } from './useNewLanguage.ts'
 
@@ -110,6 +110,8 @@ export function App() {
       playSound('start')
     } catch {
       closeAll()
+      // The music of a story that could not be opened.
+      playBackground(undefined)
       setError('start')
     } finally {
       setLoading(false)

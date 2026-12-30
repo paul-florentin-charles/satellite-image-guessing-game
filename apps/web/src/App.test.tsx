@@ -1000,6 +1000,13 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Scenarios')
   await screen.findByText('A tale')
   expect(screen.queryByText('Completed')).toBeNull()
+  const lastSound = () => vi.mocked(sounds.playBackground).mock.lastCall?.[0]
+  expect(lastSound()).toBe('/sounds/tale-intro.mp3')
+  await click('Cancel')
+  expect(lastSound()).toBeUndefined()
+  await click('Scenarios')
+  await screen.findByText('A tale')
+  vi.mocked(sounds.playBackground).mockClear()
   await click('Start')
   await screen.findByText('Once upon a time')
   expect(screen.queryByText('A Greek poet')).toBeNull()
@@ -1007,8 +1014,10 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   screen.getByText('A Greek poet')
   await userEvent.keyboard('{Escape}')
   expect(screen.queryByText('A Greek poet')).toBeNull()
-  const lastSound = () => vi.mocked(sounds.playBackground).mock.lastCall?.[0]
-  expect(lastSound()).toBe('/sounds/tale-intro.mp3')
+  // The music of the list goes on, without a break.
+  expect(vi.mocked(sounds.playBackground).mock.calls).toEqual([
+    ['/sounds/tale-intro.mp3'],
+  ])
   await click('Begin the journey')
   screen.getByText('Find Near')
   expect(lastSound()).toMatch(/^\/sounds\/.*near.*mp3$/i)

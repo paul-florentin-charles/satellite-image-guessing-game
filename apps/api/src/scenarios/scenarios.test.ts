@@ -80,6 +80,15 @@ test('each traveller to Vinland has a route of their own', () => {
   expect(leif?.route[0]).toEqual([home?.lon, home?.lat])
 })
 
+test('each scenario has a painting and music for the list', () => {
+  const folder = new URL('../../../web/public/', import.meta.url)
+  for (const id of ids) {
+    for (const file of [`scenarios/${id}.webp`, `sounds/${id}-intro.mp3`]) {
+      expect(existsSync(new URL(file, folder)), file).toBe(true)
+    }
+  }
+})
+
 test('a scenario with sounds has one for each of its parts', () => {
   const folder = new URL('../../../web/public/sounds/', import.meta.url)
   for (const id of ids) {

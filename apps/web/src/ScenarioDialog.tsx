@@ -5,6 +5,9 @@ import { ButtonIcon } from './ButtonIcon.tsx'
 import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
 import { completedScenarios, scenarioAnswers } from './memory.ts'
+import { SoundButton } from './SoundButton.tsx'
+import { paintingUrl, soundUrl } from './scenario-files.ts'
+import { playBackground } from './sounds.ts'
 
 interface Props {
   onStart: (scenarioId: string) => void
@@ -17,6 +20,7 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
   const [scenarios, setScenarios] = useState<ScenarioSummary[]>()
   const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<string>()
+  const starting = useRef(false)
   const completed = completedScenarios()
   const chosen = selected ?? scenarios?.[0]?.id
 
@@ -32,6 +36,17 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
       dialog.current?.querySelector<HTMLInputElement>(':checked')?.focus()
     }
   }, [scenarios])
+
+  // Each story has its music, which goes on when it starts.
+  useEffect(() => {
+    if (chosen) playBackground(soundUrl(`${chosen}-intro`))
+  }, [chosen])
+  useEffect(
+    () => () => {
+      if (!starting.current) playBackground(undefined)
+    },
+    [],
+  )
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: the Escape key already closes it
@@ -52,11 +67,17 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
           </h2>
           <small>{t.scenario.help}</small>
         </header>
+        {/* Those of the page are out of reach behind the dialog. */}
+        <div className="dialog-sound">
+          <SoundButton />
+        </div>
         <form
           className="play-form"
           onSubmit={(event) => {
             event.preventDefault()
-            if (chosen) onStart(chosen)
+            if (!chosen) return
+            starting.current = true
+            onStart(chosen)
           }}
         >
           {failed ? (
@@ -70,12 +91,17 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
               {scenarios.map(({ id, title, summary, stopCount }) => {
                 const reached = scenarioAnswers(id).length
                 return (
-                  <label key={id} className="mode">
+                  <label key={id} className="mode scenario-choice">
                     <input
                       type="radio"
                       name="Scenario"
                       checked={chosen === id}
                       onChange={() => setSelected(id)}
+                    />
+                    <img
+                      className="scenario-painting"
+                      src={paintingUrl(id)}
+                      alt=""
                     />
                     <strong>{title}</strong>
                     <span>{summary}</span>
