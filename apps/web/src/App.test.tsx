@@ -697,6 +697,7 @@ test('the profile sets a nickname, and is deleted only after confirming', async 
   render(<App />)
   await click('Ada Lovelace')
   await click('Your profile')
+  button('Turn time limits off')
   expect(button('Show me as “Ada Lovelace”').disabled).toBe(true)
   await user.type(screen.getByRole('textbox'), 'Grace')
   await click('Show me as “Grace”')

@@ -26,7 +26,7 @@ export function History({ onBack }: { onBack: () => void }) {
 
   return (
     <Screen className="menu" title={t.home.history}>
-      <Toggles />
+      <Toggles withTimeLimits />
       <h1>{t.home.history}</h1>
       {failed && <p role="alert">{t.history.failed}</p>}
       {!games && !failed && <Loading />}

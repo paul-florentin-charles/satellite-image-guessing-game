@@ -28,7 +28,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
   const earned = data?.achievements.filter((a) => a.earned).length
   return (
     <Screen className="menu" title={t.home.progress}>
-      <Toggles />
+      <Toggles withTimeLimits />
       <h1>{t.home.progress}</h1>
       {failed && <p role="alert">{t.progress.failed}</p>}
       {!data && !failed && <Loading />}

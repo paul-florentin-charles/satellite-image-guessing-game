@@ -37,7 +37,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
 
   return (
     <Screen className="menu" title={t.home.leaderboards}>
-      <Toggles />
+      <Toggles withTimeLimits />
       <h1>{t.home.leaderboards}</h1>
       <div className="choices">
         <Choice

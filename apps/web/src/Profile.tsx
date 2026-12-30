@@ -35,7 +35,7 @@ export function Profile({ me, onChanged, onLeft, onBack }: Props) {
 
   return (
     <Screen className="menu" title={t.account.profile}>
-      <Toggles />
+      <Toggles withTimeLimits />
       <h1>{t.account.profile}</h1>
       <LeaderboardSettings me={me} onSaved={onChanged} />
       {failed && <p role="alert">{t.errors.other}</p>}
