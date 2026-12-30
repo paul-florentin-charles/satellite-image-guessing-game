@@ -11,12 +11,12 @@ import { useEffect, useRef, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
+import { CountUp } from './CountUp.tsx'
 import { progressData, reload } from './data.ts'
 import type { ChallengeState } from './Game.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { categoryLabel, describeOptions } from './labels.ts'
 import { formatNumber, t } from './language.ts'
-import { useCountUp } from './motion.ts'
 import { ResultsTable } from './ResultsTable.tsx'
 import { RichText } from './RichText.tsx'
 import { Screen } from './Screen.tsx'
@@ -72,12 +72,15 @@ export function Summary({
     ? challengeTotal
     : results.reduce((sum, r) => sum + r.score, 0)
   const max = isChallengeOver ? MAX_CHALLENGE_SCORE : MAX_GAME_SCORE
-  const shownTotal = useCountUp(total, 1200, 0)
 
   return (
     <Screen className="menu" title={t.game.results}>
       <Toggles />
-      <h1>{t.points(`${formatNumber(shownTotal)} / ${formatNumber(max)}`)}</h1>
+      <h1>
+        <CountUp value={total} ms={1200} from={0}>
+          {(shown) => t.points(`${formatNumber(shown)} / ${formatNumber(max)}`)}
+        </CountUp>
+      </h1>
       <small>
         {isChallengeOver
           ? `${t.challenge.name} · ${categoryLabel(options.category)}`

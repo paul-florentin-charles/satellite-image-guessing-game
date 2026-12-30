@@ -20,6 +20,7 @@ import {
   startRound,
 } from './api.ts'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
+import { CountUp } from './CountUp.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { comboHelp, describeOptions } from './labels.ts'
 import {
@@ -28,7 +29,6 @@ import {
   formatNumber,
   t,
 } from './language.ts'
-import { useCountUp } from './motion.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { Puzzle } from './Puzzle.tsx'
 import { RichText } from './RichText.tsx'
@@ -103,7 +103,6 @@ export function Game(props: Props) {
     mode,
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
-  const shownTotal = useCountUp(total)
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
   const limit = timed ? ROUND_SECONDS[difficulty] : undefined
   const isLast = round === rounds - 1
@@ -146,7 +145,8 @@ export function Game(props: Props) {
   }, [])
 
   useEffect(() => {
-    if (image) return () => closeImage(image)
+    if (!image) return
+    return () => closeImage(image)
   }, [image])
 
   const submit = () =>
@@ -285,10 +285,14 @@ export function Game(props: Props) {
           className="total"
           title={challenge?.pass ? t.challenge.levels : undefined}
         >
-          {t.points(
-            formatNumber(shownTotal) +
-              (challenge?.pass ? ` / ${formatNumber(challenge.pass)}` : ''),
-          )}
+          <CountUp value={total}>
+            {(shown) =>
+              t.points(
+                formatNumber(shown) +
+                  (challenge?.pass ? ` / ${formatNumber(challenge.pass)}` : ''),
+              )
+            }
+          </CountUp>
         </strong>
         <Toggles />
       </header>
