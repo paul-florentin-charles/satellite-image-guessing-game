@@ -99,7 +99,7 @@ export interface GameOptions {
   /** Leave out to guess places from images. */
   mode?: GameMode
   /** Leave out to mix all categories. */
-  category?: Topic
+  category?: Topic | undefined
   /** Leave out for DEFAULT_DIFFICULTY. Missing in old games that mixed all. */
   difficulty?: Difficulty
   /** False to play without time limits, whatever the difficulty. */

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Some people get sick from animations, and tell their system so. */
-export const reducedMotion = () =>
+const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**

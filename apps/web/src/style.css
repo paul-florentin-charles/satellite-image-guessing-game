@@ -1887,6 +1887,7 @@ dialog form,
 }
 
 .play-step {
+  position: relative;
   padding: 24px 24px 12px;
 }
 
@@ -1948,10 +1949,6 @@ dialog form,
 }
 
 .scenario-choice > :not(img, input) {
-  position: relative;
-}
-
-.play-step {
   position: relative;
 }
 

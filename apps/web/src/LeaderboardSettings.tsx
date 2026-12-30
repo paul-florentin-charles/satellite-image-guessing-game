@@ -1,5 +1,5 @@
 import { MAX_NAME_LENGTH, type Me } from '@game/core'
-import { type FormEvent, useState } from 'react'
+import { type SubmitEvent, useState } from 'react'
 import { saveProfile } from './api.ts'
 import { t } from './language.ts'
 import { RichText } from './RichText.tsx'
@@ -35,7 +35,7 @@ export function LeaderboardSettings({ me, onSaved }: Props) {
     }
   }
 
-  const show = (event: FormEvent) => {
+  const show = (event: SubmitEvent) => {
     event.preventDefault()
     save(true)
   }

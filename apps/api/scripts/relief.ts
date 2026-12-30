@@ -145,7 +145,7 @@ export async function mountainsIn(rough: Polygon[]): Promise<Polygon[]> {
     Math.PI
 
   const elevation = new Float32Array(width * height)
-  const tiles = []
+  const tiles: Promise<void>[] = []
   for (let ty = top; ty <= bottom; ty++) {
     for (let tx = left; tx <= right; tx++) {
       tiles.push(
@@ -195,7 +195,7 @@ export async function mountainsIn(rough: Polygon[]): Promise<Polygon[]> {
   )
 
   const cell = Math.max(1, Math.round((size * world) / EDGE_CELLS))
-  const points = []
+  const points: GeoJSON.Feature<GeoJSON.Point, { rugged: number }>[] = []
   for (let y = 0; y < height; y += cell) {
     for (let x = 0; x < width; x += cell) {
       points.push(

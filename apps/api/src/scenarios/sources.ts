@@ -118,7 +118,7 @@ const WORKS = {
 
 interface Page {
   /** Such as book and lines. */
-  part?: string
+  part?: string | undefined
   url: string
 }
 

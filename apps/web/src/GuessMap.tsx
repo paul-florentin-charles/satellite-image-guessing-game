@@ -40,6 +40,9 @@ const THUMBNAILS = {
     .replace('{y}', '3'),
 }
 
+type PaintProperty = Parameters<MapLibreMap['setPaintProperty']>[1]
+type PaintValue = Parameters<MapLibreMap['setPaintProperty']>[2]
+
 /** The same green as the answer's pin. */
 const SHAPE_COLOR = '#15803d'
 
@@ -50,7 +53,11 @@ const BORDER_COLOR = '#e8e2d0'
  * The style draws thin grey borders, which disappear on the imagery. There,
  * lines are off-white, with a soft dark edge from the "-edge" layers below them.
  */
-const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
+const ON_SATELLITE: [
+  layer: string,
+  property: PaintProperty,
+  value: PaintValue,
+][] = [
   ['boundary_2', 'line-color', BORDER_COLOR],
   ['boundary_2', 'line-opacity', 0.75],
   ['boundary_2', 'line-width', lineWidth(0)],
@@ -68,7 +75,7 @@ const ON_SATELLITE: [layer: string, property: string, value: unknown][] = [
 
 /** The style starts them at zoom 5, too late to see where a region is. */
 const REGION_BORDERS_ZOOM = 2
-const REGION_BORDERS_ON_MAP: [property: string, value: unknown][] = [
+const REGION_BORDERS_ON_MAP: [property: PaintProperty, value: PaintValue][] = [
   ['line-color', '#7a6ca6'],
   ['line-opacity', ['interpolate', ['linear'], ['zoom'], 2, 0.45, 4, 0.8]],
   ['line-dasharray', [2.5, 1.5]],
@@ -362,7 +369,7 @@ export function GuessMap({
   const placeLabel =
     answerLabel ?? (shape && guess ? t.map.closest : t.map.correct)
   /** What ON_SATELLITE replaces. */
-  const onMap = useRef<unknown[]>([])
+  const onMap = useRef<(PaintValue | undefined)[]>([])
 
   useEffect(() => {
     if (!container.current) return
@@ -440,11 +447,7 @@ export function GuessMap({
       if (instance.getLayer('boundary_3')) {
         instance.setLayerZoomRange('boundary_3', REGION_BORDERS_ZOOM, 24)
         for (const [property, value] of REGION_BORDERS_ON_MAP) {
-          instance.setPaintProperty(
-            'boundary_3',
-            property as never,
-            value as never,
-          )
+          instance.setPaintProperty('boundary_3', property, value)
         }
       }
       instance.addSource('shape', {
@@ -516,7 +519,7 @@ export function GuessMap({
       onMap.current = ON_SATELLITE.map(
         ([layer, property]) =>
           instance.getLayer(layer) &&
-          instance.getPaintProperty(layer, property as never),
+          instance.getPaintProperty(layer, property),
       )
       setStyleReady(true)
     })
@@ -823,7 +826,7 @@ export function GuessMap({
     ON_SATELLITE.forEach(([layer, property, value], i) => {
       if (!map.getLayer(layer)) return
       const paint = satellite ? value : onMap.current[i]
-      map.setPaintProperty(layer, property as never, paint as never)
+      map.setPaintProperty(layer, property, paint)
     })
     map.setLayoutProperty(
       'shape-edge',

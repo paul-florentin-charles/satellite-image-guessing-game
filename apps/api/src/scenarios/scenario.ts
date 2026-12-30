@@ -27,7 +27,7 @@ export type StopData = Coordinates & {
     | { island: string }
   )
 
-export type StopTexts = Pick<
+type StopTexts = Pick<
   ScenarioStop,
   | 'name'
   | 'title'

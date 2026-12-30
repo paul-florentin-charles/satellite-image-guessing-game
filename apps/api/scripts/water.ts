@@ -64,7 +64,7 @@ async function loadWater([west, south, east, north]: GeoJSON.BBox) {
     (tileX(east as number, z) - tileX(west, z) + 1) *
     (tileY(south, z) - tileY(north as number, z) + 1)
   while (count(zoom) > MAX_TILES) zoom--
-  const tiles = []
+  const tiles: { x: number; y: number }[] = []
   for (let x = tileX(west, zoom); x <= tileX(east as number, zoom); x++) {
     for (let y = tileY(north as number, zoom); y <= tileY(south, zoom); y++) {
       tiles.push({ x, y })

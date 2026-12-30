@@ -14,7 +14,11 @@
   },
   "linter": {
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "suspicious": {
+        "noDuplicateSelectors": "error",
+        "noEvolvingTypes": "error"
+      }
     }
   },
   "javascript": {

@@ -25,7 +25,7 @@ export const rememberCompleted = (id: string) =>
 /** How a stop of a scenario went. */
 export interface StopAnswer {
   /** After how many misses. Undefined when the place had to be shown. */
-  foundAt?: number
+  foundAt?: number | undefined
   nearest: Coordinates
   distanceMeters: number
 }
