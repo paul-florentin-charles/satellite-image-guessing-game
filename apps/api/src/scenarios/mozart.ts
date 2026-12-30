@@ -3,6 +3,7 @@ import { en } from './mozart/en.ts'
 import { es } from './mozart/es.ts'
 import { fr } from './mozart/fr.ts'
 import { it } from './mozart/it.ts'
+import { music } from './mozart/music.ts'
 import { notes } from './mozart/notes.ts'
 import { type MozartStop, stops } from './mozart/stops.ts'
 import type { ScenarioData } from './scenario.ts'
@@ -15,6 +16,7 @@ export const mozart: ScenarioData<MozartStop> = {
   // The map shows less than that of the Odyssey, and the towns are close.
   foundKm: 40,
   hasSounds: true,
+  music,
   introSources: [
     jahn('19–24'),
     mozartTour,

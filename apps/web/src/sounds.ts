@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 /** A note: pitch in Hz, then start and length in seconds. */
 type Note = [frequency: number, start: number, length: number]
 
@@ -44,6 +46,15 @@ let muted = localStorage.getItem(MUTED_KEY) === 'true'
 
 export const isMuted = () => muted
 
+const listeners = new Set<() => void>()
+
+/** Renders again when it changes. */
+export const useMuted = () =>
+  useSyncExternalStore((listener) => {
+    listeners.add(listener)
+    return () => listeners.delete(listener)
+  }, isMuted)
+
 /** Remembered for the next visit. */
 export function setMuted(value: boolean) {
   muted = value
@@ -51,6 +62,7 @@ export function setMuted(value: boolean) {
   // Also cuts off a sound that is still playing.
   if (value) context?.suspend()
   else startBackground()
+  for (const listener of listeners) listener()
 }
 
 /** Below the other sounds, and below the story. */

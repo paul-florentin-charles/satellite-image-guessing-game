@@ -72,6 +72,8 @@ export interface ScenarioData<Stop extends string = string> {
   foundKm: Scenario['foundKm']
   /** Leave out if none. They are made by tools/scenario-sounds. */
   hasSounds?: true
+  /** What the music is, to name it while it plays. */
+  music?: Record<Stop | 'intro' | 'ending', Record<Language, string>>
   introSources: SourceData[]
   endingSources: SourceData[]
   notes: NoteData[]

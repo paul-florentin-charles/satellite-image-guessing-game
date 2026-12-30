@@ -1310,6 +1310,31 @@ dialog form,
   stroke-linejoin: round;
 }
 
+/* The piece of music that plays. */
+.music {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.music .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.music-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Amber to get help, green to learn; blue stays for playing. */
 .with-symbol {
   display: flex;
@@ -1454,6 +1479,15 @@ dialog form,
 
   .game header .toggles {
     margin-left: auto;
+  }
+
+  /* On a line of its own. */
+  .music {
+    flex-basis: 100%;
+    order: 3;
+    padding: 0;
+    background: none;
+    font-size: 0.75rem;
   }
 
   .game:not(.tutorial) header:has(.combo)::before {

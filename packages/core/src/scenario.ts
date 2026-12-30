@@ -85,6 +85,8 @@ export interface Scenario {
   foundKm: number
   /** One for each stop, one for the intro and one for the ending. */
   hasSounds?: true
+  /** Names of the pieces of music, by the name of the sound. */
+  music?: Record<string, string>
   /** By name, if several made journeys of their own. */
   travellers?: string[]
   /**

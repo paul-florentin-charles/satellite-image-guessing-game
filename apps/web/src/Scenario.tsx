@@ -27,7 +27,12 @@ import { RichText } from './RichText.tsx'
 import { RouteLine } from './RouteLine.tsx'
 import { Screen } from './Screen.tsx'
 import { soundUrl } from './scenario-files.ts'
-import { playBackground, playSound, preloadBackground } from './sounds.ts'
+import {
+  playBackground,
+  playSound,
+  preloadBackground,
+  useMuted,
+} from './sounds.ts'
 import { Thumbnail } from './Thumbnail.tsx'
 import { Toggles } from './Toggles.tsx'
 import { useMainButton } from './useMainButton.ts'
@@ -114,6 +119,8 @@ export function Scenario({ scenario, onExit }: Props) {
   )
 
   const sound = stage === 'stops' ? stop.id : `${scenario.id}-${stage}`
+  const muted = useMuted()
+  const piece = muted ? undefined : scenario.music?.[sound]
   const nextSound = stage === 'intro' ? stop.id : next?.id
   useEffect(() => {
     // All have music for the beginning, which already plays in the list.
@@ -313,6 +320,13 @@ export function Scenario({ scenario, onExit }: Props) {
             </small>
           )}
         </div>
+        {piece && (
+          <p className="music" title={piece}>
+            <ButtonIcon name="music" />
+            <span className="visually-hidden">{t.scenario.music} </span>
+            <span className="music-name">{piece}</span>
+          </p>
+        )}
         <Toggles />
       </header>
       <article ref={article} className="lesson" tabIndex={-1}>

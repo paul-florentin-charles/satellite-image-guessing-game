@@ -286,6 +286,7 @@ export const ca: Texts = {
   },
 
   scenario: {
+    music: 'Música:',
     menu: 'Escenaris',
     choose: 'Quina història?',
     help: 'Segueix una història pel mapa',

@@ -304,6 +304,7 @@ export const en = {
   },
 
   scenario: {
+    music: 'Music:',
     menu: 'Scenarios',
     choose: 'Which story?',
     help: 'Follow a story across the map',

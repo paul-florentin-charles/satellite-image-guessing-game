@@ -985,6 +985,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     view: [0, 0, 10, 10],
     foundKm: 60,
     hasSounds: true,
+    music: { 'tale-intro': 'Opening tune', Near: 'Tune of Near' },
     notes: [
       {
         title: 'Homer',
@@ -1009,6 +1010,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   vi.mocked(sounds.playBackground).mockClear()
   await click('Start')
   await screen.findByText('Once upon a time')
+  screen.getByText('Opening tune')
   expect(screen.queryByText('A Greek poet')).toBeNull()
   await click('1 Homer')
   screen.getByText('A Greek poet')
@@ -1020,6 +1022,8 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   ])
   await click('Begin the journey')
   screen.getByText('Find Near')
+  screen.getByText('Tune of Near')
+  expect(screen.queryByText('Opening tune')).toBeNull()
   expect(lastSound()).toMatch(/^\/sounds\/.*near.*mp3$/i)
   expect(button('map').dataset.names).toBe('false')
   await click('map')

@@ -89,6 +89,14 @@ function describe(scenario: ScenarioData, language: Language): Scenario {
     view: scenario.view,
     foundKm: scenario.foundKm,
     ...(scenario.hasSounds && { hasSounds: true }),
+    ...(scenario.music && {
+      music: Object.fromEntries(
+        Object.entries(scenario.music).map(([key, piece]) => [
+          stopId(id, key),
+          piece[language],
+        ]),
+      ),
+    }),
     ...(travellers && { travellers }),
     notes,
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {

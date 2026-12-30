@@ -101,6 +101,19 @@ test('a scenario with sounds has one for each of its parts', () => {
   }
 })
 
+test('music with a name has one for each part', () => {
+  for (const [id, language] of versions) {
+    const scenario = findScenario(id, language)
+    if (!scenario?.music) continue
+    const parts = [
+      `${id}-intro`,
+      ...scenario.stops.map((stop) => stop.id),
+      `${id}-ending`,
+    ]
+    expect(Object.keys(scenario.music).sort()).toEqual(parts.sort())
+  }
+})
+
 test('sources are in the language of the player, or else in English', () => {
   const pages = (language: Language) => {
     const [troy, ismaros] = findScenario('odyssey', language)?.stops ?? []

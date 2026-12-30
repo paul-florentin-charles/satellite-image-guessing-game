@@ -284,6 +284,7 @@ export const it: Texts = {
   },
 
   scenario: {
+    music: 'Musica:',
     menu: 'Scenari',
     choose: 'Quale storia?',
     help: 'Segui una storia sulla mappa',
