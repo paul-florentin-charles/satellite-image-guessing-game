@@ -2,7 +2,7 @@
 
 Python scripts that compose and mix one loop for each part of a scenario, into `apps/web/public/sounds`. You only need them to change a sound: the finished files are in the repository.
 
-- `synth.py`: the instruments (lyre, bowed lyre, aulos, salpinx, pan pipes, flute, horn, drums, voices; for Mozart harpsichord, clavichord, organ, strings, flute, oboe and horn) and the mixing. All computed, so the music is our own.
+- `synth.py`: the instruments (lyre, bowed lyre, aulos, salpinx, pan pipes, flute, horn, drums, voices; for Cartier lute; for Mozart harpsichord, clavichord, organ, strings, flute, oboe and horn) and the mixing. All computed, so the music is our own.
 - `odyssey.py`: the melodies and the mix of each stop. The ending is after the Seikilos epitaph, the oldest song that survives whole (1st or 2nd century).
 - `vinland.py`: the same for the road to Vinland. No tune of the Viking Age survives. The opening, the last wedding and the ending are after _Drømde mik en drøm i nat_, the oldest known song of the Nordic countries (Codex Runicus, about 1300): its pitches are as [written there](https://en.wikipedia.org/wiki/Dr%C3%B8mde_mik_en_dr%C3%B8m_i_nat), without lengths, so the rhythm is ours. The other tunes are our own.
   - After [finds of the time](https://viking.no/who-were-the-vikings/everyday-life/music/musical-instruments): the lyre, the bone flute (Birka), the pan pipes (York; Brattahlíð uses only their five notes) and the wooden horn (Oseberg).
@@ -15,6 +15,10 @@ Python scripts that compose and mix one loop for each part of a scenario, into `
   - The notes come from the scores in the Wikipedia articles on the [Nannerl Notenbuch](https://en.wikipedia.org/wiki/Nannerl_Notenbuch) (K. 1f, 2, 3, 4, 5 and 5a, complete, mostly without repeats), [Symphony No. 1](https://en.wikipedia.org/wiki/Symphony_No._1_(Mozart)) (London, Dijon), [No. 4](https://fr.wikipedia.org/wiki/Symphonie_no_4_de_Mozart) (Donaueschingen) and [No. 5](https://fr.wikipedia.org/wiki/Symphonie_no_5_de_Mozart) (The Hague), and of the [Wilhelmus](https://en.wikipedia.org/wiki/Wilhelmus) (Haarlem), the song he used in The Hague.
   - Ours: who plays what, and the accompaniment where those articles only show the melody: No. 4, No. 5, the outer movements of No. 1 and the Wilhelmus, and the upper strings in the last four bars of the Andante of No. 1.
   - In Dijon it is out of tune on purpose: see what Leopold wrote about the players.
+- `cartier.py`: French dances from the time of the voyages, with the sea, the ice and the river.
+  - The notes, in `attaingnant.py`, are from _Dixhuit basses dances_, printed by Pierre Attaingnant in Paris in January 1530, after the files of the [lute archive](https://browse.lutemusic.org/sources/AttaingnantP/dixhuit_basses_danses_1530/). The Tourdion (Île d'Orléans) is of the same year, after the score on [Wikipedia](https://fr.wikipedia.org/wiki/Tourdion); its bass is ours.
+  - Ours: the speeds, which other instruments join the lute, and the drum. Some dances are slowed down to fit the story.
+  - The account of the second voyage mentions the trumpets at Hochelaga and at each watch of the winter. What they play is ours.
 
 ## Recordings
 

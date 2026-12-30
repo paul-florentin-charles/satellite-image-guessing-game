@@ -100,6 +100,34 @@ const WORKS = {
     ca: 'Fine Books & Collections, 2026',
     it: 'Fine Books & Collections, 2026',
   },
+  cartier: {
+    en: 'Voyages of Jacques Cartier',
+    fr: 'Voyages de Jacques Cartier',
+    es: 'Viajes de Jacques Cartier',
+    ca: 'Viatges de Jacques Cartier',
+    it: 'Viaggi di Jacques Cartier',
+  },
+  roberval: {
+    en: 'Voyage of Roberval',
+    fr: 'Voyage de Roberval',
+    es: 'Viaje de Roberval',
+    ca: 'Viatge de Roberval',
+    it: 'Viaggio di Roberval',
+  },
+  leacock: {
+    en: 'Stephen Leacock, The Mariner of St. Malo',
+    fr: 'Stephen Leacock, The Mariner of St. Malo',
+    es: 'Stephen Leacock, The Mariner of St. Malo',
+    ca: 'Stephen Leacock, The Mariner of St. Malo',
+    it: 'Stephen Leacock, The Mariner of St. Malo',
+  },
+  canadians: {
+    en: 'Dictionary of Canadian Biography',
+    fr: 'Dictionnaire biographique du Canada',
+    es: 'Dictionary of Canadian Biography',
+    ca: 'Dictionary of Canadian Biography',
+    it: 'Dictionary of Canadian Biography',
+  },
   wikipedia: {
     en: 'Wikipedia',
     fr: 'Wikipédia',
@@ -333,6 +361,52 @@ export const mozartTour = wikipedia({
   ca: 'El gran viatge de la família Mozart',
   it: 'Viaggio in Europa della famiglia Mozart',
 })
+
+/** All three voyages in English, in the collection of Hakluyt (1600). */
+const HAKLUYT = 'https://www.gutenberg.org/ebooks/25645'
+
+/**
+ * The accounts of the voyages, by Cartier or someone on board. The first two
+ * survive in French, the third only in the English of Hakluyt.
+ */
+export const cartierVoyage = (year: 1534 | 1535 | 1541): SourceData => {
+  const part = { 1534: '1534', 1535: '1535–1536', 1541: '1541' }[year]
+  const french = { 1534: 23801, 1535: 12356, 1541: undefined }[year]
+  return {
+    work: 'cartier',
+    pages: {
+      en: { part, url: HAKLUYT },
+      ...(french && {
+        fr: { part, url: `https://www.gutenberg.org/ebooks/${french}` },
+      }),
+    },
+  }
+}
+
+export const robervalVoyage = english('roberval', HAKLUYT, '1542')
+
+/** A retelling of 1915, with the dates of all stops. */
+export const leacock = (chapters: string) =>
+  english('leacock', 'https://www.gutenberg.org/ebooks/4077', chapters)
+
+const canadian = (name: string, page: string): SourceData => {
+  const url = (language: 'en' | 'fr', end: string) =>
+    `http://www.biographi.ca/${language}/bio/${page}_${end}.html`
+  return {
+    work: 'canadians',
+    pages: {
+      en: { part: `“${name}”`, url: url('en', '1E') },
+      fr: { part: `“${name}”`, url: url('fr', '1F') },
+    },
+  }
+}
+
+export const cartierLife = canadian(
+  'Cartier, Jacques',
+  'cartier_jacques_1491_1557',
+)
+
+export const donnaconaLife = canadian('Donnacona', 'donnacona')
 
 /** Used by several parts of the Odyssey. */
 export const odysseyGeography = wikipedia({

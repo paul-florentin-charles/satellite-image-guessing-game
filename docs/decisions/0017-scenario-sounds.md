@@ -9,4 +9,5 @@
 - **Without a gap:** MP3 adds a short silence, whose length depends on the encoder. So files hold a bit more than the loop on both sides, and the browser repeats exactly 40 seconds within them.
 
 - **Mozart's own music:** what he wrote until 1766 is in the public domain, but recordings of it are not free just because of that. So the same scripts play it, from the notes, on instruments of the time. The International Music Score Library has free computer renderings (CC0) of whole symphonies, which sound richer but can only be downloaded by hand.
-- **Named when it is someone's:** a scenario can name its music (`music`), which shows in the header while it plays. Only Mozart's does; the rest is mostly our own.
+- **Cartier's voyages have the music of his day:** dances for the lute printed in Paris in 1530, played from the notes by our scripts. No music of the peoples he met is known from then, so there is none, rather than something invented.
+- **Named when it is someone's:** a scenario can name its music (`music`), which shows in the header while it plays. Mozart's and Cartier's do; the rest is mostly our own.

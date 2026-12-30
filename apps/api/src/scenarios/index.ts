@@ -8,6 +8,7 @@ import type {
   Shape,
 } from '@game/core'
 import { alexander } from './alexander.ts'
+import { cartier } from './cartier.ts'
 import { mozart } from './mozart.ts'
 import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
@@ -20,7 +21,7 @@ const outlines: Record<string, Shape | undefined> = JSON.parse(
   readFileSync(new URL('./shapes.json', import.meta.url), 'utf8'),
 )
 
-const scenarios: ScenarioData[] = [odyssey, alexander, vinland, mozart]
+const scenarios: ScenarioData[] = [odyssey, alexander, vinland, cartier, mozart]
 
 export interface PicturedStop extends Coordinates {
   id: string
