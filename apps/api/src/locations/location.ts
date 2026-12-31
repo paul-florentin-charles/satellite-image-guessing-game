@@ -140,6 +140,9 @@ function rank(
  * Never easier than hard to guess from it.
  */
 export const PLAIN_IMAGES = new Set([
+  'plateau-ozarks-united-states',
+  'plateau-fouta-djallon-guinea',
+  'plain-salisbury-plain-united-kingdom',
   'landmark-somme-battlefield-france',
   'landmark-verdun-france',
   'landmark-waterloo-belgium',

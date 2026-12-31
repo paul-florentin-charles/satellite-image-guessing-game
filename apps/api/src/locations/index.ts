@@ -14,6 +14,8 @@ import { mountains } from './mountains.ts'
 import { nations } from './nations.ts'
 import { peaks } from './peaks.ts'
 import { peninsulas } from './peninsulas.ts'
+import { plains } from './plains.ts'
+import { plateaus } from './plateaus.ts'
 import { regions } from './regions.ts'
 import { rivers } from './rivers.ts'
 import { seas } from './seas.ts'
@@ -36,6 +38,8 @@ export const locations: Location[] = [
   ...mountains,
   ...peaks,
   ...volcanoes,
+  ...plateaus,
+  ...plains,
   ...islands,
   ...deltas,
   ...monuments,

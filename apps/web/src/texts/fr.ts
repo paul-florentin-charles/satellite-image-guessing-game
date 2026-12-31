@@ -32,6 +32,8 @@ export const fr: Texts = {
     mountain: 'Chaînes de montagnes',
     peak: 'Sommets',
     volcano: 'Volcans',
+    plateau: 'Plateaux',
+    plain: 'Plaines',
     island: 'Îles',
     peninsula: 'Péninsules',
     delta: 'Deltas et estuaires',

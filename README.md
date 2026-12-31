@@ -5,7 +5,7 @@ How well do you know the Earth from above? Each game has five rounds, scored on 
 - **By image**: look at a satellite image, and click on the map where you think it is.
 - **By name**: find a named place on a map without names. A click anywhere within it is perfect.
 
-There are about 3,900 places in 19 categories, from volcanoes to natural disasters, and five difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, challenges of five games in a row, and games against a random player, with leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
+There are about 4,000 places in 21 categories, from volcanoes to natural disasters, and five difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, challenges of five games in a row, and games against a random player, with leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
 
 ## Getting started
 

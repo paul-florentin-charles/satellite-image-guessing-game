@@ -32,6 +32,8 @@ export const es: Texts = {
     mountain: 'Cordilleras',
     peak: 'Cumbres',
     volcano: 'Volcanes',
+    plateau: 'Mesetas',
+    plain: 'Llanuras',
     island: 'Islas',
     peninsula: 'Penínsulas',
     delta: 'Deltas y estuarios',

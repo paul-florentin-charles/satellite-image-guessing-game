@@ -20866,6 +20866,776 @@
     "searches": 2,
     "mentions": 0
   },
+  "plain-alaska-north-slope-united-states": {
+    "article": "Alaska North Slope",
+    "dailyReaders": 74,
+    "languages": 14,
+    "searches": 7,
+    "mentions": 1
+  },
+  "plain-ararat-plain-armenia-and-turkey": {
+    "article": "Ararat Plain",
+    "dailyReaders": 22,
+    "languages": 35,
+    "searches": 1,
+    "mentions": 1
+  },
+  "plain-beauce-france": {
+    "article": "Beauce, France",
+    "dailyReaders": 18,
+    "languages": 16,
+    "searches": 53,
+    "mentions": 2
+  },
+  "plain-bolshezemelskaya-tundra-russia": {
+    "article": "Bolshezemelskaya Tundra",
+    "dailyReaders": 1,
+    "languages": 16,
+    "searches": 5,
+    "mentions": 0
+  },
+  "plain-campidano-italy": {
+    "article": "Campidano",
+    "dailyReaders": 4,
+    "languages": 15,
+    "searches": 10,
+    "mentions": 1
+  },
+  "plain-canterbury-plains-new-zealand": {
+    "article": "Canterbury Plains",
+    "dailyReaders": 20,
+    "languages": 17,
+    "searches": 9,
+    "mentions": 1
+  },
+  "plain-carrizo-plain-united-states": {
+    "article": "Carrizo Plain",
+    "dailyReaders": 58,
+    "languages": 6,
+    "searches": 4,
+    "mentions": 1
+  },
+  "plain-caspian-depression-kazakhstan-and-russia": {
+    "article": "Caspian Depression",
+    "dailyReaders": 31,
+    "languages": 42,
+    "searches": 37,
+    "mentions": 2
+  },
+  "plain-central-valley-united-states": {
+    "article": "Central Valley (California)",
+    "dailyReaders": 393,
+    "languages": 44,
+    "searches": 159,
+    "mentions": 4
+  },
+  "plain-chengdu-plain-china": {
+    "article": "Chengdu Plain",
+    "dailyReaders": 17,
+    "languages": 10,
+    "searches": 1,
+    "mentions": 1
+  },
+  "plain-chilean-central-valley-chile": {
+    "article": "Chilean Central Valley",
+    "dailyReaders": 17,
+    "languages": 20,
+    "searches": 12,
+    "mentions": 1
+  },
+  "plain-darling-downs-australia": {
+    "article": "Darling Downs",
+    "dailyReaders": 47,
+    "languages": 8,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plain-gezira-sudan": {
+    "article": "Gezira Scheme",
+    "dailyReaders": 15,
+    "languages": 9,
+    "searches": 3,
+    "mentions": 1
+  },
+  "plain-gran-chaco-paraguay-argentina-and-bolivia": {
+    "article": "Gran Chaco",
+    "dailyReaders": 180,
+    "languages": 54,
+    "searches": 358,
+    "mentions": 11
+  },
+  "plain-great-hungarian-plain": {
+    "article": "Great Hungarian Plain",
+    "dailyReaders": 84,
+    "languages": 46,
+    "searches": 78,
+    "mentions": 4
+  },
+  "plain-great-plains-united-states-and-canada": {
+    "article": "Great Plains",
+    "dailyReaders": 877,
+    "languages": 81,
+    "searches": 768,
+    "mentions": 22
+  },
+  "plain-hetao-china": {
+    "article": "Hetao",
+    "dailyReaders": 13,
+    "languages": 13,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plain-indo-gangetic-plain": {
+    "article": "Indo-Gangetic Plain",
+    "dailyReaders": 226,
+    "languages": 67,
+    "searches": 51,
+    "mentions": 3
+  },
+  "plain-ishikari-plain-japan": {
+    "article": "Ishikari Plain",
+    "dailyReaders": 5,
+    "languages": 12,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plain-kanto-plain-japan": {
+    "article": "Kantō Plain",
+    "dailyReaders": 63,
+    "languages": 29,
+    "searches": 23,
+    "mentions": 2
+  },
+  "plain-kazakh-steppe-kazakhstan-and-russia": {
+    "article": "Kazakh Steppe",
+    "dailyReaders": 83,
+    "languages": 30,
+    "searches": 41,
+    "mentions": 2
+  },
+  "plain-kolyma-lowland-russia": {
+    "article": "Kolyma Lowland",
+    "dailyReaders": 2,
+    "languages": 26,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plain-la-mancha-spain": {
+    "article": "La Mancha",
+    "dailyReaders": 212,
+    "languages": 33,
+    "searches": 155,
+    "mentions": 5
+  },
+  "plain-llano-estacado-united-states": {
+    "article": "Llano Estacado",
+    "dailyReaders": 224,
+    "languages": 26,
+    "searches": 71,
+    "mentions": 3
+  },
+  "plain-llanos-de-moxos-bolivia": {
+    "article": "Llanos de Moxos",
+    "dailyReaders": 11,
+    "languages": 15,
+    "searches": 7,
+    "mentions": 1
+  },
+  "plain-llanos-venezuela-and-colombia": {
+    "article": "Llanos",
+    "dailyReaders": 107,
+    "languages": 49,
+    "searches": 249,
+    "mentions": 4
+  },
+  "plain-mesopotamia-iraq-syria-and-turkey": {
+    "article": "Mesopotamia",
+    "dailyReaders": 2867,
+    "languages": 172,
+    "searches": 8467,
+    "mentions": 68
+  },
+  "plain-mitidja-algeria": {
+    "article": "Mitidja",
+    "dailyReaders": 9,
+    "languages": 11,
+    "searches": 4,
+    "mentions": 1
+  },
+  "plain-nobi-plain-japan": {
+    "article": "Nōbi Plain",
+    "dailyReaders": 9,
+    "languages": 16,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plain-north-china-plain-china": {
+    "article": "North China Plain",
+    "dailyReaders": 103,
+    "languages": 60,
+    "searches": 55,
+    "mentions": 3
+  },
+  "plain-north-european-plain": {
+    "article": "North European Plain",
+    "dailyReaders": 96,
+    "languages": 53,
+    "searches": 68,
+    "mentions": 2
+  },
+  "plain-north-siberian-lowland-russia": {
+    "article": "North Siberian Lowland",
+    "dailyReaders": 7,
+    "languages": 27,
+    "searches": 3,
+    "mentions": 1
+  },
+  "plain-northeast-china-plain-china": {
+    "article": "Northeast China Plain",
+    "dailyReaders": 26,
+    "languages": 28,
+    "searches": 6,
+    "mentions": 0
+  },
+  "plain-pampas-argentina-uruguay-and-brazil": {
+    "article": "Pampas",
+    "dailyReaders": 293,
+    "languages": 74,
+    "searches": 1007,
+    "mentions": 10
+  },
+  "plain-pantanal-brazil-bolivia-and-paraguay": {
+    "article": "Pantanal",
+    "dailyReaders": 294,
+    "languages": 65,
+    "searches": 1724,
+    "mentions": 8
+  },
+  "plain-plain-of-jars-laos": {
+    "article": "Plain of Jars",
+    "dailyReaders": 274,
+    "languages": 44,
+    "searches": 188,
+    "mentions": 1
+  },
+  "plain-po-valley-italy": {
+    "article": "Po Valley",
+    "dailyReaders": 168,
+    "languages": 66,
+    "searches": 755,
+    "mentions": 10
+  },
+  "plain-pontic-caspian-steppe-ukraine-russia-and-kazakhstan": {
+    "article": "Pontic–Caspian steppe",
+    "dailyReaders": 436,
+    "languages": 40,
+    "searches": 296,
+    "mentions": 12
+  },
+  "plain-riverina-australia": {
+    "article": "Riverina",
+    "dailyReaders": 77,
+    "languages": 21,
+    "searches": 7,
+    "mentions": 1
+  },
+  "plain-salisbury-plain-united-kingdom": {
+    "article": "Salisbury Plain",
+    "dailyReaders": 113,
+    "languages": 17,
+    "searches": 9,
+    "mentions": 2
+  },
+  "plain-serengeti-tanzania-and-kenya": {
+    "article": "Serengeti",
+    "dailyReaders": 404,
+    "languages": 45,
+    "searches": 1007,
+    "mentions": 3
+  },
+  "plain-sharon-plain-israel": {
+    "article": "Sharon plain",
+    "dailyReaders": 51,
+    "languages": 28,
+    "searches": 74,
+    "mentions": 2
+  },
+  "plain-snake-river-plain-united-states": {
+    "article": "Snake River Plain",
+    "dailyReaders": 53,
+    "languages": 16,
+    "searches": 4,
+    "mentions": 1
+  },
+  "plain-somerset-levels-united-kingdom": {
+    "article": "Somerset Levels",
+    "dailyReaders": 76,
+    "languages": 4,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plain-the-fens-united-kingdom": {
+    "article": "The Fens",
+    "dailyReaders": 289,
+    "languages": 28,
+    "searches": 55,
+    "mentions": 2
+  },
+  "plain-thessalian-plain-greece": {
+    "article": "Thessalian plain",
+    "dailyReaders": 6,
+    "languages": 11,
+    "searches": 2,
+    "mentions": 0
+  },
+  "plain-tihamah-saudi-arabia-and-yemen": {
+    "article": "Tihamah",
+    "dailyReaders": 77,
+    "languages": 43,
+    "searches": 10,
+    "mentions": 2
+  },
+  "plain-turan-depression-kazakhstan-uzbekistan-and-turkmenistan": {
+    "article": "Turan Depression",
+    "dailyReaders": 11,
+    "languages": 47,
+    "searches": 14,
+    "mentions": 1
+  },
+  "plain-upper-rhine-plain-germany-and-france": {
+    "article": "Upper Rhine Plain",
+    "dailyReaders": 22,
+    "languages": 23,
+    "searches": 31,
+    "mentions": 3
+  },
+  "plain-upper-thracian-plain-bulgaria": {
+    "article": "Upper Thracian Plain",
+    "dailyReaders": 10,
+    "languages": 22,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plain-wallachian-plain-romania": {
+    "article": "Wallachian Plain",
+    "dailyReaders": 24,
+    "languages": 17,
+    "searches": 3,
+    "mentions": 1
+  },
+  "plain-west-siberian-plain-russia": {
+    "article": "West Siberian Plain",
+    "dailyReaders": 61,
+    "languages": 63,
+    "searches": 64,
+    "mentions": 4
+  },
+  "plain-yukon-flats-united-states": {
+    "article": "Yukon Flats",
+    "dailyReaders": 5,
+    "languages": 2,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plateau-adamawa-plateau-cameroon": {
+    "article": "Adamawa Plateau",
+    "dailyReaders": 10,
+    "languages": 33,
+    "searches": 8,
+    "mentions": 1
+  },
+  "plateau-aldan-highlands-russia": {
+    "article": "Aldan Highlands",
+    "dailyReaders": 2,
+    "languages": 28,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plateau-allegheny-plateau-united-states": {
+    "article": "Allegheny Plateau",
+    "dailyReaders": 73,
+    "languages": 20,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plateau-altiplano": {
+    "article": "Altiplano",
+    "dailyReaders": 156,
+    "languages": 65,
+    "searches": 388,
+    "mentions": 6
+  },
+  "plateau-armenian-highlands": {
+    "article": "Armenian highlands",
+    "dailyReaders": 183,
+    "languages": 63,
+    "searches": 27,
+    "mentions": 5
+  },
+  "plateau-atherton-tableland-australia": {
+    "article": "Atherton Tableland",
+    "dailyReaders": 46,
+    "languages": 22,
+    "searches": 7,
+    "mentions": 0
+  },
+  "plateau-barkly-tableland-australia": {
+    "article": "Barkly Tableland",
+    "dailyReaders": 12,
+    "languages": 13,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plateau-bie-plateau-angola": {
+    "article": "Bié Plateau",
+    "dailyReaders": 8,
+    "languages": 22,
+    "searches": 11,
+    "mentions": 1
+  },
+  "plateau-bolaven-plateau-laos": {
+    "article": "Bolaven Plateau",
+    "dailyReaders": 17,
+    "languages": 23,
+    "searches": 20,
+    "mentions": 0
+  },
+  "plateau-borborema-plateau-brazil": {
+    "article": "Borborema Plateau",
+    "dailyReaders": 4,
+    "languages": 14,
+    "searches": 5,
+    "mentions": 0
+  },
+  "plateau-brazilian-highlands-brazil": {
+    "article": "Brazilian Highlands",
+    "dailyReaders": 45,
+    "languages": 54,
+    "searches": 76,
+    "mentions": 3
+  },
+  "plateau-cappadocia-turkey": {
+    "article": "Cappadocia",
+    "dailyReaders": 686,
+    "languages": 92,
+    "searches": 2258,
+    "mentions": 15
+  },
+  "plateau-causse-du-larzac-france": {
+    "article": "Larzac",
+    "dailyReaders": 10,
+    "languages": 13,
+    "searches": 23,
+    "mentions": 1
+  },
+  "plateau-central-russian-upland-russia-and-ukraine": {
+    "article": "Central Russian Upland",
+    "dailyReaders": 13,
+    "languages": 36,
+    "searches": 18,
+    "mentions": 1
+  },
+  "plateau-central-siberian-plateau-russia": {
+    "article": "Central Siberian Plateau",
+    "dailyReaders": 34,
+    "languages": 60,
+    "searches": 37,
+    "mentions": 2
+  },
+  "plateau-chapada-do-araripe-brazil": {
+    "article": "Chapada do Araripe",
+    "dailyReaders": 4,
+    "languages": 7,
+    "searches": 4,
+    "mentions": 0
+  },
+  "plateau-chota-nagpur-plateau-india": {
+    "article": "Chota Nagpur Plateau",
+    "dailyReaders": 107,
+    "languages": 34,
+    "searches": 3,
+    "mentions": 1
+  },
+  "plateau-colorado-plateau-united-states": {
+    "article": "Colorado Plateau",
+    "dailyReaders": 197,
+    "languages": 41,
+    "searches": 84,
+    "mentions": 5
+  },
+  "plateau-columbia-plateau-united-states": {
+    "article": "Columbia Plateau",
+    "dailyReaders": 65,
+    "languages": 38,
+    "searches": 7,
+    "mentions": 1
+  },
+  "plateau-cumberland-plateau-united-states": {
+    "article": "Cumberland Plateau",
+    "dailyReaders": 138,
+    "languages": 21,
+    "searches": 5,
+    "mentions": 2
+  },
+  "plateau-dartmoor-united-kingdom": {
+    "article": "Dartmoor",
+    "dailyReaders": 270,
+    "languages": 43,
+    "searches": 251,
+    "mentions": 5
+  },
+  "plateau-deccan-plateau-india": {
+    "article": "Deccan Plateau",
+    "dailyReaders": 417,
+    "languages": 78,
+    "searches": 280,
+    "mentions": 4
+  },
+  "plateau-dieng-plateau-indonesia": {
+    "article": "Dieng Plateau",
+    "dailyReaders": 31,
+    "languages": 22,
+    "searches": 24,
+    "mentions": 0
+  },
+  "plateau-djado-plateau-niger": {
+    "article": "Djado Plateau",
+    "dailyReaders": 7,
+    "languages": 18,
+    "searches": 5,
+    "mentions": 1
+  },
+  "plateau-edwards-plateau-united-states": {
+    "article": "Edwards Plateau",
+    "dailyReaders": 85,
+    "languages": 21,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plateau-finnmarksvidda-norway": {
+    "article": "Finnmarksvidda",
+    "dailyReaders": 12,
+    "languages": 23,
+    "searches": 15,
+    "mentions": 0
+  },
+  "plateau-fouta-djallon-guinea": {
+    "article": "Fouta Djallon",
+    "dailyReaders": 55,
+    "languages": 44,
+    "searches": 108,
+    "mentions": 4
+  },
+  "plateau-gilf-kebir-egypt": {
+    "article": "Gilf Kebir",
+    "dailyReaders": 23,
+    "languages": 22,
+    "searches": 19,
+    "mentions": 1
+  },
+  "plateau-grand-mesa-united-states": {
+    "article": "Grand Mesa",
+    "dailyReaders": 41,
+    "languages": 6,
+    "searches": 8,
+    "mentions": 1
+  },
+  "plateau-guiana-shield": {
+    "article": "Guiana Shield",
+    "dailyReaders": 83,
+    "languages": 32,
+    "searches": 71,
+    "mentions": 3
+  },
+  "plateau-hardangervidda-norway": {
+    "article": "Hardangervidda",
+    "dailyReaders": 31,
+    "languages": 27,
+    "searches": 28,
+    "mentions": 1
+  },
+  "plateau-highveld-south-africa": {
+    "article": "Highveld",
+    "dailyReaders": 88,
+    "languages": 22,
+    "searches": 10,
+    "mentions": 1
+  },
+  "plateau-huila-plateau-angola": {
+    "article": "Huíla Plateau",
+    "dailyReaders": 2,
+    "languages": 1,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plateau-iranian-plateau-iran-afghanistan-and-pakistan": {
+    "article": "Iranian plateau",
+    "dailyReaders": 159,
+    "languages": 70,
+    "searches": 111,
+    "mentions": 8
+  },
+  "plateau-jos-plateau-nigeria": {
+    "article": "Jos Plateau",
+    "dailyReaders": 15,
+    "languages": 30,
+    "searches": 3,
+    "mentions": 0
+  },
+  "plateau-kaibab-plateau-united-states": {
+    "article": "Kaibab Plateau",
+    "dailyReaders": 20,
+    "languages": 9,
+    "searches": 3,
+    "mentions": 0
+  },
+  "plateau-katanga-plateau-dr-congo": {
+    "article": "Katanga Plateau",
+    "dailyReaders": 7,
+    "languages": 11,
+    "searches": 2,
+    "mentions": 0
+  },
+  "plateau-kazakh-uplands-kazakhstan": {
+    "article": "Kazakh Uplands",
+    "dailyReaders": 9,
+    "languages": 40,
+    "searches": 2,
+    "mentions": 1
+  },
+  "plateau-khorat-plateau-thailand": {
+    "article": "Khorat Plateau",
+    "dailyReaders": 20,
+    "languages": 32,
+    "searches": 5,
+    "mentions": 1
+  },
+  "plateau-kimberley-plateau-australia": {
+    "article": "Kimberley (Western Australia)",
+    "dailyReaders": 163,
+    "languages": 31,
+    "searches": 125,
+    "mentions": 2
+  },
+  "plateau-loess-plateau-china": {
+    "article": "Loess Plateau",
+    "dailyReaders": 125,
+    "languages": 33,
+    "searches": 60,
+    "mentions": 3
+  },
+  "plateau-malwa-plateau-india": {
+    "article": "Malwa",
+    "dailyReaders": 151,
+    "languages": 38,
+    "searches": 12,
+    "mentions": 1
+  },
+  "plateau-meseta-central-spain": {
+    "article": "Meseta Central",
+    "dailyReaders": 43,
+    "languages": 38,
+    "searches": 298,
+    "mentions": 5
+  },
+  "plateau-mexican-plateau-mexico": {
+    "article": "Mexican Plateau",
+    "dailyReaders": 74,
+    "languages": 36,
+    "searches": 28,
+    "mentions": 2
+  },
+  "plateau-mongolian-plateau-mongolia-and-china": {
+    "article": "Mongolian Plateau",
+    "dailyReaders": 106,
+    "languages": 50,
+    "searches": 15,
+    "mentions": 2
+  },
+  "plateau-najd-saudi-arabia": {
+    "article": "Najd",
+    "dailyReaders": 259,
+    "languages": 74,
+    "searches": 123,
+    "mentions": 9
+  },
+  "plateau-north-island-volcanic-plateau-new-zealand": {
+    "article": "North Island Volcanic Plateau",
+    "dailyReaders": 17,
+    "languages": 8,
+    "searches": 1,
+    "mentions": 0
+  },
+  "plateau-nyika-plateau-malawi": {
+    "article": "Nyika Plateau",
+    "dailyReaders": 6,
+    "languages": 11,
+    "searches": 2,
+    "mentions": 0
+  },
+  "plateau-ozarks-united-states": {
+    "article": "Ozarks",
+    "dailyReaders": 1179,
+    "languages": 43,
+    "searches": 707,
+    "mentions": 15
+  },
+  "plateau-plateau-de-millevaches-france": {
+    "article": "Plateau de Millevaches",
+    "dailyReaders": 7,
+    "languages": 12,
+    "searches": 30,
+    "mentions": 1
+  },
+  "plateau-putorana-plateau-russia": {
+    "article": "Putorana Plateau",
+    "dailyReaders": 59,
+    "languages": 48,
+    "searches": 129,
+    "mentions": 2
+  },
+  "plateau-swiss-plateau-switzerland": {
+    "article": "Swiss Plateau",
+    "dailyReaders": 67,
+    "languages": 45,
+    "searches": 66,
+    "mentions": 3
+  },
+  "plateau-tademait-plateau-algeria": {
+    "article": "Tademaït",
+    "dailyReaders": 4,
+    "languages": 13,
+    "searches": 4,
+    "mentions": 0
+  },
+  "plateau-tibetan-plateau": {
+    "article": "Tibetan Plateau",
+    "dailyReaders": 459,
+    "languages": 88,
+    "searches": 476,
+    "mentions": 9
+  },
+  "plateau-transylvanian-plateau-romania": {
+    "article": "Transylvania",
+    "dailyReaders": 1326,
+    "languages": 98,
+    "searches": 3404,
+    "mentions": 47
+  },
+  "plateau-volga-upland-russia": {
+    "article": "Volga Upland",
+    "dailyReaders": 7,
+    "languages": 30,
+    "searches": 4,
+    "mentions": 0
+  },
+  "plateau-yunnan-guizhou-plateau-china": {
+    "article": "Yunnan–Guizhou Plateau",
+    "dailyReaders": 23,
+    "languages": 40,
+    "searches": 5,
+    "mentions": 1
+  },
   "region-abkhazia-georgia": {
     "article": "Abkhazia",
     "dailyReaders": 1558,

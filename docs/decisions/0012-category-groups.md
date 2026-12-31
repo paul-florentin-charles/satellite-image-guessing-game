@@ -4,7 +4,7 @@
 
 **Decision:** the menu shows the categories in three groups, defined in `CATEGORY_GROUPS` in `packages/core/src/game.ts`:
 
-- geophysical: seas, lakes, rivers, deltas, mountain ranges, peaks, volcanoes, islands, peninsulas, deserts, forests
+- geophysical: seas, lakes, rivers, deltas, mountain ranges, peaks, volcanoes, plateaus, plains, islands, peninsulas, deserts, forests
 - administrative: countries, states and regions, cities
 - geohistorical: monuments, ancient cities, battles, natural disasters, historical landmarks
 
@@ -15,6 +15,8 @@ A game has one category, all those of a group, or all. Leaderboards rank challen
 **Ancient cities and battles** were split from the historical landmarks and the monuments, which keep the rest: for example Chernobyl and Botany Bay, or the Eiffel Tower and Stonehenge. Places kept their ids, so an id in `landmark-` or `monument-` may now belong to another category. Always read the category, never the id.
 
 **Natural disasters** (added later) are named after the event, such as "Lisbon earthquake (1755)", because the category mixes earthquakes, eruptions, storms, floods, fires and more. The pin is where people were hit, not at the epicentre, and the zone to find is a disc around it, 60% as wide as the image. Great city fires are included, though not all had natural causes. Nuclear accidents stay with the historical landmarks. Some places are also in another category, such as San Francisco or Krakatoa.
+
+**Plateaus and plains** (added later) are named after the landform, not after what grows there, so they include steppes and lowlands. Natural Earth outlines most of them; the others have a rough outline in `apps/api/scripts/shape-rules.ts`, because no source agrees on where a plain ends. Those already in the game as a desert, such as the Nullarbor Plain, are not repeated.
 
 **Why:** one list of so many categories was too long to scan. The choice of countries follows a public list, rather than an opinion of ours.
 

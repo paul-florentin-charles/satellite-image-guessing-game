@@ -1489,6 +1489,68 @@ at Asunción|à Asuncion|en Asunción|a Asunción|ad Asunción
 at Corumbá|à Corumbá|en Corumbá|a Corumbá|a Corumbá
 at Concepción|à Concepción|en Concepción|a Concepción|a Concepción
 at Viedma|à Viedma|en Viedma|a Viedma|a Viedma
+Iranian Plateau|Plateau iranien||Altiplà iranià|
+Meseta Central|Meseta centrale|=|=|Meseta centrale
+Khorat Plateau|Plateau de Khorat|||Altopiano di Khorat
+Chota Nagpur Plateau|Plateau du Chota Nagpur|Meseta de Chota Nagpur||
+Malwa Plateau|Plateau de Malwa|Meseta de Malwa|Altiplà de Malwa|Altopiano di Malwa
+Tademaït Plateau|Plateau du Tademaït|Meseta de Tademaït|Altiplà de Tademaït|Altopiano del Tademaït
+Djado Plateau||Meseta de Djado|Altiplà de Djado|
+Adamawa Plateau|Plateau de l'Adamaoua|Meseta de Adamawa|Altiplà d'Adamawa|Altopiano dell'Adamaoua
+Huíla Plateau|Plateau de Huíla|Meseta de Huíla|Altiplà de Huíla|Altopiano di Huíla
+Katanga Plateau|Plateau du Katanga||Altiplà de Katanga|Altopiano del Katanga
+Nyika Plateau||Meseta de Nyika|Altiplà de Nyika|Altopiano di Nyika
+Highveld|=|=|=|=
+Barkly Tableland|||Altiplà de Barkly|Altopiano di Barkly
+Atherton Tableland||Meseta de Atherton|Altiplà d'Atherton|Altopiano di Atherton
+Kimberley Plateau|Plateau de Kimberley|Meseta de Kimberley|Altiplà de Kimberley|Altopiano di Kimberley
+North Island Volcanic Plateau||Meseta volcánica de la isla Norte|Altiplà volcànic de l'illa del Nord|Altopiano vulcanico dell'Isola del Nord
+Ozarks|||Altiplà d'Ozark|
+Edwards Plateau||Meseta de Edwards|Altiplà d'Edwards|
+Columbia Plateau|||Altiplà de Columbia|
+Cumberland Plateau|||Altiplà de Cumberland|
+Allegheny Plateau|||Altiplà d'Allegheny|Altopiano degli Allegheny
+Kaibab Plateau|||Altiplà de Kaibab|
+Mexican Plateau||Altiplano mexicano|Altiplà mexicà|
+Brazilian Highlands||||Altopiano brasiliano
+Borborema Plateau|Plateau de Borborema||Altiplà de Borborema|Altopiano della Borborema
+Finnmarksvidda||=||
+Central Russian Upland|||Altiplà central rus|
+Volga Upland|||Altiplà del Volga|
+Aldan Highlands||Meseta del Aldán|Altiplà de l'Aldan|
+Bolaven Plateau|||Altiplà de Bolaven|
+Dieng Plateau|||Altiplà de Dieng|
+Najd|Najd|Najd|Najd|Najd
+Plateau de Millevaches||=|=|
+North China Plain|Plaine de Chine du Nord||Plana del Nord de la Xina|
+Great Hungarian Plain|Grande plaine hongroise|||
+West Siberian Plain|||Plana de Sibèria Occidental|
+Llanos||||=
+Pontic–Caspian Steppe|Steppe pontique-caspienne|Estepa póntico-caspiana|Estepa pontocaspiana|
+Northeast China Plain|Plaine du Nord-Est de la Chine||Plana del Nord-est de la Xina|
+North Siberian Lowland|Plaine de Sibérie septentrionale||Terres baixes del nord de Sibèria|
+Kolyma Lowland|Plaine de la Kolyma|Tierras bajas de Kolymá|Terres baixes de Kolimà|
+Bolshezemelskaya Tundra|Toundra de Bolchezemelskaïa|Tundra de Bolshezemélskaya|Tundra de Bolxezemélskaia|
+Alaska North Slope|North Slope d'Alaska|North Slope de Alaska|North Slope d'Alaska|
+Central Valley|Vallée centrale de Californie|||Valle Centrale della California
+Snake River Plain||Llanura del río Snake||Pianura dello Snake
+Carrizo Plain|||Plana de Carrizo|Pianura di Carrizo
+Chengdu Plain|||Plana de Chengdu|Pianura di Chengdu
+Kantō Plain|||Plana de Kantō|
+Nōbi Plain|||Plana de Nōbi|
+Ishikari Plain|Plaine d'Ishikari|Llanura de Ishikari|Plana d'Ishikari|Pianura di Ishikari
+Canterbury Plains|||Planes de Canterbury|Pianure di Canterbury
+Chilean Central Valley|Vallée centrale du Chili|Valle Central de Chile|Vall Central de Xile|Valle Centrale del Cile
+Upper Rhine Plain|Plaine du Rhin supérieur|Llanura del Alto Rin|Plana de l'Alt Rin|Pianura dell'Alto Reno
+La Mancha||||=
+Salisbury Plain|Plaine de Salisbury|Llanura de Salisbury|Plana de Salisbury|Piana di Salisbury
+The Fens|Fens|Fens|Fens|Fens
+Wallachian Plain|Plaine de Valachie|Llanura de Valaquia|Plana de Valàquia|Pianura valacca
+Upper Thracian Plain|Plaine de Haute-Thrace||Plana de la Tràcia Superior|Pianura dell'Alta Tracia
+Thessalian Plain||Llanura de Tesalia|Plana de Tessàlia|
+Sharon Plain|Plaine de Sharon||Plana de Xaron|Pianura di Sharon
+Dartmoor|=|=|=|=
+Plain of Jars||Llanura de las Jarras|Plana de les Gerres|
 `
 
 type Translations = [fr: string, es: string, ca: string, it: string]

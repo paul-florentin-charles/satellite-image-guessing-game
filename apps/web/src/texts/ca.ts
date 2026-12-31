@@ -32,6 +32,8 @@ export const ca: Texts = {
     mountain: 'Serralades',
     peak: 'Cims',
     volcano: 'Volcans',
+    plateau: 'Altiplans',
+    plain: 'Planes',
     island: 'Illes',
     peninsula: 'Penínsules',
     delta: 'Deltes i estuaris',

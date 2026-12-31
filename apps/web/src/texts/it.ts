@@ -32,6 +32,8 @@ export const it: Texts = {
     mountain: 'Catene montuose',
     peak: 'Cime',
     volcano: 'Vulcani',
+    plateau: 'Altopiani',
+    plain: 'Pianure',
     island: 'Isole',
     peninsula: 'Penisole',
     delta: 'Delta ed estuari',

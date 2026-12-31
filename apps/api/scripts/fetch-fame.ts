@@ -30,6 +30,20 @@ import { BATCH, get } from './wikipedia.ts'
  * article is well read: few are.
  */
 const ARTICLES: Record<string, string> = {
+  'plateau-iranian-plateau-iran-afghanistan-and-pakistan': 'Iranian plateau',
+  'plateau-malwa-plateau-india': 'Malwa',
+  'plateau-tademait-plateau-algeria': 'Tademaït',
+  'plateau-kimberley-plateau-australia': 'Kimberley (Western Australia)',
+  'plateau-armenian-highlands': 'Armenian highlands',
+  'plateau-transylvanian-plateau-romania': 'Transylvania',
+  'plateau-causse-du-larzac-france': 'Larzac',
+  'plain-pontic-caspian-steppe-ukraine-russia-and-kazakhstan':
+    'Pontic–Caspian steppe',
+  'plain-central-valley-united-states': 'Central Valley (California)',
+  'plain-gezira-sudan': 'Gezira Scheme',
+  'plain-beauce-france': 'Beauce, France',
+  'plain-thessalian-plain-greece': 'Thessalian plain',
+  'plain-sharon-plain-israel': 'Sharon plain',
   'disaster-lisbon-earthquake-portugal': '1755 Lisbon earthquake',
   'disaster-san-francisco-earthquake-united-states':
     '1906 San Francisco earthquake',

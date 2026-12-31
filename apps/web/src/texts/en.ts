@@ -41,6 +41,8 @@ export const en = {
     mountain: 'Mountain ranges',
     peak: 'Mountain peaks',
     volcano: 'Volcanoes',
+    plateau: 'Plateaus',
+    plain: 'Plains',
     island: 'Islands',
     peninsula: 'Peninsulas',
     delta: 'Deltas and estuaries',

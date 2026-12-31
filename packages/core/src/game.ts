@@ -27,6 +27,8 @@ export const CATEGORY_GROUPS = {
     'mountain',
     'peak',
     'volcano',
+    'plateau',
+    'plain',
     'island',
     'peninsula',
     'desert',
