@@ -464,7 +464,14 @@ export const peaks = places('peak', [
     16,
   ],
   ['peak-ortler-italy', 'Ortler, Italy', 46.5089, 10.545, 20],
-  ['peak-gran-sasso-italy', 'Gran Sasso, Italy', 42.4692, 13.5656, 26],
+  [
+    'peak-gran-sasso-italy',
+    'Gran Sasso, Italy',
+    42.4692,
+    13.5656,
+    26,
+    "Gran Sasso d'Italia",
+  ],
   [
     'peak-piz-bernina-switzerland-and-italy',
     'Piz Bernina, Switzerland and Italy',

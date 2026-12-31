@@ -1,7 +1,14 @@
 import { places } from './location.ts'
 
 export const peninsulas = places('peninsula', [
-  ['peninsula-italian-peninsula', 'Italian Peninsula', 41.8, 13.8, 1200],
+  [
+    'peninsula-italian-peninsula',
+    'Italian Peninsula',
+    41.8,
+    13.8,
+    1200,
+    'Italian Peninsula',
+  ],
   [
     'peninsula-iberian-peninsula-spain-and-portugal',
     'Iberian Peninsula, Spain, Portugal and Andorra',
@@ -682,6 +689,7 @@ export const peninsulas = places('peninsula', [
     -13.87,
     -76.33,
     40,
+    'Paracas Peninsula',
   ],
   [
     'peninsula-brunswick-peninsula-chile',

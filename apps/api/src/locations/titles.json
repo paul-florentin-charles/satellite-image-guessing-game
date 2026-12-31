@@ -963,6 +963,7 @@
     "it": "Rio delle Amazzoni"
   },
   "Amazon rainforest": {
+    "it": "Amazzonia",
     "fr": "Forêt amazonienne",
     "es": "Selva amazónica",
     "ca": "Selva amazònica"
@@ -1217,11 +1218,6 @@
     "ca": "Apamea",
     "it": "Apamea"
   },
-  "Aparados da Serra National Park": {
-    "fr": "Parc national d'Aparados da Serra",
-    "es": "Parque nacional de Aparados da Serra",
-    "it": "Parco nazionale degli Aparados da Serra"
-  },
   "Apennine Mountains": {
     "fr": "Apennins",
     "es": "Apeninos",
@@ -1332,6 +1328,11 @@
     "ca": "Aralkum",
     "it": "Aralkum"
   },
+  "Araucaria moist forests": {
+    "fr": "Forêt ombrophile mixte",
+    "es": "Ecorregión terrestre selva de pino Paraná",
+    "it": "Foresta umida di Araucaria"
+  },
   "Aravalli Range": {
     "fr": "Aravalli",
     "es": "Aravalli",
@@ -1386,9 +1387,6 @@
     "es": "Argentina",
     "ca": "Argentina",
     "it": "Argentina"
-  },
-  "Argentine Monte": {
-    "es": "Ecorregión terrestre del monte"
   },
   "Arizona": {
     "fr": "Arizona",
@@ -3443,6 +3441,12 @@
     "ca": "Bo Hai",
     "it": "Mare di Bohai"
   },
+  "Bohemian Forest": {
+    "fr": "Forêt de Bohême",
+    "es": "Selva de Bohemia",
+    "ca": "Selva de Bohèmia",
+    "it": "Selva Boema"
+  },
   "Bohol": {
     "fr": "Bohol",
     "es": "Bohol",
@@ -4932,17 +4936,17 @@
     "ca": "Parc Nacional de Congaree",
     "it": "Parco nazionale di Congaree"
   },
-  "Congo Basin": {
-    "fr": "Bassin versant du Congo",
-    "es": "Cuenca del Congo",
-    "ca": "Conca del Congo",
-    "it": "Bacino del fiume Congo"
-  },
   "Congo River": {
     "fr": "Congo (fleuve)",
     "es": "Río Congo",
     "ca": "Riu Congo",
     "it": "Congo (fiume)"
+  },
+  "Congolian rainforests": {
+    "fr": "Forêt du bassin versant du Congo",
+    "es": "Selva del Congo",
+    "ca": "Selva del Congo",
+    "it": "Foresta del Congo"
   },
   "Connecticut River": {
     "fr": "Connecticut (fleuve)",
@@ -5061,11 +5065,6 @@
   },
   "Cork Harbour": {
     "fr": "Cork Harbour"
-  },
-  "Corno Grande": {
-    "fr": "Corno Grande",
-    "es": "Corno Grande",
-    "it": "Corno Grande"
   },
   "Cornwall": {
     "fr": "Cornouailles",
@@ -5206,10 +5205,10 @@
     "ca": "Ctesifont",
     "it": "Ctesifonte"
   },
-  "Cuatrociénegas Municipality": {
-    "fr": "Cuatro Ciénegas (municipalité)",
-    "es": "Municipio de Cuatro Ciénegas",
-    "it": "Cuatrociénegas"
+  "Cuatro Ciénegas": {
+    "fr": "Cuatro Ciénegas de Carranza",
+    "es": "Cuatro Ciénegas de Carranza",
+    "it": "Cuatrociénegas de Carranza"
   },
   "Cuba": {
     "fr": "Cuba",
@@ -6966,6 +6965,12 @@
     "ca": "Estuari de la Gironda",
     "it": "Estuario della Gironda"
   },
+  "Giza pyramid complex": {
+    "it": "Necropoli di Giza",
+    "fr": "Pyramides de Gizeh",
+    "es": "Pirámides de Guiza",
+    "ca": "Piràmides de Guiza"
+  },
   "Glanum": {
     "fr": "Glanum",
     "es": "Glanum",
@@ -7124,6 +7129,12 @@
     "es": "Gran Paradiso",
     "ca": "Gran Paradiso",
     "it": "Gran Paradiso"
+  },
+  "Gran Sasso d'Italia": {
+    "fr": "Gran Sasso",
+    "es": "Gran Sasso d'Italia",
+    "ca": "Gran Sasso",
+    "it": "Gran Sasso"
   },
   "Grand Bahama": {
     "fr": "Grand Bahama",
@@ -7302,12 +7313,6 @@
     "es": "Gran Pirámide de Cholula",
     "ca": "Gran Piràmide de Cholula",
     "it": "Piramide di Cholula"
-  },
-  "Great Pyramid of Giza": {
-    "fr": "Pyramide de Khéops",
-    "es": "Gran Pirámide de Guiza",
-    "ca": "Piràmide de Quèops",
-    "it": "Piramide di Cheope"
   },
   "Great Salt Desert": {
     "fr": "Dacht-e Kavir",
@@ -8872,6 +8877,12 @@
     "ca": "Itaipú",
     "it": "Diga di Itaipú"
   },
+  "Italian Peninsula": {
+    "fr": "Péninsule italienne",
+    "es": "Península itálica",
+    "ca": "Península Itàlica",
+    "it": "Penisola italiana"
+  },
   "Italica": {
     "fr": "Italica (Espagne)",
     "es": "Itálica",
@@ -9462,6 +9473,7 @@
     "ca": "Càrpatos",
     "it": "Scarpanto"
   },
+  "Karri forest": {},
   "Karun": {
     "fr": "Karoun",
     "es": "Río Karún",
@@ -12797,6 +12809,11 @@
     "ca": "Monte Albán",
     "it": "Monte Albán"
   },
+  "Monte Desert": {
+    "fr": "Désert du Monte",
+    "es": "Desierto del Monte",
+    "it": "Deserto del Monte"
+  },
   "Monte Perdido": {
     "fr": "Mont Perdu",
     "es": "Monte Perdido",
@@ -15175,11 +15192,10 @@
     "ca": "Papua Nova Guinea",
     "it": "Papua Nuova Guinea"
   },
-  "Paracas National Reserve": {
-    "fr": "Réserve nationale de Paracas",
-    "es": "Reserva nacional de Paracas",
-    "ca": "Reserva Nacional de Paracas",
-    "it": "Riserva nazionale di Paracas"
+  "Paracas Peninsula": {
+    "fr": "Péninsule de Paracas",
+    "es": "Península de Paracas",
+    "it": "Penisola di Paracas"
   },
   "Paraguaná Peninsula": {
     "fr": "Péninsule de Paraguaná",
@@ -16784,10 +16800,10 @@
     "ca": "Parc Nacional del Salonga",
     "it": "Parco nazionale di Salonga"
   },
-  "Saloum": {
-    "fr": "Royaume du Saloum",
-    "ca": "Regne de Saloum",
-    "it": "Regno di Saloum"
+  "Saloum Delta": {
+    "fr": "Delta du Saloum",
+    "es": "Delta del Salum",
+    "ca": "Delta del Saloum"
   },
   "Salt Lake City": {
     "fr": "Salt Lake City",
@@ -17476,6 +17492,11 @@
     "es": "Shanghái",
     "ca": "Shanghai",
     "it": "Shanghai"
+  },
+  "Shannon Estuary": {
+    "fr": "Estuaire du Shannon",
+    "es": "Estuario del Shannon",
+    "it": "Foce dello Shannon"
   },
   "Shark Bay": {
     "fr": "Baie Shark",
@@ -20423,7 +20444,6 @@
     "ca": "Voivodat de Vàrmia i Masúria",
     "it": "Voivodato della Varmia-Masuria"
   },
-  "Warren National Park": {},
   "Warsaw": {
     "fr": "Varsovie",
     "es": "Varsovia",
@@ -21145,10 +21165,5 @@
   "Ōsumi Peninsula": {
     "fr": "Péninsule d'Ōsumi",
     "es": "Península de Ōsumi"
-  },
-  "Šumava National Park": {
-    "fr": "Parc national de Šumava",
-    "es": "Parque nacional Šumava",
-    "it": "Parco nazionale della Selva boema"
   }
 }

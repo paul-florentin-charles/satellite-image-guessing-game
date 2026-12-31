@@ -315,6 +315,7 @@ export const deltas = places('delta', [
     52.6,
     -9.4,
     100,
+    'Shannon Estuary',
   ],
   [
     'delta-solway-firth-united-kingdom',
@@ -371,7 +372,14 @@ export const deltas = places('delta', [
     143.35,
     150,
   ],
-  ['delta-saloum-delta-senegal', 'Saloum Delta, Senegal', 13.8, -16.6, 80],
+  [
+    'delta-saloum-delta-senegal',
+    'Saloum Delta, Senegal',
+    13.8,
+    -16.6,
+    80,
+    'Saloum Delta',
+  ],
   ['delta-ogooue-delta-gabon', 'Ogooué Delta, Gabon', -0.95, 9.05, 140],
   [
     'delta-copper-river-delta-united-states',

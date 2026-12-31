@@ -82,6 +82,19 @@ test('all articles were looked up in the other languages', () => {
   expect(locations.filter((l) => !titles[l.article])).toEqual([])
 })
 
+test('links to an article about the place itself, not about its region', () => {
+  const amazon = locations.filter((l) => l.name.startsWith('Amazon Rainforest'))
+  expect(amazon.length).toBeGreaterThan(1)
+  for (const { article } of amazon) {
+    expect(others.map((l) => articleIn(article, l).article)).toEqual([
+      'Forêt amazonienne',
+      'Selva amazónica',
+      'Selva amazònica',
+      'Amazzonia',
+    ])
+  }
+})
+
 test('links to the English article when there is no other', () => {
   expect(articleIn('Lyon', 'ca')).toEqual({
     article: 'Lió',

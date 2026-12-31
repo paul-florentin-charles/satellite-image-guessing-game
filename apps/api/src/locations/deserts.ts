@@ -631,6 +631,7 @@ export const deserts = places('desert', [
     26.9,
     -102.1,
     70,
+    'Cuatro Ciénegas',
   ],
   [
     'desert-vizcaino-desert-mexico',
@@ -680,6 +681,7 @@ export const deserts = places('desert', [
     -33.5,
     -67.5,
     600,
+    'Monte Desert',
   ],
   ['desert-huacachina-peru', 'Huacachina, Peru', -14.0875, -75.7633, 16],
   ['desert-jalapao-brazil', 'Jalapão, Brazil', -10.4, -46.6, 110],

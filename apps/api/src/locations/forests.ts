@@ -37,6 +37,7 @@ export const forests = places('forest', [
     1,
     20,
     600,
+    'Congolian rainforests',
   ],
   ['forest-black-forest-germany', 'Black Forest, Germany', 48.2, 8.2, 200],
   [
@@ -45,6 +46,7 @@ export const forests = places('forest', [
     -10.5,
     -63,
     250,
+    'Amazon rainforest',
   ],
   [
     'forest-amazon-rainforest-near-iquitos-peru',
@@ -52,6 +54,7 @@ export const forests = places('forest', [
     -3.75,
     -73.25,
     150,
+    'Amazon rainforest',
   ],
   [
     'forest-ardennes-belgium-luxembourg-and-france',
@@ -345,6 +348,7 @@ export const forests = places('forest', [
     48.95,
     13.6,
     70,
+    'Bohemian Forest',
   ],
   [
     'forest-teutoburg-forest-germany',
@@ -684,6 +688,7 @@ export const forests = places('forest', [
     -29.17,
     -50.1,
     30,
+    'Araucaria moist forests',
   ],
   [
     'forest-nahuelbuta-forest-chile',
@@ -845,6 +850,7 @@ export const forests = places('forest', [
     -34.5,
     115.95,
     60,
+    'Karri forest',
   ],
   [
     'forest-pureora-forest-new-zealand',

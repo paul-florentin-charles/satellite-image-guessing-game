@@ -8,6 +8,7 @@ export const monuments = places('monument', [
     29.9773,
     31.1325,
     8,
+    'Giza pyramid complex',
   ],
   ['monument-eiffel-tower-france', 'Eiffel Tower, France', 48.8584, 2.2945, 8],
   ['monument-colosseum-italy', 'Colosseum, Italy', 41.8902, 12.4922, 8],
