@@ -110,6 +110,8 @@ export interface Scenario {
   hasSounds?: true
   /** Names of the pieces of music, by the name of the sound. */
   music?: Record<string, string>
+  /** Tracks on Spotify that play instead, by the name of the sound. */
+  songs?: Record<string, string>
   /** By name, if several made journeys of their own. */
   travellers?: string[]
   /**

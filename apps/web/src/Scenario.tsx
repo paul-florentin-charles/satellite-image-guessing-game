@@ -29,6 +29,7 @@ import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { RouteLine } from './RouteLine.tsx'
 import { Screen } from './Screen.tsx'
+import { SongPlayer } from './SongPlayer.tsx'
 import { paintingUrl, soundUrl } from './scenario-files.ts'
 import {
   playBackground,
@@ -125,14 +126,21 @@ export function Scenario({ scenario, onExit }: Props) {
   const picture = stage === 'stops' ? stop.id : scenario.id
   const muted = useMuted()
   const own = ownSong(sound)
-  const piece = muted ? undefined : own ? own.title : scenario.music?.[sound]
+  const [playerMissing, setPlayerMissing] = useState(false)
+  // A file of whoever runs the game comes first.
+  const song = own ? undefined : scenario.songs?.[sound]
+  const piece =
+    muted || song ? undefined : own ? own.title : scenario.music?.[sound]
   const nextSound = stage === 'intro' ? stop.id : next?.id
   useEffect(() => {
     // All have music for the beginning, which already plays in the list.
-    const playing = scenario.hasSounds || stage === 'intro'
+    const playing =
+      (!song || playerMissing) && (scenario.hasSounds || stage === 'intro')
     playBackground(playing ? soundUrl(sound) : undefined)
-    if (scenario.hasSounds && nextSound) preloadBackground(soundUrl(nextSound))
-  }, [scenario.hasSounds, stage, sound, nextSound])
+    if (scenario.hasSounds && nextSound && !song) {
+      preloadBackground(soundUrl(nextSound))
+    }
+  }, [scenario.hasSounds, stage, sound, nextSound, song, playerMissing])
   useEffect(() => () => playBackground(undefined), [])
 
   useEffect(() => {
@@ -356,6 +364,7 @@ export function Scenario({ scenario, onExit }: Props) {
       </div>
       <article ref={article} className="lesson" tabIndex={-1}>
         {text()}
+        {song && <SongPlayer track={song} onMissing={setPlayerMissing} />}
       </article>
       <FoldButton folded={folded} onToggle={() => setFolded(!folded)} />
       <section className="guess">

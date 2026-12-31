@@ -84,6 +84,11 @@ export interface ScenarioData<Stop extends string = string> {
   hasSounds?: true
   /** What the music is, to name it while it plays. */
   music?: Record<Stop | 'intro' | 'ending', Record<Language, string>>
+  /**
+   * Tracks on Spotify that its own player plays instead, for music that is not
+   * ours to copy. Our sounds stay for when it cannot.
+   */
+  songs?: Record<Stop | 'intro' | 'ending', string>
   introSources: SourceData[]
   endingSources: SourceData[]
   notes: NoteData[]

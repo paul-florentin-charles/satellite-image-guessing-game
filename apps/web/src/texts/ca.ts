@@ -303,6 +303,7 @@ export const ca: Texts = {
       modern: 'Edat contemporània',
     },
     aboutPicture: (title: string) => `Sobre aquesta imatge: ${title}`,
+    player: 'Reproductor de música',
     music: 'Música:',
     menu: 'Escenaris',
     choose: 'Quina història?',

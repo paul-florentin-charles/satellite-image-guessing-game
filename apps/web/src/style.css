@@ -2302,6 +2302,43 @@ dialog form,
   grid-area: 2 / 1;
 }
 
+/* The player is at the bottom, also below a short text. */
+.scenario:not(.folded) .lesson:has(.song-player) {
+  display: flex;
+  flex-direction: column;
+}
+
+.scenario:not(.folded) .lesson:has(.song-player) > * {
+  flex-shrink: 0;
+}
+
+.song-player {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 0 12px 10px;
+}
+
+.song-player.waiting {
+  position: absolute;
+  visibility: hidden;
+}
+
+.song-player iframe {
+  display: block;
+  /* Or it gets a white background in the dark theme. */
+  color-scheme: normal;
+}
+
+@media (max-width: 700px) {
+  /* There it would cover most of the text. */
+  .song-player {
+    position: static;
+    order: -1;
+    padding: 10px 12px 0;
+  }
+}
+
 /*
  * Behind the text, and still while it scrolls. The picture gets clearer
  * towards the bottom, and has faded into the color where the satellite image
@@ -3091,6 +3128,31 @@ dialog form,
   /* The image is beside the text. */
   .folded .story-picture {
     --image-height: 0px;
+  }
+
+  /* The player of the songs is above the image. */
+  .scenario:has(.song-player:not(.waiting)) .story-picture {
+    --image-height: calc(22vh + 90px);
+  }
+
+  /* There is no room for it there, so it comes after the text. */
+  .scenario.folded:has(.song-player) .story-picture {
+    --image-height: 0px;
+  }
+
+  .scenario.folded .lesson:has(.song-player) {
+    flex-wrap: wrap;
+  }
+
+  .song-player {
+    flex: none;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .folded .song-player {
+    order: 0;
+    padding: 0 12px 10px;
   }
 
   .folded .lesson-text {

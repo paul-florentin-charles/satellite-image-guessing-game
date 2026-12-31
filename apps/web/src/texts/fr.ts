@@ -304,6 +304,7 @@ export const fr: Texts = {
       modern: 'Époque contemporaine',
     },
     aboutPicture: (title: string) => `À propos de cette image : ${title}`,
+    player: 'Lecteur de musique',
     music: 'Musique :',
     menu: 'Scénarios',
     choose: 'Quelle histoire ?',

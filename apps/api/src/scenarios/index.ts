@@ -142,6 +142,14 @@ function describe(scenario: ScenarioData, language: Language): Scenario {
         ]),
       ),
     }),
+    ...(scenario.songs && {
+      songs: Object.fromEntries(
+        Object.entries(scenario.songs).map(([key, song]) => [
+          stopId(id, key),
+          song,
+        ]),
+      ),
+    }),
     ...(travellers && { travellers }),
     notes,
     stops: Object.entries(scenario.stops).flatMap(([key, stop]) => {

@@ -323,6 +323,7 @@ export const en = {
       modern: 'Modern period',
     } as Record<Period, string>,
     aboutPicture: (title: string) => `About this picture: ${title}`,
+    player: 'Music player',
     music: 'Music:',
     menu: 'Scenarios',
     choose: 'Which story?',

@@ -26,6 +26,21 @@ export const sunshine: ScenarioData<SunshineStop> = {
   view: [-127, 22, 5, 57],
   foundKm: 50,
   hasSounds: true,
+  // From "the eternal sunshine tour live", unless they were not on it.
+  songs: {
+    intro: '6lSYrT2y2MFTVfPtc03N0s', // yes, and?
+    oakland: '53NFqOToD5FABqiaAFHx8B', // eternal sunshine
+    'los-angeles': '3czUpX7SABEx3rajRDItga', // thank u, next
+    austin: '6kVQH63zwMH09BfOQk10eK', // the boy is mine
+    sunrise: '6m8Ac9YOyq7ryoh7odqjb0', // supernatural
+    atlanta: '1L3wloyQhcgkLYe1rrSkxU', // honeymoon avenue
+    'new-york': '6VKWWgWRWCWOWUO999LfdI', // safety net
+    boston: '0cE80ZFLMJpQczQ9o5nNd4', // imperfect for you
+    montreal: '2Od0kIdHcKBSZFdrrireX1', // like i do, from "petal"
+    chicago: '060LysflCUxQKLKGLe9zJW', // petal, from "petal"
+    london: '5shGj5OOnpmg4tQlFjyzZY', // For Good, from the film
+    ending: '115VLfMuK4eWtSbe7ybsPz', // we can't be friends
+  },
   introSources: [
     sunshineTour,
     wikipedia({
