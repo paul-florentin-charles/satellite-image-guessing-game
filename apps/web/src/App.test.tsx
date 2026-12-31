@@ -1485,7 +1485,7 @@ test('the history tells the kinds of games apart', async () => {
   } as const
   vi.mocked(api.fetchHistory).mockResolvedValue([
     { ...past, id: '1', rounds: [...past.rounds] },
-    { ...past, id: '2', rounds: [...past.rounds], inChallenge: true },
+    { ...past, id: '2', rounds: [...past.rounds], challengeId: 'c' },
     {
       ...past,
       id: '3',
@@ -1514,4 +1514,31 @@ test('the leaderboards also rank wins against others', async () => {
   await screen.findByText('1. Bob')
   screen.getByText('of 9 games')
   screen.getByText(/^The number of games won/)
+})
+
+test('the games of a challenge are together in the history', async () => {
+  const past = {
+    mode: 'find',
+    category: 'administrative',
+    timed: true,
+    scoring: 'mixed',
+    startedAt: '2027-01-13T12:00:00Z',
+    challengeId: 'c',
+    rounds: [],
+  } as const
+  vi.mocked(api.fetchHistory).mockResolvedValue([
+    { ...past, id: '2', rounds: [], difficulty: 'medium', score: 450 },
+    { ...past, id: '1', rounds: [], difficulty: 'easy', score: 850 },
+  ])
+  render(<App />)
+  await click('Your games')
+  const total = await screen.findByText('1,300 / 5,000')
+  screen.getByText('From names · Administrative · up to Medium')
+  const challenge = total.closest('details') as HTMLElement
+  const games = [...challenge.querySelectorAll('details')]
+  expect(games.map((g) => g.textContent)).toEqual([
+    'Game 1 / 5 · Easy850 / 1,000',
+    'Game 2 / 5 · Medium450 / 1,000700 needed',
+  ])
+  expect(await audit()).toEqual([])
 })

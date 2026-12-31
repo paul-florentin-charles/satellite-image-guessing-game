@@ -245,6 +245,7 @@ export const es: Texts = {
   history: {
     failed: 'No se han podido cargar tus partidas.',
     empty: 'Todavía no hay partidas terminadas.',
+    upTo: (level) => `hasta ${level}`,
   },
   progress: {
     failed: 'No se ha podido cargar tu progreso.',

@@ -1345,6 +1345,22 @@ dialog form,
   text-align: center;
 }
 
+/* The games of a challenge, inside of it. */
+.history .challenge-games {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+
+.challenge-games details {
+  border-left: 1px solid var(--line);
+  background: var(--page);
+}
+
+.failed-score {
+  color: var(--danger);
+}
+
 .boards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

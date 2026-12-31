@@ -245,6 +245,7 @@ export const ca: Texts = {
   history: {
     failed: 'No s’han pogut carregar les teves partides.',
     empty: 'Encara no hi ha partides acabades.',
+    upTo: (level) => `fins a ${level}`,
   },
   progress: {
     failed: 'No s’ha pogut carregar el teu progrés.',

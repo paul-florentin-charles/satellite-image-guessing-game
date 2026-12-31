@@ -243,6 +243,7 @@ export const it: Texts = {
   history: {
     failed: 'Impossibile caricare le tue partite.',
     empty: 'Ancora nessuna partita finita.',
+    upTo: (level) => `fino a ${level}`,
   },
   progress: {
     failed: 'Impossibile caricare i tuoi progressi.',

@@ -16,6 +16,7 @@ import {
   isNotNull,
   isNull,
   max,
+  notInArray,
   or,
   sql,
 } from 'drizzle-orm'
@@ -285,7 +286,10 @@ const isFinishedBy = (playerId: string) =>
     or(isNull(game.versusId), isNotNull(game.outcome)),
   )
 
-/** Finished games, the latest first. */
+/**
+ * Finished games, the latest first. A challenge is never cut, so there can be
+ * a few more than the limit.
+ */
 export async function finishedGames(
   db: Database,
   playerId: string,
@@ -297,7 +301,24 @@ export async function finishedGames(
     .where(isFinishedBy(playerId))
     .orderBy(desc(game.startedAt))
     .limit(limit)
-  return withRounds(db, games)
+  const oldest = games.at(-1)
+  const cut = oldest?.challengeId
+    ? await db
+        .select()
+        .from(game)
+        .where(
+          and(
+            isFinishedBy(playerId),
+            eq(game.challengeId, oldest.challengeId),
+            notInArray(
+              game.id,
+              games.map((g) => g.id),
+            ),
+          ),
+        )
+        .orderBy(desc(game.startedAt))
+    : []
+  return withRounds(db, [...games, ...cut])
 }
 
 type RoundForStatistics = [

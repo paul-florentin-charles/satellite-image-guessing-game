@@ -214,8 +214,8 @@ export interface PastGame extends GameOptions {
   mode: GameMode
   timed: boolean
   scoring: Scoring
-  /** Whether it was one of the games of a challenge. */
-  inChallenge?: true
+  /** The same for all games of one challenge. */
+  challengeId?: string
   /** Whether it was against another player, and how it ended. */
   versus?: PastVersus
   /** ISO date and time. */

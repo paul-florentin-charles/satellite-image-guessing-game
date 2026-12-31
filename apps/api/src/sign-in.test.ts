@@ -281,7 +281,8 @@ test('a challenge is five games, harder and harder, scored at its end', async ()
   const history = (await guest.call('GET', '/api/history')).json<PastGame[]>()
   const mine = history.filter((g) => ids.includes(g.id))
   expect(mine.length).toBe(5)
-  expect(mine.every((g) => g.inChallenge)).toBe(true)
+  expect(new Set(mine.map((g) => g.challengeId)).size).toBe(1)
+  expect(mine[0]?.challengeId).toBeTruthy()
   expect(mine.map((g) => g.difficulty)).toEqual(
     // The latest first.
     CHALLENGE_LEVELS.map((l) => l.difficulty).reverse(),
@@ -294,6 +295,25 @@ test('a challenge is five games, harder and harder, scored at its end', async ()
   await guest.signIn()
   await guest.change({ listed: true })
   expect(listing(await guest.leaderboard())).toEqual([`1 Ada ${saved.score}`])
+})
+
+test('the history never cuts a challenge in two', async () => {
+  const guest = browser()
+  const { saved } = await guest.challenge()
+  await db.insert(gameTable).values(
+    Array.from({ length: 48 }, () => ({
+      playerId: saved.playerId,
+      mode: 'guess' as const,
+      timed: true,
+      mapOnly: false,
+      scoring: SCORING_VERSIONS.mixed,
+      startedAt: new Date(NOW + 60_000),
+      finishedAt: new Date(NOW + 60_000),
+    })),
+  )
+  const history = (await guest.call('GET', '/api/history')).json<PastGame[]>()
+  expect(history).toHaveLength(53)
+  expect(history.filter((g) => g.challengeId === saved.id)).toHaveLength(5)
 })
 
 test('a challenge ends with the first game that has too few points', async () => {

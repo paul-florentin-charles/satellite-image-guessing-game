@@ -245,6 +245,7 @@ export const fr: Texts = {
   history: {
     failed: 'Impossible de charger vos parties.',
     empty: 'Aucune partie terminée pour l’instant.',
+    upTo: (level) => `jusqu’à ${level}`,
   },
   progress: {
     failed: 'Impossible de charger votre progression.',

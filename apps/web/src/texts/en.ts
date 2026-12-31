@@ -263,6 +263,7 @@ export const en = {
   history: {
     failed: 'Could not load your games.',
     empty: 'No finished games yet.',
+    upTo: (level: string) => `up to ${level}`,
   },
   progress: {
     failed: 'Could not load your progress.',

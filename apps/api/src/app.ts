@@ -910,7 +910,7 @@ export function createApp({
       ...(game.difficulty && { difficulty: game.difficulty }),
       timed: game.timed,
       scoring: scoringOf(game.scoring),
-      ...(game.challengeId && { inChallenge: true as const }),
+      ...(game.challengeId && { challengeId: game.challengeId }),
       ...describeVersus(game),
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
