@@ -364,7 +364,7 @@ export const fr: Texts = {
     menuHelp: 'Mêmes lieux, un seul gagnant',
     hidden: 'Votre adversaire',
     help: (seconds) =>
-      `Dix lieux de toute difficulté, les mêmes pour vous et un joueur au hasard, en même temps. Vous avez ${seconds} secondes pour chacun. Les réponses rapportent autant de points qu’ailleurs, et le meilleur total gagne.`,
+      `10 lieux de toute difficulté, les mêmes pour vous et un joueur au hasard, en même temps. Vous avez ${seconds} secondes pour chacun. Les réponses rapportent autant de points qu’ailleurs, et le meilleur total gagne.`,
     rules:
       'La carte a une vue satellite et des frontières. La limite de temps s’applique toujours.',
     rulesFind: 'Les noms sont donnés avec leur pays.',

@@ -360,7 +360,7 @@ export const ca: Texts = {
     menuHelp: 'Mateixos llocs, un guanyador',
     hidden: 'El teu rival',
     help: (seconds) =>
-      `Deu llocs de qualsevol dificultat, els mateixos per a tu i per a un jugador a l’atzar, alhora. Tens ${seconds} segons per a cadascun. Les respostes donen els mateixos punts que als altres jocs, i guanya qui en tingui més al final.`,
+      `10 llocs de qualsevol dificultat, els mateixos per a tu i per a un jugador a l’atzar, alhora. Tens ${seconds} segons per a cadascun. Les respostes donen els mateixos punts que als altres jocs, i guanya qui en tingui més al final.`,
     rules:
       'El mapa té vista de satèl·lit i fronteres. El límit de temps s’aplica sempre.',
     rulesFind: 'Els noms surten amb el seu país.',

@@ -360,7 +360,7 @@ export const es: Texts = {
     menuHelp: 'Mismos lugares, un ganador',
     hidden: 'Tu rival',
     help: (seconds) =>
-      `Diez lugares de cualquier dificultad, los mismos para ti y para un jugador al azar, al mismo tiempo. Tienes ${seconds} segundos para cada uno. Las respuestas dan los mismos puntos que en los demás juegos, y gana quien más tenga al final.`,
+      `10 lugares de cualquier dificultad, los mismos para ti y para un jugador al azar, al mismo tiempo. Tienes ${seconds} segundos para cada uno. Las respuestas dan los mismos puntos que en los demás juegos, y gana quien más tenga al final.`,
     rules:
       'El mapa tiene vista de satélite y fronteras. El límite de tiempo se aplica siempre.',
     rulesFind: 'Los nombres aparecen con su país.',

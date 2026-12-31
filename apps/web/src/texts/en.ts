@@ -379,7 +379,7 @@ export const en = {
     menuHelp: 'Same places, one winner',
     hidden: 'Your opponent',
     help: (seconds: number) =>
-      `Ten places of any difficulty, the same for you and a random player, at the same time. You have ${seconds} seconds for each. Good guesses earn the same points as anywhere else, and whoever has the most at the end wins.`,
+      `10 places of any difficulty, the same for you and a random player, at the same time. You have ${seconds} seconds for each. Good guesses earn the same points as anywhere else, and whoever has the most at the end wins.`,
     rules:
       'The map has a satellite view and borders. The time limit always applies.',
     rulesFind: 'Names come with their country.',

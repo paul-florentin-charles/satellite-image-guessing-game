@@ -357,7 +357,7 @@ export const it: Texts = {
     menuHelp: 'Stessi luoghi, un vincitore',
     hidden: 'Il tuo avversario',
     help: (seconds) =>
-      `Dieci luoghi di qualsiasi difficoltà, gli stessi per te e per un giocatore a caso, nello stesso momento. Hai ${seconds} secondi per ciascuno. Le risposte danno gli stessi punti che negli altri giochi, e vince chi ne ha di più alla fine.`,
+      `10 luoghi di qualsiasi difficoltà, gli stessi per te e per un giocatore a caso, nello stesso momento. Hai ${seconds} secondi per ciascuno. Le risposte danno gli stessi punti che negli altri giochi, e vince chi ne ha di più alla fine.`,
     rules:
       'La mappa ha la vista satellitare e i confini. Il limite di tempo vale sempre.',
     rulesFind: 'I nomi compaiono con il loro paese.',
