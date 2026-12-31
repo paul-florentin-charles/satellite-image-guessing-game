@@ -3,6 +3,7 @@ import type { AlexanderStop } from './stops.ts'
 
 export const ca: ScenarioTexts<AlexanderStop> = {
   title: 'Alexandre el Gran',
+  dates: '356–323 aC',
   summary:
     'Cavalca amb Alexandre des de les seves primeres batalles d’adolescent fins als confins de l’Índia, i fins a la seva mort a Babilònia als 32 anys.',
   intro: [

@@ -57,6 +57,8 @@ export interface NoteData {
 
 export interface ScenarioTexts<Stop extends string = string> {
   title: string
+  /** When it happened, perhaps roughly. Left out for a legend. */
+  dates?: string
   /** For the player to choose from. */
   summary: string
   intro: string[]

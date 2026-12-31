@@ -1345,6 +1345,10 @@ dialog form,
   text-align: center;
 }
 
+.scenario-dates {
+  font-weight: 600;
+}
+
 .history details > summary strong {
   margin-left: auto;
 }

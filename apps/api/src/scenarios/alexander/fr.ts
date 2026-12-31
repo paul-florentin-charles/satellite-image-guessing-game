@@ -3,6 +3,7 @@ import type { AlexanderStop } from './stops.ts'
 
 export const fr: ScenarioTexts<AlexanderStop> = {
   title: 'Alexandre le Grand',
+  dates: '356–323 av. J.-C.',
   summary:
     'Chevauchez avec Alexandre, de ses premiers combats d’adolescent aux confins de l’Inde, puis jusqu’à sa mort à Babylone, à 32 ans.',
   intro: [

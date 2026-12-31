@@ -3,6 +3,7 @@ import type { VinlandStop } from './stops.ts'
 
 export const en: ScenarioTexts<VinlandStop> = {
   title: 'The Road to Vinland',
+  dates: 'About 960–1000',
   summary:
     'Sail west with Erik the Red, Bjarni Herjólfsson and Leif Erikson, from Norway to Greenland and to America, 500 years before Columbus.',
   intro: [

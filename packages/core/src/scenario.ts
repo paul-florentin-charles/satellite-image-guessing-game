@@ -6,6 +6,8 @@ import type { Position, Shape } from './shape.ts'
 export interface ScenarioSummary {
   id: string
   title: string
+  /** When it happened, perhaps roughly. Left out for a legend. */
+  dates?: string
   summary: string
   stopCount: number
 }

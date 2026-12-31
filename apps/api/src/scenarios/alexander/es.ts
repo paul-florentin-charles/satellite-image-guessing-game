@@ -3,6 +3,7 @@ import type { AlexanderStop } from './stops.ts'
 
 export const es: ScenarioTexts<AlexanderStop> = {
   title: 'Alejandro Magno',
+  dates: '356–323 a. C.',
   summary:
     'Cabalga con Alejandro desde sus primeras batallas de adolescente hasta los confines de la India, y hasta su muerte en Babilonia a los 32 años.',
   intro: [

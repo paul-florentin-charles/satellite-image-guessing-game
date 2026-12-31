@@ -3,6 +3,7 @@ import type { MozartStop } from './stops.ts'
 
 export const es: ScenarioTexts<MozartStop> = {
   title: 'Los Mozart de gira',
+  dates: '1763–1766',
   summary:
     'Cruza Europa en carruaje con Wolfgang, de siete años, y su hermana Nannerl, de once, de corte en corte, hasta París, Londres y La Haya.',
   intro: [

@@ -142,6 +142,7 @@ export const scenarioSummaries = (language: Language): ScenarioSummary[] =>
   scenarios.map(({ id, stops, texts }) => ({
     id,
     title: texts[language].title,
+    ...(texts[language].dates && { dates: texts[language].dates }),
     summary: texts[language].summary,
     stopCount: Object.keys(stops).length,
   }))

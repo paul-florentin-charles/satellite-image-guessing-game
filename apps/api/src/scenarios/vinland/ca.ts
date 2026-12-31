@@ -3,6 +3,7 @@ import type { VinlandStop } from './stops.ts'
 
 export const ca: ScenarioTexts<VinlandStop> = {
   title: 'El camí de Vinland',
+  dates: 'Cap a 960–1000',
   summary:
     'Navega cap a l’oest amb Eric el Roig, Bjarni Herjólfsson i Leif Eriksson, de Noruega a Groenlàndia i a Amèrica, 500 anys abans de Colom.',
   intro: [

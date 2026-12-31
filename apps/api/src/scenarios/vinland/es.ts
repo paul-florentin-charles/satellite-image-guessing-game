@@ -3,6 +3,7 @@ import type { VinlandStop } from './stops.ts'
 
 export const es: ScenarioTexts<VinlandStop> = {
   title: 'El camino a Vinland',
+  dates: 'Hacia 960–1000',
   summary:
     'Navega hacia el oeste con Erik el Rojo, Bjarni Herjólfsson y Leif Erikson, de Noruega a Groenlandia y a América, 500 años antes de Colón.',
   intro: [

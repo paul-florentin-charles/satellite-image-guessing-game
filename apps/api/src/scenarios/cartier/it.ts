@@ -3,6 +3,7 @@ import type { CartierStop } from './stops.ts'
 
 export const it: ScenarioTexts<CartierStop> = {
   title: 'I viaggi di Jacques Cartier',
+  dates: '1534–1542',
   summary:
     'Attraversa tre volte l’Atlantico con il capitano di Saint-Malo, dal 1534 al 1542, e risali un grande fiume fino al paese che lui chiama Canada.',
   intro: [

@@ -3,6 +3,7 @@ import type { AlexanderStop } from './stops.ts'
 
 export const en: ScenarioTexts<AlexanderStop> = {
   title: 'Alexander the Great',
+  dates: '356–323 BC',
   summary:
     'Ride with Alexander from his first battles as a boy to the edge of India, and to his death in Babylon at 32.',
   intro: [

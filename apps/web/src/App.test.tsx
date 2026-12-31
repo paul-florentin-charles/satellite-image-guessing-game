@@ -987,7 +987,13 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     route: [],
   })
   vi.mocked(api.fetchScenarios).mockResolvedValue([
-    { id: 'tale', title: 'A tale', summary: 'Short', stopCount: 2 },
+    {
+      id: 'tale',
+      title: 'A tale',
+      dates: '1534',
+      summary: 'Short',
+      stopCount: 2,
+    },
   ])
   vi.mocked(api.fetchScenario).mockResolvedValue({
     id: 'tale',

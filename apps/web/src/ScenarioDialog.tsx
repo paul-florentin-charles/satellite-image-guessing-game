@@ -88,7 +88,7 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
               role="radiogroup"
               aria-labelledby="scenario-title"
             >
-              {scenarios.map(({ id, title, summary, stopCount }) => {
+              {scenarios.map(({ id, title, dates, summary, stopCount }) => {
                 const reached = scenarioAnswers(id).length
                 return (
                   <label key={id} className="mode scenario-choice">
@@ -104,6 +104,7 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
                       alt=""
                     />
                     <strong>{title}</strong>
+                    {dates && <small className="scenario-dates">{dates}</small>}
                     <span>{summary}</span>
                     <small className="scenario-facts">
                       {t.scenario.stops(stopCount)}
