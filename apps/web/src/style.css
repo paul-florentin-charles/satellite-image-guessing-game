@@ -2073,11 +2073,6 @@ dialog form,
   color: light-dark(#111827, #f3f4f6);
 }
 
-/* The place on the left, a globe to fly over on the right. */
-.game.learn {
-  grid-template: auto minmax(0, 1fr) / minmax(300px, 2fr) 3fr;
-}
-
 .learn header .toggles,
 .tutorial header .toggles {
   margin-left: auto;
@@ -2447,10 +2442,6 @@ dialog form,
 }
 
 @media (max-width: 700px) {
-  .game.learn {
-    grid-template: auto minmax(0, 11fr) minmax(0, 9fr) / 1fr;
-  }
-
   .game .lesson + .guess {
     border-width: 2px 0 0;
   }
@@ -2592,13 +2583,13 @@ dialog form,
     animation: ripple 1.2s ease-in-out infinite;
   }
 
-  .game.learn.scenario {
+  .game.learn {
     transition:
       grid-template-columns 0.35s ease,
       grid-template-rows 0.35s ease;
   }
 
-  .scenario .lesson-image > img {
+  .lesson-image > img {
     transition: height 0.35s ease;
   }
 
@@ -2802,12 +2793,15 @@ dialog form,
   }
 }
 
-/* Only lengths can change smoothly, not fractions. */
-.game.learn.scenario {
+/*
+ * The text on the left, the map on the right. Only lengths can change smoothly, not
+ * fractions.
+ */
+.game.learn {
   grid-template: auto minmax(0, 1fr) / max(300px, 40%) minmax(0, 1fr);
 }
 
-.game.scenario.folded {
+.game.learn.folded {
   grid-template-columns: 200px minmax(0, 1fr);
 }
 
@@ -2833,7 +2827,7 @@ dialog form,
   transform: rotate(-90deg);
 }
 
-.scenario > section {
+.learn > section {
   grid-area: 2 / 2;
 }
 
@@ -2859,13 +2853,13 @@ dialog form,
 }
 
 @media (max-width: 700px) {
-  .game.learn.scenario {
+  .game.learn {
     grid-template: auto 51dvh minmax(0, 1fr) / minmax(0, 1fr);
   }
 
   /* The image, with the text to scroll beside it. */
-  .game.scenario.folded {
-    grid-template-rows: auto 104px minmax(0, 1fr);
+  .game.learn.folded {
+    grid-template: auto 104px minmax(0, 1fr) / minmax(0, 1fr);
   }
 
   .folded .lesson {
@@ -2886,7 +2880,7 @@ dialog form,
     align-self: start;
   }
 
-  .scenario > section {
+  .learn > section {
     grid-area: 3 / 1;
   }
 

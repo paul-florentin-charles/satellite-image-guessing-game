@@ -909,8 +909,11 @@ test('a lesson shows each place, then asks where they were', async () => {
   await click('Learn places')
   await screen.findByText('About Near.')
   expect(screen.queryByText('Back to menu')).toBeNull()
+  await click('Shrink the text')
   await click('Next place')
   await screen.findByText('About Far.')
+  // It stays small at the next places.
+  button('Enlarge the text')
   expect(button('Back to menu')).toBeDefined()
   await click('Test yourself')
   await screen.findByText('Question 1 / 2')

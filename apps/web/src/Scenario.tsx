@@ -10,6 +10,7 @@ import {
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
+import { FoldButton } from './FoldButton.tsx'
 import { GuessMap, type Leg } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
@@ -332,15 +333,7 @@ export function Scenario({ scenario, onExit }: Props) {
       <article ref={article} className="lesson" tabIndex={-1}>
         {text()}
       </article>
-      <button
-        type="button"
-        className="fold-button"
-        aria-label={folded ? t.scenario.unfold : t.scenario.fold}
-        title={folded ? t.scenario.unfold : t.scenario.fold}
-        onClick={() => setFolded(!folded)}
-      >
-        <ButtonIcon name="down" />
-      </button>
+      <FoldButton folded={folded} onToggle={() => setFolded(!folded)} />
       <section className="guess">
         <GuessMap
           round={stage === 'ending' ? stops.length : index}

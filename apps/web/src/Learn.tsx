@@ -6,6 +6,7 @@ import {
 import { useEffect, useState } from 'react'
 import { fetchPreview, type Preview } from './api.ts'
 import { CategoryIcon } from './CategoryIcon.tsx'
+import { FoldButton } from './FoldButton.tsx'
 import { GuessMap } from './GuessMap.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
@@ -138,6 +139,8 @@ interface TourProps {
 function Tour({ places, onQuiz, onExit }: TourProps) {
   const [index, setIndex] = useState(0)
   const [recentered, setRecentered] = useState(0)
+  /** Leaves more room for the map, also at the next places. */
+  const [folded, setFolded] = useState(false)
   const mainButton = useMainButton()
   const place = places[index] as RevealedPlace
   const next = places[index + 1]
@@ -155,7 +158,11 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
   }
 
   return (
-    <Screen className="game learn" title={t.learn.learning} titleHidden>
+    <Screen
+      className={`game learn ${folded ? 'folded' : ''}`}
+      title={t.learn.learning}
+      titleHidden
+    >
       <header>
         <LeaveButton texts={t.learn} onLeave={onExit} />
         {/* Tells which place it went on to. */}
@@ -167,6 +174,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
         <Toggles />
       </header>
       <Article key={place.id} place={place} />
+      <FoldButton folded={folded} onToggle={() => setFolded(!folded)} />
       <section className="guess">
         <GuessMap
           round={0}
