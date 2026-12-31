@@ -679,10 +679,8 @@ test('shows the leaderboards of all groups and modes, per period', async () => {
   await screen.findByText('1. Grace')
   screen.getByText('870')
   screen.getByText('31. Ada (you)')
-  screen.getByRole('heading', { name: 'From names' })
-  expect(
-    screen.getAllByRole('heading', { name: 'Administrative' }),
-  ).toHaveLength(2)
+  screen.getByRole('heading', { name: 'Administrative' })
+  expect(screen.getAllByRole('heading', { name: 'From names' })).toHaveLength(3)
   expect(screen.getAllByText('No scores yet.')).toHaveLength(5)
   expect(screen.queryByRole('radio', { name: 'Administrative' })).toBeNull()
   expect(await audit()).toEqual([])

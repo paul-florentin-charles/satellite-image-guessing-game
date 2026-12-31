@@ -1,5 +1,6 @@
 import {
   GAME_MODES,
+  GROUPS,
   type Leaderboard,
   type LeaderboardEntry,
   type LeaderboardPeriod,
@@ -8,9 +9,11 @@ import {
 } from '@game/core'
 import { type ReactNode, useState } from 'react'
 import { fetchLeaderboards, fetchVersusLeaderboards } from './api.ts'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { useData } from './data.ts'
+import { MODE_ICONS } from './GameChoice.tsx'
 import { GROUP_ICONS } from './GroupChoice.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Loading } from './Loading.tsx'
@@ -134,23 +137,26 @@ interface BoardsProps<Entry> {
   show: (entry: Entry) => { value: string; detail: ReactNode }
 }
 
-/** One for each group, first from images and then from names. */
+/** A row for each group, with a column for each game: from images, or names. */
 function Boards<Entry extends Pick<LeaderboardEntry, 'rank' | 'name' | 'isMe'>>(
   props: BoardsProps<Entry>,
 ) {
   const { boards, failed, empty, value, show } = props
   if (failed) return <p role="alert">{t.leaderboards.failed}</p>
   if (!boards) return <Loading />
-  return GAME_MODES.map((mode) => (
-    <section key={mode} className="boards">
-      <h2>{t.modes[mode]}</h2>
-      {boards
-        .filter((b) => b.mode === mode)
-        .map(({ category, entries }) => (
-          <section key={category} className="board">
+  return GROUPS.map((group) => (
+    <section key={group} className={`boards ${group}-colors`}>
+      <h2 className="with-icon">
+        <CategoryIcon name={GROUP_ICONS[group]} />
+        {t.groups[group]}
+      </h2>
+      {GAME_MODES.flatMap((mode) => boards.filter((b) => b.mode === mode))
+        .filter((b) => b.category === group)
+        .map(({ mode, entries }) => (
+          <section key={mode} className="board">
             <h3 className="with-icon">
-              <CategoryIcon name={GROUP_ICONS[category]} />
-              {t.groups[category]}
+              <ButtonIcon name={MODE_ICONS[mode]} />
+              {t.modes[mode]}
             </h3>
             {entries.length === 0 ? (
               <p>{empty}</p>

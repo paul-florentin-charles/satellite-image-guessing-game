@@ -5,7 +5,7 @@ import { comboHelp } from './labels.ts'
 import { t } from './language.ts'
 import { useDismiss } from './useDismiss.ts'
 
-const ICONS = { guess: 'image', find: 'pin' } as const
+export const MODE_ICONS = { guess: 'image', find: 'pin' } as const
 
 interface Props {
   mode: GameMode
@@ -42,7 +42,7 @@ export function GameChoice({ mode, rounds, checked, onSelect }: Props) {
           aria-labelledby={`mode-${mode}`}
           aria-describedby={`mode-${mode}-rules mode-${mode}-combo`}
         />
-        <ButtonIcon name={ICONS[mode]} />
+        <ButtonIcon name={MODE_ICONS[mode]} />
         <strong id={`mode-${mode}`}>{label}</strong>
         <span className="mode-help">
           <span id={`mode-${mode}-rules`} hidden={open}>

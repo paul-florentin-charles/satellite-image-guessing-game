@@ -22,7 +22,7 @@ export function GroupChoice({ selected, onSelect }: Props) {
       aria-label={t.playDialog.category}
     >
       {GROUPS.map((group) => (
-        <label key={group} className="mode">
+        <label key={group} className={`mode ${group}-colors`}>
           <input
             type="radio"
             name="Group"

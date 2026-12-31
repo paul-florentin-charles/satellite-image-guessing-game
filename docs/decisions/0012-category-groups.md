@@ -18,6 +18,8 @@ A game has one category, all those of a group, or all. Leaderboards rank challen
 
 **Plateaus and plains** (added later) are named after the landform, not after what grows there, so they include steppes and lowlands. Natural Earth outlines most of them; the others have a rough outline in `apps/api/scripts/shape-rules.ts`, because no source agrees on where a plain ends. Those already in the game as a desert, such as the Nullarbor Plain, are not repeated.
 
+**Colors:** each group has its own (`.geophysical-colors` and so on in `style.css`), the same in the menu, for challenges and duels, and on the leaderboards. Its categories are lighter than its "All", and a mix of everything has a fourth color. Blue always means selected, with a tick, so that nobody depends on the colors.
+
 **Why:** one list of so many categories was too long to scan. The choice of countries follows a public list, rather than an opinion of ours.
 
 **Consequences:**
