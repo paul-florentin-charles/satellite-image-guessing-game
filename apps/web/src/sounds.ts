@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isOwnSong } from './own-music.ts'
 
 /** A note: pitch in Hz, then start and length in seconds. */
 type Note = [frequency: number, start: number, length: number]
@@ -67,6 +68,8 @@ export function setMuted(value: boolean) {
 
 /** Below the other sounds, and below the story. */
 const BACKGROUND_VOLUME = 0.55
+/** Songs are made much louder than our loops. */
+const OWN_SONG_VOLUME = 0.15
 const CROSSFADE_SECONDS = 2.5
 /** Files hold a bit more on both sides: see tools/scenario-sounds. */
 const LOOP_START = 0.1
@@ -102,11 +105,12 @@ async function startBackground() {
     const response = await fetch(url)
     if (!response.ok) return
     const buffer = await context.decodeAudioData(await response.arrayBuffer())
-    join(buffer)
+    const own = isOwnSong(url)
+    if (!own) join(buffer)
     // The player may have gone on in the meantime.
     if (wanted !== url || background?.url === url) return
     background?.stop()
-    background = { url, stop: loop(context, buffer) }
+    background = { url, stop: loop(context, buffer, own) }
   } catch {
     // The story can be told in silence.
   }
@@ -132,22 +136,23 @@ function join(buffer: AudioBuffer) {
   }
 }
 
-/** Returns how to stop it. */
-function loop(audio: AudioContext, buffer: AudioBuffer) {
+/** Returns how to stop it. A song is repeated from its start to its end. */
+function loop(audio: AudioContext, buffer: AudioBuffer, isSong: boolean) {
+  const start = isSong ? 0 : LOOP_START
   const source = new AudioBufferSourceNode(audio, {
     buffer,
     loop: true,
-    loopStart: LOOP_START,
-    loopEnd: LOOP_START + LOOP_SECONDS,
+    loopStart: start,
+    loopEnd: isSong ? buffer.duration : LOOP_START + LOOP_SECONDS,
   })
   const gain = new GainNode(audio, { gain: 0 })
   source.connect(gain).connect(audio.destination)
   gain.gain.setTargetAtTime(
-    BACKGROUND_VOLUME,
+    isSong ? OWN_SONG_VOLUME : BACKGROUND_VOLUME,
     audio.currentTime,
     CROSSFADE_SECONDS / 3,
   )
-  source.start(0, LOOP_START)
+  source.start(0, start)
   return () => {
     // Muted: there is nothing to fade, and it must not come back later.
     if (audio.state !== 'running') {

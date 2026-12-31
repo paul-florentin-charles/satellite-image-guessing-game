@@ -16,6 +16,10 @@ dist/
 # The local database: players and their games
 /apps/api/data
 
+# Songs of whoever runs the game, which belong to others
+/apps/web/own-music/*
+!/apps/web/own-music/README.md
+
 # Outlines downloaded by: npm run shapes
 /apps/api/map-data
 

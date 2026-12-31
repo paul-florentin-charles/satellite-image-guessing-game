@@ -23,6 +23,7 @@ import {
   type StopAnswer,
   scenarioAnswers,
 } from './memory.ts'
+import { ownSong } from './own-music.ts'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -123,7 +124,8 @@ export function Scenario({ scenario, onExit }: Props) {
   const sound = stage === 'stops' ? stop.id : `${scenario.id}-${stage}`
   const picture = stage === 'stops' ? stop.id : scenario.id
   const muted = useMuted()
-  const piece = muted ? undefined : scenario.music?.[sound]
+  const own = ownSong(sound)
+  const piece = muted ? undefined : own ? own.title : scenario.music?.[sound]
   const nextSound = stage === 'intro' ? stop.id : next?.id
   useEffect(() => {
     // All have music for the beginning, which already plays in the list.
