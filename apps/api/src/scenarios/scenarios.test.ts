@@ -89,6 +89,15 @@ test('each voyage of Cartier begins in Saint-Malo', () => {
   }
 })
 
+test('two trips of Marco Polo begin in Khanbaliq', () => {
+  const stops = findScenario('polo', 'en')?.stops ?? []
+  const court = stops.find((stop) => stop.id === 'polo-khanbaliq')
+  for (const traveller of [2, 3]) {
+    const first = stops.find((stop) => stop.traveller === traveller)
+    expect(first?.route[0]).toEqual([court?.lon, court?.lat])
+  }
+})
+
 test('each scenario has a painting and music for the list', () => {
   const folder = new URL('../../../web/public/', import.meta.url)
   for (const id of ids) {

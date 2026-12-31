@@ -52,7 +52,7 @@ interface Miss extends Coordinates {
  * One for each traveller. They also differ in lightness, for those who see
  * colors differently, and stand out from the green of the answer.
  */
-const ROUTE_COLORS = ['#b45309', '#7c3aed', '#0b3954', '#57534e'] as const
+const ROUTE_COLORS = ['#b45309', '#7c3aed', '#0b3954', '#be185d'] as const
 
 const colorOf = ({ traveller = 0 }: ScenarioStop) =>
   ROUTE_COLORS[traveller] ?? ROUTE_COLORS[0]

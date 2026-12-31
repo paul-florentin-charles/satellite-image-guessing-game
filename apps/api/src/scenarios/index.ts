@@ -8,11 +8,13 @@ import type {
   ScenarioSummary,
   Shape,
 } from '@game/core'
+import { shapes } from '../locations/shapes.ts'
 import { alexander } from './alexander.ts'
 import { cartier } from './cartier.ts'
 import { mozart } from './mozart.ts'
 import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
+import { polo } from './polo.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import { sourcesIn } from './sources.ts'
 import { vinland } from './vinland.ts'
@@ -27,7 +29,14 @@ const pictures: Record<string, Picture | undefined> = JSON.parse(
   readFileSync(new URL('./pictures.json', import.meta.url), 'utf8'),
 )
 
-const scenarios: ScenarioData[] = [odyssey, alexander, vinland, cartier, mozart]
+const scenarios: ScenarioData[] = [
+  odyssey,
+  alexander,
+  vinland,
+  polo,
+  cartier,
+  mozart,
+]
 
 export interface PicturedStop extends Coordinates {
   id: string
@@ -62,7 +71,7 @@ function shapeOf(id: string, stop: StopData): Shape {
     const lines: [number, number][][] = [[[stop.lon, stop.lat]]]
     return { type: 'line', lines, marginKm: stop.radiusKm }
   }
-  const shape = outlines[id]
+  const shape = 'shapeOf' in stop ? shapes[stop.shapeOf] : outlines[id]
   if (!shape) throw new Error(`${id} has no outline`)
   return shape
 }

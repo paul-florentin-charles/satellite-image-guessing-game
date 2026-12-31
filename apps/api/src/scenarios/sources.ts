@@ -128,6 +128,13 @@ const WORKS = {
     ca: 'Dictionary of Canadian Biography',
     it: 'Dictionary of Canadian Biography',
   },
+  polo: {
+    en: 'The Book of Marco Polo',
+    fr: 'Marco Polo, Le Devisement du monde',
+    es: 'Los viajes de Marco Polo',
+    ca: 'Llibre de Marco Polo',
+    it: 'Marco Polo, Il Milione',
+  },
   wikipedia: {
     en: 'Wikipedia',
     fr: 'Wikipédia',
@@ -407,6 +414,61 @@ export const cartierLife = canadian(
 )
 
 export const donnaconaLife = canadian('Donnacona', 'donnacona')
+
+interface PoloChapter {
+  /** In the translation by Yule: its volume, book (0 is the prologue) and chapter. */
+  en: [volume: 1 | 2, book: number, chapter: number]
+  /** Book and chapter. */
+  fr: [number, number]
+  it?: string
+}
+
+/**
+ * Every edition counts its chapters in its own way. The Spanish one on
+ * Wikisource lacks many, so it gets the whole book.
+ */
+export const marcoPolo = ({ en, fr, it }: PoloChapter): SourceData => {
+  const [volume, book, chapter] = en
+  return {
+    work: 'polo',
+    pages: {
+      en: {
+        part: `${book || 'prologue'}.${chapter}`,
+        url: `https://www.gutenberg.org/ebooks/${volume === 1 ? 10636 : 12410}`,
+      },
+      fr: {
+        part: `${fr[0]}.${fr[1]}`,
+        url: wikiUrl(
+          'fr.wikisource',
+          `Le Devisement du monde (français moderne)/Livre ${fr[0]}/Chapitre ${fr[1]}`,
+        ),
+      },
+      es: { url: wikiUrl('es.wikisource', 'Los viajes de Marco Polo') },
+      ...(it && {
+        it: {
+          part: it,
+          url: wikiUrl('it.wikisource', `Il milione (Laterza, 1912)/${it}`),
+        },
+      }),
+    },
+  }
+}
+
+export const poloLife = wikipedia({
+  en: 'Marco Polo',
+  fr: 'Marco Polo',
+  es: 'Marco Polo',
+  ca: 'Marco Polo',
+  it: 'Marco Polo',
+})
+
+export const poloBook = wikipedia({
+  en: 'The Travels of Marco Polo',
+  fr: 'Le Livre de Marco Polo',
+  es: 'Los viajes de Marco Polo',
+  ca: 'Els viatges de Marco Polo',
+  it: 'Il Milione',
+})
 
 /** Used by several parts of the Odyssey. */
 export const odysseyGeography = wikipedia({

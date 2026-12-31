@@ -25,6 +25,8 @@ export type StopData = Coordinates & {
      * as R957835 for a relation.
      */
     | { island: string }
+    /** Its outline is that of this place of the game. */
+    | { shapeOf: string }
   )
 
 type StopTexts = Pick<
