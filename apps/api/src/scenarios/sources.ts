@@ -144,6 +144,43 @@ const WORKS = {
     ca: 'Llibre de Marco Polo',
     it: 'Marco Polo, Il Milione',
   },
+  columbusJournal: {
+    en: 'Journal of Columbus',
+    fr: 'Journal de Christophe Colomb',
+    es: 'Diario de Cristóbal Colón',
+    ca: 'Diari de Cristòfor Colom',
+    it: 'Diario di Cristoforo Colombo',
+  },
+  columbusLetters: {
+    en: 'Letters of Columbus',
+    fr: 'Lettres de Christophe Colomb',
+    es: 'Cartas de Cristóbal Colón',
+    ca: 'Cartes de Cristòfor Colom',
+    it: 'Lettere di Cristoforo Colombo',
+  },
+  chanca: {
+    en: 'Letter of Dr Chanca, 1494',
+    fr: 'Lettre du docteur Chanca, 1494',
+    es: 'Carta del doctor Chanca, 1494',
+    ca: 'Carta del doctor Chanca, 1494',
+    it: 'Lettera del dottor Chanca, 1494',
+  },
+  lasCasas: {
+    en: 'Las Casas, History of the Indies',
+    fr: 'Las Casas, Histoire des Indes',
+    es: 'Las Casas, Historia de las Indias',
+    ca: 'Las Casas, Història de les Índies',
+    it: 'Las Casas, Storia delle Indie',
+  },
+  mendez: {
+    en: 'Testament of Diego Méndez, 1536',
+    fr: 'Testament de Diego Méndez, 1536',
+    es: 'Testamento de Diego Méndez, 1536',
+    ca: 'Testament de Diego Méndez, 1536',
+    it: 'Testamento di Diego Méndez, 1536',
+  },
+  irving: everywhere('Washington Irving, Christopher Columbus'),
+  young: everywhere('Filson Young, Christopher Columbus'),
   wikipedia: {
     en: 'Wikipedia',
     fr: 'Wikipédia',
@@ -438,6 +475,76 @@ export const cartierLife = canadian(
 )
 
 export const donnaconaLife = canadian('Donnacona', 'donnacona')
+
+/** The accounts of all four voyages in English. */
+const VOYAGES = 'https://www.gutenberg.org/ebooks/18571'
+/** His letters in English, each followed by the Spanish original. */
+const SELECT_LETTERS = 'https://www.gutenberg.org/ebooks/77820'
+
+const dayIn = (language: Language, date: string) =>
+  new Intl.DateTimeFormat(language, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(date))
+
+/** What Las Casas copied from the journal of the first voyage, by its days. */
+export const columbusJournal = (date: string): SourceData => ({
+  work: 'columbusJournal',
+  pages: {
+    en: { part: dayIn('en', date), url: VOYAGES },
+    es: {
+      part: dayIn('es', date),
+      url: wikiUrl(
+        'es.wikisource',
+        'Diario de a bordo del primer viaje de Cristóbal Colón',
+      ),
+    },
+  },
+})
+
+/** To the court, to a lady there, and from Jamaica. */
+export const columbusLetter = (year: 1493 | 1500 | 1503): SourceData => ({
+  work: 'columbusLetters',
+  pages: {
+    en: { part: `${year}`, url: VOYAGES },
+    es: { part: `${year}`, url: SELECT_LETTERS },
+  },
+})
+
+/** The physician of the second voyage. */
+export const chanca: SourceData = {
+  work: 'chanca',
+  pages: { en: { url: VOYAGES }, es: { url: SELECT_LETTERS } },
+}
+
+/** The third voyage, from the lost journal of Columbus. */
+export const lasCasas = english('lasCasas', VOYAGES, '1498')
+
+/** One of his captains on the last voyage. */
+export const mendez: SourceData = {
+  work: 'mendez',
+  pages: { en: { url: SELECT_LETTERS }, es: { url: SELECT_LETTERS } },
+}
+
+/** The second volume, of 1828, which follows Las Casas and his son. */
+export const irving = (part: string) =>
+  english('irving', 'https://www.gutenberg.org/ebooks/8519', part)
+
+export const young = english('young', 'https://www.gutenberg.org/ebooks/4116')
+
+export const columbusLife = wikipedia({
+  en: 'Christopher Columbus',
+  fr: 'Christophe Colomb',
+  es: 'Cristóbal Colón',
+  ca: 'Cristòfor Colom',
+  it: 'Cristoforo Colombo',
+})
+
+export const columbusVoyages = wikipedia({
+  en: 'Voyages of Christopher Columbus',
+  fr: 'Voyages de Christophe Colomb',
+  it: 'Viaggi di Cristoforo Colombo',
+})
 
 interface PoloChapter {
   /** In the translation by Yule: its volume, book (0 is the prologue) and chapter. */

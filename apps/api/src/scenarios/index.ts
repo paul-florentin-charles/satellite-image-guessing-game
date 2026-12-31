@@ -12,6 +12,7 @@ import type {
 import { shapes } from '../locations/shapes.ts'
 import { alexander } from './alexander.ts'
 import { cartier } from './cartier.ts'
+import { columbus } from './columbus.ts'
 import { mozart } from './mozart.ts'
 import { withNotes } from './notes.ts'
 import { odyssey } from './odyssey.ts'
@@ -37,6 +38,7 @@ const scenarios: ScenarioData[] = [
   alexander,
   vinland,
   polo,
+  columbus,
   cartier,
   mozart,
   sunshine,

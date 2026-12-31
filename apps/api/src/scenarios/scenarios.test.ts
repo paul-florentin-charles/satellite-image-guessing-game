@@ -90,6 +90,20 @@ test('each voyage of Cartier begins in Saint-Malo', () => {
   }
 })
 
+test('three voyages of Columbus begin in ports of Spain, the last in Cádiz', () => {
+  const stops = findScenario('columbus', 'en')?.stops ?? []
+  const starts = stops.filter((stop) => stop.route.length === 0)
+  expect(starts.map((stop) => stop.title)).toEqual([
+    'Palos',
+    'Cádiz',
+    'Sanlúcar',
+    'Valladolid',
+  ])
+  const cadiz = stops.find((stop) => stop.id === 'columbus-cadiz')
+  const last = stops.find((stop) => stop.traveller === 3)
+  expect(last?.route[0]).toEqual([cadiz?.lon, cadiz?.lat])
+})
+
 test('two trips of Marco Polo begin in Khanbaliq', () => {
   const stops = findScenario('polo', 'en')?.stops ?? []
   const court = stops.find((stop) => stop.id === 'polo-khanbaliq')
