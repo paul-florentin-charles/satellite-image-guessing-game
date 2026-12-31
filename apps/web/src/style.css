@@ -1345,6 +1345,22 @@ dialog form,
   text-align: center;
 }
 
+/* Soft, so that it does not compete with what the screen is about. */
+.menu-button {
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.menu-button:not(.primary) {
+  border-color: light-dark(#bfd0ee, #40506b);
+  background: light-dark(#f3f7fe, #212b3b);
+}
+
+.menu-button:hover:not(.primary) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .scenario-dates {
   font-weight: 600;
 }

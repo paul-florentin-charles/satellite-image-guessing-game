@@ -16,6 +16,7 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
 import { language as currentLanguage, formatDistance, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import {
   rememberAnswers,
   rememberCompleted,
@@ -309,9 +310,7 @@ export function Scenario({ scenario, onExit }: Props) {
         {stage === 'stops' ? (
           <LeaveButton texts={t.scenario} onLeave={onExit} />
         ) : (
-          <button type="button" onClick={onExit}>
-            {t.menu}
-          </button>
+          <MenuButton onClick={onExit} />
         )}
         <div>
           {scenario.title}
@@ -392,14 +391,7 @@ export function Scenario({ scenario, onExit }: Props) {
                 {resuming ? t.scenario.resume(index + 1) : t.scenario.begin}
               </button>
             ) : stage === 'ending' ? (
-              <button
-                type="button"
-                ref={mainButton}
-                className="primary"
-                onClick={onExit}
-              >
-                {t.learn.backToMenu}
-              </button>
+              <MenuButton primary label={t.learn.backToMenu} onClick={onExit} />
             ) : (
               <button
                 type="button"

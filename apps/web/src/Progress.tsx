@@ -14,6 +14,7 @@ import { ClearButton } from './ClearButton.tsx'
 import { progressData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -66,9 +67,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
         </>
       )}
       <div className="actions page-actions">
-        <button type="button" className="primary" onClick={onBack}>
-          {t.menu}
-        </button>
+        <MenuButton primary onClick={onBack} />
       </div>
     </Screen>
   )

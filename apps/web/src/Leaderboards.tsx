@@ -16,6 +16,7 @@ import { useData } from './data.ts'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDate, formatNumber, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -90,9 +91,7 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         me?.canSignIn && <p>{t.leaderboards.signIn}</p>
       )}
       <div className="actions page-actions">
-        <button type="button" className="primary" onClick={onBack}>
-          {t.menu}
-        </button>
+        <MenuButton primary onClick={onBack} />
       </div>
     </Screen>
   )

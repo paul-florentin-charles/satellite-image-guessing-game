@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
-import { t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 
 interface Props {
   texts: { leave: string; stay: string; leaveNow: string; leaveHelp: string }
@@ -12,9 +12,7 @@ export function LeaveButton({ texts, onLeave }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()}>
-        {t.menu}
-      </button>
+      <MenuButton onClick={() => dialog.current?.showModal()} />
       <ConfirmDialog
         ref={dialog}
         title={texts.leave}

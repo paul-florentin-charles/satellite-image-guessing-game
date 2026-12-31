@@ -18,6 +18,7 @@ import type { ChallengeState } from './Game.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { categoryLabel, describeOptions } from './labels.ts'
 import { formatNumber, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { ResultsTable } from './ResultsTable.tsx'
 import { RichText } from './RichText.tsx'
 import { Screen } from './Screen.tsx'
@@ -161,12 +162,9 @@ export function Summary({
         </section>
       )}
       <div className="actions page-actions">
-        <button
-          type="button"
+        <MenuButton
           onClick={next ? () => leaveDialog.current?.showModal() : onExit}
-        >
-          {t.menu}
-        </button>
+        />
         {next ? (
           <button type="button" className="primary" onClick={next}>
             {t.challenge.nextGame}

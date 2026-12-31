@@ -32,6 +32,7 @@ import {
   formatNumber,
   t,
 } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { PlaceName } from './PlaceName.tsx'
 import { Puzzle } from './Puzzle.tsx'
 import { RichText } from './RichText.tsx'
@@ -317,9 +318,7 @@ export function Game(props: Props) {
       className={`game ${mode === 'find' ? 'find' : ''} ${small ? 'small' : ''}`}
     >
       <header>
-        <button type="button" onClick={() => quitDialog.current?.showModal()}>
-          {t.menu}
-        </button>
+        <MenuButton onClick={() => quitDialog.current?.showModal()} />
         <div>
           <span>{t.game.round(round + 1, rounds)}</span>
           <small className="played-options">

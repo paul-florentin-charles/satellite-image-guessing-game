@@ -21,6 +21,7 @@ import {
   formatNumber,
   t,
 } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { Puzzle } from './Puzzle.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -111,9 +112,7 @@ export function Tutorial({ imagePlace, namedPlace, onLearn, onExit }: Props) {
       step={step}
     >
       <header>
-        <button type="button" onClick={onExit}>
-          {t.menu}
-        </button>
+        <MenuButton onClick={onExit} />
         <span>{t.home.howToPlay}</span>
         <strong key={multiplier} className="combo">
           {formatMultiplier(multiplier)}
@@ -190,9 +189,7 @@ function Ending({ onLearn, onExit }: Pick<Props, 'onLearn' | 'onExit'>) {
         <button type="button" onClick={onLearn}>
           {t.tutorial.learnFirst}
         </button>
-        <button type="button" className="primary" onClick={onExit}>
-          {t.learn.backToMenu}
-        </button>
+        <MenuButton primary label={t.learn.backToMenu} onClick={onExit} />
       </div>
     </Screen>
   )

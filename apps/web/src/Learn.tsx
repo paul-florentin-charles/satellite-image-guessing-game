@@ -12,6 +12,7 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { LeaveButton } from './LeaveButton.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, language, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { PlaceName } from './PlaceName.tsx'
 import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
@@ -101,9 +102,7 @@ export function Learn({ places, onMore, loading, onExit }: Props) {
       </table>
       <ShortImageryCredit />
       <div className="actions page-actions">
-        <button type="button" onClick={onExit}>
-          {t.menu}
-        </button>
+        <MenuButton onClick={onExit} />
         {missed.length > 0 && (
           <button
             type="button"
@@ -196,9 +195,7 @@ function Tour({ places, onQuiz, onExit }: TourProps) {
           </button>
           <div className="actions">
             {!next && (
-              <button type="button" onClick={onExit}>
-                {t.learn.backToMenu}
-              </button>
+              <MenuButton label={t.learn.backToMenu} onClick={onExit} />
             )}
             {index > 0 && (
               <button type="button" onClick={() => goTo(index - 1)}>

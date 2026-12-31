@@ -4,6 +4,7 @@ import { historyData, useData } from './data.ts'
 import { Loading } from './Loading.tsx'
 import { categoryLabel } from './labels.ts'
 import { formatDateTime, formatNumber, t } from './language.ts'
+import { MenuButton } from './MenuButton.tsx'
 import { ResultsTable } from './ResultsTable.tsx'
 import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
@@ -69,9 +70,7 @@ export function History({ onBack }: { onBack: () => void }) {
       )}
       {games && games.length > 0 && <ClearButton onCleared={onBack} />}
       <div className="actions page-actions">
-        <button type="button" className="primary" onClick={onBack}>
-          {t.menu}
-        </button>
+        <MenuButton primary onClick={onBack} />
       </div>
     </Screen>
   )
