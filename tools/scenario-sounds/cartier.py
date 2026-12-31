@@ -74,6 +74,9 @@ def read(text):
     for part in text.split(","):
         names, length = part.split()
         length = float(length)
+        if names == "-":
+            at += length
+            continue
         pitches = [pitch(n) for n in names.split("+")]
         every.append(Event(at, length, pitches))
         if max(pitches) >= TUNE_FROM or not tune:
