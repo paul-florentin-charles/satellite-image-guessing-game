@@ -2,9 +2,22 @@ import type { Coordinates } from './geo.ts'
 import type { Language } from './language.ts'
 import type { Position, Shape } from './shape.ts'
 
-/** For the player to choose from. */
+/** Of history, in order. */
+export const PERIODS = [
+  'antiquity',
+  'middle-ages',
+  'early-modern',
+  'modern',
+] as const
+
+export type Period = (typeof PERIODS)[number]
+
+/** For the player to choose from, the oldest first. */
 export interface ScenarioSummary {
   id: string
+  period: Period
+  /** Wikipedia's about the picture in the list, if there is one. */
+  painting?: Pick<Note, 'article' | 'articleLanguage'>
   title: string
   /** When it happened, perhaps roughly. Left out for a legend. */
   dates?: string

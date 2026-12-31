@@ -294,6 +294,13 @@ export const es: Texts = {
   },
 
   scenario: {
+    periods: {
+      antiquity: 'Antigüedad',
+      'middle-ages': 'Edad Media',
+      'early-modern': 'Edad Moderna',
+      modern: 'Edad Contemporánea',
+    },
+    aboutPicture: (title: string) => `Sobre esta imagen: ${title}`,
     music: 'Música:',
     menu: 'Escenarios',
     choose: '¿Qué historia?',

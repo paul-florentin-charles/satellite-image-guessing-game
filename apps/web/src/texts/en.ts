@@ -5,6 +5,7 @@ import type {
   Difficulty,
   GameMode,
   Outcome,
+  Period,
   Scoring,
 } from '@game/core'
 
@@ -313,6 +314,13 @@ export const en = {
   },
 
   scenario: {
+    periods: {
+      antiquity: 'Antiquity',
+      'middle-ages': 'Middle Ages',
+      'early-modern': 'Early modern period',
+      modern: 'Modern period',
+    } as Record<Period, string>,
+    aboutPicture: (title: string) => `About this picture: ${title}`,
     music: 'Music:',
     menu: 'Scenarios',
     choose: 'Which story?',

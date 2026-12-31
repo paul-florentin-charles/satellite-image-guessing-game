@@ -11,6 +11,14 @@ import { arrian, plutarch, wikipedia } from './sources.ts'
 /** Told after Arrian and Plutarch. */
 export const alexander: ScenarioData<AlexanderStop> = {
   id: 'alexander',
+  year: -356,
+  painting: {
+    en: 'Alexander Mosaic',
+    fr: "Mosaïque d'Alexandre",
+    es: 'Mosaico de Issos',
+    ca: "Mosaic d'Alexandre",
+    it: 'Battaglia di Isso (mosaico)',
+  },
   view: [19, 21.5, 79, 46],
   // The map shows three times as much as that of the Odyssey.
   foundKm: 80,

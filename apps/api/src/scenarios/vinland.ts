@@ -11,6 +11,11 @@ import { stops, type VinlandStop } from './vinland/stops.ts'
 /** Told after the two sagas about Greenland and Vinland. */
 export const vinland: ScenarioData<VinlandStop> = {
   id: 'vinland',
+  year: 960,
+  painting: {
+    en: 'Leiv Eirikson Discovering America',
+    es: 'Leiv Erikson Descubriendo América',
+  },
   view: [-78, 45, 14, 70],
   // About as wide as the map of Alexander.
   foundKm: 80,

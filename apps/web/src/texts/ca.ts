@@ -294,6 +294,13 @@ export const ca: Texts = {
   },
 
   scenario: {
+    periods: {
+      antiquity: 'Antiguitat',
+      'middle-ages': 'Edat mitjana',
+      'early-modern': 'Edat moderna',
+      modern: 'Edat contemporània',
+    },
+    aboutPicture: (title: string) => `Sobre aquesta imatge: ${title}`,
     music: 'Música:',
     menu: 'Escenaris',
     choose: 'Quina història?',

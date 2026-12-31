@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { LANGUAGES, type Language, nearestInShape } from '@game/core'
+import { LANGUAGES, type Language, nearestInShape, PERIODS } from '@game/core'
 import { expect, test } from 'vitest'
 import { findLocation } from '../locations/index.ts'
 import { findScenario, scenarioStops, scenarioSummaries } from './index.ts'
@@ -96,6 +96,23 @@ test('two trips of Marco Polo begin in Khanbaliq', () => {
     const first = stops.find((stop) => stop.traveller === traveller)
     expect(first?.route[0]).toEqual([court?.lon, court?.lat])
   }
+})
+
+test('the list goes from the oldest story to the latest, by period', () => {
+  const periods = scenarioSummaries('en').map((s) => PERIODS.indexOf(s.period))
+  expect(periods).toEqual(periods.toSorted((a, b) => a - b))
+  expect(ids[0]).toBe('odyssey')
+})
+
+test('links to the article about a picture, in English if need be', () => {
+  const linked = (id: string) =>
+    scenarioSummaries('it').find((s) => s.id === id)?.painting
+  expect(linked('alexander')).toEqual({
+    article: 'Battaglia di Isso (mosaico)',
+    articleLanguage: 'it',
+  })
+  expect(linked('vinland')?.articleLanguage).toBe('en')
+  expect(linked('cartier')).toBeUndefined()
 })
 
 test('each scenario has a painting and music for the list', () => {

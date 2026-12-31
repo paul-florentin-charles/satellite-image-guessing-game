@@ -1008,6 +1008,8 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
       id: 'tale',
       title: 'A tale',
       dates: '1534',
+      period: 'antiquity',
+      painting: { article: 'A mosaic', articleLanguage: 'en' },
       summary: 'Short',
       stopCount: 2,
     },
@@ -1037,6 +1039,13 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   render(<App />)
   await click('Scenarios')
   await screen.findByText('A tale')
+  screen.getByRole('group', { name: 'Antiquity' })
+  const about = screen.getByRole('link', { name: /A mosaic/ })
+  expect(about).toHaveProperty(
+    'href',
+    'https://en.wikipedia.org/wiki/A%20mosaic',
+  )
+  expect(await audit()).toEqual([])
   expect(screen.queryByText('Completed')).toBeNull()
   const lastSound = () => vi.mocked(sounds.playBackground).mock.lastCall?.[0]
   expect(lastSound()).toBe('/sounds/tale-intro.mp3')

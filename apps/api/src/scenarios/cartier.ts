@@ -19,6 +19,7 @@ import {
 /** Told after the accounts of the voyages, by Cartier or his companions. */
 export const cartier: ScenarioData<CartierStop> = {
   id: 'cartier',
+  year: 1534,
   view: [-76, 43, 1, 54.5],
   // Most of it happens on one river, where the places are close together.
   foundKm: 40,

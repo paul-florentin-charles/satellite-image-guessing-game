@@ -2159,6 +2159,8 @@ dialog form,
 
 .scenarios {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   gap: 16px;
 }
 
@@ -2183,6 +2185,48 @@ dialog form,
 
 .scenario-choice > :not(img, input) {
   position: relative;
+}
+
+.menu .scenario-period {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.menu .scenario-period legend {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.scenario-item {
+  position: relative;
+}
+
+/* Small, so that it hides little, but large enough for a finger. */
+.painting-link {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(17 24 39 / 72%);
+  color: #fff;
+  font:
+    700 0.875rem / 1 Georgia,
+    serif;
+  text-decoration: none;
+}
+
+.painting-link:hover {
+  background: #111827;
 }
 
 .dialog-sound {

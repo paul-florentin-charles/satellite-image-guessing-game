@@ -1,10 +1,11 @@
-import type { ScenarioSummary } from '@game/core'
+import { PERIODS, type ScenarioSummary } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
 import { fetchScenarios } from './api.ts'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
 import { completedScenarios, scenarioAnswers } from './memory.ts'
+import { articleUrl } from './places.ts'
 import { SoundButton } from './SoundButton.tsx'
 import { paintingUrl, soundUrl } from './scenario-files.ts'
 import { playBackground } from './sounds.ts'
@@ -88,43 +89,76 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
               role="radiogroup"
               aria-labelledby="scenario-title"
             >
-              {scenarios.map(({ id, title, dates, summary, stopCount }) => {
-                const reached = scenarioAnswers(id).length
+              {PERIODS.map((period) => {
+                const ofPeriod = scenarios.filter((s) => s.period === period)
+                if (ofPeriod.length === 0) return null
                 return (
-                  <label key={id} className="mode scenario-choice">
-                    <input
-                      type="radio"
-                      name="Scenario"
-                      checked={chosen === id}
-                      onChange={() => setSelected(id)}
-                    />
-                    <img
-                      className="scenario-painting"
-                      src={paintingUrl(id)}
-                      alt=""
-                    />
-                    <strong>{title}</strong>
-                    {dates && <small className="scenario-dates">{dates}</small>}
-                    <span>{summary}</span>
-                    <small className="scenario-facts">
-                      {t.scenario.stops(stopCount)}
-                      {reached > 0 && (
-                        <span className="in-progress">
-                          <ButtonIcon name="route" />
-                          {t.scenario.inProgress(
-                            Math.min(reached + 1, stopCount),
-                            stopCount,
-                          )}
-                        </span>
-                      )}
-                      {completed.includes(id) && (
-                        <span className="completed">
-                          <ButtonIcon name="check" />
-                          {t.scenario.completed}
-                        </span>
-                      )}
-                    </small>
-                  </label>
+                  <fieldset key={period} className="scenario-period">
+                    <legend>{t.scenario.periods[period]}</legend>
+                    {ofPeriod.map(
+                      ({ id, painting, title, dates, summary, stopCount }) => {
+                        const reached = scenarioAnswers(id).length
+                        return (
+                          <div key={id} className="scenario-item">
+                            <label className="mode scenario-choice">
+                              <input
+                                type="radio"
+                                name="Scenario"
+                                checked={chosen === id}
+                                onChange={() => setSelected(id)}
+                              />
+                              <img
+                                className="scenario-painting"
+                                src={paintingUrl(id)}
+                                alt=""
+                              />
+                              <strong>{title}</strong>
+                              {dates && (
+                                <small className="scenario-dates">
+                                  {dates}
+                                </small>
+                              )}
+                              <span>{summary}</span>
+                              <small className="scenario-facts">
+                                {t.scenario.stops(stopCount)}
+                                {reached > 0 && (
+                                  <span className="in-progress">
+                                    <ButtonIcon name="route" />
+                                    {t.scenario.inProgress(
+                                      Math.min(reached + 1, stopCount),
+                                      stopCount,
+                                    )}
+                                  </span>
+                                )}
+                                {completed.includes(id) && (
+                                  <span className="completed">
+                                    <ButtonIcon name="check" />
+                                    {t.scenario.completed}
+                                  </span>
+                                )}
+                              </small>
+                            </label>
+                            {/* Beside the label, or a click would also choose. */}
+                            {painting && (
+                              <a
+                                className="painting-link"
+                                href={articleUrl(painting)}
+                                hrefLang={painting.articleLanguage}
+                                target="_blank"
+                                rel="noreferrer"
+                                title={t.scenario.aboutPicture(
+                                  painting.article,
+                                )}
+                                aria-label={`${t.scenario.aboutPicture(painting.article)} (Wikipedia)`}
+                              >
+                                W
+                              </a>
+                            )}
+                          </div>
+                        )
+                      },
+                    )}
+                  </fieldset>
                 )
               })}
             </div>

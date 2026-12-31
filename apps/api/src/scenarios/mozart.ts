@@ -12,6 +12,10 @@ import { english, jahn, mozartTour, wikipedia } from './sources.ts'
 /** Told after the letters of the father and the memories of the sister. */
 export const mozart: ScenarioData<MozartStop> = {
   id: 'mozart',
+  year: 1763,
+  painting: {
+    en: 'Portraits of Mozart',
+  },
   view: [-3, 44.6, 15.5, 53.4],
   // The map shows less than that of the Odyssey, and the towns are close.
   foundKm: 40,

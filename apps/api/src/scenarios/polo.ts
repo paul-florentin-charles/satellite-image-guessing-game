@@ -12,6 +12,12 @@ import { marcoPolo, poloBook, poloLife, wikipedia } from './sources.ts'
 /** Told after the book that Marco Polo dictated in prison. */
 export const polo: ScenarioData<PoloStop> = {
   id: 'polo',
+  year: 1271,
+  painting: {
+    en: 'Livre des merveilles (BNF Fr2810)',
+    fr: 'Livre des merveilles (BNF Fr2810)',
+    it: 'Livre des merveilles (BNF Fr2810)',
+  },
   view: [5, -1, 124, 48],
   foundKm: 80,
   hasSounds: true,

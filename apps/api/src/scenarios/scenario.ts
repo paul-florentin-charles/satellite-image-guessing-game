@@ -72,6 +72,10 @@ export interface ScenarioTexts<Stop extends string = string> {
 
 export interface ScenarioData<Stop extends string = string> {
   id: string
+  /** When it begins, negative before Christ. A legend: when it is set. */
+  year: number
+  /** Wikipedia articles about its picture in the list, where there is one. */
+  painting?: Articles
   view: Scenario['view']
   foundKm: Scenario['foundKm']
   /** Leave out if none. They are made by tools/scenario-sounds. */

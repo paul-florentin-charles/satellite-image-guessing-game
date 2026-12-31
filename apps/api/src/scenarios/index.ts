@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import type {
   Coordinates,
   Language,
+  Period,
   Picture,
   Scenario,
   ScenarioStop,
@@ -29,6 +30,7 @@ const pictures: Record<string, Picture | undefined> = JSON.parse(
   readFileSync(new URL('./pictures.json', import.meta.url), 'utf8'),
 )
 
+/** The oldest story first. */
 const scenarios: ScenarioData[] = [
   odyssey,
   alexander,
@@ -36,7 +38,23 @@ const scenarios: ScenarioData[] = [
   polo,
   cartier,
   mozart,
-]
+].sort((a, b) => a.year - b.year)
+
+/** As historians usually divide the history of Europe. */
+function periodOf(year: number): Period {
+  if (year < 476) return 'antiquity'
+  if (year < 1492) return 'middle-ages'
+  return year < 1789 ? 'early-modern' : 'modern'
+}
+
+/** In this language, or else in English. */
+const articleFor = (
+  articles: { en: string } & Partial<Record<Language, string>>,
+  language: Language,
+) => ({
+  article: articles[language] ?? articles.en,
+  articleLanguage: articles[language] ? language : ('en' as const),
+})
 
 export interface PicturedStop extends Coordinates {
   id: string
@@ -125,7 +143,6 @@ function describe(scenario: ScenarioData, language: Language): Scenario {
       const texts = stops[key]
       if (!texts) return []
       const { lat, lon, widthKm, articles, traveller } = stop
-      const article = articles[language]
       const placed: ScenarioStop = {
         ...texts,
         id: stopId(id, key),
@@ -133,8 +150,7 @@ function describe(scenario: ScenarioData, language: Language): Scenario {
         lon,
         widthKm,
         shape: shapeOf(stopId(id, key), stop),
-        article: article ?? articles.en,
-        articleLanguage: article ? language : 'en',
+        ...articleFor(articles, language),
         sources: sourcesIn(stop.sources, language),
         picture: pictureOf(stopId(id, key)),
         ...(traveller !== undefined && { traveller }),
@@ -161,8 +177,10 @@ export function findScenario(
 }
 
 export const scenarioSummaries = (language: Language): ScenarioSummary[] =>
-  scenarios.map(({ id, stops, texts }) => ({
+  scenarios.map(({ id, year, painting, stops, texts }) => ({
     id,
+    period: periodOf(year),
+    ...(painting && { painting: articleFor(painting, language) }),
     title: texts[language].title,
     ...(texts[language].dates && { dates: texts[language].dates }),
     summary: texts[language].summary,

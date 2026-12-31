@@ -11,6 +11,13 @@ import { odysseyGeography, strabo, wikipedia } from './sources.ts'
 /** Told after Homer. */
 export const odyssey: ScenarioData<OdysseyStop> = {
   id: 'odyssey',
+  year: -1200,
+  painting: {
+    en: 'Ulysses and the Sirens (Waterhouse)',
+    fr: 'Ulysse et les Sirènes (Waterhouse)',
+    es: 'Ulises y las sirenas (cuadro de John William Waterhouse)',
+    ca: 'Ulisses i les sirenes (Waterhouse)',
+  },
   view: [6, 32.5, 28, 43],
   foundKm: 50,
   hasSounds: true,
