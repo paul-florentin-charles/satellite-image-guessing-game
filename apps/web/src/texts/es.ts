@@ -138,6 +138,7 @@ export const es: Texts = {
   },
 
   game: {
+    about: 'Sobre este lugar',
     round: (n, of) => `Ronda ${n} / ${of}`,
     find: (name) => `Encuentra **${name}**`,
     clickMap: 'Haz clic en el mapa donde creas que está el lugar',

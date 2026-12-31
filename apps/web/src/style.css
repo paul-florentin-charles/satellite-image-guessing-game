@@ -714,7 +714,7 @@ button:disabled {
   cursor: zoom-out;
 }
 
-.puzzle img {
+.puzzle-toggle img {
   display: block;
   width: 100%;
   height: 100%;
@@ -774,6 +774,84 @@ button:disabled {
   color: #fff;
   line-height: 24px;
   text-decoration: none;
+}
+
+/* A small card: over the image, or over the map if that fills the screen. */
+.about {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  left: 10px;
+  box-sizing: border-box;
+  /* Leaves room for the credits, in the other corner. */
+  width: min(440px, 100% - 64px);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 1px 8px rgb(0 0 0 / 40%);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.about:has([aria-expanded="false"]) {
+  width: auto;
+  max-width: calc(100% - 64px);
+}
+
+.about-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: none;
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Some are long. */
+.about-kind {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
+
+.about-kind::first-letter {
+  text-transform: uppercase;
+}
+
+.about-fold {
+  display: flex;
+}
+
+.about-text {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px 10px;
+}
+
+.about-photo {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.about-extract {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.about-credit {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .guess {

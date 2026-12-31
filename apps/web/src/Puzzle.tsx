@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
 import { t } from './language.ts'
@@ -11,10 +12,12 @@ interface Props {
   loading?: boolean
   small: boolean
   onToggle: () => void
+  /** Over the bottom of the image. */
+  children?: ReactNode
 }
 
 /** The satellite image to guess, which a click makes smaller or larger. */
-export function Puzzle({ image, loading, small, onToggle }: Props) {
+export function Puzzle({ image, loading, small, onToggle, children }: Props) {
   return (
     <section className="puzzle">
       <button
@@ -39,6 +42,7 @@ export function Puzzle({ image, loading, small, onToggle }: Props) {
       </button>
       {(loading || !image) && <Loading over="parent" />}
       <ShortImageryCredit />
+      {children}
     </section>
   )
 }

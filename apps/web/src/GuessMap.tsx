@@ -17,7 +17,14 @@ import {
   setWorkerUrl,
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { imageryCreditHtml } from './ImageryCredit.tsx'
 import { Loading } from './Loading.tsx'
 import { formatNumber, t, useLanguage } from './language.ts'
@@ -313,6 +320,8 @@ interface Props {
   missed?: (Coordinates & { label: string }) | undefined
   /** Where the opponent guessed. */
   rival?: (Coordinates & { label: string }) | undefined
+  /** Over the bottom left of the map, which keeps the answer clear of it. */
+  children?: ReactNode
 }
 
 export function GuessMap({
@@ -336,7 +345,9 @@ export function GuessMap({
   arrived = false,
   missed,
   rival,
+  children,
 }: Props) {
+  const covered = children !== undefined && children !== false
   // The same point for the same place, or the map would move again when only
   // its name changes, with the language.
   const { lat, lon } = place ?? {}
@@ -771,10 +782,11 @@ export function GuessMap({
       bounds.extend(shapeBounds(shape, path.at(-1)?.lon ?? answer.lon))
     }
     const left = thumbnailShown ? thumbnailWidth() + 60 : 90
+    const bottom = covered ? 180 : 90
     // The map may just have changed width.
     map.resize()
     map.fitBounds(bounds, {
-      padding: { top: 90, right: 90, bottom: 90, left },
+      padding: { top: 90, right: 90, bottom, left },
       // With a route, keeps part of it in sight.
       maxZoom: view ? 7 : guess ? 12 : 4,
       // At once after a guess, gently when the player asks for it.
@@ -783,7 +795,17 @@ export function GuessMap({
       bearing: 0,
       pitch: 0,
     })
-  }, [map, guess, answer, shape, thumbnailShown, globe, recentered, view])
+  }, [
+    map,
+    guess,
+    answer,
+    shape,
+    thumbnailShown,
+    globe,
+    recentered,
+    view,
+    covered,
+  ])
 
   useEffect(() => {
     if (!map || !styleReady) return
@@ -941,6 +963,7 @@ export function GuessMap({
           ))}
         </ul>
       )}
+      {children}
       <div className="map-switch">
         {satelliteAllowed && (
           <button

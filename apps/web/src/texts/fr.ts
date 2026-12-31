@@ -138,6 +138,7 @@ export const fr: Texts = {
   },
 
   game: {
+    about: 'À propos de ce lieu',
     round: (n, of) => `Manche ${n} / ${of}`,
     find: (name) => `Trouvez **${name}**`,
     clickMap: 'Cliquez sur la carte là où vous pensez que se trouve le lieu',

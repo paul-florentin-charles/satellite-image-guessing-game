@@ -6,11 +6,18 @@ const LEARNED_KEY = 'learned-places'
 const LEARNED_LENGTH = 500
 const COMPLETED_KEY = 'completed-scenarios'
 const REACHED_KEY = 'scenario-answers'
+const ABOUT_KEY = 'about-folded'
 
 export const hasSeenTutorial = () =>
   localStorage.getItem(TUTORIAL_KEY) === 'true'
 
 export const rememberTutorial = () => localStorage.setItem(TUTORIAL_KEY, 'true')
+
+/** Whether the text about a revealed place is folded, also the next time. */
+export const aboutFolded = () => localStorage.getItem(ABOUT_KEY) === 'true'
+
+export const rememberAboutFolded = (folded: boolean) =>
+  localStorage.setItem(ABOUT_KEY, String(folded))
 
 /** Ids of the scenarios followed to their end, however well. */
 export const completedScenarios = (): string[] =>

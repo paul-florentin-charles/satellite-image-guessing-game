@@ -89,6 +89,7 @@ const result = (round: number): RoundResult => ({
 beforeEach(() => {
   vi.resetAllMocks()
   forgetData()
+  localStorage.removeItem('about-folded')
   let games = 0
   vi.mocked(api.createGame).mockImplementation(async (options) => ({
     gameId: `game-${++games}`,
@@ -105,6 +106,7 @@ beforeEach(() => {
   vi.mocked(api.sendGuess).mockImplementation(async (_id, round) =>
     result(round),
   )
+  vi.mocked(api.fetchPreview).mockRejectedValue(new Error('offline'))
   // Not every jsdom version can open dialogs.
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true
@@ -320,7 +322,8 @@ test('links to Wikipedia, with a preview on hover', async () => {
   })
   screen.getByText(/, Country/)
   expect(link.href).toBe('https://en.wikipedia.org/wiki/Article%201')
-  expect(api.fetchPreview).not.toHaveBeenCalled()
+  // Shown below the image as well.
+  await click('Cities')
   await user.hover(link)
   await screen.findByText('A nice place.')
   expect(api.fetchPreview).toHaveBeenCalledWith(
@@ -328,6 +331,31 @@ test('links to Wikipedia, with a preview on hover', async () => {
   )
   await user.unhover(link)
   expect(screen.queryByText('A nice place.')).toBeNull()
+})
+
+test('tells a little about each place once it is revealed', async () => {
+  vi.mocked(api.fetchPreview).mockImplementation(async ({ article }) => ({
+    text: `About ${article}.`,
+    description: 'A town',
+    imageUrl: undefined,
+  }))
+  await openGame()
+  await click('map')
+  // Asking Wikipedia earlier would tell which place it is.
+  expect(api.fetchPreview).not.toHaveBeenCalled()
+  await click('Guess')
+  await screen.findByText('About Article 1.')
+  await click('A town')
+  expect(screen.queryByText('About Article 1.')).toBeNull()
+  await click('Next round')
+  await screen.findByText('Round 2 / 2')
+  expect(screen.queryByText('A town')).toBeNull()
+  await playRound()
+  // It stays folded.
+  await screen.findByText('A town')
+  expect(screen.queryByText('About Article 2.')).toBeNull()
+  await click('A town')
+  screen.getByText('About Article 2.')
 })
 
 test('the map can be recentered once the answer is there', async () => {

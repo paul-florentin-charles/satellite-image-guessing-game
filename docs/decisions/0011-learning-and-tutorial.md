@@ -16,4 +16,5 @@
 - The browser remembers up to 500 learned places, to bring new ones first. Lessons do not count as seen in the games.
 - The quiz is measured in the browser: there is nothing to gain by cheating.
 - The text comes from Wikipedia while reading, as for the previews. Without it, the lesson still works.
+- After each round played alone or in a challenge, a small card tells a little about the place: the same Wikipedia summary, cut to a few lines. It is only asked for once the server has revealed the place, and can be folded. Not against another player, where the next round starts by itself.
 - Animations are off for people whose system asks for less motion.

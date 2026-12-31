@@ -14,6 +14,7 @@ import {
   type VersusEnd,
 } from '@game/core'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AboutPlace } from './AboutPlace.tsx'
 import {
   closeImage,
   fetchPlaces,
@@ -286,6 +287,12 @@ export function Game(props: Props) {
   const opponentTotal =
     end?.opponentScore ?? results.at(-1)?.opponent?.total ?? 0
 
+  // Against another player there is no time to read.
+  const about = result && !versus && (
+    <AboutPlace key={result.answer.id} place={result.answer} />
+  )
+  const besideImage = mode === 'guess' && !small
+
   const mainButton = useMainButton()
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: another button takes the place of the last one
@@ -373,7 +380,9 @@ export function Game(props: Props) {
           loading={busy && result !== undefined}
           small={small}
           onToggle={() => setSmall(!small)}
-        />
+        >
+          {besideImage && about}
+        </Puzzle>
       )}
       <section className="guess">
         <GuessMap
@@ -391,7 +400,9 @@ export function Game(props: Props) {
           rival={rival}
           onGuess={result || timeUp || sent ? undefined : setGuess}
           recentered={recentered}
-        />
+        >
+          {besideImage ? undefined : about}
+        </GuessMap>
         <footer>
           <div role="status">
             {error ? (

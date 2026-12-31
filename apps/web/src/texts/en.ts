@@ -153,6 +153,7 @@ export const en = {
   },
 
   game: {
+    about: 'About this place',
     round: (n: number, of: number) => `Round ${n} / ${of}`,
     find: (name: string) => `Find **${name}**`,
     clickMap: 'Click the map where you think the place is',
