@@ -462,5 +462,45 @@
   "polo-genoa": {
     "credit": "Nuremberg Chronicle, 1493",
     "url": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_f_58v_1.png"
+  },
+  "sunshine-oakland": {
+    "credit": "Oakland, California, 1900",
+    "url": "https://commons.wikimedia.org/wiki/File:Oakland_california_1900.jpg"
+  },
+  "sunshine-los-angeles": {
+    "credit": "B. W. Pierce, 1894",
+    "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California,_1894._LOC_75693096.jpg"
+  },
+  "sunshine-austin": {
+    "credit": "Augustus Koch, 1873",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_map-Austin-1873-sm.jpg"
+  },
+  "sunshine-sunrise": {
+    "credit": "Winslow Homer, 1886",
+    "url": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Thornhill_Bar_(Florida)_(1886).jpg"
+  },
+  "sunshine-atlanta": {
+    "credit": "Augustus Koch, 1892",
+    "url": "https://commons.wikimedia.org/wiki/File:Atlanta_Koch_map_1892.jpg"
+  },
+  "sunshine-new-york": {
+    "credit": "C. R. Parsons, Currier & Ives, 1879",
+    "url": "https://commons.wikimedia.org/wiki/File:Currier_%26_Ives_Brooklyn2.jpg"
+  },
+  "sunshine-boston": {
+    "credit": "Currier & Ives, 1873",
+    "url": "https://commons.wikimedia.org/wiki/File:The_City_of_Boston_LCCN2001696069.jpg"
+  },
+  "sunshine-montreal": {
+    "credit": "Edwin Whitefield, 1850",
+    "url": "https://commons.wikimedia.org/wiki/File:Montreal_from_the_Top_of_the_Mountain_-_1850_-_Edwin_Whitefield.jpg"
+  },
+  "sunshine-chicago": {
+    "credit": "Currier & Ives, 1892",
+    "url": "https://commons.wikimedia.org/wiki/File:The_city_of_Chicago._LOC_75693210.jpg"
+  },
+  "sunshine-london": {
+    "credit": "J. M. W. Turner, 1809",
+    "url": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_London_from_Greenwich_Park_-_Google_Art_Project.jpg"
   }
 }

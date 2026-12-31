@@ -74,6 +74,8 @@ export interface ScenarioData<Stop extends string = string> {
   id: string
   /** When it begins, negative before Christ. A legend: when it is set. */
   year: number
+  /** Kept, but shown to nobody: not in the list, and its address leads nowhere. */
+  hidden?: true
   /** Wikipedia articles about its picture in the list, where there is one. */
   painting?: Articles
   view: Scenario['view']

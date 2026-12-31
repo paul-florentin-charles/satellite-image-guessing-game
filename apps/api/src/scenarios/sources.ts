@@ -1,5 +1,14 @@
 import { LANGUAGES, type Language, type Source } from '@game/core'
 
+/** A name that is not translated, such as that of a newspaper. */
+const everywhere = (name: string): Record<Language, string> => ({
+  en: name,
+  fr: name,
+  es: name,
+  ca: name,
+  it: name,
+})
+
 /** As they are called in each language. Titles of modern works stay as is. */
 const WORKS = {
   odyssey: {
@@ -149,6 +158,21 @@ const WORKS = {
     ca: 'Ernle Bradford, Ulysses Found',
     it: 'Ernle Bradford, Ulysses Found',
   },
+  latimes: everywhere('Los Angeles Times'),
+  variety: everywhere('Variety'),
+  guardian: everywhere('The Guardian'),
+  deadline: everywhere('Deadline'),
+  statesman: everywhere('Austin American-Statesman'),
+  newtimes: everywhere('Miami New Times'),
+  roughdraft: everywhere('Rough Draft Atlanta'),
+  nme: everywhere('NME'),
+  billboard: everywhere('Billboard'),
+  billboardCanada: everywhere('Billboard Canada'),
+  boston: everywhere('Boston.com'),
+  wbez: everywhere('WBEZ Chicago'),
+  suntimes: everywhere('Chicago Sun-Times'),
+  attitude: everywhere('Attitude'),
+  timeout: everywhere('Time Out London'),
 } satisfies Record<string, Record<Language, string>>
 
 interface Page {
@@ -468,6 +492,13 @@ export const poloBook = wikipedia({
   es: 'Los viajes de Marco Polo',
   ca: 'Els viatges de Marco Polo',
   it: 'Il Milione',
+})
+
+/** Its list of concerts is that of the promoters, with what was moved. */
+export const sunshineTour = wikipedia({
+  en: 'The Eternal Sunshine Tour',
+  es: 'The Eternal Sunshine Tour',
+  ca: 'The Eternal Sunshine Tour',
 })
 
 /** Used by several parts of the Odyssey. */

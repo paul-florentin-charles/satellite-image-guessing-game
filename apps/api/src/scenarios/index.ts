@@ -18,6 +18,7 @@ import { odyssey } from './odyssey.ts'
 import { polo } from './polo.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import { sourcesIn } from './sources.ts'
+import { sunshine } from './sunshine.ts'
 import { vinland } from './vinland.ts'
 
 /** Written by: npm run scenario-shapes */
@@ -38,7 +39,11 @@ const scenarios: ScenarioData[] = [
   polo,
   cartier,
   mozart,
+  sunshine,
 ].sort((a, b) => a.year - b.year)
+
+/** Hidden ones keep their images, outlines and tests. */
+const shown = scenarios.filter((s) => !s.hidden)
 
 /** As historians usually divide the history of Europe. */
 function periodOf(year: number): Period {
@@ -168,7 +173,7 @@ export function findScenario(
   id: string,
   language: Language,
 ): Scenario | undefined {
-  const scenario = scenarios.find((s) => s.id === id)
+  const scenario = shown.find((s) => s.id === id)
   if (!scenario) return
   const key = `${id}/${language}`
   const found = described.get(key) ?? describe(scenario, language)
@@ -177,7 +182,7 @@ export function findScenario(
 }
 
 export const scenarioSummaries = (language: Language): ScenarioSummary[] =>
-  scenarios.map(({ id, year, painting, stops, texts }) => ({
+  shown.map(({ id, year, painting, stops, texts }) => ({
     id,
     period: periodOf(year),
     ...(painting && { painting: articleFor(painting, language) }),

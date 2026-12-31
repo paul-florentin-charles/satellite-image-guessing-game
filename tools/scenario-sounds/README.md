@@ -22,6 +22,7 @@ Python scripts that compose and mix one loop for each part of a scenario, into `
 - `polo.py`: Italian and other European dances and songs of his time, then the instruments of the countries he passes.
   - After the transcriptions by Andy Hornby in [Richard Robinson's Tunebook](http://richardrobinson.tunebook.org.uk/tune/3480): Saltarello (opening), La Quinte Estampie Real (Venice, ending), Edi beo thu (Acre), Ductia (Ayas), Trotto (Trebizond), La Rotta (return to Venice) and Lamento di Tristano (Genoa). The instruments, speeds and drones are ours. The Italian ones survive in a manuscript a century younger than his travels.
   - Ours: all tunes of Asia, in the scales and on the kinds of instruments of each country. No free score of a tune of that time was found.
+- `sunshine.py`: dreamy pop of our own for the tour of 2026, with instruments of its own: synthesizer, electric piano, bells, bass and drums. It uses no melody or recording of Ariana Grande; `apps/web/own-music/README.md` says how to hear hers.
 
 ## Recordings
 

@@ -3,6 +3,7 @@ import { LANGUAGES, type Language, nearestInShape, PERIODS } from '@game/core'
 import { expect, test } from 'vitest'
 import { findLocation } from '../locations/index.ts'
 import { findScenario, scenarioStops, scenarioSummaries } from './index.ts'
+import { sunshine } from './sunshine.ts'
 
 const ids = scenarioSummaries('en').map((s) => s.id)
 
@@ -96,6 +97,23 @@ test('two trips of Marco Polo begin in Khanbaliq', () => {
     const first = stops.find((stop) => stop.traveller === traveller)
     expect(first?.route[0]).toEqual([court?.lon, court?.lat])
   }
+})
+
+// Not through the list, from which it may be hidden.
+test('each city of the tour has the color of its country', () => {
+  const countries = Object.values(sunshine.stops).map(
+    (stop) => sunshine.texts.en.travellers?.[stop.traveller ?? -1],
+  )
+  expect(countries).toEqual([
+    ...Array(7).fill('United States'),
+    'Canada',
+    'United States',
+    'England',
+  ])
+  // One journey all the same: each city follows from the one before.
+  expect(Object.values(sunshine.stops).some((stop) => 'from' in stop)).toBe(
+    false,
+  )
 })
 
 test('the list goes from the oldest story to the latest, by period', () => {
