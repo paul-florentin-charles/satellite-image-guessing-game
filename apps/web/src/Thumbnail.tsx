@@ -33,9 +33,12 @@ function besideOf(thumbnail: Element) {
 export function Thumbnail({
   placeId,
   size = 72,
+  sizes,
 }: {
   placeId: string
   size?: number
+  /** How wide it is shown, if the style decides. Large ones stay sharp. */
+  sizes?: string
 }) {
   const [large, setLarge] = useState<ReturnType<typeof besideOf>>()
   const [pinned, setPinned] = useState(false)
@@ -89,6 +92,10 @@ export function Thumbnail({
       <img
         className="thumbnail"
         src={thumbnail}
+        {...(sizes && {
+          sizes,
+          srcSet: `${thumbnail} 144w, ${placeImageUrl(placeId, 'full')} 1024w`,
+        })}
         width={size}
         height={size}
         loading="lazy"

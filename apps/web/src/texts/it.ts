@@ -188,6 +188,7 @@ export const it: Texts = {
     combo: 'Combo',
     score: 'Punti',
     noGuess: 'Nessuna risposta',
+    best: 'Miglior round',
     onIt: 'Centrato',
     newAchievements: (n) => (n > 1 ? 'Nuovi obiettivi' : 'Nuovo obiettivo'),
     learnThese: 'Scopri questi luoghi',

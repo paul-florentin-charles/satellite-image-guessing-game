@@ -14,6 +14,17 @@ interface Props {
   results: PastRound[]
 }
 
+export function distanceLabel(
+  { distanceMeters }: Pick<PastRound, 'distanceMeters'>,
+  mode: GameMode,
+) {
+  if (distanceMeters === null) return t.results.noGuess
+  return distanceMeters === 0 && mode === 'find'
+    ? t.results.onIt
+    : formatDistance(distanceMeters)
+}
+
+/** The rounds of a past game. */
 export function ResultsTable({ mode, timed, results }: Props) {
   const combo = results.some((r) => r.multiplier !== undefined)
   return (
@@ -44,13 +55,7 @@ export function ResultsTable({ mode, timed, results }: Props) {
                 </span>
               </div>
             </td>
-            <td data-label={t.results.distance}>
-              {r.distanceMeters === null
-                ? t.results.noGuess
-                : r.distanceMeters === 0 && mode === 'find'
-                  ? t.results.onIt
-                  : formatDistance(r.distanceMeters)}
-            </td>
+            <td data-label={t.results.distance}>{distanceLabel(r, mode)}</td>
             {timed && (
               <>
                 <td data-label={t.results.time}>

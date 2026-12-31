@@ -206,6 +206,7 @@ export const en = {
     combo: 'Combo',
     score: 'Score',
     noGuess: 'No guess',
+    best: 'Best round',
     onIt: 'On it',
     newAchievements: (n: number): string =>
       n > 1 ? 'New achievements' : 'New achievement',

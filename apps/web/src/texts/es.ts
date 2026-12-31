@@ -190,6 +190,7 @@ export const es: Texts = {
     combo: 'Combo',
     score: 'Puntos',
     noGuess: 'Sin respuesta',
+    best: 'Mejor ronda',
     onIt: 'Encima',
     newAchievements: (n) => (n > 1 ? 'Nuevos logros' : 'Nuevo logro'),
     learnThese: 'Descubrir estos lugares',

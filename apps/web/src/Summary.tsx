@@ -8,7 +8,7 @@ import {
   type RoundResult,
   type VersusEnd,
 } from '@game/core'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
@@ -19,8 +19,8 @@ import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { categoryLabel, describeOptions } from './labels.ts'
 import { formatNumber, t } from './language.ts'
 import { MenuButton } from './MenuButton.tsx'
-import { ResultsTable } from './ResultsTable.tsx'
 import { RichText } from './RichText.tsx'
+import { RoundCards } from './RoundCards.tsx'
 import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
@@ -94,6 +94,12 @@ export function Summary({
           </CountUp>
         </h1>
       )}
+      {!versus && (
+        <span
+          className="total-bar"
+          style={{ '--share': total / max } as CSSProperties}
+        />
+      )}
       <small>
         {versus
           ? `${t.versus.name} · ${categoryLabel(options.category)}`
@@ -152,7 +158,7 @@ export function Summary({
         </>
       )}
       {results.length > 0 && (
-        <ResultsTable mode={mode} timed={timed} results={results} />
+        <RoundCards mode={mode} timed={timed} results={results} />
       )}
       <ShortImageryCredit />
       {earned.length > 0 && (

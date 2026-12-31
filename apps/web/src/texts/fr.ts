@@ -190,6 +190,7 @@ export const fr: Texts = {
     combo: 'Combo',
     score: 'Score',
     noGuess: 'Sans réponse',
+    best: 'Meilleure manche',
     onIt: 'Dessus',
     newAchievements: (n) => (n > 1 ? 'Nouveaux succès' : 'Nouveau succès'),
     learnThese: 'Découvrir ces lieux',

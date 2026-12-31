@@ -806,6 +806,26 @@ test('the results show achievements earned in that game only', async () => {
   expect(screen.queryByText('Both ways round')).toBeNull()
 })
 
+test('the results show the points of each place, and the best round', async () => {
+  vi.mocked(api.sendGuess).mockImplementation(async (_id, round) => ({
+    ...result(round),
+    score: round === 0 ? 40 : 100,
+  }))
+  await openGame()
+  for (const next of ['Next round', 'See results']) {
+    await click('map')
+    await click('Guess')
+    await click(next)
+  }
+  await screen.findByText('Best round')
+  const [first, second] = screen.getAllByRole('listitem')
+  expect(first?.textContent).toContain('40 / 167')
+  expect(first?.textContent).not.toContain('Best round')
+  expect(second?.textContent).toContain('100 / 167Best round')
+  expect(second?.textContent).toContain('Distance1.2 km')
+  expect(await audit()).toEqual([])
+})
+
 test('the images of the results get larger on a click, one at a time', async () => {
   await openGame()
   for (const next of ['Next round', 'See results']) {

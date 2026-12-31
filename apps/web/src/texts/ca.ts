@@ -190,6 +190,7 @@ export const ca: Texts = {
     combo: 'Combo',
     score: 'Punts',
     noGuess: 'Sense resposta',
+    best: 'Millor ronda',
     onIt: 'A sobre',
     newAchievements: (n) => (n > 1 ? 'Nous assoliments' : 'Nou assoliment'),
     learnThese: 'Descobreix aquests llocs',
