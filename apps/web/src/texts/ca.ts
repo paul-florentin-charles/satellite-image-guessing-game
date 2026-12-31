@@ -302,6 +302,7 @@ export const ca: Texts = {
     unfold: 'Amplia el text',
     completed: 'Completat',
     sources: 'Fonts:',
+    picture: 'Imatge:',
     sourcesLater: 'Les fonts apareixen amb la resposta: la revelarien.',
     routes: 'Rutes',
     howItWorks: (km) =>

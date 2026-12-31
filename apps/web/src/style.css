@@ -2223,9 +2223,59 @@ dialog form,
   max-width: 68ch;
 }
 
-/* Its color sets the story apart, without lines. */
+/* Over the picture, which needs a little more contrast than a plain page. */
 .scenario .lesson {
-  background: light-dark(#eef3fb, #1c2431);
+  --muted: light-dark(#1f2937, #e5e7eb);
+  --accent: light-dark(#172554, #dbeafe);
+  position: relative;
+  grid-area: 2 / 1;
+}
+
+/*
+ * Behind the text, and still while it scrolls. The picture gets clearer
+ * towards the bottom, and has faded into the color where the satellite image
+ * ends. That color also sets the story apart, without lines.
+ */
+.story-picture {
+  --story: light-dark(#eef3fb, #1c2431);
+  /* Of the satellite image above. */
+  --image-height: 42vh;
+  position: relative;
+  grid-area: 2 / 1;
+  overflow: hidden;
+  background: var(--story);
+}
+
+.story-picture img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - var(--image-height));
+  object-fit: cover;
+  /* Neither black nor white: from 52 to 203 of 255. */
+  filter: contrast(0.59);
+}
+
+/*
+ * The veil that keeps the text easy to read: even on the darkest or lightest
+ * spot of a picture, the contrast is at least 4.5.
+ */
+.story-picture::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(100% - var(--image-height));
+  background: linear-gradient(
+    to top,
+    light-dark(rgb(238 243 251 / 52%), rgb(28 36 49 / 60%)) 45%,
+    var(--story)
+  );
+  content: "";
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .story-picture img {
+    display: none;
+  }
 }
 
 /* The real place, apart from the story. */
@@ -2919,6 +2969,10 @@ dialog form,
   height: 130px;
 }
 
+.folded .story-picture {
+  --image-height: 130px;
+}
+
 .folded .lesson-text {
   padding: 10px 12px;
   font-size: 0.875rem;
@@ -2957,6 +3011,15 @@ dialog form,
 
   .folded .lesson-image > img {
     height: 104px;
+  }
+
+  .story-picture {
+    --image-height: 22vh;
+  }
+
+  /* The image is beside the text. */
+  .folded .story-picture {
+    --image-height: 0px;
   }
 
   .folded .lesson-text {

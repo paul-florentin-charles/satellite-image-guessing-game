@@ -98,6 +98,17 @@ test('each scenario has a painting and music for the list', () => {
   }
 })
 
+test('each stop has a picture, with its page', () => {
+  const folder = new URL('../../../web/public/scenarios/', import.meta.url)
+  for (const id of ids) {
+    for (const { id: stop, picture } of findScenario(id, 'en')?.stops ?? []) {
+      expect(existsSync(new URL(`${stop}.webp`, folder)), stop).toBe(true)
+      expect(picture.credit, stop).not.toBe('')
+      expect(picture.url).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\//)
+    }
+  }
+})
+
 test('a scenario with sounds has one for each of its parts', () => {
   const folder = new URL('../../../web/public/sounds/', import.meta.url)
   for (const id of ids) {

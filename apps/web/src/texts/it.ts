@@ -300,6 +300,7 @@ export const it: Texts = {
     unfold: 'Ingrandisci il testo',
     completed: 'Completato',
     sources: 'Fonti:',
+    picture: 'Immagine:',
     sourcesLater: 'Le fonti compaiono con la risposta: la svelerebbero.',
     routes: 'Percorsi',
     howItWorks: (km) =>

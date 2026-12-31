@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import type {
   Coordinates,
   Language,
+  Picture,
   Scenario,
   ScenarioStop,
   ScenarioSummary,
@@ -19,6 +20,11 @@ import { vinland } from './vinland.ts'
 /** Written by: npm run scenario-shapes */
 const outlines: Record<string, Shape | undefined> = JSON.parse(
   readFileSync(new URL('./shapes.json', import.meta.url), 'utf8'),
+)
+
+/** By the id of the stop. The files are in the public folder of the web app. */
+const pictures: Record<string, Picture | undefined> = JSON.parse(
+  readFileSync(new URL('./pictures.json', import.meta.url), 'utf8'),
 )
 
 const scenarios: ScenarioData[] = [odyssey, alexander, vinland, cartier, mozart]
@@ -59,6 +65,12 @@ function shapeOf(id: string, stop: StopData): Shape {
   const shape = outlines[id]
   if (!shape) throw new Error(`${id} has no outline`)
   return shape
+}
+
+function pictureOf(id: string): Picture {
+  const picture = pictures[id]
+  if (!picture) throw new Error(`${id} has no picture`)
+  return picture
 }
 
 /** With the point where it starts. */
@@ -115,6 +127,7 @@ function describe(scenario: ScenarioData, language: Language): Scenario {
         article: article ?? articles.en,
         articleLanguage: article ? language : 'en',
         sources: sourcesIn(stop.sources, language),
+        picture: pictureOf(stopId(id, key)),
         ...(traveller !== undefined && { traveller }),
         route: routeTo(scenario, key),
       }

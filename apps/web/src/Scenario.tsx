@@ -28,7 +28,7 @@ import { placeImageUrl } from './places.ts'
 import { RichText } from './RichText.tsx'
 import { RouteLine } from './RouteLine.tsx'
 import { Screen } from './Screen.tsx'
-import { soundUrl } from './scenario-files.ts'
+import { paintingUrl, soundUrl } from './scenario-files.ts'
 import {
   playBackground,
   playSound,
@@ -121,6 +121,7 @@ export function Scenario({ scenario, onExit }: Props) {
   )
 
   const sound = stage === 'stops' ? stop.id : `${scenario.id}-${stage}`
+  const picture = stage === 'stops' ? stop.id : scenario.id
   const muted = useMuted()
   const piece = muted ? undefined : scenario.music?.[sound]
   const nextSound = stage === 'intro' ? stop.id : next?.id
@@ -135,7 +136,9 @@ export function Scenario({ scenario, onExit }: Props) {
   useEffect(() => {
     // So that the next one is there at once.
     const image = stage === 'intro' ? stop : next
-    if (image) new Image().src = placeImageUrl(image.id, 'full')
+    if (!image) return
+    new Image().src = placeImageUrl(image.id, 'full')
+    new Image().src = paintingUrl(image.id)
   }, [stage, stop, next])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: new text is read from its start
@@ -265,6 +268,17 @@ export function Scenario({ scenario, onExit }: Props) {
                 </p>
               </aside>
               <Sources sources={stop.sources} />
+              <small className="scenario-sources">
+                {t.scenario.picture}{' '}
+                <a
+                  className="source-link"
+                  href={stop.picture.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {stop.picture.credit}
+                </a>
+              </small>
             </>
           ) : (
             <>
@@ -329,6 +343,15 @@ export function Scenario({ scenario, onExit }: Props) {
         )}
         <Toggles />
       </header>
+      {/* It says nothing that the text does not. */}
+      <div className="story-picture">
+        <img
+          key={picture}
+          className="appear"
+          src={paintingUrl(picture)}
+          alt=""
+        />
+      </div>
       <article ref={article} className="lesson" tabIndex={-1}>
         {text()}
       </article>

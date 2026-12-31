@@ -1000,6 +1000,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
     hint: `Hint for ${title}`,
     outcome: [`End of ${title}`],
     place: 'Nobody is sure',
+    picture: { credit: `Painter of ${title}`, url: 'https://example.com' },
     route: [],
   })
   vi.mocked(api.fetchScenarios).mockResolvedValue([
@@ -1066,6 +1067,7 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Check')
   screen.getByText('End of Near')
   screen.getByText('Source of Near')
+  screen.getByRole('link', { name: 'Painter of Near' })
   await click('Continue the journey')
   // Leaving keeps the place in the story.
   await click('Menu')

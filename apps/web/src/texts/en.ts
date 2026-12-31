@@ -321,6 +321,7 @@ export const en = {
     unfold: 'Enlarge the text',
     completed: 'Completed',
     sources: 'Sources:',
+    picture: 'Picture:',
     sourcesLater:
       'The sources appear with the answer: they would give it away.',
     routes: 'Routes',

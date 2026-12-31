@@ -303,6 +303,7 @@ export const fr: Texts = {
     unfold: 'Agrandir le texte',
     completed: 'Terminé',
     sources: 'Sources :',
+    picture: 'Image :',
     sourcesLater:
       'Les sources apparaissent avec la réponse : elles la dévoileraient.',
     routes: 'Trajets',

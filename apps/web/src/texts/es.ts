@@ -302,6 +302,7 @@ export const es: Texts = {
     unfold: 'Ampliar el texto',
     completed: 'Completado',
     sources: 'Fuentes:',
+    picture: 'Imagen:',
     sourcesLater: 'Las fuentes aparecen con la respuesta: la revelarían.',
     routes: 'Rutas',
     howItWorks: (km) =>

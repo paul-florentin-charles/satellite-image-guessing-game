@@ -20,6 +20,12 @@ export interface Source {
   language: Language
 }
 
+/** A work of art in the public domain. */
+export interface Picture {
+  credit: string
+  url: string
+}
+
 /** Who, where or what something in the story is. */
 export interface Note {
   title: string
@@ -61,6 +67,8 @@ export interface ScenarioStop extends Coordinates {
   place: string
   /** Of the story and of its place. */
   sources: Source[]
+  /** Shown behind the text: who made it, and its page. */
+  picture: Picture
   /** Index in the travellers of the scenario, if it has any. */
   traveller?: number
   /**
