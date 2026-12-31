@@ -3339,3 +3339,125 @@ dialog form,
     transform: translateY(12px);
   }
 }
+
+.statistics-figures {
+  gap: 12px;
+}
+
+.menu .statistics-figures > div {
+  min-width: 96px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* One rounded frame, with the rows of each group under its color. */
+.menu .statistics {
+  width: 720px;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: clip;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu .statistics :is(th, td) {
+  padding: 9px 16px;
+}
+
+.menu .statistics thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.menu .statistics tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
+.menu .statistics tbody th {
+  font-weight: 400;
+}
+
+.menu .statistics .group-row :is(th, td) {
+  background: color-mix(in srgb, var(--group) 12%, var(--surface));
+  font-weight: 700;
+}
+
+.menu .statistics tbody .icon {
+  stroke: var(--group);
+}
+
+/* Below the name of their group. */
+.menu .statistics [class$="-colors"] tr:not(.group-row) .with-icon {
+  padding-left: 16px;
+}
+
+.menu .statistics .not-played {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: normal;
+}
+
+.menu .statistics tfoot :is(th, td) {
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+}
+
+.share-bar {
+  display: block;
+  overflow: hidden;
+  width: 88px;
+  height: 5px;
+  margin: 4px 0 0 auto;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.share-bar::before {
+  display: block;
+  width: calc(var(--share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--group, var(--accent));
+  content: "";
+}
+
+@media (hover: hover) {
+  .menu .statistics tbody tr:not(.group-row):hover {
+    background: color-mix(in srgb, var(--group, var(--accent)) 5%, transparent);
+  }
+}
+
+@media (max-width: 700px) {
+  .statistics-figures {
+    gap: 8px;
+  }
+
+  .menu .statistics-figures > div {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .menu .statistics :is(th, td) {
+    padding: 8px 6px;
+  }
+
+  .menu .statistics [class$="-colors"] tr:not(.group-row) .with-icon {
+    padding-left: 0;
+  }
+
+  .share-bar {
+    width: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .share-bar::before {
+    transform-origin: left;
+    animation: fill-bar 0.7s ease-out backwards;
+  }
+}

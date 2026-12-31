@@ -285,6 +285,7 @@ export const en = {
     averageScore: 'Average score',
     allLevels: 'All levels',
     all: 'All',
+    notPlayed: (categories: string) => `Not played yet: ${categories}`,
     note: 'Average scores leave out what guesses in a row add.',
     earned: (date: string) => `Earned on ${date}`,
   },

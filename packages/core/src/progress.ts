@@ -1,9 +1,11 @@
 import {
-  CATEGORIES,
   type Category,
+  type CategoryGroup,
+  categoriesOf,
   DIFFICULTIES,
   type Difficulty,
   type GameMode,
+  GROUPS,
   isGroup,
   type Topic,
 } from './game.ts'
@@ -291,7 +293,7 @@ export function achievements(games: PlayedGame[]): Achievement[] {
   })
 }
 
-interface RoundStatistics {
+export interface RoundStatistics {
   rounds: number
   /** In the current scoring, whatever the game had, without the multiplier. */
   averageScore: number
@@ -299,13 +301,19 @@ interface RoundStatistics {
   averageMeters: number | null
 }
 
+export interface GroupStatistics extends RoundStatistics {
+  group: CategoryGroup
+  /** Only categories played, in menu order. */
+  categories: ({ category: Category } & RoundStatistics)[]
+}
+
 export interface Statistics extends RoundStatistics {
   games: number
   /** In the current scoring only: the others gave other points. */
   bestScore: number | null
   averageSeconds: number
-  /** Only categories played, in menu order. */
-  categories: ({ category: Category } & RoundStatistics)[]
+  /** Only groups played, in menu order. */
+  groups: GroupStatistics[]
 }
 
 type TimedRound = PlayedRound & { timed: boolean }
@@ -350,9 +358,17 @@ export function statistics(
     games: games.length,
     bestScore: current.length > 0 ? bestScore(current) : null,
     averageSeconds: average(rounds.map((r) => r.seconds)) ?? 0,
-    categories: CATEGORIES.flatMap((category) => {
-      const own = rounds.filter((r) => r.category === category)
-      return own.length > 0 ? [{ category, ...roundStatistics(own) }] : []
+    groups: GROUPS.flatMap((group) => {
+      const categories = categoriesOf(group).flatMap((category) => {
+        const own = rounds.filter((r) => r.category === category)
+        return own.length > 0 ? [{ category, ...roundStatistics(own) }] : []
+      })
+      if (categories.length === 0) return []
+      // Not from the averages: rounds without a guess have no distance.
+      const inGroup = rounds.filter((r) =>
+        categoriesOf(group).includes(r.category),
+      )
+      return [{ group, ...roundStatistics(inGroup), categories }]
     }),
   }
 }

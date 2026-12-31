@@ -56,7 +56,7 @@ The server decides every score and achievement. The browser only displays them.
 - Nothing is saved about achievements. `/api/progress` works them out from all finished games each time, with the game that completed each one, which gives its date and what to show after a game. This replaces the planned `user_achievement` table.
 - So a new achievement counts past games, and achievements follow a guest who signs in. The price: making one harder, or tying its goal to something that grows, such as the number of categories, takes it away from players who have it. Add another one instead.
 - Reading all games of a player takes about half a second for 2,000 of them, measured with PGlite. If that becomes a problem, or when an achievement has to be kept whatever the rules become, save them.
-- Statistics are per mode, because distances mean different things in each. The best score is of games in the current scoring only.
+- Statistics are per mode, because distances mean different things in each. The best score is of games in the current scoring only. They are grouped like the menu. A group's averages are calculated from its rounds, not from the averages of its categories: rounds without a guess have no distance.
 
 ## How step 4 works
 

@@ -266,6 +266,7 @@ export const fr: Texts = {
     averageScore: 'Score moyen',
     allLevels: 'Tous les niveaux',
     all: 'Total',
+    notPlayed: (categories) => `Pas encore joué : ${categories}`,
     note: 'Les scores moyens ne comptent pas ce qu’ajoutent les bonnes réponses d’affilée.',
     earned: (date) => `Obtenu le ${date}`,
   },

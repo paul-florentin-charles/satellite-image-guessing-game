@@ -45,7 +45,7 @@ test('a new player has earned nothing', () => {
     averageMeters: null,
     averageSeconds: 0,
     bestScore: null,
-    categories: [],
+    groups: [],
     levels: [],
   })
 })
@@ -170,6 +170,7 @@ test('statistics keep modes apart, and the best score to the current scoring', (
       rounds: [
         round({ distanceMeters: 0, seconds: 10 }),
         round({ distanceMeters: null, seconds: 60 }),
+        round({ category: 'sea', distanceMeters: 3000, seconds: 60 }),
         round({ category: 'city', distanceMeters: 0, seconds: 35 }),
       ],
     }),
@@ -179,14 +180,37 @@ test('statistics keep modes apart, and the best score to the current scoring', (
   ]
   expect(statistics(games, 'guess')).toEqual({
     games: 3,
-    rounds: 3,
-    averageScore: (167 + 0 + 150) / 3,
-    averageMeters: 0,
-    averageSeconds: 35,
+    rounds: 4,
+    averageScore: (167 + 0 + 132 + 150) / 4,
+    averageMeters: 1000,
+    averageSeconds: 41.25,
     bestScore: 400,
-    categories: [
-      { category: 'lake', rounds: 2, averageScore: 83.5, averageMeters: 0 },
-      { category: 'city', rounds: 1, averageScore: 150, averageMeters: 0 },
+    groups: [
+      {
+        group: 'geophysical',
+        rounds: 3,
+        averageScore: (167 + 0 + 132) / 3,
+        // Only of the two rounds with a guess.
+        averageMeters: 1500,
+        categories: [
+          {
+            category: 'sea',
+            rounds: 1,
+            averageScore: 132,
+            averageMeters: 3000,
+          },
+          { category: 'lake', rounds: 2, averageScore: 83.5, averageMeters: 0 },
+        ],
+      },
+      {
+        group: 'administrative',
+        rounds: 1,
+        averageScore: 150,
+        averageMeters: 0,
+        categories: [
+          { category: 'city', rounds: 1, averageScore: 150, averageMeters: 0 },
+        ],
+      },
     ],
   })
 })

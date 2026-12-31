@@ -561,7 +561,13 @@ test('progress counts finished games of this player only', async () => {
   expect(guess).toMatchObject({
     games: 1,
     bestScore: game?.score,
-    categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
+    groups: [
+      {
+        group: 'geophysical',
+        rounds: ROUNDS_PER_GAME,
+        categories: [{ category: 'sea', rounds: ROUNDS_PER_GAME }],
+      },
+    ],
   })
   expect(find.games).toBe(0)
   expect((await browser(app).progress()).statistics.guess.games).toBe(0)

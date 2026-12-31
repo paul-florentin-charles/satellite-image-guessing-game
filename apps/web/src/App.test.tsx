@@ -777,6 +777,10 @@ test('shows statistics per mode and level, and achievements', async () => {
   await click('Your progress')
   await screen.findByText('456')
   screen.getByText('Seas and gulfs')
+  // Each group has its total, and what is still to play.
+  screen.getByRole('row', { name: /^Geophysical 2 2,000/ })
+  screen.getByText('Not played yet: Countries · States and regions · Cities')
+  expect(await audit()).toEqual([])
   screen.getByText('Achievements: 1 of 22')
   screen.getByText('Earned on Dec 27, 2026')
   // The level is in a table next to the others, or alone.

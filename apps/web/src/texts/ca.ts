@@ -266,6 +266,7 @@ export const ca: Texts = {
     averageScore: 'Puntuació mitjana',
     allLevels: 'Tots els nivells',
     all: 'Total',
+    notPlayed: (categories) => `Encara sense jugar: ${categories}`,
     note: 'Les puntuacions mitjanes no inclouen el que sumen les bones respostes seguides.',
     earned: (date) => `Aconseguit: ${date}`,
   },

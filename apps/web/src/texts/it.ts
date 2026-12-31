@@ -264,6 +264,7 @@ export const it: Texts = {
     averageScore: 'Punteggio medio',
     allLevels: 'Tutti i livelli',
     all: 'Totale',
+    notPlayed: (categories) => `Non ancora giocate: ${categories}`,
     note: 'I punteggi medi non contano ciò che aggiungono le buone risposte di fila.',
     earned: (date) => `Ottenuto il ${date}`,
   },

@@ -1,17 +1,24 @@
 import {
+  type CategoryGroup,
+  categoriesOf,
   DIFFICULTIES,
   type Difficulty,
   GAME_MODES,
   type GameMode,
+  GROUPS,
+  type GroupStatistics,
   type ModeStatistics,
+  maxScore,
+  type RoundStatistics,
   type Statistics as StatisticsData,
 } from '@game/core'
-import { type ReactNode, useState } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ClearButton } from './ClearButton.tsx'
 import { progressData, useData } from './data.ts'
+import { GROUP_ICONS } from './GroupChoice.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDistance, formatNumber, t } from './language.ts'
 import { MenuButton } from './MenuButton.tsx'
@@ -87,10 +94,27 @@ function StatisticsOf(props: {
   )
 }
 
+/** The columns that both tables end with. */
+function Averages({ data }: { data: RoundStatistics }) {
+  const { averageMeters, averageScore } = data
+  return (
+    <>
+      <td>{distance(averageMeters)}</td>
+      <td>
+        {points(averageScore)}
+        <span
+          className="share-bar"
+          style={{ '--share': averageScore / maxScore() } as CSSProperties}
+        />
+      </td>
+    </>
+  )
+}
+
 /** Next to each other, to compare them. */
 function Levels({ levels }: Pick<ModeStatistics, 'levels'>) {
   return (
-    <table>
+    <table className="statistics">
       <thead>
         <tr>
           <th>{t.playDialog.difficulty}</th>
@@ -103,11 +127,10 @@ function Levels({ levels }: Pick<ModeStatistics, 'levels'>) {
       <tbody>
         {levels.map((level) => (
           <tr key={level.difficulty}>
-            <td>{t.difficulties[level.difficulty]}</td>
+            <th scope="row">{t.difficulties[level.difficulty]}</th>
             <td>{formatNumber(level.games)}</td>
             <td>{points(level.bestScore)}</td>
-            <td>{distance(level.averageMeters)}</td>
-            <td>{points(level.averageScore)}</td>
+            <Averages data={level} />
           </tr>
         ))}
       </tbody>
@@ -115,11 +138,62 @@ function Levels({ levels }: Pick<ModeStatistics, 'levels'>) {
   )
 }
 
+/** The rows of a group: its totals, then those of its categories. */
+function Group({
+  group,
+  data,
+}: {
+  group: CategoryGroup
+  data?: GroupStatistics
+}) {
+  const played = data?.categories.map((c) => c.category) ?? []
+  const missing = categoriesOf(group).filter((c) => !played.includes(c))
+  return (
+    <tbody className={`${group}-colors`}>
+      <tr className="group-row">
+        <th scope="rowgroup" {...(!data && { colSpan: 4 })}>
+          <div className="with-icon">
+            <CategoryIcon name={GROUP_ICONS[group]} />
+            {t.groups[group]}
+          </div>
+        </th>
+        {data && (
+          <>
+            <td>{formatNumber(data.rounds)}</td>
+            <Averages data={data} />
+          </>
+        )}
+      </tr>
+      {data?.categories.map((c) => (
+        <tr key={c.category}>
+          <th scope="row">
+            <div className="with-icon">
+              <CategoryIcon name={c.category} />
+              {t.categories[c.category]}
+            </div>
+          </th>
+          <td>{formatNumber(c.rounds)}</td>
+          <Averages data={c} />
+        </tr>
+      ))}
+      {missing.length > 0 && (
+        <tr>
+          <td className="not-played" colSpan={4}>
+            {t.progress.notPlayed(
+              missing.map((c) => t.categories[c]).join(' · '),
+            )}
+          </td>
+        </tr>
+      )}
+    </tbody>
+  )
+}
+
 function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
   const { data, children } = props
   return (
     <>
-      <dl className="figures">
+      <dl className="figures statistics-figures">
         <Figure label={t.progress.games} value={formatNumber(data.games)} />
         <Figure label={t.progress.bestScore} value={points(data.bestScore)} />
         <Figure
@@ -128,7 +202,7 @@ function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
         />
       </dl>
       {children}
-      <table>
+      <table className="statistics">
         <thead>
           <tr>
             <th>{t.progress.category}</th>
@@ -137,27 +211,15 @@ function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
             <th>{t.progress.averageScore}</th>
           </tr>
         </thead>
-        <tbody>
-          {data.categories.map((c) => (
-            <tr key={c.category}>
-              <td>
-                <div className="with-icon">
-                  <CategoryIcon name={c.category} />
-                  {t.categories[c.category]}
-                </div>
-              </td>
-              <td>{formatNumber(c.rounds)}</td>
-              <td>{distance(c.averageMeters)}</td>
-              <td>{points(c.averageScore)}</td>
-            </tr>
-          ))}
-        </tbody>
+        {GROUPS.map((group) => {
+          const own = data.groups.find((g) => g.group === group)
+          return <Group key={group} group={group} {...(own && { data: own })} />
+        })}
         <tfoot>
           <tr>
             <th scope="row">{t.progress.all}</th>
             <td>{formatNumber(data.rounds)}</td>
-            <td>{distance(data.averageMeters)}</td>
-            <td>{points(data.averageScore)}</td>
+            <Averages data={data} />
           </tr>
         </tfoot>
       </table>
