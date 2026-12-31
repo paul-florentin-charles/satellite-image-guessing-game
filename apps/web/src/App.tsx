@@ -7,6 +7,8 @@ import {
   type RevealedPlace,
   type Scenario,
   TUTORIAL_PLACES,
+  type VersusOptions,
+  type VersusStart,
 } from '@game/core'
 import { useEffect, useState } from 'react'
 import {
@@ -16,6 +18,7 @@ import {
   fetchMe,
   fetchPlaces,
   fetchScenario,
+  leaveVersus,
   preloadImage,
   signIn,
   signOut,
@@ -29,6 +32,7 @@ import { Menu } from './Menu.tsx'
 import { learnedPlaces, rememberLearned, rememberTutorial } from './memory.ts'
 import { Profile } from './Profile.tsx'
 import { Progress } from './Progress.tsx'
+import { Search } from './Search.tsx'
 import { playBackground, playSound } from './sounds.ts'
 import { withTimeLimits } from './time-limits.ts'
 import { keepSame, useNewLanguage } from './useNewLanguage.ts'
@@ -50,12 +54,19 @@ export function App() {
     mode: 'guess',
     category: 'geophysical',
   })
+  const [versusOptions, setVersusOptions] = useState<VersusOptions>({
+    mode: 'guess',
+    category: 'geophysical',
+  })
   const [screen, setScreen] = useState<
     'menu' | 'history' | 'progress' | 'leaderboards' | 'profile'
   >('menu')
   const [me, setMe] = useState<Me>()
   const [game, setGame] = useState<GameStart>()
   const [challenge, setChallenge] = useState<GameStart[]>()
+  /** Of the search that is running, if any. */
+  const [searching, setSearching] = useState(false)
+  const [versus, setVersus] = useState<VersusStart>()
   const [lesson, setLesson] = useState<{
     places: RevealedPlace[]
     /** Those of a game, rather than new ones. */
@@ -93,6 +104,8 @@ export function App() {
   function closeAll() {
     setGame(undefined)
     setChallenge(undefined)
+    setSearching(false)
+    setVersus(undefined)
     setLesson(undefined)
     setTutorial(undefined)
     setScenario(undefined)
@@ -133,6 +146,29 @@ export function App() {
       if (firstImage) await preloadImage(firstImage)
       return () => setChallenge(games)
     })
+
+  async function searchVersus() {
+    setError(undefined)
+    closeAll()
+    setSearching(true)
+  }
+
+  function endSearch(reason: 'search' | 'cancelled') {
+    closeAll()
+    setError(reason)
+  }
+
+  async function startVersus(found: VersusStart) {
+    try {
+      setMapScreens(await loadMapScreens())
+      closeAll()
+      setVersus(found)
+      playSound('start')
+    } catch {
+      leaveVersus(found.gameId)
+      endSearch('search')
+    }
+  }
 
   const learn = () =>
     open(async () => {
@@ -219,6 +255,29 @@ export function App() {
         />
       )
     }
+    if (searching) {
+      return (
+        <Search
+          options={versusOptions}
+          onFound={startVersus}
+          onFailed={() => endSearch('search')}
+          onCancel={closeAll}
+        />
+      )
+    }
+    if (mapScreens && versus) {
+      return (
+        <mapScreens.Versus
+          key={versus.gameId}
+          game={versus}
+          options={versusOptions}
+          onCancelled={() => endSearch('cancelled')}
+          onPlayAgain={searchVersus}
+          onLearn={learnAgain}
+          onExit={closeAll}
+        />
+      )
+    }
     if (mapScreens && lesson) {
       return (
         <mapScreens.Learn
@@ -267,6 +326,9 @@ export function App() {
         challengeOptions={challengeOptions}
         onChallengeChange={setChallengeOptions}
         onChallenge={playChallenge}
+        versusOptions={versusOptions}
+        onVersusChange={setVersusOptions}
+        onVersus={searchVersus}
         onScenario={startScenario}
         onLearn={learn}
         onTutorial={startTutorial}

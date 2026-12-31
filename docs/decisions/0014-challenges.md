@@ -12,7 +12,7 @@
 | 4    | Very hard | 500             |
 | 5    | Extreme   | none, the last  |
 
-Its score is that of all games played, the failed one included, out of 5,000. The leaderboards rank challenges only, one board per group and mode.
+Its score is that of all games played, the failed one included, out of 5,000. The leaderboards rank challenges only, one board per group and mode. Since 2026-12-31, games against others have their own (decision 18).
 
 **Why:** one good game of five rounds is partly luck, a series is much less. A group is wide enough that nobody can pick only the places they know, and narrow enough to compare: a mix of everything decided too much by which categories came up.
 

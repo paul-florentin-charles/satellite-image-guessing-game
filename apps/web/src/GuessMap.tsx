@@ -225,7 +225,10 @@ function imageBounds({ lat, lon }: Coordinates, widthKm: number) {
   )
 }
 
-function createPin(kind: 'guess' | 'answer' | 'missed', label: string) {
+function createPin(
+  kind: 'guess' | 'answer' | 'missed' | 'rival',
+  label: string,
+) {
   const pin = document.createElement('div')
   pin.className = `map-pin ${kind}`
   const text = document.createElement('span')
@@ -308,6 +311,8 @@ interface Props {
   arrived?: boolean
   /** An earlier guess that was wrong. */
   missed?: (Coordinates & { label: string }) | undefined
+  /** Where the opponent guessed. */
+  rival?: (Coordinates & { label: string }) | undefined
 }
 
 export function GuessMap({
@@ -330,6 +335,7 @@ export function GuessMap({
   visited,
   arrived = false,
   missed,
+  rival,
 }: Props) {
   // The same point for the same place, or the map would move again when only
   // its name changes, with the language.
@@ -729,6 +735,19 @@ export function GuessMap({
       marker.remove()
     }
   }, [map, missed])
+
+  useEffect(() => {
+    if (!map || !rival) return
+    const marker = new Marker({
+      element: createPin('rival', rival.label),
+      anchor: 'bottom',
+    })
+      .setLngLat([rival.lon, rival.lat])
+      .addTo(map)
+    return () => {
+      marker.remove()
+    }
+  }, [map, rival])
 
   useEffect(() => {
     const recentering = lastRecentered.current !== recentered

@@ -8,6 +8,9 @@ import {
   type GameOptions,
   MAX_CHALLENGE_SCORE,
   ROUNDS_PER_GAME,
+  ROUNDS_PER_VERSUS,
+  VERSUS_SECONDS,
+  type VersusOptions,
 } from '@game/core'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { CategoryChoice } from './CategoryChoice.tsx'
@@ -24,13 +27,13 @@ interface Props<T extends GameOptions> {
   onChange: (options: T) => void
   /** Asks for the places: one category, or more. */
   places: ReactNode
-  /** Asks for a challenge, rather than for one game. */
-  challenge?: boolean
+  /** Left out for one game alone. */
+  kind?: 'challenge' | 'versus'
   onPlay: () => void
   onClose: () => void
 }
 
-type DialogProps<T extends GameOptions> = Omit<Props<T>, 'places' | 'challenge'>
+type DialogProps<T extends GameOptions> = Omit<Props<T>, 'places' | 'kind'>
 
 export const GameDialog = (props: DialogProps<GameOptions>) => (
   <PlayDialog
@@ -47,7 +50,20 @@ export const GameDialog = (props: DialogProps<GameOptions>) => (
 export const ChallengeDialog = (props: DialogProps<ChallengeOptions>) => (
   <PlayDialog
     {...props}
-    challenge
+    kind="challenge"
+    places={
+      <GroupChoice
+        selected={props.options.category}
+        onSelect={(category) => props.onChange({ ...props.options, category })}
+      />
+    }
+  />
+)
+
+export const VersusDialog = (props: DialogProps<VersusOptions>) => (
+  <PlayDialog
+    {...props}
+    kind="versus"
     places={
       <GroupChoice
         selected={props.options.category}
@@ -62,13 +78,18 @@ function PlayDialog<T extends GameOptions>({
   options,
   onChange,
   places,
-  challenge,
+  kind,
   onPlay,
   onClose,
 }: Props<T>) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState<'places' | 'game'>('places')
-  const rounds = ROUNDS_PER_GAME * (challenge ? GAMES_PER_CHALLENGE : 1)
+  const challenge = kind === 'challenge'
+  const rounds =
+    kind === 'versus'
+      ? ROUNDS_PER_VERSUS
+      : ROUNDS_PER_GAME * (challenge ? GAMES_PER_CHALLENGE : 1)
+  const name = kind ? [t[kind].name] : []
   const mode = options.mode ?? 'guess'
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
 
@@ -101,12 +122,9 @@ function PlayDialog<T extends GameOptions>({
           </h2>
           <small>
             {step === 'places'
-              ? [
-                  ...(challenge ? [t.challenge.name] : []),
-                  t.playDialog.step(1),
-                ].join(' · ')
+              ? [...name, t.playDialog.step(1)].join(' · ')
               : [
-                  ...(challenge ? [t.challenge.name] : []),
+                  ...name,
                   t.playDialog.step(2),
                   categoryLabel(options.category),
                 ].join(' · ')}
@@ -128,6 +146,9 @@ function PlayDialog<T extends GameOptions>({
                   formatNumber(MAX_CHALLENGE_SCORE),
                 )}
               </p>
+            )}
+            {kind === 'versus' && (
+              <p className="challenge-help">{t.versus.help(VERSUS_SECONDS)}</p>
             )}
             {places}
             <div className="actions">
@@ -164,6 +185,16 @@ function PlayDialog<T extends GameOptions>({
             </div>
             {challenge ? (
               <ChallengeLevels mode={mode} />
+            ) : kind === 'versus' ? (
+              <div className="versus-rules">
+                <p>
+                  {[
+                    ...(mode === 'find' ? [t.versus.rulesFind] : []),
+                    t.versus.rules,
+                  ].join(' ')}
+                </p>
+                <p>{t.versus.shown}</p>
+              </div>
             ) : (
               <Choice<Difficulty>
                 title={t.playDialog.difficulty}
@@ -184,7 +215,7 @@ function PlayDialog<T extends GameOptions>({
                 {t.back}
               </button>
               <button type="submit" className="primary">
-                {t.playDialog.start}
+                {kind === 'versus' ? t.versus.search : t.playDialog.start}
               </button>
             </div>
           </form>

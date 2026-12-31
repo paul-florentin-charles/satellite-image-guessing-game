@@ -4,6 +4,7 @@ import type {
   CategoryGroup,
   Difficulty,
   GameMode,
+  Outcome,
   Scoring,
 } from '@game/core'
 
@@ -114,6 +115,8 @@ export const en = {
     leaderboards: 'Leaderboards',
   },
   errors: {
+    search: 'The search search. Please try again.',
+    cancelled: 'Your opponent did not come. Please search again.',
     signIn: 'You were not signed in. Please try again.',
     signOut: 'You are still signed in. Please try again.',
     start: 'Could not start. Is the server running?',
@@ -263,6 +266,8 @@ export const en = {
   },
   progress: {
     failed: 'Could not load your progress.',
+    alone:
+      'Your progress only counts the games you play alone. Versus games are in your history and have their own leaderboard.',
     statistics: 'Statistics',
     game: 'Game',
     achievements: (n: number, of: number) => `Achievements: ${n} of ${of}`,
@@ -367,6 +372,54 @@ export const en = {
     leaveHelp:
       'It cannot be continued later, and will not count for the leaderboards.',
     leaveNow: 'Leave challenge',
+  },
+
+  versus: {
+    name: 'Versus',
+    menuHelp: 'Same places, one winner',
+    hidden: 'Your opponent',
+    help: (seconds: number) =>
+      `Ten places of any difficulty, the same for you and a random player, at the same time. You have ${seconds} seconds for each. Good guesses earn the same points as anywhere else, and whoever has the most at the end wins.`,
+    rules:
+      'The map has a satellite view and borders. The time limit always applies.',
+    rulesFind: 'Names come with their country.',
+    shown:
+      'Your opponent sees the name you have on the leaderboards. If you are not on them, you stay anonymous.',
+    signIn: 'Sign in to play against others',
+    signInHelp:
+      'Your wins are kept with your account. Playing alone never needs one.',
+    noSignIn:
+      'Playing against others needs accounts, which this server does not have.',
+    search: 'Find an opponent',
+    searching: 'Looking for an opponent…',
+    searchHelp:
+      'It has to be someone who chose the same places and the same game. Keep this page open: a sound tells you when the game starts.',
+    quiet:
+      'Nobody else is looking for this game right now. You can keep waiting, or try another choice.',
+    waiting: (name: string) => `Waiting for ${name}…`,
+    wait: 'Waiting…',
+    you: 'You',
+    score: (name: string, points: string) => `${name}: **${points}**`,
+    leave: 'Leave this game?',
+    leaveHelp: 'Your opponent wins if you leave.',
+    won: 'You won!',
+    lost: 'You lost',
+    drawn: 'It is a draw',
+    theyLeft: (name: string) => `${name} left the game.`,
+    youLeft: 'You were away for too long.',
+    again: 'Find another opponent',
+    outcomes: { won: 'Won', lost: 'Lost', drawn: 'Draw' } as Record<
+      Outcome,
+      string
+    >,
+    against: (name: string) => `against ${name}`,
+    kind: 'Ranking',
+    challenges: 'Challenges',
+    note: 'The number of games won against others. Of equals, whoever played fewer ranks higher. Weeks start on Monday, UTC.',
+    empty: 'No wins yet.',
+    wins: 'Wins',
+    games: 'Games played',
+    single: 'Classic',
   },
 
   clear: {

@@ -8,10 +8,19 @@ import { ResultsTable } from './ResultsTable.tsx'
 import { Screen } from './Screen.tsx'
 import { Toggles } from './Toggles.tsx'
 
+const kindOf = ({ inChallenge, versus }: PastGame) =>
+  versus ? 'versus' : inChallenge ? 'challenge' : 'classic'
+
+const KIND_LABELS = {
+  classic: () => t.versus.single,
+  challenge: () => t.challenge.name,
+  versus: () => t.versus.name,
+}
+
 function describe(game: PastGame) {
-  const { mode, category, difficulty, timed, scoring, inChallenge } = game
+  const { mode, category, difficulty, timed, scoring, versus } = game
   return [
-    ...(inChallenge ? [t.challenge.name] : []),
+    ...(versus ? [t.versus.against(versus.opponent ?? t.versus.hidden)] : []),
     t.modes[mode],
     categoryLabel(category),
     ...(difficulty ? [t.difficulties[difficulty]] : []),
@@ -34,21 +43,26 @@ export function History({ onBack }: { onBack: () => void }) {
       {games && games.length > 0 && (
         <div className="history">
           {games.map((game) => (
-            <details key={game.id}>
+            <details key={game.id} className={kindOf(game)}>
               <summary>
+                <span className="kind">{KIND_LABELS[kindOf(game)]()}</span>
                 <time dateTime={game.startedAt}>
                   {formatDateTime(game.startedAt)}
                 </time>
                 <span>{describe(game)}</span>
                 <strong>
-                  {formatNumber(game.score)} / {formatNumber(MAX_GAME_SCORE)}
+                  {game.versus
+                    ? `${t.versus.outcomes[game.versus.outcome]} · ${formatNumber(game.score)} – ${formatNumber(game.versus.opponentScore)}`
+                    : `${formatNumber(game.score)} / ${formatNumber(MAX_GAME_SCORE)}`}
                 </strong>
               </summary>
-              <ResultsTable
-                mode={game.mode}
-                timed={game.timed}
-                results={game.rounds}
-              />
+              {game.rounds.length > 0 && (
+                <ResultsTable
+                  mode={game.mode}
+                  timed={game.timed}
+                  results={game.rounds}
+                />
+              )}
             </details>
           ))}
         </div>

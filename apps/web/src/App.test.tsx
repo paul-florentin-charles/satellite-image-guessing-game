@@ -9,6 +9,7 @@ import {
   progress,
   type RevealedPlace,
   type RoundResult,
+  type VersusStart,
 } from '@game/core'
 import {
   act,
@@ -503,6 +504,7 @@ async function audit() {
 test('every screen passes an accessibility audit', async () => {
   vi.mocked(api.fetchHistory).mockResolvedValue([])
   vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
+  vi.mocked(api.fetchVersusLeaderboard).mockResolvedValue([])
   render(<App />)
   expect(await audit()).toEqual([])
   for (const name of ['Your games', 'Your progress', 'Leaderboards']) {
@@ -1307,4 +1309,187 @@ test('a challenge shows its games as steps, described one at a time', async () =
   expect(screen.queryAllByRole('button', { expanded: true })).toEqual([])
   // None of this starts the challenge.
   expect(api.createChallenge).not.toHaveBeenCalled()
+})
+
+const versusGame: VersusStart = {
+  gameId: 'versus-1',
+  mode: 'guess',
+  timed: true,
+  rounds: 2,
+  imageUrls: ['/image-1', '/image-2'],
+  opponent: 'Bob',
+}
+
+const versusResult = (round: number): RoundResult => ({
+  ...result(round),
+  opponent: { guess: { lat: 3, lon: 4 }, score: 60, total: 60 * (round + 1) },
+  ...(round === 1 && {
+    end: { outcome: 'won', forfeit: false, opponentScore: 120 },
+  }),
+})
+
+async function search() {
+  vi.mocked(api.fetchMe).mockResolvedValue({
+    name: 'Ada',
+    listed: true,
+    canSignIn: true,
+  })
+  render(<App />)
+  await screen.findByText('Ada')
+  await click('Versus')
+  await choose('Administrative')
+  await click('Next')
+  screen.getByText(/The time limit always applies/)
+  await click('Find an opponent')
+}
+
+test('guests are asked to sign in before playing against others', async () => {
+  render(<App />)
+  await waitFor(() => screen.getByRole('button', { name: /^Sign in/ }))
+  await click('Versus')
+  screen.getByText('Sign in to play against others')
+  expect(await audit()).toEqual([])
+  const dialog = screen.getByRole('dialog')
+  vi.mocked(api.signIn).mockResolvedValue()
+  await user.click(within(dialog).getByRole('button', { name: /^Sign in/ }))
+  expect(api.signIn).toHaveBeenCalled()
+  expect(api.searchOpponent).not.toHaveBeenCalled()
+})
+
+test('searches until there is an opponent, or the player stops', async () => {
+  const signals: AbortSignal[] = []
+  vi.mocked(api.searchOpponent)
+    .mockResolvedValueOnce(undefined)
+    .mockImplementation((_options, signal) => {
+      signals.push(signal)
+      return new Promise(() => {})
+    })
+  await search()
+  await screen.findByRole('button', { name: 'Cancel' })
+  expect(await audit()).toEqual([])
+  await waitFor(() => expect(api.searchOpponent).toHaveBeenCalledTimes(2))
+  expect(api.searchOpponent).toHaveBeenCalledWith(
+    { mode: 'guess', category: 'administrative' },
+    expect.any(AbortSignal),
+  )
+  await click('Cancel')
+  await screen.findByRole('button', { name: 'Play' })
+  expect(signals[0]?.aborted).toBe(true)
+})
+
+test('plays against someone, and shows who won', async () => {
+  vi.mocked(api.searchOpponent).mockResolvedValue(versusGame)
+  let answer = () => {}
+  vi.mocked(api.sendGuess)
+    .mockReturnValueOnce(
+      new Promise((resolve) => {
+        answer = () => resolve(versusResult(0))
+      }),
+    )
+    .mockResolvedValueOnce(versusResult(1))
+  await search()
+  await screen.findByText('Round 1 / 2')
+  await playRound()
+  // Both answers come at the same time.
+  await screen.findByText('Waiting for Bob…')
+  expect(button('map').disabled).toBe(true)
+  answer()
+  await screen.findByText('Place 1')
+  expect(screen.getAllByText('60')).toHaveLength(2)
+  await user.click(await screen.findByRole('button', { name: /^Next round/ }))
+  await screen.findByText('Round 2 / 2')
+  await playRound()
+  await click('See results')
+  await screen.findByRole('heading', { name: 'You won!' })
+  await screen.findByText('200')
+  screen.getByText('120')
+  expect(await audit()).toEqual([])
+  // Progress is about playing alone.
+  expect(api.fetchProgress).not.toHaveBeenCalled()
+  await click('Find another opponent')
+  await waitFor(() => expect(api.searchOpponent).toHaveBeenCalledTimes(2))
+})
+
+test('the next round starts by itself against someone', async () => {
+  vi.mocked(api.searchOpponent).mockResolvedValue(versusGame)
+  vi.mocked(api.sendGuess).mockResolvedValueOnce(versusResult(0))
+  await search()
+  await screen.findByText('Round 1 / 2')
+  await click('map')
+  await waitFor(() => expect(button('Guess').disabled).toBe(false))
+  vi.useFakeTimers()
+  await act(async () => fireEvent.click(button('Guess')))
+  screen.getByText('(12)')
+  await act(async () => vi.advanceTimersByTimeAsync(11_000))
+  screen.getByText('Round 1 / 2')
+  await act(async () => vi.advanceTimersByTimeAsync(1_500))
+  screen.getByText('Round 2 / 2')
+})
+
+test('the game ends when the opponent leaves, and when they never come', async () => {
+  vi.mocked(api.searchOpponent).mockResolvedValue(versusGame)
+  vi.mocked(api.sendGuess).mockResolvedValueOnce(versusResult(0))
+  await search()
+  await screen.findByText('Round 1 / 2')
+  await playRound()
+  const end = { outcome: 'won', forfeit: true, opponentScore: 60 } as const
+  vi.mocked(api.startRound).mockResolvedValueOnce({ end })
+  await user.click(await screen.findByRole('button', { name: /^Next round/ }))
+  await screen.findByText('Bob left the game.')
+  vi.mocked(api.startRound).mockResolvedValueOnce({ cancelled: true })
+  await click('Find another opponent')
+  expect((await screen.findByRole('alert')).textContent).toMatch(/did not come/)
+})
+
+test('leaving a game against someone tells the server', async () => {
+  vi.mocked(api.searchOpponent).mockResolvedValue(versusGame)
+  await search()
+  await screen.findByText('Round 1 / 2')
+  await click('Menu')
+  screen.getByText(/^Your opponent wins if you leave/)
+  await click('Leave game')
+  expect(api.leaveVersus).toHaveBeenCalledWith('versus-1')
+  await screen.findByRole('button', { name: 'Play' })
+})
+
+test('the history tells the kinds of games apart', async () => {
+  const past = {
+    mode: 'find',
+    timed: true,
+    scoring: 'mixed',
+    startedAt: '2027-01-13T12:00:00Z',
+    score: 500,
+    rounds: [result(0)],
+  } as const
+  vi.mocked(api.fetchHistory).mockResolvedValue([
+    { ...past, id: '1', rounds: [...past.rounds] },
+    { ...past, id: '2', rounds: [...past.rounds], inChallenge: true },
+    {
+      ...past,
+      id: '3',
+      rounds: [...past.rounds],
+      versus: { opponent: 'Bob', outcome: 'lost', opponentScore: 700 },
+    },
+  ])
+  render(<App />)
+  await click('Your games')
+  await screen.findByText('Classic')
+  screen.getByText('Challenge')
+  screen.getByText('Versus')
+  screen.getByText(/^against Bob/)
+  screen.getByText('Lost · 500 – 700')
+  expect(await audit()).toEqual([])
+})
+
+test('the leaderboards also rank wins against others', async () => {
+  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
+  vi.mocked(api.fetchVersusLeaderboard).mockResolvedValue([
+    { rank: 1, name: 'Bob', wins: 7, games: 9, isMe: false },
+  ])
+  render(<App />)
+  await click('Leaderboards')
+  await choose('Versus')
+  await screen.findByText('1. Bob')
+  screen.getByText('Games played')
+  screen.getByText(/^The number of games won/)
 })

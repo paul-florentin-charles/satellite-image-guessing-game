@@ -102,6 +102,8 @@ export const fr: Texts = {
     leaderboards: 'Classements',
   },
   errors: {
+    search: 'La recherche s’est arrêtée. Veuillez réessayer.',
+    cancelled: 'Votre adversaire n’est pas venu. Relancez une recherche.',
     signIn: 'La connexion a échoué. Veuillez réessayer.',
     signOut: 'Vous êtes toujours connecté. Veuillez réessayer.',
     start: 'Impossible de démarrer. Le serveur est-il lancé ?',
@@ -246,6 +248,8 @@ export const fr: Texts = {
   },
   progress: {
     failed: 'Impossible de charger votre progression.',
+    alone:
+      'Votre progression ne compte que les parties jouées seul. Les duels sont dans votre historique et ont leur propre classement.',
     statistics: 'Statistiques',
     game: 'Jeu',
     achievements: (n, of) => `Succès : ${n} sur ${of}`,
@@ -353,6 +357,51 @@ export const fr: Texts = {
     leaveHelp:
       'Il ne pourra pas être repris, et ne comptera pas pour les classements.',
     leaveNow: 'Quitter le défi',
+  },
+
+  versus: {
+    name: 'Duel',
+    menuHelp: 'Mêmes lieux, un seul gagnant',
+    hidden: 'Votre adversaire',
+    help: (seconds) =>
+      `Dix lieux de toute difficulté, les mêmes pour vous et un joueur au hasard, en même temps. Vous avez ${seconds} secondes pour chacun. Les réponses rapportent autant de points qu’ailleurs, et le meilleur total gagne.`,
+    rules:
+      'La carte a une vue satellite et des frontières. La limite de temps s’applique toujours.',
+    rulesFind: 'Les noms sont donnés avec leur pays.',
+    shown:
+      'Votre adversaire voit votre nom des classements. Si vous n’y figurez pas, vous restez anonyme.',
+    signIn: 'Connectez-vous pour jouer contre les autres',
+    signInHelp:
+      'Vos victoires sont liées à votre compte. Jouer seul n’en demande jamais.',
+    noSignIn:
+      'Jouer contre les autres demande un compte, et ce serveur n’en propose pas.',
+    search: 'Trouver un adversaire',
+    searching: 'Recherche d’un adversaire…',
+    searchHelp:
+      'Il faut quelqu’un qui a choisi les mêmes lieux et le même jeu. Gardez cette page ouverte : un son annonce le début de la partie.',
+    quiet:
+      'Personne d’autre ne cherche cette partie pour le moment. Vous pouvez attendre, ou essayer un autre choix.',
+    waiting: (name) => `En attente de ${name}…`,
+    wait: 'En attente…',
+    you: 'Vous',
+    score: (name, points) => `${name} : **${points}**`,
+    leave: 'Quitter cette partie ?',
+    leaveHelp: 'Votre adversaire gagne si vous partez.',
+    won: 'Vous avez gagné !',
+    lost: 'Vous avez perdu',
+    drawn: 'Égalité',
+    theyLeft: (name) => `${name} a quitté la partie.`,
+    youLeft: 'Vous vous êtes absenté trop longtemps.',
+    again: 'Trouver un autre adversaire',
+    outcomes: { won: 'Gagné', lost: 'Perdu', drawn: 'Égalité' },
+    against: (name) => `contre ${name}`,
+    kind: 'Classement',
+    challenges: 'Défis',
+    note: 'Le nombre de duels gagnés. À égalité, qui en a joué le moins passe devant. Les semaines commencent le lundi, UTC.',
+    empty: 'Aucune victoire pour l’instant.',
+    wins: 'Victoires',
+    games: 'Parties jouées',
+    single: 'Classique',
   },
 
   clear: {

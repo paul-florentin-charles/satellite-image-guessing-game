@@ -34,6 +34,7 @@ export function Progress({ onBack }: { onBack: () => void }) {
     <Screen className="menu" title={t.home.progress}>
       <Toggles withTimeLimits />
       <h1>{t.home.progress}</h1>
+      <p className="alone-note">{t.progress.alone}</p>
       {failed && <p role="alert">{t.progress.failed}</p>}
       {!data && !failed && <Loading />}
       {data && (

@@ -6,6 +6,7 @@ import {
   MAX_CHALLENGE_SCORE,
   MAX_GAME_SCORE,
   type RoundResult,
+  type VersusEnd,
 } from '@game/core'
 import { useEffect, useRef, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
@@ -29,6 +30,7 @@ interface Props {
   timed: boolean
   results: RoundResult[]
   challenge: ChallengeState | undefined
+  versus: (VersusEnd & { opponent: string }) | undefined
   onPlayAgain: () => Promise<void>
   /** To look again at the places of the game. */
   onLearn: (ids: string[]) => void
@@ -46,6 +48,7 @@ export function Summary({
   timed,
   results,
   challenge,
+  versus,
   onPlayAgain,
   onLearn,
   onExit,
@@ -53,14 +56,17 @@ export function Summary({
   const [loading, setLoading] = useState(false)
   const [earned, setEarned] = useState<Achievement[]>([])
 
+  const isVersus = versus !== undefined
   useEffect(() => {
+    // Achievements are for playing alone.
+    if (isVersus) return
     // Only an extra: without it, the results are still there.
     reload(progressData).then(
       ({ achievements }) =>
         setEarned(achievements.filter((a) => a.earned?.gameId === gameId)),
       () => {},
     )
-  }, [gameId])
+  }, [gameId, isVersus])
 
   const leaveDialog = useRef<HTMLDialogElement>(null)
   const next = challenge?.onNext
@@ -76,20 +82,28 @@ export function Summary({
   return (
     <Screen className="menu" title={t.game.results}>
       <Toggles />
-      <h1>
-        <CountUp value={total} ms={1200} from={0}>
-          {(shown) => t.points(`${formatNumber(shown)} / ${formatNumber(max)}`)}
-        </CountUp>
-      </h1>
+      {versus ? (
+        <VersusScores own={total} versus={versus} />
+      ) : (
+        <h1>
+          <CountUp value={total} ms={1200} from={0}>
+            {(shown) =>
+              t.points(`${formatNumber(shown)} / ${formatNumber(max)}`)
+            }
+          </CountUp>
+        </h1>
+      )}
       <small>
-        {isChallengeOver
-          ? `${t.challenge.name} · ${categoryLabel(options.category)}`
-          : [
-              ...(challenge
-                ? [t.challenge.game(challenge.number, challenge.games)]
-                : []),
-              describeOptions(options),
-            ].join(' · ')}
+        {versus
+          ? `${t.versus.name} · ${categoryLabel(options.category)}`
+          : isChallengeOver
+            ? `${t.challenge.name} · ${categoryLabel(options.category)}`
+            : [
+                ...(challenge
+                  ? [t.challenge.game(challenge.number, challenge.games)]
+                  : []),
+                describeOptions(options),
+              ].join(' · ')}
       </small>
       {next && (
         <p className="challenge-total">
@@ -136,7 +150,9 @@ export function Summary({
           <h2>{t.difficulties[levelOf(challenge.number - 1)]}</h2>
         </>
       )}
-      <ResultsTable mode={mode} timed={timed} results={results} />
+      {results.length > 0 && (
+        <ResultsTable mode={mode} timed={timed} results={results} />
+      )}
       <ShortImageryCredit />
       {earned.length > 0 && (
         <section className="new-achievements" aria-live="polite">
@@ -157,14 +173,16 @@ export function Summary({
           </button>
         ) : (
           <>
-            <button
-              type="button"
-              className="with-symbol learn-button"
-              onClick={() => onLearn(results.map((r) => r.answer.id))}
-            >
-              <ButtonIcon name="book" />
-              {t.results.learnThese}
-            </button>
+            {results.length > 0 && (
+              <button
+                type="button"
+                className="with-symbol learn-button"
+                onClick={() => onLearn(results.map((r) => r.answer.id))}
+              >
+                <ButtonIcon name="book" />
+                {t.results.learnThese}
+              </button>
+            )}
             <button
               type="button"
               className="primary"
@@ -174,7 +192,11 @@ export function Summary({
                 onPlayAgain()
               }}
             >
-              {loading ? t.loading : t.results.playAgain}
+              {loading
+                ? t.loading
+                : versus
+                  ? t.versus.again
+                  : t.results.playAgain}
             </button>
           </>
         )}
@@ -189,5 +211,41 @@ export function Summary({
         {t.challenge.leaveHelp}
       </ConfirmDialog>
     </Screen>
+  )
+}
+
+function VersusScores(props: {
+  own: number
+  versus: VersusEnd & { opponent: string }
+}) {
+  const { own, versus } = props
+  const { outcome, forfeit, opponent, opponentScore } = versus
+  return (
+    <>
+      <h1>{t.versus[outcome]}</h1>
+      {forfeit && (
+        <p>
+          {outcome === 'won' ? t.versus.theyLeft(opponent) : t.versus.youLeft}
+        </p>
+      )}
+      <dl className="versus-scores">
+        <div className="own">
+          <dt>{t.versus.you}</dt>
+          <dd>
+            <CountUp value={own} ms={1200} from={0}>
+              {formatNumber}
+            </CountUp>
+          </dd>
+        </div>
+        <div className="rival">
+          <dt>{opponent}</dt>
+          <dd>
+            <CountUp value={opponentScore} ms={1200} from={0}>
+              {formatNumber}
+            </CountUp>
+          </dd>
+        </div>
+      </dl>
+    </>
   )
 }

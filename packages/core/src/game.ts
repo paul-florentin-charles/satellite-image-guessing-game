@@ -2,6 +2,7 @@ import type { Coordinates } from './geo.ts'
 import type { Language } from './language.ts'
 import type { RoundScore, Scoring } from './scoring.ts'
 import type { Shape } from './shape.ts'
+import type { OpponentRound, PastVersus, VersusEnd } from './versus.ts'
 
 export const ROUNDS_PER_GAME = 5
 
@@ -153,6 +154,12 @@ export interface RoundStart {
   imageKey?: string
   /** The place to find, in that mode only. */
   placeName?: string
+  /** Against another player, the clock may already run. */
+  elapsedSeconds?: number
+  /** Against another player: the game is over, so there is no round. */
+  end?: VersusEnd
+  /** The other player never came, so the game does not count. */
+  cancelled?: true
 }
 
 export interface GuessRequest {
@@ -189,6 +196,10 @@ export interface RoundResult extends RoundScore {
   nearest?: Coordinates
   seconds: number
   answer: RevealedPlace
+  /** Only against another player. */
+  opponent?: OpponentRound
+  /** With the last round against another player. */
+  end?: VersusEnd
 }
 
 /** A round in the player's history. */
@@ -205,6 +216,8 @@ export interface PastGame extends GameOptions {
   scoring: Scoring
   /** Whether it was one of the games of a challenge. */
   inChallenge?: true
+  /** Whether it was against another player, and how it ended. */
+  versus?: PastVersus
   /** ISO date and time. */
   startedAt: string
   score: number

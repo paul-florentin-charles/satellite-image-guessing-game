@@ -3,6 +3,7 @@ import {
   type GameOptions,
   type Me,
   ROUNDS_PER_GAME,
+  type VersusOptions,
 } from '@game/core'
 import { useState } from 'react'
 import { AccountMenu } from './AccountMenu.tsx'
@@ -13,9 +14,10 @@ import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { t } from './language.ts'
 import { ModeCard } from './ModeCard.tsx'
 import { hasSeenTutorial } from './memory.ts'
-import { ChallengeDialog, GameDialog } from './PlayDialog.tsx'
+import { ChallengeDialog, GameDialog, VersusDialog } from './PlayDialog.tsx'
 import { ScenarioDialog } from './ScenarioDialog.tsx'
 import { Screen } from './Screen.tsx'
+import { SignInDialog } from './SignInDialog.tsx'
 import { Toggles } from './Toggles.tsx'
 
 interface Props {
@@ -25,6 +27,9 @@ interface Props {
   challengeOptions: ChallengeOptions
   onChallengeChange: (options: ChallengeOptions) => void
   onChallenge: () => void
+  versusOptions: VersusOptions
+  onVersusChange: (options: VersusOptions) => void
+  onVersus: () => void
   onScenario: (scenarioId: string) => void
   onLearn: () => void
   onTutorial: () => void
@@ -48,6 +53,9 @@ export function Menu({
   challengeOptions,
   onChallengeChange,
   onChallenge,
+  versusOptions,
+  onVersusChange,
+  onVersus,
   onScenario,
   onLearn,
   onTutorial,
@@ -62,7 +70,9 @@ export function Menu({
   loading,
   error,
 }: Props) {
-  const [open, setOpen] = useState<'game' | 'challenge' | 'scenario'>()
+  const [open, setOpen] = useState<
+    'game' | 'challenge' | 'versus' | 'scenario'
+  >()
   return (
     <Screen className="menu home" title={t.title} isHome>
       <Toggles withTimeLimits />
@@ -111,6 +121,13 @@ export function Menu({
           disabled={loading}
         />
         <ModeCard
+          kind="versus"
+          name={t.versus.name}
+          about={t.versus.menuHelp}
+          onClick={() => setOpen('versus')}
+          disabled={loading}
+        />
+        <ModeCard
           kind="scenario"
           name={t.scenario.menu}
           about={t.scenario.help}
@@ -140,6 +157,24 @@ export function Menu({
           onClose={() => setOpen(undefined)}
         />
       )}
+      {open === 'versus' &&
+        (me?.name === undefined ? (
+          <SignInDialog
+            canSignIn={me?.canSignIn ?? false}
+            onSignIn={onSignIn}
+            onClose={() => setOpen(undefined)}
+          />
+        ) : (
+          <VersusDialog
+            options={versusOptions}
+            onChange={onVersusChange}
+            onPlay={() => {
+              setOpen(undefined)
+              onVersus()
+            }}
+            onClose={() => setOpen(undefined)}
+          />
+        ))}
       {open === 'scenario' && (
         <ScenarioDialog
           onStart={(id) => {

@@ -17,6 +17,9 @@ import type {
   RoundStart,
   Scenario,
   ScenarioSummary,
+  VersusEntry,
+  VersusOptions,
+  VersusStart,
 } from '@game/core'
 import { language } from './language.ts'
 import { type Article, articleUrl } from './places.ts'
@@ -25,6 +28,7 @@ async function send(
   method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   url: string,
   body?: unknown,
+  signal?: AbortSignal,
 ): Promise<Response> {
   const response = await fetch(url, {
     method,
@@ -34,6 +38,7 @@ async function send(
       ...(body !== undefined && { 'content-type': 'application/json' }),
     },
     ...(body !== undefined && { body: JSON.stringify(body) }),
+    ...(signal && { signal }),
   })
   if (!response.ok) throw new Error(`Request failed (${response.status})`)
   return response
@@ -53,6 +58,21 @@ export async function createChallenge(
 ): Promise<GameStart[]> {
   images.clear()
   return (await post('/api/challenges', options)).json()
+}
+
+/** Waits for one. Undefined when nobody came for a while: then ask again. */
+export async function searchOpponent(
+  options: VersusOptions,
+  signal: AbortSignal,
+): Promise<VersusStart | undefined> {
+  images.clear()
+  const response = await send('POST', '/api/versus', options, signal)
+  return response.status === 204 ? undefined : response.json()
+}
+
+/** Sent even while the page closes. Does nothing once the game is over. */
+export function leaveVersus(gameId: string) {
+  navigator.sendBeacon(`/api/versus/${gameId}/leave`)
 }
 
 /** Starts the server's clock for this round, and tells what it asks. */
@@ -114,6 +134,16 @@ export async function fetchLeaderboard(
 ): Promise<LeaderboardEntry[]> {
   const query = new URLSearchParams({ mode, category, period })
   return get(`/api/leaderboard?${query}`)
+}
+
+/** The players with the most wins against others. */
+export async function fetchVersusLeaderboard(
+  mode: GameMode,
+  category: CategoryGroup,
+  period: LeaderboardPeriod,
+): Promise<VersusEntry[]> {
+  const query = new URLSearchParams({ mode, category, period })
+  return get(`/api/versus/leaderboard?${query}`)
 }
 
 export async function fetchLesson(

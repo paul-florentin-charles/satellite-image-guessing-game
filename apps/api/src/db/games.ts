@@ -16,6 +16,7 @@ import {
   isNotNull,
   isNull,
   max,
+  or,
   sql,
 } from 'drizzle-orm'
 import { newImageKey } from '../lock-image.ts'
@@ -25,7 +26,7 @@ import { challenge, game, round } from './schema.ts'
 export type Round = typeof round.$inferSelect
 export type Game = typeof game.$inferSelect & { rounds: Round[] }
 
-interface NewGame {
+export interface NewGame {
   playerId: string
   mode: GameMode
   category?: Topic | undefined
@@ -39,9 +40,12 @@ interface NewGame {
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-async function insertGame(
+export async function insertGame(
   tx: Transaction,
-  { placeIds, ...values }: NewGame & { challengeId?: string },
+  {
+    placeIds,
+    ...values
+  }: NewGame & { challengeId?: string; versusId?: string },
 ): Promise<string> {
   const [created] = await tx
     .insert(game)
@@ -274,7 +278,12 @@ export async function deleteGames(db: Database, playerId: string) {
 }
 
 const isFinishedBy = (playerId: string) =>
-  and(eq(game.playerId, playerId), isNotNull(game.finishedAt))
+  and(
+    eq(game.playerId, playerId),
+    isNotNull(game.finishedAt),
+    // One against another player also waits for the opponent.
+    or(isNull(game.versusId), isNotNull(game.outcome)),
+  )
 
 /** Finished games, the latest first. */
 export async function finishedGames(
@@ -298,8 +307,8 @@ type RoundForStatistics = [
 ]
 
 /**
- * All finished games, the first finished first. There can be thousands, so
- * only with what statistics need, and the rounds of a game in one row: that
+ * All finished games, the first finished first, without those against other
+ * players: progress is about playing alone. There can be thousands, so only with what statistics need, and the rounds of a game in one row: that
  * takes a third less time than a row for each.
  */
 export async function gamesForStatistics(db: Database, playerId: string) {
@@ -314,7 +323,7 @@ export async function gamesForStatistics(db: Database, playerId: string) {
     })
     .from(game)
     .innerJoin(round, eq(round.gameId, game.id))
-    .where(isFinishedBy(playerId))
+    .where(and(isFinishedBy(playerId), isNull(game.versusId)))
     .groupBy(game.id)
     .orderBy(asc(game.finishedAt))
   return rows.map(({ game, rounds }) => ({

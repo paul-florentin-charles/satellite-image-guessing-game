@@ -102,6 +102,8 @@ export const ca: Texts = {
     leaderboards: 'Classificacions',
   },
   errors: {
+    search: 'La cerca s’ha aturat. Torna-ho a provar.',
+    cancelled: 'El teu rival no ha vingut. Torna a cercar.',
     signIn: 'No s’ha iniciat la sessió. Torna-ho a provar.',
     signOut: 'La sessió encara és oberta. Torna-ho a provar.',
     start: 'No s’ha pogut començar. El servidor està en marxa?',
@@ -246,6 +248,8 @@ export const ca: Texts = {
   },
   progress: {
     failed: 'No s’ha pogut carregar el teu progrés.',
+    alone:
+      'El teu progrés només compta les partides en solitari. Els duels són al teu historial i tenen la seva pròpia classificació.',
     statistics: 'Estadístiques',
     game: 'Joc',
     achievements: (n, of) => `Assoliments: ${n} de ${of}`,
@@ -349,6 +353,51 @@ export const ca: Texts = {
     leaveHelp:
       'No el podràs continuar després, i no comptarà per a les classificacions.',
     leaveNow: 'Surt del repte',
+  },
+
+  versus: {
+    name: 'Duel',
+    menuHelp: 'Mateixos llocs, un guanyador',
+    hidden: 'El teu rival',
+    help: (seconds) =>
+      `Deu llocs de qualsevol dificultat, els mateixos per a tu i per a un jugador a l’atzar, alhora. Tens ${seconds} segons per a cadascun. Les respostes donen els mateixos punts que als altres jocs, i guanya qui en tingui més al final.`,
+    rules:
+      'El mapa té vista de satèl·lit i fronteres. El límit de temps s’aplica sempre.',
+    rulesFind: 'Els noms surten amb el seu país.',
+    shown:
+      'El teu rival veu el nom que tens a les classificacions. Si no hi surts, continues en l’anonimat.',
+    signIn: 'Inicia la sessió per jugar contra altres',
+    signInHelp:
+      'Les teves victòries es guarden al teu compte. Per jugar en solitari no en cal mai cap.',
+    noSignIn:
+      'Per jugar contra altres calen comptes, i aquest servidor no en té.',
+    search: 'Cerca un rival',
+    searching: 'S’està cercant un rival…',
+    searchHelp:
+      'Ha de ser algú que hagi triat els mateixos llocs i el mateix joc. Deixa aquesta pàgina oberta: un so t’avisa quan comença la partida.',
+    quiet:
+      'Ningú més no cerca aquesta partida ara mateix. Pots continuar esperant o provar una altra opció.',
+    waiting: (name) => `S’està esperant ${name}…`,
+    wait: 'S’està esperant…',
+    you: 'Tu',
+    score: (name, points) => `${name}: **${points}**`,
+    leave: 'Vols sortir d’aquesta partida?',
+    leaveHelp: 'Si te’n vas, guanya el teu rival.',
+    won: 'Has guanyat!',
+    lost: 'Has perdut',
+    drawn: 'Empat',
+    theyLeft: (name) => `${name} ha sortit de la partida.`,
+    youLeft: 'Has estat fora massa temps.',
+    again: 'Cerca un altre rival',
+    outcomes: { won: 'Guanyat', lost: 'Perdut', drawn: 'Empat' },
+    against: (name) => `contra ${name}`,
+    kind: 'Classificació',
+    challenges: 'Reptes',
+    note: 'El nombre de duels guanyats. En cas d’empat, va davant qui n’hagi jugat menys. Les setmanes comencen el dilluns, UTC.',
+    empty: 'Encara no hi ha victòries.',
+    wins: 'Victòries',
+    games: 'Partides jugades',
+    single: 'Clàssic',
   },
 
   clear: {

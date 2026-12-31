@@ -100,6 +100,8 @@ export const it: Texts = {
     leaderboards: 'Classifiche',
   },
   errors: {
+    search: 'La ricerca si è interrotta. Riprova.',
+    cancelled: 'Il tuo avversario non è arrivato. Cerca di nuovo.',
     signIn: 'Accesso non riuscito. Riprova.',
     signOut: 'La sessione è ancora aperta. Riprova.',
     start: 'Impossibile iniziare. Il server è attivo?',
@@ -244,6 +246,8 @@ export const it: Texts = {
   },
   progress: {
     failed: 'Impossibile caricare i tuoi progressi.',
+    alone:
+      'I tuoi progressi contano solo le partite in solitaria. I duelli sono nella cronologia e hanno una classifica propria.',
     statistics: 'Statistiche',
     game: 'Gioco',
     achievements: (n, of) => `Obiettivi: ${n} su ${of}`,
@@ -346,6 +350,51 @@ export const it: Texts = {
     leave: 'Uscire da questa sfida?',
     leaveHelp: 'Non potrai riprenderla, e non conterà per le classifiche.',
     leaveNow: 'Esci dalla sfida',
+  },
+
+  versus: {
+    name: 'Duello',
+    menuHelp: 'Stessi luoghi, un vincitore',
+    hidden: 'Il tuo avversario',
+    help: (seconds) =>
+      `Dieci luoghi di qualsiasi difficoltà, gli stessi per te e per un giocatore a caso, nello stesso momento. Hai ${seconds} secondi per ciascuno. Le risposte danno gli stessi punti che negli altri giochi, e vince chi ne ha di più alla fine.`,
+    rules:
+      'La mappa ha la vista satellitare e i confini. Il limite di tempo vale sempre.',
+    rulesFind: 'I nomi compaiono con il loro paese.',
+    shown:
+      'Il tuo avversario vede il nome che hai nelle classifiche. Se non ci sei, resti nell’anonimato.',
+    signIn: 'Accedi per giocare contro gli altri',
+    signInHelp:
+      'Le tue vittorie restano nel tuo account. Per giocare in solitaria non serve mai.',
+    noSignIn:
+      'Per giocare contro gli altri servono gli account, che questo server non ha.',
+    search: 'Trova un avversario',
+    searching: 'Ricerca di un avversario…',
+    searchHelp:
+      'Deve essere qualcuno che ha scelto gli stessi luoghi e lo stesso gioco. Tieni aperta questa pagina: un suono ti avvisa quando inizia la partita.',
+    quiet:
+      'Nessun altro cerca questa partita in questo momento. Puoi continuare ad aspettare o provare un’altra scelta.',
+    waiting: (name) => `In attesa di ${name}…`,
+    wait: 'In attesa…',
+    you: 'Tu',
+    score: (name, points) => `${name}: **${points}**`,
+    leave: 'Uscire da questa partita?',
+    leaveHelp: 'Se esci, vince il tuo avversario.',
+    won: 'Hai vinto!',
+    lost: 'Hai perso',
+    drawn: 'Pareggio',
+    theyLeft: (name) => `${name} ha lasciato la partita.`,
+    youLeft: 'Hai lasciato il gioco per troppo tempo.',
+    again: 'Trova un altro avversario',
+    outcomes: { won: 'Vinto', lost: 'Perso', drawn: 'Pareggio' },
+    against: (name) => `contro ${name}`,
+    kind: 'Classifica',
+    challenges: 'Sfide',
+    note: 'Il numero di duelli vinti. A parità, precede chi ne ha giocati meno. Le settimane iniziano il lunedì, UTC.',
+    empty: 'Ancora nessuna vittoria.',
+    wins: 'Vittorie',
+    games: 'Partite giocate',
+    single: 'Classico',
   },
 
   clear: {

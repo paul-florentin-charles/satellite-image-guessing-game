@@ -10,6 +10,11 @@
   --danger: light-dark(#b91c1c, #ff8080);
   --guess: #2563eb;
   --answer: #15803d;
+  /* The kinds of games, as on their buttons in the menu. */
+  --classic: light-dark(#1d4ed8, #7ab0ff);
+  --challenge: light-dark(#b0263a, #ff9284);
+  --versus: light-dark(#6d28d9, #c4a5ff);
+  --rival: #7c3aed;
 }
 
 @media (prefers-contrast: more) {
@@ -988,6 +993,26 @@ button:disabled {
   background: var(--answer);
 }
 
+.map-pin.rival {
+  width: 22px;
+  height: 27px;
+}
+
+.map-pin.rival::before {
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 0;
+  background: var(--rival);
+  transform: rotate(45deg);
+}
+
+.map-pin.rival span {
+  overflow: hidden;
+  max-width: 140px;
+  background: var(--rival);
+  text-overflow: ellipsis;
+}
+
 .place {
   position: relative;
 }
@@ -1224,7 +1249,10 @@ dialog form,
 }
 
 .history details {
+  --kind: var(--classic);
   border: 1px solid var(--line);
+  border-left: 5px solid var(--kind);
+  background: color-mix(in srgb, var(--kind) 6%, transparent);
   border-radius: 8px;
 }
 
@@ -1234,6 +1262,87 @@ dialog form,
   gap: 4px 16px;
   padding: 10px 16px;
   cursor: pointer;
+}
+
+.history .challenge {
+  --kind: var(--challenge);
+}
+
+.history .versus {
+  --kind: var(--versus);
+}
+
+.history .kind {
+  color: var(--kind);
+  font-weight: 700;
+}
+
+.versus-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 360px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.versus-scores > div {
+  padding: 12px;
+  border: 2px solid var(--kind);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.versus-scores .own {
+  --kind: var(--accent);
+}
+
+.versus-scores .rival {
+  --kind: var(--versus);
+}
+
+.versus-scores dt {
+  overflow-wrap: anywhere;
+}
+
+.versus-scores dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.versus-rules {
+  max-width: 60ch;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rival-total,
+.rival-score {
+  display: block;
+  overflow: hidden;
+  max-width: 22ch;
+  color: var(--versus);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rival-score {
+  max-width: 100%;
+}
+
+.search-time {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-help,
+.alone-note {
+  max-width: 60ch;
+  margin: 0 auto;
+  color: var(--muted);
+  text-align: center;
 }
 
 .history details > summary strong {
@@ -1672,6 +1781,14 @@ dialog form,
 
 /* Tablets, and phones on their side. */
 @media (min-width: 701px) and (max-width: 1100px) {
+  /* Three narrow ones: the icon goes above the text. */
+  .mode-card:not(.play-button) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+
   .game footer,
   .game footer .actions {
     flex-wrap: nowrap;
@@ -1763,7 +1880,7 @@ dialog form,
 
 .home-play {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 330px));
+  grid-template-columns: repeat(3, minmax(0, 300px));
   justify-content: center;
   gap: 20px 16px;
   margin: 12px 0 20px;
@@ -1786,7 +1903,7 @@ dialog form,
   box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
 }
 
-/* Alone on its line, above the two others. */
+/* Alone on its line, above the others. */
 .play-button {
   box-sizing: border-box;
   grid-column: 1 / -1;
@@ -1800,6 +1917,10 @@ dialog form,
 
 .challenge-button {
   background: linear-gradient(120deg, #7f1d4e, #be2a3b 55%, #c2410c);
+}
+
+.versus-button {
+  background: linear-gradient(120deg, #312e81, #6d28d9 55%, #86198f);
 }
 
 .scenario-button {
@@ -2459,6 +2580,12 @@ dialog form,
 
   .scenario-button:hover .way {
     animation: travel 1.2s linear infinite;
+  }
+
+  .versus-button:hover .mark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 1.2s ease-in-out infinite;
   }
 
   .game.learn.scenario {

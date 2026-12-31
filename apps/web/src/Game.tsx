@@ -9,8 +9,11 @@ import {
   maxScore,
   ROUND_SECONDS,
   type RoundResult,
+  VERSUS_BREAK_SECONDS,
+  VERSUS_SECONDS,
+  type VersusEnd,
 } from '@game/core'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   closeImage,
   fetchPlaces,
@@ -22,7 +25,7 @@ import {
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { CountUp } from './CountUp.tsx'
 import { GuessMap } from './GuessMap.tsx'
-import { comboHelp, describeOptions } from './labels.ts'
+import { categoryLabel, comboHelp, describeOptions } from './labels.ts'
 import {
   formatDistance,
   formatMultiplier,
@@ -37,6 +40,7 @@ import { Summary } from './Summary.tsx'
 import { playSound } from './sounds.ts'
 import { Timer } from './Timer.tsx'
 import { Toggles } from './Toggles.tsx'
+import { useCountdown } from './useCountdown.ts'
 import { useMainButton } from './useMainButton.ts'
 import { useNewLanguage } from './useNewLanguage.ts'
 
@@ -63,19 +67,28 @@ export interface ChallengeState {
   onNext: (() => void) | undefined
 }
 
+/** Who the game is against. */
+export interface VersusState {
+  opponent: string
+  /** The opponent never came. */
+  onCancelled: () => void
+}
+
 interface Props {
   game: GameStart
   /** What the player chose. The server never confirms it. */
   options: GameOptions
   /** Leave out for a game on its own. */
   challenge?: ChallengeState
+  versus?: VersusState
   onPlayAgain: () => Promise<void>
   onLearn: (ids: string[]) => void
   onExit: () => void
 }
 
 export function Game(props: Props) {
-  const { game, options, challenge, onPlayAgain, onLearn, onExit } = props
+  const { game, options, challenge, versus, onPlayAgain, onLearn, onExit } =
+    props
   const { gameId, mode, rounds, imageUrls, timed } = game
   const [round, setRound] = useState(0)
   const [startedAt, setStartedAt] = useState<number>()
@@ -86,6 +99,9 @@ export function Game(props: Props) {
   const [guess, setGuess] = useState<Coordinates>()
   const [results, setResults] = useState<RoundResult[]>([])
   const [finished, setFinished] = useState(false)
+  /** Against another player: waiting for their guess. */
+  const [sent, setSent] = useState(false)
+  const [end, setEnd] = useState<VersusEnd>()
   /** Shows the image as a thumbnail over a full-width map. */
   const [small, setSmall] = useState(false)
   const [recentered, setRecentered] = useState(0)
@@ -104,8 +120,21 @@ export function Game(props: Props) {
   )
   const total = results.reduce((sum, r) => sum + r.score, 0)
   const difficulty = options.difficulty ?? DEFAULT_DIFFICULTY
-  const limit = timed ? ROUND_SECONDS[difficulty] : undefined
-  const isLast = round === rounds - 1
+  const limit = !timed
+    ? undefined
+    : versus
+      ? VERSUS_SECONDS
+      : ROUND_SECONDS[difficulty]
+  const isLast = round === rounds - 1 || end !== undefined
+  const opponentRound = result?.opponent
+  const opponent = versus?.opponent
+  const rival = useMemo(
+    () =>
+      opponentRound?.guess && opponent
+        ? { ...opponentRound.guess, label: opponent }
+        : undefined,
+    [opponentRound, opponent],
+  )
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -126,18 +155,35 @@ export function Game(props: Props) {
     if (next) preloadImage(next).catch(() => {})
   }, [imageUrls, round])
 
-  /** Starts the clock, and shows what the round asks at the same time. */
-  async function open(next: number) {
+  /**
+   * Starts the clock, and shows what the round asks at the same time. False
+   * when there is no such round, because the opponent left.
+   */
+  async function open(next: number): Promise<boolean> {
     const url = imageUrls[next]
     // First, so that loading does not count.
     if (url) await preloadImage(url)
-    const { imageKey, placeName } = await startRound(gameId, next)
+    const start = await startRound(gameId, next)
+    if (start.cancelled) {
+      versus?.onCancelled()
+      return false
+    }
+    if (start.end) {
+      setEnd(start.end)
+      finish()
+      return false
+    }
+    const { imageKey, placeName, elapsedSeconds = 0 } = start
     if (url && imageKey) setImage(await openImage(url, imageKey))
     setPlaceName(placeName)
-    setStartedAt(Date.now())
+    setStartedAt(Date.now() - elapsedSeconds * 1000)
+    return true
   }
 
-  const begin = () => run(() => open(round))
+  const begin = () =>
+    run(async () => {
+      await open(round)
+    })
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: later rounds are opened by the button
   useEffect(() => {
@@ -151,14 +197,16 @@ export function Game(props: Props) {
 
   const submit = () =>
     run(async () => {
+      if (versus) setSent(true)
       const next = await sendGuess(gameId, round, guess)
+      setEnd(next.end)
       setResults((previous) => [...previous, next])
       // Running out of time has its own sound.
       if (!timeUp) playSound(resultSound(next))
     })
 
   useEffect(() => {
-    if (limit === undefined || startedAt === undefined || result) return
+    if (limit === undefined || startedAt === undefined || result || sent) return
     const left = startedAt + limit * 1000 - Date.now()
     const timeouts = [
       setTimeout(() => {
@@ -174,7 +222,7 @@ export function Game(props: Props) {
       }
     }
     return () => timeouts.forEach(clearTimeout)
-  }, [limit, startedAt, result])
+  }, [limit, startedAt, result, sent])
 
   // Send whatever is on the map when time runs out. After an error the
   // player can retry with the button.
@@ -211,18 +259,31 @@ export function Game(props: Props) {
   const nextRound = () =>
     run(async () => {
       playSound('click')
-      await open(round + 1)
+      if (!(await open(round + 1))) return
       setTimeUp(false)
+      setSent(false)
       setSmall(false)
       setGuess(undefined)
       setRound(round + 1)
     })
 
-  const finish = () => {
+  function finish() {
     playSound('finish')
     setFinished(true)
     challenge?.onFinished(total)
   }
+
+  // Nobody keeps the other waiting between two rounds.
+  const breakLeft = useCountdown(
+    versus && result && !isLast && !busy && !error
+      ? VERSUS_BREAK_SECONDS
+      : undefined,
+    nextRound,
+  )
+  /** For the opponent, who may take as long as the round lasts. */
+  const waiting = versus && busy && (sent || startedAt === undefined)
+  const opponentTotal =
+    end?.opponentScore ?? results.at(-1)?.opponent?.total ?? 0
 
   const mainButton = useMainButton()
 
@@ -241,6 +302,7 @@ export function Game(props: Props) {
         timed={timed}
         results={results}
         challenge={challenge}
+        versus={end && opponent ? { ...end, opponent } : undefined}
         onPlayAgain={onPlayAgain}
         onLearn={onLearn}
         onExit={onExit}
@@ -250,7 +312,7 @@ export function Game(props: Props) {
 
   return (
     <Screen
-      title={challenge ? t.challenge.name : t.play}
+      title={challenge ? t.challenge.name : versus ? t.versus.name : t.play}
       titleHidden
       className={`game ${mode === 'find' ? 'find' : ''} ${small ? 'small' : ''}`}
     >
@@ -263,7 +325,9 @@ export function Game(props: Props) {
           <small className="played-options">
             {challenge &&
               `${t.challenge.game(challenge.number, challenge.games)} · `}
-            {describeOptions({ ...options, timed })}
+            {versus
+              ? `${t.versus.name} · ${categoryLabel(options.category)}`
+              : describeOptions({ ...options, timed })}
           </small>
         </div>
         {limit !== undefined && (
@@ -293,6 +357,13 @@ export function Game(props: Props) {
               )
             }
           </CountUp>
+          {opponent && (
+            <small className="rival-total">
+              <RichText>
+                {t.versus.score(opponent, formatNumber(opponentTotal))}
+              </RichText>
+            </small>
+          )}
         </strong>
         <Toggles />
       </header>
@@ -318,7 +389,8 @@ export function Game(props: Props) {
           widthKm={result?.answer.widthKm}
           // Reading the names would be cheating.
           namesAllowed={mode === 'guess' || result !== undefined}
-          onGuess={result || timeUp ? undefined : setGuess}
+          rival={rival}
+          onGuess={result || timeUp || sent ? undefined : setGuess}
           recentered={recentered}
         />
         <footer>
@@ -343,7 +415,19 @@ export function Game(props: Props) {
                   {formatNumber(result.score)} /{' '}
                   {formatNumber(maxScore(result))}
                 </strong>
+                {opponentRound && opponent && (
+                  <small className="rival-score">
+                    <RichText>
+                      {t.versus.score(
+                        opponent,
+                        formatNumber(opponentRound.score),
+                      )}
+                    </RichText>
+                  </small>
+                )}
               </>
+            ) : waiting && opponent ? (
+              t.versus.waiting(opponent)
             ) : (
               t.game.clickMap
             )}
@@ -363,7 +447,14 @@ export function Game(props: Props) {
                 onClick={isLast ? finish : nextRound}
                 disabled={busy}
               >
-                {isLast ? t.game.seeResults : t.game.nextRound}
+                {isLast
+                  ? t.game.seeResults
+                  : versus && busy
+                    ? t.versus.wait
+                    : t.game.nextRound}
+                {breakLeft !== undefined && (
+                  <span aria-hidden="true"> ({breakLeft})</span>
+                )}
               </button>
             </div>
           ) : startedAt === undefined && error ? (
@@ -385,12 +476,18 @@ export function Game(props: Props) {
       </section>
       <ConfirmDialog
         ref={quitDialog}
-        title={challenge ? t.challenge.leave : t.game.leave}
+        title={
+          challenge ? t.challenge.leave : versus ? t.versus.leave : t.game.leave
+        }
         cancel={t.game.keepPlaying}
         confirm={challenge ? t.challenge.leaveNow : t.game.leaveNow}
         onConfirm={onExit}
       >
-        {challenge ? t.challenge.leaveHelp : t.game.scoreLost}
+        {challenge
+          ? t.challenge.leaveHelp
+          : versus
+            ? t.versus.leaveHelp
+            : t.game.scoreLost}
         {timed && ` ${t.game.clockRuns}`}
       </ConfirmDialog>
     </Screen>

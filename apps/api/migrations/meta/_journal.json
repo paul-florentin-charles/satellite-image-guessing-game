@@ -43,6 +43,13 @@
       "when": 1798492741456,
       "tag": "0005_rising-challenges",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798712621863,
+      "tag": "0006_versus",
+      "breakpoints": true
     }
   ]
 }

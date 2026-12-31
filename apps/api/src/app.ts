@@ -4,6 +4,7 @@ import {
   CHALLENGE_LEVELS,
   type ChallengeOptions,
   type ComboRound,
+  type Coordinates,
   comboMultiplier,
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
@@ -32,6 +33,7 @@ import {
   progress,
   type RevealedPlace,
   ROUND_SECONDS,
+  ROUNDS_PER_VERSUS,
   type RoundResult,
   type RoundStart,
   SCORING_VERSIONS,
@@ -39,6 +41,11 @@ import {
   scoreRound,
   scoringOf,
   TOPICS,
+  VERSUS_RULES,
+  VERSUS_SECONDS,
+  type VersusEntry,
+  type VersusOptions,
+  type VersusStart,
 } from '@game/core'
 import Fastify, { type FastifyError, type FastifyRequest } from 'fastify'
 import { createAuth, type GoogleKeys } from './auth.ts'
@@ -60,6 +67,15 @@ import {
 } from './db/games.ts'
 import { bestChallenges } from './db/leaderboard.ts'
 import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
+import {
+  createVersusGames,
+  findShownName,
+  finishVersusGames,
+  gameTotal,
+  mostWins,
+  opponentNames,
+  opponentRound,
+} from './db/versus.ts'
 import { type ImageSize, imagePath } from './images.ts'
 import {
   findLocation,
@@ -74,14 +90,24 @@ import {
   type PickRequest,
   pickChallenge,
   pickLocations as pickRandomLocations,
+  pickVersus,
 } from './pick-locations.ts'
 import { findScenario, isStop, scenarioSummaries } from './scenarios/index.ts'
+import { createVersus, GRACE_SECONDS, type VERSUS_TIMES } from './versus.ts'
 
 const HISTORY_LENGTH = 50
 const LEADERBOARD_LENGTH = 20
 
-/** Lets a guess sent as the countdown ends still arrive in time. */
-const GRACE_SECONDS = 5
+/** Its places are of all levels, but one has rules. */
+const levelOf = (game: Pick<Game, 'versusId' | 'difficulty'>) =>
+  game.versusId ? VERSUS_RULES : (game.difficulty ?? DEFAULT_DIFFICULTY)
+
+const limitOf = (game: Pick<Game, 'versusId' | 'difficulty' | 'timed'>) =>
+  (game.timed
+    ? game.versusId
+      ? VERSUS_SECONDS
+      : ROUND_SECONDS[levelOf(game)]
+    : undefined) ?? Infinity
 
 /** The round being played; past the last one once the game is over. */
 const currentRound = (game: Game) =>
@@ -109,6 +135,8 @@ interface AppOptions {
   readImage?: (locationId: string, size?: ImageSize) => Promise<Buffer>
   getShape?: (locationId: string) => Shape | undefined
   now?: () => number
+  /** How long players wait for each other. */
+  versusTimes?: typeof VERSUS_TIMES
 }
 
 interface RoundParams {
@@ -136,6 +164,17 @@ const challengeSchema = {
       mode: { type: 'string', enum: GAME_MODES },
       category: { type: 'string', enum: GROUPS },
       timed: { type: 'boolean' },
+    },
+  },
+}
+
+const versusSchema = {
+  body: {
+    type: 'object',
+    required: ['mode', 'category'],
+    properties: {
+      mode: { type: 'string', enum: GAME_MODES },
+      category: { type: 'string', enum: GROUPS },
     },
   },
 }
@@ -273,6 +312,7 @@ export function createApp({
   readImage = (id, size) => readFile(imagePath(id, size)),
   getShape = (id) => shapes[id],
   now = Date.now,
+  versusTimes,
 }: AppOptions) {
   const app = Fastify()
   const auth = createAuth(db, google)
@@ -292,6 +332,60 @@ export function createApp({
     distanceMeters: round.distanceMeters,
     widthKm: placeOf(round)?.widthKm,
   })
+
+  /** From a guess to the place, as its game counts it. */
+  function measure(
+    game: Game,
+    round: number,
+    guess: Coordinates | undefined,
+  ): { nearest: Coordinates; distanceMeters: number } | undefined {
+    const place = placeOf(game.rounds[round])
+    if (!guess || !place) return undefined
+    // Without a shape, only the exact point is perfect.
+    const shape = game.mode === 'find' ? getShape(place.id) : undefined
+    if (shape) return nearestInShape(guess, shape)
+    const nearest = { lat: place.lat, lon: place.lon }
+    return { nearest, distanceMeters: distanceMeters(guess, nearest) }
+  }
+
+  /** All about a round that is answered. */
+  function describeResult(
+    game: Game,
+    number: number,
+    language: Language,
+  ): RoundResult | undefined {
+    const round = game.rounds[number]
+    const place = placeOf(round)
+    if (!round?.guessedAt || !place) return undefined
+    const { guessLat: lat, guessLon: lon } = round
+    const guess = lat !== null && lon !== null ? { lat, lon } : undefined
+    const nearest = measure(game, number, guess)?.nearest
+    const shape = game.mode === 'find' ? getShape(place.id) : undefined
+    const multiplier = comboMultiplier(
+      game.rounds.slice(0, number).map(comboRound),
+      game.mode,
+      scoringOf(game.scoring),
+    )
+    return {
+      accuracyPoints: round.accuracyPoints ?? 0,
+      timeBonus: round.timeBonus ?? 0,
+      score: round.score ?? 0,
+      ...(multiplier !== undefined && { multiplier }),
+      distanceMeters: round.distanceMeters,
+      ...(nearest && { nearest }),
+      seconds: secondsOf(round),
+      answer: {
+        id: place.id,
+        lat: place.lat,
+        lon: place.lon,
+        name: answerName(place, game.mode, language),
+        category: place.category,
+        ...articleIn(place.article, language),
+        widthKm: place.widthKm,
+        ...(shape && { shape }),
+      },
+    }
+  }
 
   app.post<{ Body: GameOptions }>(
     '/api/games',
@@ -364,6 +458,95 @@ export function createApp({
     },
   )
 
+  const versus = createVersus(
+    {
+      create: async (players, key) => {
+        const { mode, category } = JSON.parse(key) as VersusOptions
+        const seen = await Promise.all(
+          players.map((id) => seenPlaces(db, id, mode)),
+        )
+        return createVersusGames(db, players, {
+          mode,
+          category,
+          timed: true,
+          mapOnly: !hasSatelliteView(VERSUS_RULES),
+          scoring: SCORING_VERSIONS.mixed,
+          startedAt: new Date(now()),
+          placeIds: pickVersus({ mode, category }, seen.flat()).map(
+            (l) => l.id,
+          ),
+        })
+      },
+      startRound: async (gameIds, round) => {
+        const shownAt = new Date(now())
+        for (const id of gameIds) await startRound(db, id, round, shownAt)
+        return shownAt
+      },
+      skipRound: async (gameId, number) => {
+        const game = await findGame(db, gameId)
+        const shownAt = game?.rounds[number]?.shownAt
+        if (!shownAt) return
+        await saveGuess(db, game, number, {
+          accuracyPoints: 0,
+          timeBonus: 0,
+          score: 0,
+          guess: undefined,
+          distanceMeters: null,
+          guessedAt: new Date(shownAt.getTime() + limitOf(game) * 1000),
+        })
+      },
+      score: (gameId) => gameTotal(db, gameId),
+      finish: (ends) => finishVersusGames(db, ends, new Date(now())),
+    },
+    versusTimes,
+  )
+  // Otherwise the server would wait for the players who wait.
+  app.addHook('preClose', async () => versus.stop())
+
+  // Answers once there is an opponent, or with nothing after a while: then the
+  // browser asks again.
+  app.post<{ Body: VersusOptions }>(
+    '/api/versus',
+    { schema: versusSchema },
+    async (request, reply): Promise<VersusStart | undefined> => {
+      const { playerId, name } = await auth.findPlayer(request.headers)
+      if (!playerId || name === undefined) {
+        return reply.code(401).send({ error: 'Not signed in' })
+      }
+      const { mode, category } = request.body
+      const gone = new AbortController()
+      let gameId: string | undefined
+      reply.raw.once('close', () => {
+        if (reply.raw.writableFinished) return
+        gone.abort()
+        if (gameId) versus.leave(gameId).catch(console.error)
+      })
+      const seated = await versus.search(
+        playerId,
+        JSON.stringify({ mode, category }),
+        gone.signal,
+      )
+      if (!seated) return reply.code(204).send()
+      gameId = seated.gameId
+      // They left just as someone was found.
+      if (gone.signal.aborted) await versus.leave(gameId)
+      const opponent = await findShownName(db, seated.opponentId)
+      return {
+        ...describeStart(gameId, mode, true, ROUNDS_PER_VERSUS),
+        ...(opponent && { opponent }),
+      }
+    },
+  )
+
+  // Without a body, so that a browser can still send it as its tab closes.
+  app.post<{ Params: { gameId: string } }>(
+    '/api/versus/:gameId/leave',
+    async (request, reply) => {
+      await versus.leave(request.params.gameId)
+      return reply.code(204).send()
+    },
+  )
+
   // Encrypted: the key comes with the start of the round.
   app.get<{ Params: RoundParams }>(
     '/api/games/:gameId/rounds/:round/image',
@@ -412,7 +595,16 @@ export function createApp({
       if (round === 0 && !(await canStart(db, game))) {
         return reply.code(409).send({ error: 'Not the current game' })
       }
-      await startRound(db, gameId, round, new Date(now()))
+      let elapsedSeconds: number | undefined
+      if (game.versusId) {
+        // Waits for the opponent, so nothing is told before.
+        const state = await versus.ready(gameId, round)
+        if (!state) return reply.code(409).send({ error: 'Not being played' })
+        if (!('startedAt' in state)) return state satisfies RoundStart
+        elapsedSeconds = (now() - state.startedAt.getTime()) / 1000
+      } else {
+        await startRound(db, gameId, round, new Date(now()))
+      }
       const current = game.rounds[round]
       const place = placeOf(current)
       const start: RoundStart =
@@ -421,14 +613,17 @@ export function createApp({
               ...(place && {
                 // Games always have one, but not those saved before 2026-12-28.
                 placeName: translate(
-                  prompt(place, game.difficulty ?? DEFAULT_DIFFICULTY),
+                  prompt(place, levelOf(game)),
                   place,
                   languageOf(request),
                 ),
               }),
             }
           : { ...(current?.imageKey && { imageKey: current.imageKey }) }
-      return start
+      return {
+        ...start,
+        ...(elapsedSeconds !== undefined && { elapsedSeconds }),
+      }
     },
   )
 
@@ -439,64 +634,54 @@ export function createApp({
       const { gameId, round } = request.params
       const game = await findGame(db, gameId)
       if (!game) return reply.code(404).send({ error: 'Game not found' })
-      const shownAt = game.rounds[round]?.shownAt
-      const location = placeOf(game.rounds[round])
-      if (!location || !shownAt || round !== currentRound(game)) {
+      const current = game.rounds[round]
+      const shownAt = current?.shownAt
+      // Sent again, because the first answer to it got lost on the way.
+      const isRepeated = game.versusId !== null && !!current?.guessedAt
+      if (
+        !placeOf(current) ||
+        !shownAt ||
+        (round !== currentRound(game) && !isRepeated)
+      ) {
         return reply.code(409).send({ error: 'Not the current round' })
       }
-      const limit = game.timed
-        ? (ROUND_SECONDS[game.difficulty ?? DEFAULT_DIFFICULTY] ?? Infinity)
-        : Infinity
-      const elapsed = (now() - shownAt.getTime()) / 1000
-      const tooLate = elapsed > limit + GRACE_SECONDS
-      const seconds = Math.min(elapsed, limit)
-      const guess = tooLate ? undefined : request.body.guess
-
-      const language = languageOf(request)
-      const { id, lat, lon, category, article, widthKm } = location
-      // Without a shape, only the exact point is perfect.
-      const shape = game.mode === 'find' ? getShape(id) : undefined
-      const measured =
-        guess &&
-        (shape
-          ? nearestInShape(guess, shape)
-          : {
-              nearest: { lat, lon },
-              distanceMeters: distanceMeters(guess, { lat, lon }),
-            })
-      const meters = measured?.distanceMeters ?? null
-      const score = scoreRound(scoringOf(game.scoring), {
-        mode: game.mode,
-        distanceMeters: meters,
-        seconds: game.timed ? seconds : undefined,
-        previous: game.rounds.slice(0, round).map(comboRound),
-      })
-      const { multiplier: _, ...points } = score
-      const saved = await saveGuess(db, game, round, {
-        ...points,
-        guess,
-        distanceMeters: meters,
-        guessedAt: new Date(shownAt.getTime() + seconds * 1000),
-      })
-      // The same guess sent twice at once: only the first one counts.
-      if (!saved) return reply.code(409).send({ error: 'Already answered' })
-      const result: RoundResult = {
-        ...score,
-        distanceMeters: meters,
-        ...(measured && { nearest: measured.nearest }),
-        seconds,
-        answer: {
-          id,
-          lat,
-          lon,
-          name: answerName(location, game.mode, language),
-          category,
-          ...articleIn(article, language),
-          widthKm,
-          ...(shape && { shape }),
-        },
+      if (!isRepeated) {
+        const limit = limitOf(game)
+        const elapsed = (now() - shownAt.getTime()) / 1000
+        const tooLate = elapsed > limit + GRACE_SECONDS
+        const seconds = Math.min(elapsed, limit)
+        const guess = tooLate ? undefined : request.body.guess
+        const meters = measure(game, round, guess)?.distanceMeters ?? null
+        const { multiplier: _, ...points } = scoreRound(
+          scoringOf(game.scoring),
+          {
+            mode: game.mode,
+            distanceMeters: meters,
+            seconds: game.timed ? seconds : undefined,
+            previous: game.rounds.slice(0, round).map(comboRound),
+          },
+        )
+        const saved = await saveGuess(db, game, round, {
+          ...points,
+          guess,
+          distanceMeters: meters,
+          guessedAt: new Date(shownAt.getTime() + seconds * 1000),
+        })
+        // The same guess sent twice at once: only the first one counts. Against
+        // another player, the time may also just have run out.
+        if (!saved && !game.versusId) {
+          return reply.code(409).send({ error: 'Already answered' })
+        }
       }
-      return result
+      // Waits for the opponent: the answer would help them.
+      const state = game.versusId ? await versus.answered(gameId, round) : {}
+      if (!state) return reply.code(409).send({ error: 'Not being played' })
+      const answered = await findGame(db, gameId)
+      const result =
+        answered && describeResult(answered, round, languageOf(request))
+      if (!result) return reply.code(404).send({ error: 'Game not found' })
+      const opponent = await opponentRound(db, game, round)
+      return { ...result, ...(opponent && { opponent }), ...state }
     },
   )
 
@@ -595,6 +780,35 @@ export function createApp({
     },
   )
 
+  app.get<{
+    Querystring: {
+      mode: GameMode
+      category: CategoryGroup
+      period: LeaderboardPeriod
+    }
+  }>(
+    '/api/versus/leaderboard',
+    { schema: leaderboardSchema },
+    async (request): Promise<VersusEntry[]> => {
+      const { mode, category, period } = request.query
+      const { playerId } = await auth.findPlayer(request.headers)
+      const players = await mostWins(db, {
+        mode,
+        category,
+        since: period === 'week' ? startOfWeek(now()) : undefined,
+        playerId,
+        length: LEADERBOARD_LENGTH,
+      })
+      return players.map(({ rank, shownName, wins, games, ...player }) => ({
+        rank,
+        name: shownName,
+        wins,
+        games,
+        isMe: player.playerId === playerId,
+      }))
+    },
+  )
+
   // Images of places no longer secret, by their id. The browser only learns an
   // id after the guess.
   app.get<{ Params: { placeId: string; size: ImageSize } }>(
@@ -675,6 +889,22 @@ export function createApp({
     if (!playerId) return []
     const language = languageOf(request)
     const games = await finishedGames(db, playerId, HISTORY_LENGTH)
+    const opponents = await opponentNames(
+      db,
+      playerId,
+      games.flatMap((g) => g.versusId ?? []),
+    )
+    const describeVersus = ({ versusId, outcome, opponentScore }: Game) => {
+      if (!versusId || !outcome) return {}
+      const opponent = opponents.get(versusId)
+      return {
+        versus: {
+          ...(opponent && { opponent }),
+          outcome,
+          opponentScore: opponentScore ?? 0,
+        },
+      }
+    }
     return games.map((game) => ({
       id: game.id,
       mode: game.mode,
@@ -683,9 +913,12 @@ export function createApp({
       timed: game.timed,
       scoring: scoringOf(game.scoring),
       ...(game.challengeId && { inChallenge: true as const }),
+      ...describeVersus(game),
       startedAt: game.startedAt.toISOString(),
       score: game.score ?? 0,
-      rounds: game.rounds.map((round, i) => {
+      // One that ended early keeps the rest of its places secret.
+      rounds: game.rounds.flatMap((round, i) => {
+        if (!round.guessedAt) return []
         const place = placeOf(round)
         const name = place
           ? answerName(place, game.mode, language)

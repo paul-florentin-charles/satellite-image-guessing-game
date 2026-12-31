@@ -102,6 +102,8 @@ export const es: Texts = {
     leaderboards: 'Clasificaciones',
   },
   errors: {
+    search: 'La búsqueda se ha detenido. Inténtalo de nuevo.',
+    cancelled: 'Tu rival no ha venido. Vuelve a buscar.',
     signIn: 'No se ha iniciado la sesión. Inténtalo de nuevo.',
     signOut: 'La sesión sigue abierta. Inténtalo de nuevo.',
     start: 'No se ha podido empezar. ¿Está en marcha el servidor?',
@@ -246,6 +248,8 @@ export const es: Texts = {
   },
   progress: {
     failed: 'No se ha podido cargar tu progreso.',
+    alone:
+      'Tu progreso solo cuenta las partidas en solitario. Los duelos están en tu historial y tienen su propia clasificación.',
     statistics: 'Estadísticas',
     game: 'Juego',
     achievements: (n, of) => `Logros: ${n} de ${of}`,
@@ -349,6 +353,51 @@ export const es: Texts = {
     leaveHelp:
       'No podrás continuarlo después, y no contará para las clasificaciones.',
     leaveNow: 'Salir del desafío',
+  },
+
+  versus: {
+    name: 'Duelo',
+    menuHelp: 'Mismos lugares, un ganador',
+    hidden: 'Tu rival',
+    help: (seconds) =>
+      `Diez lugares de cualquier dificultad, los mismos para ti y para un jugador al azar, al mismo tiempo. Tienes ${seconds} segundos para cada uno. Las respuestas dan los mismos puntos que en los demás juegos, y gana quien más tenga al final.`,
+    rules:
+      'El mapa tiene vista de satélite y fronteras. El límite de tiempo se aplica siempre.',
+    rulesFind: 'Los nombres aparecen con su país.',
+    shown:
+      'Tu rival ve el nombre que tienes en las clasificaciones. Si no apareces en ellas, sigues en el anonimato.',
+    signIn: 'Inicia sesión para jugar contra otros',
+    signInHelp:
+      'Tus victorias se guardan en tu cuenta. Para jugar en solitario nunca hace falta una.',
+    noSignIn:
+      'Para jugar contra otros hacen falta cuentas, y este servidor no las tiene.',
+    search: 'Buscar rival',
+    searching: 'Buscando rival…',
+    searchHelp:
+      'Tiene que ser alguien que haya elegido los mismos lugares y el mismo juego. Deja esta página abierta: un sonido te avisa cuando empieza la partida.',
+    quiet:
+      'Nadie más busca esta partida ahora mismo. Puedes seguir esperando o probar otra opción.',
+    waiting: (name) => `Esperando a ${name}…`,
+    wait: 'Esperando…',
+    you: 'Tú',
+    score: (name, points) => `${name}: **${points}**`,
+    leave: '¿Salir de esta partida?',
+    leaveHelp: 'Si te vas, gana tu rival.',
+    won: '¡Has ganado!',
+    lost: 'Has perdido',
+    drawn: 'Empate',
+    theyLeft: (name) => `${name} ha salido de la partida.`,
+    youLeft: 'Has estado fuera demasiado tiempo.',
+    again: 'Buscar otro rival',
+    outcomes: { won: 'Ganado', lost: 'Perdido', drawn: 'Empate' },
+    against: (name) => `contra ${name}`,
+    kind: 'Clasificación',
+    challenges: 'Desafíos',
+    note: 'El número de duelos ganados. En caso de empate, va delante quien haya jugado menos. Las semanas empiezan el lunes, UTC.',
+    empty: 'Todavía no hay victorias.',
+    wins: 'Victorias',
+    games: 'Partidas jugadas',
+    single: 'Clásico',
   },
 
   clear: {

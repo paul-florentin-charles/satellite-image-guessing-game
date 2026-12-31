@@ -1,4 +1,10 @@
-import type { CategoryGroup, Difficulty, GameMode, Topic } from '@game/core'
+import type {
+  CategoryGroup,
+  Difficulty,
+  GameMode,
+  Outcome,
+  Topic,
+} from '@game/core'
 import {
   boolean,
   doublePrecision,
@@ -114,6 +120,14 @@ export const game = pgTable(
     challengeId: uuid().references(() => challenge.id, {
       onDelete: 'cascade',
     }),
+    /**
+     * Null unless it is against another player, whose own game has the same.
+     * No reference: either player can delete theirs.
+     */
+    versusId: uuid(),
+    /** Null until both are done. */
+    outcome: text().$type<Outcome>(),
+    opponentScore: integer(),
     mode: text().$type<GameMode>().notNull(),
     /** Null for a mix. */
     category: text().$type<Topic>(),
@@ -128,7 +142,11 @@ export const game = pgTable(
     finishedAt: date(),
     score: integer(),
   },
-  (t) => [index().on(t.playerId, t.startedAt), index().on(t.challengeId)],
+  (t) => [
+    index().on(t.playerId, t.startedAt),
+    index().on(t.challengeId),
+    index().on(t.versusId),
+  ],
 )
 
 /** All rounds of a game are created with it; the rest is filled in later. */

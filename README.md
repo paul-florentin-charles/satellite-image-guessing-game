@@ -5,7 +5,7 @@ How well do you know the Earth from above? Each game has five rounds, scored on 
 - **By image**: look at a satellite image, and click on the map where you think it is.
 - **By name**: find a named place on a map without names. A click anywhere within it is perfect.
 
-There are about 3,900 places in 19 categories, from volcanoes to natural disasters, and five difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, and challenges of five games in a row, with leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
+There are about 3,900 places in 19 categories, from volcanoes to natural disasters, and five difficulties. Play one category, a whole group of them, or everything. The game also has a tutorial, lessons about the places, achievements, challenges of five games in a row, and games against a random player, with leaderboards for those who sign in. It is in English, French, Spanish, Catalan and Italian.
 
 ## Getting started
 
@@ -30,7 +30,9 @@ Settings are optional. To change them, copy `apps/api/.env.example` to `apps/api
 2. Choose a mode and a difficulty, then start.
 3. Click on the map to place your guess, and confirm it. Easy has no timer; then you have 60, 45, 30 or 20 seconds per round, from medium to extreme. The clock button in the menu turns time limits off.
 
-A **Challenge** is up to five games in a row about one group of categories, from easy to extreme. Each takes a number of points to go on to the next: 800, 700, 600, then 500. Only challenges count for the leaderboards.
+A **Challenge** is up to five games in a row about one group of categories, from easy to extreme. Each takes a number of points to go on to the next: 800, 700, 600, then 500. They have their own leaderboards.
+
+**Versus** brings you together with a random player who chose the same group of categories and the same mode. You both get the same ten places, of any difficulty, at the same time, with 30 seconds for each. Whoever has the most points wins, and leaving loses the game. You need to be signed in. The leaderboards rank wins; your progress only counts the games you play alone.
 
 **Scenarios** tell a story from place to place, and ask you to find each one, with a hint after a miss. They follow Odysseus from Troy to Ithaca, Alexander the Great from his youth to his death in Babylon, Erik the Red, Bjarni Herjólfsson and Leif Erikson from Norway to America, Jacques Cartier on his three voyages to Canada, and the Mozart family with its two child prodigies across Europe, with links to the sources and short notes on people, places and events. They give no points. Each has its own music in the list, and music and sounds at every stop. The sound button turns them off.
 

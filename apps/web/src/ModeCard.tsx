@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { ButtonIcon } from './ButtonIcon.tsx'
 
 interface Props {
-  kind: 'play' | 'challenge' | 'scenario'
+  kind: 'play' | 'challenge' | 'versus' | 'scenario'
   name: string
   /** In a few words. */
   about: string
@@ -10,9 +10,14 @@ interface Props {
   onClick: () => void
 }
 
-const ICONS = { play: 'play', challenge: 'target', scenario: 'route' } as const
+const ICONS = {
+  play: 'play',
+  challenge: 'target',
+  versus: 'versus',
+  scenario: 'route',
+} as const
 
-/** A globe with a pin, circles of a target, or a route between places. */
+/** A globe with a pin, a target, two pins with a place, or a route. */
 const ART = {
   play: (
     <>
@@ -31,6 +36,14 @@ const ART = {
         <circle key={r} cx="60" cy="60" r={r} />
       ))}
       <circle className="mark" cx="60" cy="60" r="6" />
+    </>
+  ),
+  versus: (
+    <>
+      <path d="M32 108C18 88 6 76 6 58a26 26 0 0 1 52 0c0 18-12 30-26 50z" />
+      <path d="M88 108C74 88 62 76 62 58a26 26 0 0 1 52 0c0 18-12 30-26 50z" />
+      <circle className="mark" cx="32" cy="58" r="9" />
+      <circle className="mark" cx="88" cy="58" r="9" />
     </>
   ),
   scenario: (

@@ -3,10 +3,13 @@ import {
   CHALLENGE_LEVELS,
   type ChallengeOptions,
   categoriesOf,
+  DIFFICULTIES,
   type Difficulty,
   type GameMode,
   type GameOptions,
   ROUNDS_PER_GAME,
+  ROUNDS_PER_VERSUS,
+  type VersusOptions,
 } from '@game/core'
 import { type Location, locations, nameToFind } from './locations/index.ts'
 
@@ -49,13 +52,17 @@ export function placesOfLevel(
  * Different random places for one game. New places come first; once the
  * player has seen them all, the ones seen longest ago come back.
  */
-function pickFrom(matching: Location[], seen: string[]): Location[] {
+function pickFrom(
+  matching: Location[],
+  seen: string[],
+  count = ROUNDS_PER_GAME,
+): Location[] {
   const seenAt = new Map(seen.map((id, index) => [id, index]))
   const picked = pickRandom(
     matching.filter((l) => !seenAt.has(l.id)),
-    ROUNDS_PER_GAME,
+    count,
   )
-  const missing = ROUNDS_PER_GAME - picked.length
+  const missing = count - picked.length
   if (missing === 0) return picked
 
   const names = new Set(picked.map(nameToFind))
@@ -108,4 +115,29 @@ export function pickChallenge(
     for (const place of picked) names.add(nameToFind(place))
     return picked
   })
+}
+
+/** Each of any level, whichever has the most places. Never one twice. */
+export function pickVersus(
+  { mode, category }: VersusOptions,
+  /** By either player. */
+  seen: string[] = [],
+): Location[] {
+  const categories = categoriesOf(category)
+  const matching = locations.filter((l) => categories.includes(l.category))
+  const picked: Location[] = []
+  while (picked.length < ROUNDS_PER_VERSUS) {
+    const level = DIFFICULTIES[randomInt(DIFFICULTIES.length)]
+    const names = new Set(picked.map(nameToFind))
+    picked.push(
+      ...pickFrom(
+        matching.filter(
+          (l) => l.difficulty[mode] === level && !names.has(nameToFind(l)),
+        ),
+        seen,
+        1,
+      ),
+    )
+  }
+  return picked
 }
