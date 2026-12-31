@@ -19,19 +19,19 @@
 
 /* The groups of categories, wherever they appear. */
 .geophysical-colors {
-  --group: light-dark(#15803d, #5fd68a);
+  --group: light-dark(#2f9e5b, #8fdcae);
 }
 
 .administrative-colors {
-  --group: light-dark(#7c3aed, #b99bff);
+  --group: light-dark(#8f6be8, #c9b6fa);
 }
 
 .geohistorical-colors {
-  --group: light-dark(#b45309, #f5b04c);
+  --group: light-dark(#c9782f, #f0c48a);
 }
 
 .mix-colors {
-  --group: light-dark(#be185d, #ff8ab8);
+  --group: light-dark(#d6558c, #f7aecb);
 }
 
 @media (prefers-contrast: more) {
@@ -522,8 +522,8 @@ button:disabled {
 }
 
 .groups .mode {
-  --edge: color-mix(in srgb, var(--group) 45%, var(--surface));
-  --fill: color-mix(in srgb, var(--group) 14%, var(--surface));
+  --edge: color-mix(in srgb, var(--group) 25%, var(--surface));
+  --fill: color-mix(in srgb, var(--group) 8%, var(--surface));
   padding-inline: 14px;
 }
 
@@ -1214,14 +1214,14 @@ dialog form,
 
 /* In the color of their group: blue means selected. */
 .categories .chip {
-  --edge: color-mix(in srgb, var(--group) 30%, var(--surface));
-  --fill: color-mix(in srgb, var(--group) 7%, var(--surface));
+  --edge: color-mix(in srgb, var(--group) 20%, var(--surface));
+  --fill: color-mix(in srgb, var(--group) 5%, var(--surface));
 }
 
 /* Stands for many of the others. */
 .categories .broad {
-  --edge: color-mix(in srgb, var(--group) 60%, var(--surface));
-  --fill: color-mix(in srgb, var(--group) 24%, var(--surface));
+  --edge: color-mix(in srgb, var(--group) 35%, var(--surface));
+  --fill: color-mix(in srgb, var(--group) 13%, var(--surface));
   font-weight: 600;
 }
 
@@ -1397,10 +1397,10 @@ dialog form,
   width: 760px;
   max-width: 100%;
   box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--group) 45%, var(--page));
+  border: 1px solid color-mix(in srgb, var(--group) 25%, var(--page));
   border-radius: 18px;
   padding: 14px;
-  background: color-mix(in srgb, var(--group) 14%, var(--page));
+  background: color-mix(in srgb, var(--group) 8%, var(--page));
 }
 
 .boards h2 {
