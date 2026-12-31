@@ -290,7 +290,7 @@ export const en = {
     failed: 'Could not load the leaderboard.',
     empty: 'No scores yet.',
     note: (points: string) =>
-      `The best challenge of each player, out of ${points} points. Weeks start on Monday, UTC.`,
+      `The 10 best challenges of each kind, one per player, out of ${points} points. Your own is always shown. Weeks start on Monday, UTC.`,
     signIn: 'Sign in from the menu to join.',
     player: 'Player',
     date: 'Date',
@@ -418,6 +418,7 @@ export const en = {
     note: 'The number of games won against others. Of equals, whoever played fewer ranks higher. Weeks start on Monday, UTC.',
     empty: 'No wins yet.',
     wins: 'Wins',
+    ofGames: (games: string) => `of ${games} games`,
     games: 'Games played',
     single: 'Classic',
   },

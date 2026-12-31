@@ -1,6 +1,8 @@
 import type {
   Coordinates,
   GameStart,
+  Leaderboard,
+  LeaderboardPeriod,
   Me,
   PastGame,
   Progress,
@@ -101,6 +103,14 @@ async function player(name: string, listed = true) {
 }
 
 type Player = Awaited<ReturnType<typeof player>>
+
+/** The leaderboard of the games these tests play. */
+async function findersOf({ call }: Player, period: LeaderboardPeriod) {
+  const url = `/api/versus/leaderboards?period=${period}`
+  const all = (await call('GET', url)).json<Leaderboard<VersusEntry>[]>()
+  return all.find((b) => b.mode === 'find' && b.category === 'geophysical')
+    ?.entries
+}
 
 async function pair(first: Player, second: Player, options = {}) {
   const [a, b] = await Promise.all([
@@ -253,13 +263,7 @@ test('a whole game counts for the history and its leaderboard, not for progress'
   expect(progress.statistics.find.games).toBe(0)
   expect(progress.achievements.some((x) => x.earned)).toBe(false)
 
-  const leaderboard = async (query = '') =>
-    (
-      await ada.call(
-        'GET',
-        `/api/versus/leaderboard?mode=find&category=geophysical&period=week${query}`,
-      )
-    ).json<VersusEntry[]>()
+  const leaderboard = () => findersOf(ada, 'week')
   const entry = { rank: 1, name: 'Ada', wins: 1, games: 1, isMe: true }
   expect(await leaderboard()).toEqual([entry])
 
@@ -353,11 +357,7 @@ test('players on the leaderboard are ranked by wins, then by fewer games', async
   await add('Ada', 'lost', 1)
   await add('Bob', 'won', 2)
   await add('Cy', 'won', 9)
-  const response = await players[0]?.call(
-    'GET',
-    '/api/versus/leaderboard?mode=find&category=geophysical&period=all',
-  )
-  expect(response?.json()).toEqual([
+  expect(await findersOf(players[0] as Player, 'all')).toEqual([
     { rank: 1, name: 'Bob', wins: 2, games: 2, isMe: false },
     { rank: 2, name: 'Ada', wins: 2, games: 3, isMe: true },
   ])

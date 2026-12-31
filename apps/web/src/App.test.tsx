@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import {
   type Coordinates,
+  GAME_MODES,
+  GROUPS,
   IMAGERY,
   isTimed,
+  type Leaderboard,
   type LeaderboardEntry,
   type Me,
   type PlayedGame,
@@ -339,17 +342,17 @@ test('the map can be recentered once the answer is there', async () => {
 })
 
 test('a screen opened before shows its last data while it loads', async () => {
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([entry])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue(boards([entry]))
   render(<App />)
   await click('Leaderboards')
   await screen.findByText('1. Grace')
   await click('Menu')
   // As if some time had passed.
   outdateData()
-  vi.mocked(api.fetchLeaderboard).mockReturnValue(new Promise(() => {}))
+  vi.mocked(api.fetchLeaderboards).mockReturnValue(new Promise(() => {}))
   await click('Leaderboards')
   screen.getByText('1. Grace')
-  expect(api.fetchLeaderboard).toHaveBeenCalledTimes(2)
+  expect(api.fetchLeaderboards).toHaveBeenCalledTimes(2)
   // Another list has nothing to do with it.
   await click('Menu')
   forgetData()
@@ -503,8 +506,8 @@ async function audit() {
 
 test('every screen passes an accessibility audit', async () => {
   vi.mocked(api.fetchHistory).mockResolvedValue([])
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
-  vi.mocked(api.fetchVersusLeaderboard).mockResolvedValue([])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue([])
+  vi.mocked(api.fetchVersusLeaderboards).mockResolvedValue([])
   render(<App />)
   expect(await audit()).toEqual([])
   for (const name of ['Your games', 'Your progress', 'Leaderboards']) {
@@ -653,36 +656,46 @@ test('does not ask again after choosing to stay hidden', async () => {
   expect(screen.queryByText('Join the leaderboards?')).toBeNull()
 })
 
-test('shows a leaderboard per group, mode and period', async () => {
+/** The first one with these entries, the others without any. */
+const boards = <Entry,>(entries: Entry[]): Leaderboard<Entry>[] =>
+  GAME_MODES.flatMap((mode) =>
+    GROUPS.map((category, i) => ({
+      mode,
+      category,
+      entries: mode === 'guess' && i === 0 ? entries : [],
+    })),
+  )
+
+test('shows the leaderboards of all groups and modes, per period', async () => {
   vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: true })
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([
-    entry,
-    { ...entry, rank: 31, name: 'Ada', score: 900, isMe: true },
-  ])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue(
+    boards([
+      entry,
+      { ...entry, rank: 31, name: 'Ada', score: 900, isMe: true },
+    ]),
+  )
   render(<App />)
   await click('Leaderboards')
   await screen.findByText('1. Grace')
   screen.getByText('870')
   screen.getByText('31. Ada (you)')
-  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
-    'guess',
-    'geophysical',
-    'week',
-  )
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
-  await user.click(screen.getByRole('radio', { name: 'Administrative' }))
-  await user.click(screen.getByRole('radio', { name: 'From names' }))
+  screen.getByRole('heading', { name: 'From names' })
+  expect(
+    screen.getAllByRole('heading', { name: 'Administrative' }),
+  ).toHaveLength(2)
+  expect(screen.getAllByText('No scores yet.')).toHaveLength(5)
+  expect(screen.queryByRole('radio', { name: 'Administrative' })).toBeNull()
+  expect(await audit()).toEqual([])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue(boards([]))
   await user.click(screen.getByRole('radio', { name: 'All time' }))
-  await screen.findByText('No scores yet.')
-  expect(api.fetchLeaderboard).toHaveBeenLastCalledWith(
-    'find',
-    'administrative',
-    'all',
+  await waitFor(() =>
+    expect(screen.getAllByText('No scores yet.')).toHaveLength(6),
   )
+  expect(api.fetchLeaderboards).toHaveBeenLastCalledWith('all')
 })
 
 test('guests can read the leaderboards, and learn how to join', async () => {
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([entry])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue(boards([entry]))
   render(<App />)
   await click('Leaderboards')
   await screen.findByText('1. Grace')
@@ -1491,14 +1504,14 @@ test('the history tells the kinds of games apart', async () => {
 })
 
 test('the leaderboards also rank wins against others', async () => {
-  vi.mocked(api.fetchLeaderboard).mockResolvedValue([])
-  vi.mocked(api.fetchVersusLeaderboard).mockResolvedValue([
-    { rank: 1, name: 'Bob', wins: 7, games: 9, isMe: false },
-  ])
+  vi.mocked(api.fetchLeaderboards).mockResolvedValue([])
+  vi.mocked(api.fetchVersusLeaderboards).mockResolvedValue(
+    boards([{ rank: 1, name: 'Bob', wins: 7, games: 9, isMe: false }]),
+  )
   render(<App />)
   await click('Leaderboards')
   await choose('Versus')
   await screen.findByText('1. Bob')
-  screen.getByText('Games played')
+  screen.getByText('of 9 games')
   screen.getByText(/^The number of games won/)
 })

@@ -62,7 +62,8 @@ The server decides every score and achievement. The browser only displays them.
 
 - One leaderboard per group of categories and mode, for this week (from Monday, UTC) and all time: the best finished challenge of each player, in the current scoring only. Until 2026-12-28 they ranked single games with all categories mixed (decision 14).
 - Nobody is listed before agreeing to it: `user.listed` is empty until the player answers, and guests cannot. The question names exactly what everyone will see: the nickname, or without one the name from Google.
-- `/api/leaderboard` is open to everyone, so it sends names and scores, but no ids.
+- Since 2026-12-31, all groups and modes are shown together, with the ten best of each and the player's own.
+- `/api/leaderboards` is open to everyone, so it sends names and scores, but no ids.
 - It reads all challenges each time. Add an index or a summary when that becomes slow.
 - A program can still play well: images can be recognised once shown, and the answers are in the public repo. What cannot be done any more is to look before the clock starts (decision 6).
 

@@ -272,7 +272,7 @@ export const ca: Texts = {
     failed: 'No s’ha pogut carregar la classificació.',
     empty: 'Encara no hi ha puntuacions.',
     note: (points) =>
-      `El millor repte de cada jugador, sobre ${points} punts. Les setmanes comencen el dilluns, UTC.`,
+      `Els 10 millors reptes de cada tipus, un per jugador, sobre ${points} punts. El teu hi surt sempre. Les setmanes comencen el dilluns, UTC.`,
     signIn: 'Inicia la sessió des del menú per participar-hi.',
     player: 'Jugador',
     date: 'Data',
@@ -396,6 +396,7 @@ export const ca: Texts = {
     note: 'El nombre de duels guanyats. En cas d’empat, va davant qui n’hagi jugat menys. Les setmanes comencen el dilluns, UTC.',
     empty: 'Encara no hi ha victòries.',
     wins: 'Victòries',
+    ofGames: (games) => `de ${games} partides`,
     games: 'Partides jugades',
     single: 'Clàssic',
   },

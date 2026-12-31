@@ -1,10 +1,10 @@
 import type {
-  CategoryGroup,
   ChallengeOptions,
   Coordinates,
   GameMode,
   GameOptions,
   GameStart,
+  Leaderboard,
   LeaderboardEntry,
   LeaderboardPeriod,
   LessonRequest,
@@ -126,25 +126,17 @@ export async function saveProfile(changes: ProfileChanges): Promise<Me> {
   return (await send('PATCH', '/api/me', changes)).json()
 }
 
-/** The best first. The player's own entry is always there, if any. */
-export async function fetchLeaderboard(
-  mode: GameMode,
-  category: CategoryGroup,
+/** The best challenges, for each mode and group. */
+export const fetchLeaderboards = (
   period: LeaderboardPeriod,
-): Promise<LeaderboardEntry[]> {
-  const query = new URLSearchParams({ mode, category, period })
-  return get(`/api/leaderboard?${query}`)
-}
+): Promise<Leaderboard<LeaderboardEntry>[]> =>
+  get(`/api/leaderboards?period=${period}`)
 
-/** The players with the most wins against others. */
-export async function fetchVersusLeaderboard(
-  mode: GameMode,
-  category: CategoryGroup,
+/** The players with the most wins against others, in the same way. */
+export const fetchVersusLeaderboards = (
   period: LeaderboardPeriod,
-): Promise<VersusEntry[]> {
-  const query = new URLSearchParams({ mode, category, period })
-  return get(`/api/versus/leaderboard?${query}`)
-}
+): Promise<Leaderboard<VersusEntry>[]> =>
+  get(`/api/versus/leaderboards?period=${period}`)
 
 export async function fetchLesson(
   request: LessonRequest,

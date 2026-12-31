@@ -272,7 +272,7 @@ export const es: Texts = {
     failed: 'No se ha podido cargar la clasificación.',
     empty: 'Todavía no hay puntuaciones.',
     note: (points) =>
-      `El mejor desafío de cada jugador, sobre ${points} puntos. Las semanas empiezan el lunes, UTC.`,
+      `Los 10 mejores desafíos de cada tipo, uno por jugador, sobre ${points} puntos. El tuyo aparece siempre. Las semanas empiezan el lunes, UTC.`,
     signIn: 'Inicia sesión desde el menú para participar.',
     player: 'Jugador',
     date: 'Fecha',
@@ -396,6 +396,7 @@ export const es: Texts = {
     note: 'El número de duelos ganados. En caso de empate, va delante quien haya jugado menos. Las semanas empiezan el lunes, UTC.',
     empty: 'Todavía no hay victorias.',
     wins: 'Victorias',
+    ofGames: (games) => `de ${games} partidas`,
     games: 'Partidas jugadas',
     single: 'Clásico',
   },

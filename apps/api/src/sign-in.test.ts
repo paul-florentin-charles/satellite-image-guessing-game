@@ -3,6 +3,7 @@ import {
   type ChallengeOptions,
   type GameOptions,
   type GameStart,
+  type Leaderboard,
   type LeaderboardEntry,
   type Me,
   type PastGame,
@@ -134,10 +135,18 @@ function browser() {
   const games = async () =>
     (await call('GET', '/api/history')).json<PastGame[]>().map((g) => g.id)
   const change = (changes: object) => call('PATCH', '/api/me', changes)
-  const leaderboard = async (
-    query = 'mode=guess&category=geophysical&period=week',
-  ) =>
-    (await call('GET', `/api/leaderboard?${query}`)).json<LeaderboardEntry[]>()
+  const leaderboard = async ({
+    mode = 'guess',
+    category = 'geophysical',
+    period = 'week',
+  } = {}) => {
+    const all = (await call('GET', `/api/leaderboards?period=${period}`)).json<
+      Leaderboard<LeaderboardEntry>[]
+    >()
+    expect(all).toHaveLength(6)
+    const found = all.find((b) => b.mode === mode && b.category === category)
+    return found?.entries ?? []
+  }
   return {
     call,
     play,
@@ -333,11 +342,8 @@ test('nobody is on a leaderboard before agreeing to it', async () => {
   ])
   await ada.change({ nickname: '' })
   // For guests too, without anything else about the player.
-  const response = await browser().call(
-    'GET',
-    '/api/leaderboard?mode=guess&category=geophysical&period=all',
-  )
-  expect(listing(response.json())).toEqual(['1 Ada 900'])
+  const response = await browser().call('GET', '/api/leaderboards?period=all')
+  expect(listing(response.json()[0].entries)).toEqual(['1 Ada 900'])
   expect(response.body).not.toMatch(/example\.com|Id/)
   await ada.change({ listed: false })
   expect(await ada.leaderboard()).toEqual([])
@@ -363,11 +369,9 @@ test('ranks the best challenge of each player, per group and mode', async () => 
   const entries = await grace.leaderboard()
   expect(listing(entries)).toEqual(['1 Ada 950', '2 Grace 920'])
   expect(entries.map((e) => e.isMe)).toEqual([false, true])
-  expect(
-    listing(
-      await grace.leaderboard('mode=find&category=geophysical&period=week'),
-    ),
-  ).toEqual(['1 Finder 700'])
+  expect(listing(await grace.leaderboard({ mode: 'find' }))).toEqual([
+    '1 Finder 700',
+  ])
   // Points of older scorings do not compare.
   await db.update(challengeTable).set({ scoring: 'distance-time-1' })
   expect(await grace.leaderboard()).toEqual([])
@@ -380,10 +384,7 @@ test('a new week starts on Monday, but all time stays', async () => {
   expect((await ada.leaderboard()).length).toBe(1)
   clock = Date.UTC(2027, 0, 11)
   expect(await ada.leaderboard()).toEqual([])
-  expect(
-    (await ada.leaderboard('mode=guess&category=geophysical&period=all'))
-      .length,
-  ).toBe(1)
+  expect((await ada.leaderboard({ period: 'all' })).length).toBe(1)
 })
 
 test('players below the top still see their own rank', async () => {
@@ -409,10 +410,10 @@ test('players below the top still see their own rank', async () => {
     })),
   )
   const entries = await ada.leaderboard()
-  expect(entries.length).toBe(21)
+  expect(entries.length).toBe(11)
   expect(listing(entries.slice(0, 1))).toEqual(['1 Other 24 124'])
   expect(listing(entries.slice(-1))).toEqual(['26 Ada 1'])
-  expect((await browser().leaderboard()).length).toBe(20)
+  expect((await browser().leaderboard()).length).toBe(10)
 })
 
 test('deleting the account deletes everything about the player', async () => {

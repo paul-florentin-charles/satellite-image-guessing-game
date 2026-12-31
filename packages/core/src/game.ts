@@ -237,6 +237,14 @@ export const LEADERBOARD_PERIODS = ['week', 'all'] as const
 
 export type LeaderboardPeriod = (typeof LEADERBOARD_PERIODS)[number]
 
+/** One for each kind of game that can be compared. */
+export interface Leaderboard<Entry> {
+  mode: GameMode
+  category: CategoryGroup
+  /** The best first. */
+  entries: Entry[]
+}
+
 /** Everyone can see these. */
 export interface LeaderboardEntry {
   /** From 1. */

@@ -2,7 +2,7 @@ import { CATEGORY_GROUPS, type CategoryGroup, GROUPS } from '@game/core'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { t } from './language.ts'
 
-const ICONS = {
+export const GROUP_ICONS = {
   geophysical: 'mountain',
   administrative: 'country',
   geohistorical: 'monument',
@@ -31,7 +31,7 @@ export function GroupChoice({ selected, onSelect }: Props) {
             aria-labelledby={`group-${group}`}
             aria-describedby={`group-${group}-categories`}
           />
-          <CategoryIcon name={ICONS[group]} />
+          <CategoryIcon name={GROUP_ICONS[group]} />
           <strong id={`group-${group}`}>{t.groups[group]}</strong>
           <small id={`group-${group}-categories`}>
             {CATEGORY_GROUPS[group].map((c) => t.categories[c]).join(' · ')}

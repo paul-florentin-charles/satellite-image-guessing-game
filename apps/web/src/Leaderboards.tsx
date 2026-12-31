@@ -1,18 +1,17 @@
 import {
-  type CategoryGroup,
   GAME_MODES,
-  type GameMode,
-  GROUPS,
+  type Leaderboard,
   type LeaderboardEntry,
   type LeaderboardPeriod,
   MAX_CHALLENGE_SCORE,
   type Me,
-  type VersusEntry,
 } from '@game/core'
-import { useState } from 'react'
-import { fetchLeaderboard, fetchVersusLeaderboard } from './api.ts'
+import { type ReactNode, useState } from 'react'
+import { fetchLeaderboards, fetchVersusLeaderboards } from './api.ts'
+import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { useData } from './data.ts'
+import { GROUP_ICONS } from './GroupChoice.tsx'
 import { LeaderboardSettings } from './LeaderboardSettings.tsx'
 import { Loading } from './Loading.tsx'
 import { formatDate, formatNumber, t } from './language.ts'
@@ -32,10 +31,7 @@ type Kind = 'challenge' | 'versus'
 /** The best challenges, or most wins, of players who agreed to be shown. */
 export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   const [kind, setKind] = useState<Kind>('challenge')
-  const [category, setCategory] = useState<CategoryGroup>('geophysical')
-  const [mode, setMode] = useState<GameMode>('guess')
   const [period, setPeriod] = useState<LeaderboardPeriod>('week')
-  const choice = { mode, category, period }
 
   return (
     <Screen className="menu" title={t.home.leaderboards}>
@@ -52,18 +48,6 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
           onSelect={setKind}
         />
         <Choice
-          title={t.playDialog.category}
-          choices={GROUPS.map((g) => [g, t.groups[g]] as const)}
-          selected={category}
-          onSelect={setCategory}
-        />
-        <Choice
-          title={t.playDialog.mode}
-          choices={GAME_MODES.map((m) => [m, t.modes[m]] as const)}
-          selected={mode}
-          onSelect={setMode}
-        />
-        <Choice
           title={t.leaderboards.period}
           choices={[
             ['week', t.leaderboards.week],
@@ -74,9 +58,9 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
         />
       </div>
       {kind === 'versus' ? (
-        <MostWins {...choice} />
+        <MostWins period={period} />
       ) : (
-        <BestChallenges {...choice} />
+        <BestChallenges period={period} />
       )}
       <small>
         {kind === 'versus'
@@ -97,84 +81,111 @@ export function Leaderboards({ me, onMeChanged, onBack }: Props) {
   )
 }
 
-interface Chosen {
-  mode: GameMode
-  category: CategoryGroup
+interface PeriodProps {
   period: LeaderboardPeriod
 }
 
-function BestChallenges({ mode, category, period }: Chosen) {
+function BestChallenges({ period }: PeriodProps) {
   const { data, failed } = useData({
-    key: `leaderboard ${mode} ${category} ${period}`,
-    load: () => fetchLeaderboard(mode, category, period),
+    key: `leaderboards ${period}`,
+    load: () => fetchLeaderboards(period),
   })
-  if (failed) return <p role="alert">{t.leaderboards.failed}</p>
-  if (!data) return <Loading />
-  if (data.length === 0) return <p>{t.leaderboards.empty}</p>
-  return <Entries entries={data} />
-}
-
-function MostWins({ mode, category, period }: Chosen) {
-  const { data, failed } = useData({
-    key: `versus ${mode} ${category} ${period}`,
-    load: () => fetchVersusLeaderboard(mode, category, period),
-  })
-  if (failed) return <p role="alert">{t.leaderboards.failed}</p>
-  if (!data) return <Loading />
-  if (data.length === 0) return <p>{t.versus.empty}</p>
-  return <Winners entries={data} />
-}
-
-function Entries({ entries }: { entries: LeaderboardEntry[] }) {
   return (
-    <table className="leaderboard">
-      <thead>
-        <tr>
-          <th>{t.leaderboards.player}</th>
-          <th>{t.results.score}</th>
-          <th>{t.leaderboards.date}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map((e) => (
-          <tr key={e.rank} className={e.isMe ? 'me' : undefined}>
-            <td>
-              {e.rank}. {e.name}
-              {e.isMe && ` ${t.leaderboards.you}`}
-            </td>
-            <td>{formatNumber(e.score)}</td>
-            <td>
-              <time dateTime={e.finishedAt}>{formatDate(e.finishedAt)}</time>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Boards
+      boards={data}
+      failed={failed}
+      empty={t.leaderboards.empty}
+      value={t.results.score}
+      show={(e) => ({
+        value: formatNumber(e.score),
+        detail: <time dateTime={e.finishedAt}>{formatDate(e.finishedAt)}</time>,
+      })}
+    />
   )
 }
 
-function Winners({ entries }: { entries: VersusEntry[] }) {
+function MostWins({ period }: PeriodProps) {
+  const { data, failed } = useData({
+    key: `versus ${period}`,
+    load: () => fetchVersusLeaderboards(period),
+  })
   return (
-    <table className="leaderboard">
-      <thead>
-        <tr>
-          <th>{t.leaderboards.player}</th>
-          <th>{t.versus.wins}</th>
-          <th>{t.versus.games}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map((e) => (
-          <tr key={e.rank} className={e.isMe ? 'me' : undefined}>
-            <td>
-              {e.rank}. {e.name}
-              {e.isMe && ` ${t.leaderboards.you}`}
-            </td>
-            <td>{formatNumber(e.wins)}</td>
-            <td>{formatNumber(e.games)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Boards
+      boards={data}
+      failed={failed}
+      empty={t.versus.empty}
+      value={t.versus.wins}
+      show={(e) => ({
+        value: formatNumber(e.wins),
+        detail: t.versus.ofGames(formatNumber(e.games)),
+      })}
+    />
   )
+}
+
+interface BoardsProps<Entry> {
+  /** Undefined until they are loaded. */
+  boards: Leaderboard<Entry>[] | undefined
+  failed: boolean
+  /** Instead of a list without anyone. */
+  empty: string
+  /** What the players are ranked by. */
+  value: string
+  show: (entry: Entry) => { value: string; detail: ReactNode }
+}
+
+/** One for each group, first from images and then from names. */
+function Boards<Entry extends Pick<LeaderboardEntry, 'rank' | 'name' | 'isMe'>>(
+  props: BoardsProps<Entry>,
+) {
+  const { boards, failed, empty, value, show } = props
+  if (failed) return <p role="alert">{t.leaderboards.failed}</p>
+  if (!boards) return <Loading />
+  return GAME_MODES.map((mode) => (
+    <section key={mode} className="boards">
+      <h2>{t.modes[mode]}</h2>
+      {boards
+        .filter((b) => b.mode === mode)
+        .map(({ category, entries }) => (
+          <section key={category} className="board">
+            <h3 className="with-icon">
+              <CategoryIcon name={GROUP_ICONS[category]} />
+              {t.groups[category]}
+            </h3>
+            {entries.length === 0 ? (
+              <p>{empty}</p>
+            ) : (
+              <table className="leaderboard">
+                <thead className="visually-hidden">
+                  <tr>
+                    <th>{t.leaderboards.player}</th>
+                    <th>{value}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entries.map((entry) => {
+                    const shown = show(entry)
+                    return (
+                      <tr
+                        key={entry.rank}
+                        className={entry.isMe ? 'me' : undefined}
+                      >
+                        <td>
+                          {entry.rank}. {entry.name}
+                          {entry.isMe && ` ${t.leaderboards.you}`}
+                        </td>
+                        <td className="rank-value">
+                          <strong>{shown.value}</strong>
+                          <small className="rank-detail">{shown.detail}</small>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            )}
+          </section>
+        ))}
+    </section>
+  ))
 }

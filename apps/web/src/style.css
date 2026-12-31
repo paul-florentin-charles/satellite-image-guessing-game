@@ -1345,6 +1345,53 @@ dialog form,
   text-align: center;
 }
 
+.boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 900px;
+  max-width: 100%;
+}
+
+.boards h2 {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.board {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+}
+
+.board h3 {
+  justify-content: center;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.board p {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.board .leaderboard {
+  width: 100%;
+}
+
+.rank-value {
+  white-space: nowrap;
+}
+
+.rank-detail {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 /* Soft, so that it does not compete with what the screen is about. */
 .menu-button {
   justify-content: center;
@@ -2468,6 +2515,11 @@ dialog form,
 
   .mode-card {
     padding: 14px 16px;
+  }
+
+  .boards {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
   }
 
   .home-play {

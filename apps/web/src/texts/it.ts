@@ -270,7 +270,7 @@ export const it: Texts = {
     failed: 'Impossibile caricare la classifica.',
     empty: 'Ancora nessun punteggio.',
     note: (points) =>
-      `La migliore sfida di ogni giocatore, su ${points} punti. Le settimane iniziano il lunedì, UTC.`,
+      `Le 10 migliori sfide di ogni tipo, una per giocatore, su ${points} punti. La tua compare sempre. Le settimane iniziano il lunedì, UTC.`,
     signIn: 'Accedi dal menu per partecipare.',
     player: 'Giocatore',
     date: 'Data',
@@ -393,6 +393,7 @@ export const it: Texts = {
     note: 'Il numero di duelli vinti. A parità, precede chi ne ha giocati meno. Le settimane iniziano il lunedì, UTC.',
     empty: 'Ancora nessuna vittoria.',
     wins: 'Vittorie',
+    ofGames: (games) => `su ${games} partite`,
     games: 'Partite giocate',
     single: 'Classico',
   },

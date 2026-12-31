@@ -272,7 +272,7 @@ export const fr: Texts = {
     failed: 'Impossible de charger le classement.',
     empty: 'Aucun score pour l’instant.',
     note: (points) =>
-      `Le meilleur défi de chaque joueur, sur ${points} points. Les semaines commencent le lundi, UTC.`,
+      `Les 10 meilleurs défis de chaque type, un par joueur, sur ${points} points. Le vôtre est toujours affiché. Les semaines commencent le lundi, UTC.`,
     signIn: 'Connectez-vous depuis le menu pour participer.',
     player: 'Joueur',
     date: 'Date',
@@ -400,6 +400,7 @@ export const fr: Texts = {
     note: 'Le nombre de duels gagnés. À égalité, qui en a joué le moins passe devant. Les semaines commencent le lundi, UTC.',
     empty: 'Aucune victoire pour l’instant.',
     wins: 'Victoires',
+    ofGames: (games) => `sur ${games} parties`,
     games: 'Parties jouées',
     single: 'Classique',
   },

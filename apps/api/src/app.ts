@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
 import {
-  type CategoryGroup,
   CHALLENGE_LEVELS,
   type ChallengeOptions,
   type ComboRound,
@@ -19,6 +18,7 @@ import {
   isTimed,
   type Language,
   LEADERBOARD_PERIODS,
+  type Leaderboard,
   type LeaderboardEntry,
   type LeaderboardPeriod,
   type LessonRequest,
@@ -96,7 +96,8 @@ import { findScenario, isStop, scenarioSummaries } from './scenarios/index.ts'
 import { createVersus, GRACE_SECONDS, type VERSUS_TIMES } from './versus.ts'
 
 const HISTORY_LENGTH = 50
-const LEADERBOARD_LENGTH = 20
+/** Of each, as they are all shown together. */
+const LEADERBOARD_LENGTH = 10
 
 /** Its places are of all levels, but one has rules. */
 const levelOf = (game: Pick<Game, 'versusId' | 'difficulty'>) =>
@@ -239,10 +240,8 @@ const profileSchema = {
 const leaderboardSchema = {
   querystring: {
     type: 'object',
-    required: ['mode', 'category', 'period'],
+    required: ['period'],
     properties: {
-      mode: { type: 'string', enum: GAME_MODES },
-      category: { type: 'string', enum: GROUPS },
       period: { type: 'string', enum: LEADERBOARD_PERIODS },
     },
   },
@@ -750,63 +749,62 @@ export function createApp({
     return reply.redirect(location ?? '/?sign-in=failed')
   })
 
-  app.get<{
-    Querystring: {
-      mode: GameMode
-      category: CategoryGroup
-      period: LeaderboardPeriod
-    }
-  }>(
-    '/api/leaderboard',
+  /** All of them, for the period and player of the request. */
+  async function leaderboards<Entry>(
+    request: FastifyRequest<{ Querystring: { period: LeaderboardPeriod } }>,
+    entriesOf: (
+      chosen: Parameters<typeof bestChallenges>[1],
+    ) => Promise<Entry[]>,
+  ): Promise<Leaderboard<Entry>[]> {
+    const { playerId } = await auth.findPlayer(request.headers)
+    const since =
+      request.query.period === 'week' ? startOfWeek(now()) : undefined
+    return Promise.all(
+      GAME_MODES.flatMap((mode) =>
+        GROUPS.map(async (category) => ({
+          mode,
+          category,
+          entries: await entriesOf({
+            mode,
+            category,
+            since,
+            playerId,
+            length: LEADERBOARD_LENGTH,
+          }),
+        })),
+      ),
+    )
+  }
+
+  // Everyone can read these, so no ids.
+  app.get<{ Querystring: { period: LeaderboardPeriod } }>(
+    '/api/leaderboards',
     { schema: leaderboardSchema },
-    async (request): Promise<LeaderboardEntry[]> => {
-      const { mode, category, period } = request.query
-      const { playerId } = await auth.findPlayer(request.headers)
-      const games = await bestChallenges(db, {
-        mode,
-        category,
-        since: period === 'week' ? startOfWeek(now()) : undefined,
-        playerId,
-        length: LEADERBOARD_LENGTH,
-      })
-      // Everyone can read this, so no ids.
-      return games.map((game) => ({
-        rank: game.rank,
-        name: game.shownName,
-        score: game.score ?? 0,
-        finishedAt: game.finishedAt?.toISOString() ?? '',
-        isMe: game.playerId === playerId,
-      }))
-    },
+    (request): Promise<Leaderboard<LeaderboardEntry>[]> =>
+      leaderboards(request, async (chosen) =>
+        (await bestChallenges(db, chosen)).map((challenge) => ({
+          rank: challenge.rank,
+          name: challenge.shownName,
+          score: challenge.score ?? 0,
+          finishedAt: challenge.finishedAt?.toISOString() ?? '',
+          isMe: challenge.playerId === chosen.playerId,
+        })),
+      ),
   )
 
-  app.get<{
-    Querystring: {
-      mode: GameMode
-      category: CategoryGroup
-      period: LeaderboardPeriod
-    }
-  }>(
-    '/api/versus/leaderboard',
+  app.get<{ Querystring: { period: LeaderboardPeriod } }>(
+    '/api/versus/leaderboards',
     { schema: leaderboardSchema },
-    async (request): Promise<VersusEntry[]> => {
-      const { mode, category, period } = request.query
-      const { playerId } = await auth.findPlayer(request.headers)
-      const players = await mostWins(db, {
-        mode,
-        category,
-        since: period === 'week' ? startOfWeek(now()) : undefined,
-        playerId,
-        length: LEADERBOARD_LENGTH,
-      })
-      return players.map(({ rank, shownName, wins, games, ...player }) => ({
-        rank,
-        name: shownName,
-        wins,
-        games,
-        isMe: player.playerId === playerId,
-      }))
-    },
+    (request): Promise<Leaderboard<VersusEntry>[]> =>
+      leaderboards(request, async (chosen) =>
+        (await mostWins(db, chosen)).map((player) => ({
+          rank: player.rank,
+          name: player.shownName,
+          wins: player.wins,
+          games: player.games,
+          isMe: player.playerId === chosen.playerId,
+        })),
+      ),
   )
 
   // Images of places no longer secret, by their id. The browser only learns an
