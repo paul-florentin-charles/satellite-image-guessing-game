@@ -5,6 +5,7 @@ import {
   type GameStart,
   type Leaderboard,
   type LeaderboardEntry,
+  MAX_AVATAR_LENGTH,
   type Me,
   type PastGame,
   SCORING_VERSIONS,
@@ -519,4 +520,31 @@ test('without Google keys there are only guests', async () => {
     url: '/api/sign-in',
   })
   expect(response.statusCode).toBe(404)
+})
+
+test('keeps a drawing or a small photo as the picture of the player', async () => {
+  const player = browser()
+  await player.play()
+  // Guests have no profile.
+  expect((await player.change({ avatar: 'volcano' })).statusCode).toBe(401)
+  await player.signIn()
+  const photo = 'data:image/jpeg;base64,/9j/4AAQ'
+  for (const avatar of ['volcano', photo]) {
+    expect((await player.change({ avatar })).json<Me>().avatar).toBe(avatar)
+    expect((await player.me()).avatar).toBe(avatar)
+  }
+  // Other changes leave it alone.
+  await player.change({ nickname: 'Countess' })
+  expect((await player.me()).avatar).toBe(photo)
+  for (const avatar of [
+    'unknown',
+    'https://example.com/me.jpg',
+    'data:image/svg+xml;base64,PHN2Zz4=',
+    'data:image/jpeg;base64,PHN2Zz4=',
+    `${photo}${'A'.repeat(MAX_AVATAR_LENGTH)}`,
+  ]) {
+    expect((await player.change({ avatar })).statusCode).toBe(400)
+  }
+  await player.change({ avatar: '' })
+  expect(await player.me()).not.toHaveProperty('avatar')
 })

@@ -230,6 +230,92 @@ button:disabled {
   font-weight: 700;
 }
 
+span.avatar.drawn {
+  overflow: hidden;
+  background: none;
+}
+
+.avatar > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar > img {
+  object-fit: cover;
+}
+
+.avatar-settings {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.avatar-settings h2,
+.avatar-settings p {
+  margin: 0;
+}
+
+.avatar-settings small {
+  color: var(--muted);
+}
+
+.avatar-current .avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0;
+  font-size: 2.25rem;
+}
+
+.avatar-choices {
+  display: grid;
+  grid-template-columns: repeat(7, auto);
+  gap: 10px;
+}
+
+.menu .avatar-choice {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  outline-offset: 5px;
+}
+
+.avatar-choice .avatar {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.menu .avatar-choice[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--accent);
+}
+
+.avatar-check {
+  /* Of the icon. */
+  --accent: #fff;
+
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  display: grid;
+  border-radius: 50%;
+  background: var(--guess);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .avatar-choices {
+    grid-template-columns: repeat(5, auto);
+  }
+}
+
 .account-name {
   max-width: 32vw;
   overflow: hidden;
@@ -2337,6 +2423,12 @@ dialog form,
   background: #111827;
 }
 
+/* Below the other, at the foot of the picture. */
+.painting-link {
+  top: auto;
+  bottom: 10px;
+}
+
 .dialog-sound {
   position: absolute;
   top: 16px;
@@ -2423,12 +2515,6 @@ dialog form,
 /*
  * Behind the text, and still while it scrolls. The picture gets clearer
  * towards the bottom, and has faded into the color where the satellite image
-/* Below the other, at the foot of the picture. */
-.painting-link {
-  top: auto;
-  bottom: 10px;
-}
-
  * ends. That color also sets the story apart, without lines.
  */
 .story-picture {
@@ -2854,6 +2940,11 @@ dialog form,
     object-position: center 30%;
     mask-image: linear-gradient(#000 65%, transparent);
   }
+
+  .painting-link {
+    top: 66px;
+    bottom: auto;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2939,11 +3030,6 @@ dialog form,
 
   .large-image {
     animation: appear 0.15s ease-out;
-  }
-
-  .painting-link {
-    top: 66px;
-    bottom: auto;
   }
 
   .appear,

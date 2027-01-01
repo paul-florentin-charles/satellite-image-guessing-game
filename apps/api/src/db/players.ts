@@ -2,7 +2,11 @@ import { eq } from 'drizzle-orm'
 import type { Database } from './database.ts'
 import { user } from './schema.ts'
 
-const profile = { nickname: user.nickname, listed: user.listed }
+const profile = {
+  nickname: user.nickname,
+  listed: user.listed,
+  avatar: user.avatar,
+}
 
 export async function findProfile(db: Database, id: string) {
   const [found] = await db.select(profile).from(user).where(eq(user.id, id))
@@ -13,6 +17,8 @@ interface Changes {
   /** Null to have none. */
   nickname?: string | null | undefined
   listed?: boolean | undefined
+  /** Null to have none. */
+  avatar?: string | null | undefined
 }
 
 /** Leaves alone what is undefined. */

@@ -29,8 +29,11 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
 import * as api from './api.ts'
 import { forgetData, outdateData } from './data.ts'
+import { readPhoto } from './photo.ts'
 import * as sounds from './sounds.ts'
 
+// jsdom cannot draw.
+vi.mock('./photo.ts', () => ({ readPhoto: vi.fn() }))
 vi.mock('./api.ts')
 // jsdom cannot play sound.
 vi.mock('./sounds.ts')
@@ -736,6 +739,34 @@ test('guests can read the leaderboards, and learn how to join', async () => {
   screen.getByText('Sign in from the menu to join.')
 })
 
+test('the profile has drawings and a photo to choose from', async () => {
+  let me: Me = { ...ada, listed: true }
+  vi.mocked(api.fetchMe).mockResolvedValue(me)
+  vi.mocked(api.saveProfile).mockImplementation(async (changes) => {
+    me = { ...me, ...changes }
+    return me
+  })
+  render(<App />)
+  await click('Ada Lovelace')
+  await click('Your profile')
+  const chosen = () =>
+    screen
+      .getAllByRole('button', { pressed: true })
+      .map((b) => b.getAttribute('aria-label'))
+  expect(chosen()).toEqual(['First letter of your name'])
+  await click('Volcanoes')
+  expect(api.saveProfile).toHaveBeenCalledWith({ avatar: 'volcano' })
+  await waitFor(() => expect(chosen()).toEqual(['Volcanoes']))
+
+  const input = screen.getByTestId('photo')
+  vi.mocked(readPhoto).mockRejectedValueOnce(new Error('Not a picture'))
+  await user.upload(input, new File(['?'], 'broken.png', { type: 'image/png' }))
+  await screen.findByText(/This file could not be read/)
+  vi.mocked(readPhoto).mockResolvedValueOnce('data:image/jpeg;base64,/9j/AA')
+  await user.upload(input, new File(['!'], 'me.png', { type: 'image/png' }))
+  await waitFor(() => expect(chosen()).toEqual(['Your own photo']))
+})
+
 test('the profile sets a nickname, and is deleted only after confirming', async () => {
   vi.mocked(api.fetchMe).mockResolvedValue({ ...ada, listed: true })
   vi.mocked(api.saveProfile).mockImplementation(async (changes) => ({
@@ -1067,6 +1098,8 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
       title: 'A tale',
       dates: '1534',
       period: 'antiquity',
+      article: 'Tale',
+      articleLanguage: 'en',
       painting: { article: 'A mosaic', articleLanguage: 'en' },
       summary: 'Short',
       stopCount: 2,

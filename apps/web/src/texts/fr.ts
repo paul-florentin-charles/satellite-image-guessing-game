@@ -430,6 +430,12 @@ export const fr: Texts = {
   },
   account: {
     profile: 'Votre profil',
+    picture: 'Votre image',
+    pictureHelp: 'Vous seul la voyez.',
+    initial: 'Première lettre de votre nom',
+    ownPhoto: 'Votre photo',
+    choosePhoto: 'Choisir une photo',
+    badPhoto: 'Ce fichier n’a pas pu être lu. Essayez une image JPEG ou PNG.',
     signOut: 'Se déconnecter',
     confirmSignOut: 'Se déconnecter ?',
     staySignedIn: 'Rester connecté',
@@ -441,7 +447,7 @@ export const fr: Texts = {
     keep: 'Le garder',
     deleteNow: 'Supprimer définitivement',
     deleteHelp:
-      'Votre nom, votre e-mail et toutes vos parties sont supprimés définitivement.',
+      'Votre nom, votre e-mail, votre image et toutes vos parties sont supprimés définitivement.',
   },
   settings: {
     light: 'Passer au thème clair',

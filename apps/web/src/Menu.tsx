@@ -81,6 +81,7 @@ export function Menu({
           {me.name !== undefined ? (
             <AccountMenu
               name={me.nickname ?? me.name}
+              avatar={me.avatar}
               onShowProfile={onShowProfile}
               onSignOut={onSignOut}
             />

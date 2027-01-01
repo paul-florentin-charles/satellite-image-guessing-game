@@ -47,6 +47,7 @@ The server decides every score and achievement. The browser only displays them.
 - Our own routes call Better Auth. Of its routes, only `/api/auth/callback/google` is open to the outside, so options we do not use cannot be reached.
 - When a guest signs in, `onLinkAccount` moves their games to the account, also if it already exists from another device. Better Auth then deletes the guest. If moving fails, so does the sign-in, and the guest stays.
 - From Google we keep the name, email and account id. Not the picture, nor the tokens, which would only serve to act in the player's name.
+- The profile picture (`user.avatar`) is the first letter of the name, one of twelve drawings made for the game, or a photo. The browser cuts a photo to 192 pixels and draws it again as a JPEG of some 10 KB, which also drops where it was taken; the server accepts nothing else. So it fits in the database, without a place for files. Only the player sees it: showing photos to others would need a way to report and remove them.
 - Deleting the account deletes the player, sessions, games and rounds at once.
 - Players, guests too, can clear their history and progress: `DELETE /api/history` deletes all their games, so achievements, statistics, leaderboard entries and the memory of places seen go with them. The account and its settings stay.
 - The keys are in `apps/api/.env`, never in git. Without them, everyone is a guest and the button is hidden.

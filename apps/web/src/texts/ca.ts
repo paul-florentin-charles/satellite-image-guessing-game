@@ -426,6 +426,13 @@ export const ca: Texts = {
   },
   account: {
     profile: 'El teu perfil',
+    picture: 'La teva imatge',
+    pictureHelp: 'Només la veus tu.',
+    initial: 'Primera lletra del teu nom',
+    ownPhoto: 'La teva foto',
+    choosePhoto: 'Tria una foto',
+    badPhoto:
+      'No s’ha pogut llegir aquest fitxer. Prova amb una imatge JPEG o PNG.',
     signOut: 'Tanca la sessió',
     confirmSignOut: 'Vols tancar la sessió?',
     staySignedIn: 'Mantén-la oberta',
@@ -437,7 +444,7 @@ export const ca: Texts = {
     keep: 'Conserva’l',
     deleteNow: 'Suprimeix-lo per sempre',
     deleteHelp:
-      'El teu nom, el teu correu i totes les teves partides se suprimeixen per sempre.',
+      'El teu nom, el teu correu, la teva imatge i totes les teves partides se suprimeixen per sempre.',
   },
   settings: {
     light: 'Canvia al tema clar',

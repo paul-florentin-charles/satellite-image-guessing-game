@@ -36,6 +36,8 @@ export const user = pgTable('user', {
   nickname: text(),
   /** Whether to appear on the leaderboards. Null until the player answers. */
   listed: boolean(),
+  /** One of the drawings, or a small JPEG as a data address. */
+  avatar: text(),
 })
 
 const userId = () =>

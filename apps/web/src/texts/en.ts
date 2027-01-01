@@ -449,6 +449,12 @@ export const en = {
   },
   account: {
     profile: 'Your profile',
+    picture: 'Your picture',
+    pictureHelp: 'Only you see it.',
+    initial: 'First letter of your name',
+    ownPhoto: 'Your own photo',
+    choosePhoto: 'Choose a photo',
+    badPhoto: 'This file could not be read. Try a JPEG or PNG picture.',
     signOut: 'Sign out',
     confirmSignOut: 'Sign out?',
     staySignedIn: 'Stay signed in',
@@ -458,7 +464,8 @@ export const en = {
     confirmDelete: 'Delete your account?',
     keep: 'Keep it',
     deleteNow: 'Delete for good',
-    deleteHelp: 'Your name, email and all your games are deleted for good.',
+    deleteHelp:
+      'Your name, email, picture and all your games are deleted for good.',
   },
   settings: {
     light: 'Switch to light theme',

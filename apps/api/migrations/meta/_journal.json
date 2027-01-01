@@ -50,6 +50,13 @@
       "when": 1798712621863,
       "tag": "0006_versus",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798836114345,
+      "tag": "0007_avatars",
+      "breakpoints": true
     }
   ]
 }

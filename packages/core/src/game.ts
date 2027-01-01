@@ -233,6 +233,8 @@ export interface ProfileChanges {
   /** Empty to go back to the name from Google. */
   nickname?: string
   listed?: boolean
+  /** Empty to go back to the first letter of the name. */
+  avatar?: string
 }
 
 export const LEADERBOARD_PERIODS = ['week', 'all'] as const
@@ -258,6 +260,27 @@ export interface LeaderboardEntry {
   isMe: boolean
 }
 
+/** Drawings to choose a profile picture from, by what they show. */
+export const AVATARS = [
+  'mountain',
+  'volcano',
+  'island',
+  'desert',
+  'forest',
+  'river',
+  'sea',
+  'city',
+  'monument',
+  'ancient-city',
+  'battle',
+  'landmark',
+] as const satisfies Category[]
+
+export type AvatarDrawing = (typeof AVATARS)[number]
+
+/** Of a picture of their own, as a data address. It is made small first. */
+export const MAX_AVATAR_LENGTH = 60_000
+
 /** What the browser knows about who is playing. */
 export interface Me {
   /** From Google. Only for players who signed in. Guests have none. */
@@ -266,6 +289,8 @@ export interface Me {
   nickname?: string
   /** Whether to appear on the leaderboards. Undefined until they answered. */
   listed?: boolean
+  /** One of the drawings, or a picture of their own. Nobody else sees it. */
+  avatar?: string
   /** False when this server has no sign-in set up. */
   canSignIn: boolean
 }

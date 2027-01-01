@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import {
+  AVATARS,
   CHALLENGE_LEVELS,
   type ChallengeOptions,
   type ComboRound,
@@ -22,6 +23,7 @@ import {
   type LeaderboardEntry,
   type LeaderboardPeriod,
   type LessonRequest,
+  MAX_AVATAR_LENGTH,
   MAX_NAME_LENGTH,
   type Me,
   nearestInShape,
@@ -233,6 +235,15 @@ const profileSchema = {
     properties: {
       nickname: { type: 'string', maxLength: MAX_NAME_LENGTH },
       listed: { type: 'boolean' },
+      avatar: {
+        type: 'string',
+        maxLength: MAX_AVATAR_LENGTH,
+        // Only JPEG: the browser turns whatever was chosen into one.
+        anyOf: [
+          { enum: ['', ...AVATARS] },
+          { pattern: '^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}$' },
+        ],
+      },
     },
   },
 }
@@ -685,11 +696,12 @@ export function createApp({
   )
 
   async function describePlayer(playerId: string, name: string): Promise<Me> {
-    const { nickname, listed } = (await findProfile(db, playerId)) ?? {}
+    const { nickname, listed, avatar } = (await findProfile(db, playerId)) ?? {}
     return {
       name,
       ...(nickname && { nickname }),
       ...(typeof listed === 'boolean' && { listed }),
+      ...(avatar && { avatar }),
       canSignIn: !!google,
     }
   }
@@ -709,11 +721,12 @@ export function createApp({
       if (!player.playerId || player.name === undefined) {
         return reply.code(401).send({ error: 'Not signed in' })
       }
-      const { nickname, listed } = request.body
+      const { nickname, listed, avatar } = request.body
       await changeProfile(db, player.playerId, {
         nickname:
           nickname === undefined ? undefined : cleanName(nickname) || null,
         listed,
+        avatar: avatar === undefined ? undefined : avatar || null,
       })
       return describePlayer(player.playerId, player.name)
     },
