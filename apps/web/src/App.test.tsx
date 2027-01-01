@@ -650,6 +650,14 @@ test('offers no sign-in when the server has none', async () => {
   expect(screen.queryByRole('button', { name: /Sign in/ })).toBeNull()
 })
 
+test('offers to sign in even if the server was not ready at first', async () => {
+  vi.mocked(api.fetchMe)
+    .mockRejectedValueOnce(new Error('Request failed (500)'))
+    .mockResolvedValue({ canSignIn: true })
+  render(<App />)
+  await screen.findByRole('button', { name: /Sign in/ }, { timeout: 3000 })
+})
+
 const ada: Me = { name: 'Ada Lovelace', canSignIn: true }
 const entry: LeaderboardEntry = {
   rank: 1,

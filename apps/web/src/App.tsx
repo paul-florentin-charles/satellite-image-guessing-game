@@ -83,12 +83,30 @@ export function App() {
   )
 
   useEffect(() => {
-    // Playing works without knowing who it is.
-    fetchMe().then(setMe, () => {})
     // Ahead of the first game. If it fails, starting one tries again.
     loadMapScreens().catch(() => {})
     // Otherwise reloading the page would show the error again.
     if (signInFailed()) window.history.replaceState(null, '', '/')
+  }, [])
+
+  // Playing works without knowing who it is. But the page can be there before
+  // the server, so keep asking, or there would be no way to sign in.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>
+    let stopped = false
+    const ask = (wait: number) =>
+      fetchMe().then(
+        (found) => !stopped && setMe(found),
+        () => {
+          if (stopped) return
+          timer = setTimeout(() => ask(Math.min(wait * 2, 10_000)), wait)
+        },
+      )
+    ask(500)
+    return () => {
+      stopped = true
+      clearTimeout(timer)
+    }
   }, [])
 
   const backToMenu = () => setScreen('menu')
