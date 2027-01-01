@@ -8,13 +8,15 @@ interface Props {
   /** Of a player who is signed in. */
   me: Me
   onSaved: (me: Me) => void
+  /** Of the profile, which has the title and the border. */
+  inSection?: boolean
 }
 
 /**
  * Asks whether, and under which name, to appear on the leaderboards. Nobody
  * is shown before answering.
  */
-export function LeaderboardSettings({ me, onSaved }: Props) {
+export function LeaderboardSettings({ me, onSaved, inSection }: Props) {
   const [nickname, setNickname] = useState(me.nickname ?? '')
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -41,10 +43,12 @@ export function LeaderboardSettings({ me, onSaved }: Props) {
   }
 
   return (
-    <form className="listing" onSubmit={show}>
-      <h2>
-        {me.listed === undefined ? t.leaderboards.join : t.home.leaderboards}
-      </h2>
+    <form className={inSection ? 'listing-fields' : 'listing'} onSubmit={show}>
+      {!inSection && (
+        <h2>
+          {me.listed === undefined ? t.leaderboards.join : t.home.leaderboards}
+        </h2>
+      )}
       <p role="status">
         {me.listed === undefined ? (
           t.leaderboards.joinHelp

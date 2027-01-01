@@ -61,14 +61,8 @@ export function AvatarSettings({ me, onSaved }: Props) {
   )
 
   return (
-    <section className="avatar-settings" aria-labelledby="avatar-title">
-      <div className="avatar-current">
-        <Avatar name={name} avatar={current} />
-      </div>
-      <h2 id="avatar-title">{t.account.picture}</h2>
-      <small>
-        {me.listed ? t.account.pictureShown : t.account.pictureHidden}
-      </small>
+    <>
+      <p>{me.listed ? t.account.pictureShown : t.account.pictureHidden}</p>
       <div className="avatar-choices">
         {choice('', t.account.initial)}
         {AVATARS.map((drawing) => choice(drawing, t.categories[drawing]))}
@@ -96,6 +90,6 @@ export function AvatarSettings({ me, onSaved }: Props) {
         }}
       />
       {error && <p role="alert">{error}</p>}
-    </section>
+    </>
   )
 }

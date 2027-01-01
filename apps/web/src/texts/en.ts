@@ -448,6 +448,10 @@ export const en = {
     now: 'Clear for good',
   },
   account: {
+    google: 'Signed in with Google',
+    account: 'Account',
+    accountHelp:
+      'Your games and progress are saved with your account, on all your devices.',
     profile: 'Your profile',
     picture: 'Your picture',
     pictureShown:

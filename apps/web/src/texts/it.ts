@@ -423,6 +423,10 @@ export const it: Texts = {
     now: 'Cancella per sempre',
   },
   account: {
+    google: 'Accesso con Google',
+    account: 'Account',
+    accountHelp:
+      'Le tue partite e i tuoi progressi sono salvati nel tuo account, su tutti i tuoi dispositivi.',
     profile: 'Il tuo profilo',
     picture: 'La tua immagine',
     pictureShown:

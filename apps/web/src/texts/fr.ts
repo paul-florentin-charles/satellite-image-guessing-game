@@ -429,6 +429,10 @@ export const fr: Texts = {
     now: 'Effacer définitivement',
   },
   account: {
+    google: 'Connecté avec Google',
+    account: 'Compte',
+    accountHelp:
+      'Vos parties et votre progression sont liées à votre compte, sur tous vos appareils.',
     profile: 'Votre profil',
     picture: 'Votre image',
     pictureShown:

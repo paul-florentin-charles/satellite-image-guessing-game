@@ -427,6 +427,10 @@ export const ca: Texts = {
     now: 'Esborra-ho per sempre',
   },
   account: {
+    google: 'Sessió iniciada amb Google',
+    account: 'Compte',
+    accountHelp:
+      'Les teves partides i el teu progrés es desen al teu compte, a tots els teus dispositius.',
     profile: 'El teu perfil',
     picture: 'La teva imatge',
     pictureShown:

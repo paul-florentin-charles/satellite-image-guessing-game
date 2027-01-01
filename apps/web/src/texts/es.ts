@@ -426,6 +426,10 @@ export const es: Texts = {
     now: 'Borrar para siempre',
   },
   account: {
+    google: 'Sesión iniciada con Google',
+    account: 'Cuenta',
+    accountHelp:
+      'Tus partidas y tu progreso se guardan en tu cuenta, en todos tus dispositivos.',
     profile: 'Tu perfil',
     picture: 'Tu imagen',
     pictureShown:

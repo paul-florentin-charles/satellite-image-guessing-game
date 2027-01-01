@@ -248,32 +248,10 @@ span.avatar.drawn {
   object-fit: cover;
 }
 
-.avatar-settings {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.avatar-settings h2,
-.avatar-settings p {
-  margin: 0;
-}
-
-.avatar-settings small {
-  color: var(--muted);
-}
-
-.avatar-current .avatar {
-  width: 88px;
-  height: 88px;
-  margin: 0;
-  font-size: 2.25rem;
-}
-
 .avatar-choices {
   display: grid;
   grid-template-columns: repeat(7, auto);
+  justify-content: start;
   gap: 10px;
 }
 
@@ -1685,6 +1663,76 @@ dialog form,
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 600px;
+}
+
+.profile-player {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 4px 4px;
+}
+
+.profile-player > .avatar {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  margin: 0;
+  font-size: 2rem;
+}
+
+.profile-player small,
+.profile-section > p,
+.listing-fields small {
+  color: var(--muted);
+}
+
+.profile-name {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.375rem;
+}
+
+.profile-section,
+.listing-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.profile-section {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--surface);
+}
+
+.profile-section p {
+  margin: 0;
+}
+
+.menu .profile-heading {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.listing-fields input {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
 }
 
 .figures {
