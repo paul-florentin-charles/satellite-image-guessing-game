@@ -845,7 +845,12 @@ test('shows statistics per mode and level, and achievements', async () => {
   render(<App />)
   await click('Your progress')
   await screen.findByText('456')
+  // The categories of a group only show on demand.
+  expect(screen.queryByText('Seas and gulfs')).toBeNull()
+  await click('Geophysical')
   screen.getByText('Seas and gulfs')
+  expect(screen.queryByText(/^Not played yet: Countries/)).toBeNull()
+  await click('Administrative')
   // Each group has its total, and what is still to play.
   screen.getByRole('row', { name: /^Geophysical 2 2,000/ })
   screen.getByText('Not played yet: Countries · States and regions · Cities')
@@ -861,6 +866,10 @@ test('shows statistics per mode and level, and achievements', async () => {
   screen.getByText('No finished games yet.')
   await user.click(screen.getByRole('radio', { name: 'All levels' }))
   screen.getByText('456')
+  // Still open.
+  screen.getByText('Seas and gulfs')
+  await click('Geophysical')
+  expect(screen.queryByText('Seas and gulfs')).toBeNull()
   await user.click(screen.getByRole('radio', { name: 'From names' }))
   screen.getByText('No finished games yet.')
 })

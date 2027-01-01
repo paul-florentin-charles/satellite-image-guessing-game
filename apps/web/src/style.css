@@ -3722,6 +3722,39 @@ dialog form,
   padding-left: 16px;
 }
 
+/* The whole row opens the group. */
+.menu .statistics .group-row {
+  position: relative;
+}
+
+.menu .group-toggle {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: inherit;
+  text-align: left;
+  white-space: normal;
+}
+
+.group-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.menu .statistics .group-row:hover :is(th, td) {
+  background: color-mix(in srgb, var(--group) 20%, var(--surface));
+}
+
+.group-toggle .icon-down {
+  width: 18px;
+  height: 18px;
+}
+
+.group-toggle[aria-expanded="true"] .icon-down {
+  transform: rotate(180deg);
+}
+
 .menu .statistics .not-played {
   color: var(--muted);
   font-size: 0.85rem;
@@ -3769,7 +3802,20 @@ dialog form,
   }
 
   .menu .statistics :is(th, td) {
-    padding: 8px 6px;
+    padding: 8px 4px;
+  }
+
+  .menu .statistics {
+    font-size: 0.875rem;
+  }
+
+  .menu .group-toggle {
+    gap: 4px;
+  }
+
+  .group-toggle .icon {
+    width: 18px;
+    height: 18px;
   }
 
   .menu .statistics [class$="-colors"] tr:not(.group-row) .with-icon {
@@ -3782,6 +3828,14 @@ dialog form,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .group-toggle .icon-down {
+    transition: transform 0.2s ease;
+  }
+
+  .menu .statistics [class$="-colors"] tr:not(.group-row) {
+    animation: fade-in 0.25s ease-out;
+  }
+
   .share-bar::before {
     transform-origin: left;
     animation: fill-bar 0.7s ease-out backwards;

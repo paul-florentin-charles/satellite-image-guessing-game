@@ -14,6 +14,7 @@ import {
 } from '@game/core'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { AchievementList } from './AchievementList.tsx'
+import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
 import { Choice } from './Choice.tsx'
 import { ClearButton } from './ClearButton.tsx'
@@ -36,6 +37,8 @@ export function Progress({ onBack }: { onBack: () => void }) {
   const { data, failed } = useData(progressData)
   const [mode, setMode] = useState<GameMode>('guess')
   const [level, setLevel] = useState<Difficulty>()
+  /** Kept here, so that another level or game shows the same ones. */
+  const [open, setOpen] = useState<CategoryGroup[]>([])
 
   const earned = data?.achievements.filter((a) => a.earned).length
   return (
@@ -63,7 +66,18 @@ export function Progress({ onBack }: { onBack: () => void }) {
             selected={level}
             onSelect={setLevel}
           />
-          <StatisticsOf data={data.statistics[mode]} level={level} />
+          <StatisticsOf
+            data={data.statistics[mode]}
+            level={level}
+            open={open}
+            onToggle={(group) =>
+              setOpen((shown) =>
+                shown.includes(group)
+                  ? shown.filter((g) => g !== group)
+                  : [...shown, group],
+              )
+            }
+          />
           <h2>
             {t.progress.achievements(earned ?? 0, data.achievements.length)}
           </h2>
@@ -80,15 +94,22 @@ export function Progress({ onBack }: { onBack: () => void }) {
   )
 }
 
-function StatisticsOf(props: {
+interface Folding {
+  /** The groups whose categories are shown. */
+  open: CategoryGroup[]
+  onToggle: (group: CategoryGroup) => void
+}
+
+interface ModeProps extends Folding {
   data: ModeStatistics
   level: Difficulty | undefined
-}) {
-  const { data, level } = props
+}
+
+function StatisticsOf({ data, level, ...folding }: ModeProps) {
   const shown = level ? data.levels.find((l) => l.difficulty === level) : data
   if (!shown || shown.games === 0) return <p>{t.history.empty}</p>
   return (
-    <Statistics data={shown}>
+    <Statistics data={shown} {...folding}>
       {!level && data.levels.length > 0 && <Levels levels={data.levels} />}
     </Statistics>
   )
@@ -138,24 +159,31 @@ function Levels({ levels }: Pick<ModeStatistics, 'levels'>) {
   )
 }
 
-/** The rows of a group: its totals, then those of its categories. */
-function Group({
-  group,
-  data,
-}: {
+interface GroupProps {
   group: CategoryGroup
   data?: GroupStatistics
-}) {
+  open: boolean
+  onToggle: () => void
+}
+
+/** The row of a group with its totals, which opens those of its categories. */
+function Group({ group, data, open, onToggle }: GroupProps) {
   const played = data?.categories.map((c) => c.category) ?? []
   const missing = categoriesOf(group).filter((c) => !played.includes(c))
   return (
     <tbody className={`${group}-colors`}>
       <tr className="group-row">
         <th scope="rowgroup" {...(!data && { colSpan: 4 })}>
-          <div className="with-icon">
+          <button
+            type="button"
+            className="with-icon group-toggle"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
             <CategoryIcon name={GROUP_ICONS[group]} />
             {t.groups[group]}
-          </div>
+            <ButtonIcon name="down" />
+          </button>
         </th>
         {data && (
           <>
@@ -164,19 +192,20 @@ function Group({
           </>
         )}
       </tr>
-      {data?.categories.map((c) => (
-        <tr key={c.category}>
-          <th scope="row">
-            <div className="with-icon">
-              <CategoryIcon name={c.category} />
-              {t.categories[c.category]}
-            </div>
-          </th>
-          <td>{formatNumber(c.rounds)}</td>
-          <Averages data={c} />
-        </tr>
-      ))}
-      {missing.length > 0 && (
+      {open &&
+        data?.categories.map((c) => (
+          <tr key={c.category}>
+            <th scope="row">
+              <div className="with-icon">
+                <CategoryIcon name={c.category} />
+                {t.categories[c.category]}
+              </div>
+            </th>
+            <td>{formatNumber(c.rounds)}</td>
+            <Averages data={c} />
+          </tr>
+        ))}
+      {open && missing.length > 0 && (
         <tr>
           <td className="not-played" colSpan={4}>
             {t.progress.notPlayed(
@@ -189,8 +218,12 @@ function Group({
   )
 }
 
-function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
-  const { data, children } = props
+interface StatisticsProps extends Folding {
+  data: StatisticsData
+  children?: ReactNode
+}
+
+function Statistics({ data, open, onToggle, children }: StatisticsProps) {
   return (
     <>
       <dl className="figures statistics-figures">
@@ -213,7 +246,15 @@ function Statistics(props: { data: StatisticsData; children?: ReactNode }) {
         </thead>
         {GROUPS.map((group) => {
           const own = data.groups.find((g) => g.group === group)
-          return <Group key={group} group={group} {...(own && { data: own })} />
+          return (
+            <Group
+              key={group}
+              group={group}
+              {...(own && { data: own })}
+              open={open.includes(group)}
+              onToggle={() => onToggle(group)}
+            />
+          )
         })}
         <tfoot>
           <tr>
