@@ -25,7 +25,6 @@ export const sunshine: ScenarioData<SunshineStop> = {
   },
   painting:
     'https://commons.wikimedia.org/wiki/File:Ariana_Grande_Eternal_Sunshine_Tour_on_Stage.jpg',
-  // A photo of the tour, so the link leads to the article about that.
   view: [-127, 22, 5, 57],
   foundKm: 50,
   hasSounds: true,
