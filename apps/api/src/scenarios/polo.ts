@@ -13,6 +13,13 @@ import { marcoPolo, poloBook, poloLife, wikipedia } from './sources.ts'
 export const polo: ScenarioData<PoloStop> = {
   id: 'polo',
   year: 1271,
+  article: {
+    en: 'The Travels of Marco Polo',
+    fr: 'Le Livre de Marco Polo',
+    es: 'Los viajes de Marco Polo',
+    ca: 'Els viatges de Marco Polo',
+    it: 'Il Milione',
+  },
   painting: {
     en: 'Livre des merveilles (BNF Fr2810)',
     fr: 'Livre des merveilles (BNF Fr2810)',

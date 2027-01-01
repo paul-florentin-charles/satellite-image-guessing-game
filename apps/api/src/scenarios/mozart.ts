@@ -13,9 +13,15 @@ import { english, jahn, mozartTour, wikipedia } from './sources.ts'
 export const mozart: ScenarioData<MozartStop> = {
   id: 'mozart',
   year: 1763,
-  painting: {
-    en: 'Portraits of Mozart',
+  article: {
+    en: 'Mozart family grand tour',
+    fr: 'Tournée européenne de la famille Mozart',
+    es: 'Viaje de la familia Mozart',
+    ca: 'El gran viatge de la família Mozart',
+    it: 'Viaggio in Europa della famiglia Mozart',
   },
+  painting:
+    'https://commons.wikimedia.org/wiki/File:Louis_Carrogis_dit_Carmontelle_-_Portrait_de_Wolfgang_Amadeus_Mozart_(Salzbourg,_1756-Vienne,_1791)_jouant_%C3%A0_Paris_avec_son_p%C3%A8re_Jean..._-_Google_Art_Project.jpg',
   view: [-3, 44.6, 15.5, 53.4],
   // The map shows less than that of the Odyssey, and the towns are close.
   foundKm: 40,

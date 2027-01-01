@@ -16,14 +16,16 @@ import { type SunshineStop, stops } from './sunshine/stops.ts'
 export const sunshine: ScenarioData<SunshineStop> = {
   id: 'sunshine',
   year: 2026,
-  // A photo of the tour, so the link leads to the article about that.
-  painting: {
+  article: {
     en: 'The Eternal Sunshine Tour',
     fr: 'The Eternal Sunshine Tour',
     es: 'The Eternal Sunshine Tour',
     ca: 'The Eternal Sunshine Tour',
     it: 'The Eternal Sunshine Tour',
   },
+  painting:
+    'https://commons.wikimedia.org/wiki/File:Ariana_Grande_Eternal_Sunshine_Tour_on_Stage.jpg',
+  // A photo of the tour, so the link leads to the article about that.
   view: [-127, 22, 5, 57],
   foundKm: 50,
   hasSounds: true,

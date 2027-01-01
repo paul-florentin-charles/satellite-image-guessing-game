@@ -20,6 +20,15 @@ import {
 export const cartier: ScenarioData<CartierStop> = {
   id: 'cartier',
   year: 1534,
+  article: {
+    en: 'Jacques Cartier',
+    fr: 'Jacques Cartier',
+    es: 'Jacques Cartier',
+    ca: 'Jacques Cartier',
+    it: 'Jacques Cartier',
+  },
+  painting:
+    'https://commons.wikimedia.org/wiki/File:L_arrivee_de_Jacques_Cartier_a_Stadacone_en_1535.jpg',
   view: [-76, 43, 1, 54.5],
   // Most of it happens on one river, where the places are close together.
   foundKm: 40,

@@ -143,8 +143,21 @@ test('links to the article about a picture, in English if need be', () => {
     article: 'Battaglia di Isso (mosaico)',
     articleLanguage: 'it',
   })
-  expect(linked('vinland')?.articleLanguage).toBe('en')
-  expect(linked('cartier')).toBeUndefined()
+  expect(linked('vinland')).toMatchObject({ articleLanguage: 'en' })
+  expect(linked('cartier')).toEqual({
+    url: expect.stringMatching(/^https:\/\/commons\.wikimedia\.org\/wiki\//),
+  })
+})
+
+test('links to the article about the story itself', () => {
+  for (const { id, article, painting } of scenarioSummaries('en')) {
+    expect(article, id).not.toBe('')
+    expect(painting, id).not.toMatchObject({ article })
+  }
+  expect(scenarioSummaries('fr').find((s) => s.id === 'mozart')).toMatchObject({
+    article: 'Tournée européenne de la famille Mozart',
+    articleLanguage: 'fr',
+  })
 })
 
 test('each scenario has a painting and music for the list', () => {

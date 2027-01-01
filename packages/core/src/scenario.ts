@@ -16,8 +16,11 @@ export type Period = (typeof PERIODS)[number]
 export interface ScenarioSummary {
   id: string
   period: Period
-  /** Wikipedia's about the picture in the list, if there is one. */
-  painting?: Pick<Note, 'article' | 'articleLanguage'>
+  /** Title of Wikipedia's about the story. */
+  article: string
+  articleLanguage: Language
+  /** Where to read about the picture in the list. */
+  painting: Pick<Note, 'article' | 'articleLanguage'> | { url: string }
   title: string
   /** When it happened, perhaps roughly. Left out for a legend. */
   dates?: string

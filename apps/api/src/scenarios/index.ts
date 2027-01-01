@@ -192,10 +192,14 @@ export function findScenario(
 }
 
 export const scenarioSummaries = (language: Language): ScenarioSummary[] =>
-  shown.map(({ id, year, painting, stops, texts }) => ({
+  shown.map(({ id, year, article, painting, stops, texts }) => ({
     id,
     period: periodOf(year),
-    ...(painting && { painting: articleFor(painting, language) }),
+    ...articleFor(article, language),
+    painting:
+      typeof painting === 'string'
+        ? { url: painting }
+        : articleFor(painting, language),
     title: texts[language].title,
     ...(texts[language].dates && { dates: texts[language].dates }),
     summary: texts[language].summary,

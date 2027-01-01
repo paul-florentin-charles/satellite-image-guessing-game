@@ -76,8 +76,13 @@ export interface ScenarioData<Stop extends string = string> {
   year: number
   /** Kept, but shown to nobody: not in the list, and its address leads nowhere. */
   hidden?: true
-  /** Wikipedia articles about its picture in the list, where there is one. */
-  painting?: Articles
+  /** Wikipedia's about the story as a whole. */
+  article: Articles
+  /**
+   * About its picture in the list: Wikipedia articles, or the address of its
+   * page on Wikimedia Commons if it has none of its own.
+   */
+  painting: Articles | string
   view: Scenario['view']
   foundKm: Scenario['foundKm']
   /** Leave out if none. They are made by tools/scenario-sounds. */

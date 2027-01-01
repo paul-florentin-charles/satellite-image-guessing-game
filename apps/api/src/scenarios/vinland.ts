@@ -12,6 +12,13 @@ import { stops, type VinlandStop } from './vinland/stops.ts'
 export const vinland: ScenarioData<VinlandStop> = {
   id: 'vinland',
   year: 960,
+  article: {
+    en: 'Norse settlement of North America',
+    fr: 'Colonies vikings en Amérique',
+    es: 'Asentamientos vikingos en Groenlandia y Terranova',
+    ca: "Exploració nòrdica d'Amèrica",
+    it: "Colonizzazione vichinga dell'America",
+  },
   painting: {
     en: 'Leiv Eirikson Discovering America',
     es: 'Leiv Erikson Descubriendo América',

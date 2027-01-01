@@ -95,69 +95,82 @@ export function ScenarioDialog({ onStart, onClose }: Props) {
                 return (
                   <fieldset key={period} className="scenario-period">
                     <legend>{t.scenario.periods[period]}</legend>
-                    {ofPeriod.map(
-                      ({ id, painting, title, dates, summary, stopCount }) => {
-                        const reached = scenarioAnswers(id).length
-                        return (
-                          <div key={id} className="scenario-item">
-                            <label className="mode scenario-choice">
-                              <input
-                                type="radio"
-                                name="Scenario"
-                                checked={chosen === id}
-                                onChange={() => setSelected(id)}
-                              />
-                              <img
-                                className="scenario-painting"
-                                src={paintingUrl(id)}
-                                alt=""
-                              />
-                              <strong>{title}</strong>
-                              {dates && (
-                                <small className="scenario-dates">
-                                  {dates}
-                                </small>
-                              )}
-                              <span>{summary}</span>
-                              <small className="scenario-facts">
-                                {t.scenario.stops(stopCount)}
-                                {reached > 0 && (
-                                  <span className="in-progress">
-                                    <ButtonIcon name="route" />
-                                    {t.scenario.inProgress(
-                                      Math.min(reached + 1, stopCount),
-                                      stopCount,
-                                    )}
-                                  </span>
-                                )}
-                                {completed.includes(id) && (
-                                  <span className="completed">
-                                    <ButtonIcon name="check" />
-                                    {t.scenario.completed}
-                                  </span>
-                                )}
-                              </small>
-                            </label>
-                            {/* Beside the label, or a click would also choose. */}
-                            {painting && (
-                              <a
-                                className="painting-link"
-                                href={articleUrl(painting)}
-                                hrefLang={painting.articleLanguage}
-                                target="_blank"
-                                rel="noreferrer"
-                                title={t.scenario.aboutPicture(
-                                  painting.article,
-                                )}
-                                aria-label={`${t.scenario.aboutPicture(painting.article)} (Wikipedia)`}
-                              >
-                                W
-                              </a>
+                    {ofPeriod.map((scenario) => {
+                      const { id, painting, title, dates, summary, stopCount } =
+                        scenario
+                      const reached = scenarioAnswers(id).length
+                      return (
+                        <div key={id} className="scenario-item">
+                          <label className="mode scenario-choice">
+                            <input
+                              type="radio"
+                              name="Scenario"
+                              checked={chosen === id}
+                              onChange={() => setSelected(id)}
+                            />
+                            <img
+                              className="scenario-painting"
+                              src={paintingUrl(id)}
+                              alt=""
+                            />
+                            <strong>{title}</strong>
+                            {dates && (
+                              <small className="scenario-dates">{dates}</small>
                             )}
-                          </div>
-                        )
-                      },
-                    )}
+                            <span>{summary}</span>
+                            <small className="scenario-facts">
+                              {t.scenario.stops(stopCount)}
+                              {reached > 0 && (
+                                <span className="in-progress">
+                                  <ButtonIcon name="route" />
+                                  {t.scenario.inProgress(
+                                    Math.min(reached + 1, stopCount),
+                                    stopCount,
+                                  )}
+                                </span>
+                              )}
+                              {completed.includes(id) && (
+                                <span className="completed">
+                                  <ButtonIcon name="check" />
+                                  {t.scenario.completed}
+                                </span>
+                              )}
+                            </small>
+                          </label>
+                          {/* Beside the label, or a click would also choose. */}
+                          <a
+                            className="card-link"
+                            href={articleUrl(scenario)}
+                            hrefLang={scenario.articleLanguage}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={t.scenario.aboutStory(title)}
+                            aria-label={`${t.scenario.aboutStory(title)} (Wikipedia)`}
+                          >
+                            W
+                          </a>
+                          <a
+                            className="card-link painting-link"
+                            href={
+                              'url' in painting
+                                ? painting.url
+                                : articleUrl(painting)
+                            }
+                            hrefLang={
+                              'url' in painting
+                                ? undefined
+                                : painting.articleLanguage
+                            }
+                            target="_blank"
+                            rel="noreferrer"
+                            title={t.scenario.aboutPicture}
+                            aria-label={`${t.scenario.aboutPicture} (${title})`}
+                          >
+                            <ButtonIcon name="palette" />
+                          </a>
+                        </div>
+                      )
+                    })}
                   </fieldset>
                 )
               })}

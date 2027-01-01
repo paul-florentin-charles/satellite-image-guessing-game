@@ -20,6 +20,13 @@ import {
 export const columbus: ScenarioData<ColumbusStop> = {
   id: 'columbus',
   year: 1492,
+  article: {
+    en: 'Voyages of Christopher Columbus',
+    fr: 'Voyages de Christophe Colomb',
+    es: 'Cristóbal Colón',
+    ca: 'Cristòfor Colom',
+    it: 'Viaggi di Cristoforo Colombo',
+  },
   painting: { en: 'Landing of Columbus', it: 'Lo sbarco di Colombo' },
   view: [-90, 3, 8, 47],
   foundKm: 50,

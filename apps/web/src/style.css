@@ -2313,7 +2313,10 @@ dialog form,
 }
 
 /* Small, so that it hides little, but large enough for a finger. */
-.painting-link {
+.card-link {
+  /* Of the icon. */
+  --accent: #fff;
+
   position: absolute;
   top: 10px;
   right: 12px;
@@ -2330,7 +2333,7 @@ dialog form,
   text-decoration: none;
 }
 
-.painting-link:hover {
+.card-link:hover {
   background: #111827;
 }
 
@@ -2420,6 +2423,12 @@ dialog form,
 /*
  * Behind the text, and still while it scrolls. The picture gets clearer
  * towards the bottom, and has faded into the color where the satellite image
+/* Below the other, at the foot of the picture. */
+.painting-link {
+  top: auto;
+  bottom: 10px;
+}
+
  * ends. That color also sets the story apart, without lines.
  */
 .story-picture {
@@ -2930,6 +2939,11 @@ dialog form,
 
   .large-image {
     animation: appear 0.15s ease-out;
+  }
+
+  .painting-link {
+    top: 66px;
+    bottom: auto;
   }
 
   .appear,

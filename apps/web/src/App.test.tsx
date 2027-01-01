@@ -1098,9 +1098,10 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Scenarios')
   await screen.findByText('A tale')
   screen.getByRole('group', { name: 'Antiquity' })
-  const about = screen.getByRole('link', { name: /A mosaic/ })
-  expect(about).toHaveProperty(
-    'href',
+  const linkTo = (name: RegExp) =>
+    screen.getByRole('link', { name }).getAttribute('href')
+  expect(linkTo(/About this story/)).toBe('https://en.wikipedia.org/wiki/Tale')
+  expect(linkTo(/About this picture/)).toBe(
     'https://en.wikipedia.org/wiki/A%20mosaic',
   )
   expect(await audit()).toEqual([])

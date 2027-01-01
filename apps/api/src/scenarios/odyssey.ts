@@ -12,6 +12,13 @@ import { odysseyGeography, strabo, wikipedia } from './sources.ts'
 export const odyssey: ScenarioData<OdysseyStop> = {
   id: 'odyssey',
   year: -1200,
+  article: {
+    en: 'Odyssey',
+    fr: 'Odyssée',
+    es: 'Odisea',
+    ca: 'Odissea',
+    it: 'Odissea',
+  },
   painting: {
     en: 'Ulysses and the Sirens (Waterhouse)',
     fr: 'Ulysse et les Sirènes (Waterhouse)',

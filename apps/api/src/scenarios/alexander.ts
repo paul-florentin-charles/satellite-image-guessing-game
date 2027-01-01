@@ -12,6 +12,13 @@ import { arrian, plutarch, wikipedia } from './sources.ts'
 export const alexander: ScenarioData<AlexanderStop> = {
   id: 'alexander',
   year: -356,
+  article: {
+    en: 'Alexander the Great',
+    fr: 'Alexandre le Grand',
+    es: 'Alejandro Magno',
+    ca: 'Alexandre el Gran',
+    it: 'Alessandro Magno',
+  },
   painting: {
     en: 'Alexander Mosaic',
     fr: "Mosaïque d'Alexandre",
