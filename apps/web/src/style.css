@@ -578,9 +578,15 @@ span.avatar.drawn {
   color: var(--muted);
 }
 
-.info-button:hover,
-.info-button[aria-expanded="true"] {
-  color: var(--accent);
+/* A full disc with a light "i". The first path is the circle. */
+.info-button:is(:hover, [aria-expanded="true"]) path {
+  stroke: var(--surface);
+  stroke-width: 2.25;
+}
+
+.info-button:is(:hover, [aria-expanded="true"]) path:first-child {
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 /* The rules and the bonus take the same place, so that nothing moves. */
