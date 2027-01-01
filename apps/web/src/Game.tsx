@@ -13,7 +13,7 @@ import {
   VERSUS_SECONDS,
   type VersusEnd,
 } from '@game/core'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { AboutPlace } from './AboutPlace.tsx'
 import {
   closeImage,
@@ -72,6 +72,8 @@ export interface ChallengeState {
 /** Who the game is against. */
 export interface VersusState {
   opponent: string
+  picture: ReactNode
+  ownPicture: ReactNode
   /** The opponent never came. */
   onCancelled: () => void
 }
@@ -310,7 +312,7 @@ export function Game(props: Props) {
         timed={timed}
         results={results}
         challenge={challenge}
-        versus={end && opponent ? { ...end, opponent } : undefined}
+        versus={end && versus ? { ...versus, ...end } : undefined}
         onPlayAgain={onPlayAgain}
         onLearn={onLearn}
         onExit={onExit}
@@ -365,6 +367,7 @@ export function Game(props: Props) {
           </CountUp>
           {opponent && (
             <small className="rival-total">
+              {versus?.picture}
               <RichText>
                 {t.versus.score(opponent, formatNumber(opponentTotal))}
               </RichText>

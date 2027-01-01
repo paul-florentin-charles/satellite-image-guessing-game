@@ -5,6 +5,7 @@ import type {
   Outcome,
   Topic,
 } from '@game/core'
+import { sql } from 'drizzle-orm'
 import {
   boolean,
   doublePrecision,
@@ -21,24 +22,29 @@ const date = () => timestamp({ withTimezone: true })
 
 // The first four tables belong to Better Auth, which decides their columns.
 
-export const user = pgTable('user', {
-  id: text().primaryKey(),
-  name: text().notNull(),
-  email: text().notNull().unique(),
-  emailVerified: boolean().notNull().default(false),
-  image: text(),
-  createdAt: date().notNull().defaultNow(),
-  updatedAt: date().notNull().defaultNow(),
-  /** A guest: someone who plays without having signed up. */
-  isAnonymous: boolean().default(false),
-  // Ours, so Better Auth does not know them.
-  /** Shown instead of the name. */
-  nickname: text(),
-  /** Whether to appear on the leaderboards. Null until the player answers. */
-  listed: boolean(),
-  /** One of the drawings, or a small JPEG as a data address. */
-  avatar: text(),
-})
+export const user = pgTable(
+  'user',
+  {
+    id: text().primaryKey(),
+    name: text().notNull(),
+    email: text().notNull().unique(),
+    emailVerified: boolean().notNull().default(false),
+    image: text(),
+    createdAt: date().notNull().defaultNow(),
+    updatedAt: date().notNull().defaultNow(),
+    /** A guest: someone who plays without having signed up. */
+    isAnonymous: boolean().default(false),
+    // Ours, so Better Auth does not know them.
+    /** Shown instead of the name. */
+    nickname: text(),
+    /** Whether to appear on the leaderboards. Null until the player answers. */
+    listed: boolean(),
+    /** One of the drawings, or a small JPEG as a data address. */
+    avatar: text(),
+  },
+  // Photos are found by it.
+  (t) => [index('user_photo_index').on(sql`md5(${t.avatar})`)],
+)
 
 const userId = () =>
   text()

@@ -782,7 +782,9 @@ test('the profile sets a nickname, and is deleted only after confirming', async 
   await user.type(screen.getByRole('textbox'), 'Grace')
   await click('Show me as “Grace”')
   await click('Hide me')
-  await screen.findByText('You are hidden: nobody sees your scores.')
+  await screen.findByText(
+    'You are hidden: nobody sees your scores or your picture.',
+  )
   await click('Menu')
   await click('Grace')
   await click('Your profile')

@@ -192,11 +192,16 @@ test('only players who want the same game meet, and nobody meets themselves', as
 
 test('both get the same ten places, and names only of who agreed', async () => {
   const [ada, bob] = [await player('Ada'), await player('Bob', false)]
+  for (const { call } of [ada, bob]) {
+    await call('PATCH', '/api/me', { avatar: 'island' })
+  }
   const [a, b] = await pair(ada, bob, { mode: 'guess' })
   expect(a).toMatchObject({ rounds: 10, timed: true, mode: 'guess' })
   expect(a.imageUrls).toHaveLength(10)
   expect(a.opponent).toBeUndefined()
+  expect(a.opponentAvatar).toBeUndefined()
   expect(b.opponent).toBe('Ada')
+  expect(b.opponentAvatar).toBe('island')
   expect(a.gameId).not.toBe(b.gameId)
   const places = await placesOf(a)
   expect(await placesOf(b)).toEqual(places)

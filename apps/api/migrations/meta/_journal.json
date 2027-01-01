@@ -57,6 +57,13 @@
       "when": 1798836114345,
       "tag": "0007_avatars",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798836713891,
+      "tag": "0008_photo-addresses",
+      "breakpoints": true
     }
   ]
 }

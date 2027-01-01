@@ -14,7 +14,7 @@ import { ButtonIcon } from './ButtonIcon.tsx'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { CountUp } from './CountUp.tsx'
 import { progressData, reload } from './data.ts'
-import type { ChallengeState } from './Game.tsx'
+import type { ChallengeState, VersusState } from './Game.tsx'
 import { ShortImageryCredit } from './ImageryCredit.tsx'
 import { categoryLabel, describeOptions } from './labels.ts'
 import { formatNumber, t } from './language.ts'
@@ -31,7 +31,7 @@ interface Props {
   timed: boolean
   results: RoundResult[]
   challenge: ChallengeState | undefined
-  versus: (VersusEnd & { opponent: string }) | undefined
+  versus: (VersusEnd & VersusState) | undefined
   onPlayAgain: () => Promise<void>
   /** To look again at the places of the game. */
   onLearn: (ids: string[]) => void
@@ -218,10 +218,7 @@ export function Summary({
   )
 }
 
-function VersusScores(props: {
-  own: number
-  versus: VersusEnd & { opponent: string }
-}) {
+function VersusScores(props: { own: number; versus: VersusEnd & VersusState }) {
   const { own, versus } = props
   const { outcome, forfeit, opponent, opponentScore } = versus
   return (
@@ -234,7 +231,10 @@ function VersusScores(props: {
       )}
       <dl className="versus-scores">
         <div className="own">
-          <dt>{t.versus.you}</dt>
+          <dt>
+            {versus.ownPicture}
+            {t.versus.you}
+          </dt>
           <dd>
             <CountUp value={own} ms={1200} from={0}>
               {formatNumber}
@@ -242,7 +242,10 @@ function VersusScores(props: {
           </dd>
         </div>
         <div className="rival">
-          <dt>{opponent}</dt>
+          <dt>
+            {versus.picture}
+            {opponent}
+          </dt>
           <dd>
             <CountUp value={opponentScore} ms={1200} from={0}>
               {formatNumber}

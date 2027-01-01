@@ -254,6 +254,8 @@ export interface LeaderboardEntry {
   /** From 1. */
   rank: number
   name: string
+  /** A drawing, or the address of a photo. */
+  avatar?: string
   score: number
   /** ISO date and time. */
   finishedAt: string
@@ -289,7 +291,7 @@ export interface Me {
   nickname?: string
   /** Whether to appear on the leaderboards. Undefined until they answered. */
   listed?: boolean
-  /** One of the drawings, or a picture of their own. Nobody else sees it. */
+  /** One of the drawings, or a picture of their own. Others see it with the name. */
   avatar?: string
   /** False when this server has no sign-in set up. */
   canSignIn: boolean

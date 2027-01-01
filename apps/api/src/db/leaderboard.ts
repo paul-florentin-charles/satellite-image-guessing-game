@@ -14,6 +14,7 @@ import {
   sql,
 } from 'drizzle-orm'
 import type { Database } from './database.ts'
+import { publicAvatar } from './players.ts'
 import { challenge, game, user } from './schema.ts'
 
 interface Request {
@@ -41,6 +42,7 @@ export async function bestChallenges(
       shownName: sql<string>`coalesce(${user.nickname}, ${user.name})`.as(
         'shown_name',
       ),
+      avatar: publicAvatar.as('shown_avatar'),
       score: challenge.score,
       finishedAt: challenge.finishedAt,
     })
@@ -82,6 +84,7 @@ export async function bestChallenges(
     .select({
       playerId: best.playerId,
       shownName: best.shownName,
+      avatar: best.avatar,
       score: best.score,
       finishedAt: best.finishedAt,
       rank: sql<number>`row_number() over (order by ${best.score} desc, ${best.finishedAt})::int`.as(

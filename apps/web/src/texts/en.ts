@@ -304,10 +304,10 @@ export const en = {
     you: '(you)',
     join: 'Join the leaderboards?',
     joinHelp:
-      'Everyone can see them. You are not on them unless you choose to be.',
+      'Everyone can see them, with your name and picture. You are not on them unless you choose to be.',
     shown: (name: string) =>
-      `Everyone can see your best scores, under the name **${name}**.`,
-    hidden: 'You are hidden: nobody sees your scores.',
+      `Everyone can see your best scores and your picture, under the name **${name}**.`,
+    hidden: 'You are hidden: nobody sees your scores or your picture.',
     nickname: 'Nickname (optional)',
     googleName: (name: string) =>
       `Without a nickname, your Google name is shown: **${name}**`,
@@ -401,7 +401,7 @@ export const en = {
       'The map has a satellite view and borders. The time limit always applies.',
     rulesFind: 'Names come with their country.',
     shown:
-      'Your opponent sees the name you have on the leaderboards. If you are not on them, you stay anonymous.',
+      'Your opponent sees the name and picture you have on the leaderboards. If you are not on them, you stay anonymous.',
     signIn: 'Sign in to play against others',
     signInHelp:
       'Your wins are kept with your account. Playing alone never needs one.',
@@ -450,7 +450,10 @@ export const en = {
   account: {
     profile: 'Your profile',
     picture: 'Your picture',
-    pictureHelp: 'Only you see it.',
+    pictureShown:
+      'Everyone sees it on the leaderboards, and so do your opponents in Versus.',
+    pictureHidden:
+      'Only you see it, unless you choose to appear on the leaderboards.',
     initial: 'First letter of your name',
     ownPhoto: 'Your own photo',
     choosePhoto: 'Choose a photo',

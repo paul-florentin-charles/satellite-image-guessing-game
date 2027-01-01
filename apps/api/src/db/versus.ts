@@ -7,6 +7,7 @@ import {
 import { and, asc, eq, gte, inArray, lte, or, sql } from 'drizzle-orm'
 import type { Database } from './database.ts'
 import { insertGame, type NewGame } from './games.ts'
+import { publicAvatar } from './players.ts'
 import { game, round, user } from './schema.ts'
 
 /** Undefined for players who did not agree to be shown. */
@@ -14,12 +15,12 @@ const shownName = sql<
   string | null
 >`case when ${user.listed} then coalesce(${user.nickname}, ${user.name}) end`
 
-export async function findShownName(db: Database, playerId: string) {
+export async function findShown(db: Database, playerId: string) {
   const [found] = await db
-    .select({ name: shownName })
+    .select({ name: shownName, avatar: publicAvatar })
     .from(user)
     .where(eq(user.id, playerId))
-  return found?.name ?? undefined
+  return found?.name ? { name: found.name, avatar: found.avatar } : undefined
 }
 
 /** The same places for both. Returns the ids of their games, in order. */
@@ -152,6 +153,7 @@ export async function mostWins(
       shownName: sql<string>`coalesce(${user.nickname}, ${user.name})`.as(
         'shown_name',
       ),
+      avatar: publicAvatar.as('shown_avatar'),
       wins: wins.as('wins'),
       games: games.as('games'),
       rank: sql<number>`row_number() over (order by ${wins} desc, ${games}, ${lastWin})::int`.as(
@@ -170,7 +172,7 @@ export async function mostWins(
         since && gte(game.finishedAt, since),
       ),
     )
-    .groupBy(game.playerId, user.nickname, user.name)
+    .groupBy(game.playerId, user.id)
     .having(sql`${wins} > 0`)
     .as('ranked')
   return db

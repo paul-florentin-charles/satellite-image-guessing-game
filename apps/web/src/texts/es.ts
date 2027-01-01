@@ -284,10 +284,11 @@ export const es: Texts = {
     date: 'Fecha',
     you: '(tú)',
     join: '¿Unirte a las clasificaciones?',
-    joinHelp: 'Todo el mundo puede verlas. Solo apareces si tú quieres.',
+    joinHelp:
+      'Todo el mundo puede verlas, con tu nombre y tu imagen. Solo apareces si tú quieres.',
     shown: (name) =>
-      `Todo el mundo puede ver tus mejores puntuaciones, con el nombre **${name}**.`,
-    hidden: 'No apareces: nadie ve tus puntuaciones.',
+      `Todo el mundo puede ver tus mejores puntuaciones y tu imagen, con el nombre **${name}**.`,
+    hidden: 'No apareces: nadie ve tus puntuaciones ni tu imagen.',
     nickname: 'Apodo (opcional)',
     googleName: (name) =>
       `Sin apodo, se muestra tu nombre de Google: **${name}**`,
@@ -381,7 +382,7 @@ export const es: Texts = {
       'El mapa tiene vista de satélite y fronteras. El límite de tiempo se aplica siempre.',
     rulesFind: 'Los nombres aparecen con su país.',
     shown:
-      'Tu rival ve el nombre que tienes en las clasificaciones. Si no apareces en ellas, sigues en el anonimato.',
+      'Tu rival ve el nombre y la imagen que tienes en las clasificaciones. Si no apareces en ellas, sigues en el anonimato.',
     signIn: 'Inicia sesión para jugar contra otros',
     signInHelp:
       'Tus victorias se guardan en tu cuenta. Para jugar en solitario nunca hace falta una.',
@@ -427,7 +428,10 @@ export const es: Texts = {
   account: {
     profile: 'Tu perfil',
     picture: 'Tu imagen',
-    pictureHelp: 'Solo tú la ves.',
+    pictureShown:
+      'Todo el mundo la ve en las clasificaciones, y tus rivales en los duelos.',
+    pictureHidden:
+      'Solo tú la ves, a menos que elijas aparecer en las clasificaciones.',
     initial: 'Primera letra de tu nombre',
     ownPhoto: 'Tu foto',
     choosePhoto: 'Elegir una foto',

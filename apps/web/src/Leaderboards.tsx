@@ -8,6 +8,7 @@ import {
   type Me,
 } from '@game/core'
 import { type ReactNode, useState } from 'react'
+import { Avatar } from './Avatar.tsx'
 import { fetchLeaderboards, fetchVersusLeaderboards } from './api.ts'
 import { ButtonIcon } from './ButtonIcon.tsx'
 import { CategoryIcon } from './CategoryIcon.tsx'
@@ -138,9 +139,9 @@ interface BoardsProps<Entry> {
 }
 
 /** A row for each group, with a column for each game: from images, or names. */
-function Boards<Entry extends Pick<LeaderboardEntry, 'rank' | 'name' | 'isMe'>>(
-  props: BoardsProps<Entry>,
-) {
+function Boards<
+  Entry extends Pick<LeaderboardEntry, 'rank' | 'name' | 'avatar' | 'isMe'>,
+>(props: BoardsProps<Entry>) {
   const { boards, failed, empty, value, show } = props
   if (failed) return <p role="alert">{t.leaderboards.failed}</p>
   if (!boards) return <Loading />
@@ -177,8 +178,13 @@ function Boards<Entry extends Pick<LeaderboardEntry, 'rank' | 'name' | 'isMe'>>(
                         className={entry.isMe ? 'me' : undefined}
                       >
                         <td>
-                          {entry.rank}. {entry.name}
-                          {entry.isMe && ` ${t.leaderboards.you}`}
+                          <span className="ranked">
+                            <Avatar name={entry.name} avatar={entry.avatar} />
+                            <span>
+                              {entry.rank}. {entry.name}
+                              {entry.isMe && ` ${t.leaderboards.you}`}
+                            </span>
+                          </span>
                         </td>
                         <td className="rank-value">
                           <strong>{shown.value}</strong>

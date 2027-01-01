@@ -1,5 +1,6 @@
 import { AVATARS, type AvatarDrawing } from '@game/core'
 import type { ReactNode } from 'react'
+import { ButtonIcon } from './ButtonIcon.tsx'
 
 /** Drawn for the game, on a 48 x 48 grid that is shown as a circle. */
 const DRAWINGS: Record<AvatarDrawing, ReactNode> = {
@@ -179,8 +180,9 @@ const DRAWINGS: Record<AvatarDrawing, ReactNode> = {
 }
 
 interface Props {
-  /** Shows its first letter without a picture. */
-  name: string
+  /** Shows its first letter without a picture. Left out for the unknown. */
+  name?: string | undefined
+  /** A drawing, or the address of a photo. */
   avatar?: string | undefined
 }
 
@@ -196,7 +198,7 @@ export function Avatar({ name, avatar }: Props) {
       ) : avatar ? (
         <img src={avatar} alt="" />
       ) : (
-        [...name][0]?.toUpperCase()
+        ([...(name ?? '')][0]?.toUpperCase() ?? <ButtonIcon name="user" />)
       )}
     </span>
   )

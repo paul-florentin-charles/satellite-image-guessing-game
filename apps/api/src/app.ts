@@ -68,10 +68,15 @@ import {
   startRound,
 } from './db/games.ts'
 import { bestChallenges } from './db/leaderboard.ts'
-import { changeProfile, deletePlayer, findProfile } from './db/players.ts'
+import {
+  changeProfile,
+  deletePlayer,
+  findPhoto,
+  findProfile,
+} from './db/players.ts'
 import {
   createVersusGames,
-  findShownName,
+  findShown,
   finishVersusGames,
   gameTotal,
   mostWins,
@@ -540,10 +545,11 @@ export function createApp({
       gameId = seated.gameId
       // They left just as someone was found.
       if (gone.signal.aborted) await versus.leave(gameId)
-      const opponent = await findShownName(db, seated.opponentId)
+      const opponent = await findShown(db, seated.opponentId)
       return {
         ...describeStart(gameId, mode, true, ROUNDS_PER_VERSUS),
-        ...(opponent && { opponent }),
+        ...(opponent && { opponent: opponent.name }),
+        ...(opponent?.avatar && { opponentAvatar: opponent.avatar }),
       }
     },
   )
@@ -732,6 +738,23 @@ export function createApp({
     },
   )
 
+  // Of players on the leaderboards, for everyone.
+  app.get<{ Params: { hash: string } }>(
+    '/api/photos/:hash',
+    async (request, reply) => {
+      const photo = await findPhoto(db, request.params.hash)
+      if (!photo) return reply.code(404).send({ error: 'Photo not found' })
+      return (
+        reply
+          .type('image/jpeg')
+          .header('x-content-type-options', 'nosniff')
+          // Not for longer, as the player may decide to hide it.
+          .header('cache-control', 'private, max-age=600')
+          .send(photo)
+      )
+    },
+  )
+
   app.delete('/api/me', async (request, reply) => {
     const { playerId, name } = await auth.findPlayer(request.headers)
     if (!playerId || name === undefined) {
@@ -798,6 +821,7 @@ export function createApp({
         (await bestChallenges(db, chosen)).map((challenge) => ({
           rank: challenge.rank,
           name: challenge.shownName,
+          ...(challenge.avatar && { avatar: challenge.avatar }),
           score: challenge.score ?? 0,
           finishedAt: challenge.finishedAt?.toISOString() ?? '',
           isMe: challenge.playerId === chosen.playerId,
@@ -813,6 +837,7 @@ export function createApp({
         (await mostWins(db, chosen)).map((player) => ({
           rank: player.rank,
           name: player.shownName,
+          ...(player.avatar && { avatar: player.avatar }),
           wins: player.wins,
           games: player.games,
           isMe: player.playerId === chosen.playerId,

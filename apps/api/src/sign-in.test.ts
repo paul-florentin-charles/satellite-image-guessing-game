@@ -548,3 +548,25 @@ test('keeps a drawing or a small photo as the picture of the player', async () =
   await player.change({ avatar: '' })
   expect(await player.me()).not.toHaveProperty('avatar')
 })
+
+test('others see the picture only of players on the leaderboards', async () => {
+  const ada = await rival('Ada', 900)
+  const guest = browser()
+  const shown = async () => (await guest.leaderboard())[0]?.avatar
+  await ada.change({ avatar: 'volcano', listed: true })
+  expect(await shown()).toBe('volcano')
+
+  const photo = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2])
+  const avatar = `data:image/jpeg;base64,${photo.toString('base64')}`
+  await ada.change({ avatar })
+  const address = (await shown()) ?? ''
+  expect(address).toMatch(/^\/api\/photos\/[0-9a-f]{32}$/)
+  const sent = await guest.call('GET', address)
+  expect(sent.headers['content-type']).toBe('image/jpeg')
+  expect(sent.rawPayload).toEqual(photo)
+
+  await ada.change({ listed: false })
+  expect(await shown()).toBeUndefined()
+  expect((await guest.call('GET', address)).statusCode).toBe(404)
+  expect((await guest.call('GET', '/api/photos/unknown')).statusCode).toBe(404)
+})

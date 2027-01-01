@@ -24,6 +24,8 @@ export interface VersusOptions {
 export interface VersusStart extends GameStart {
   /** Left out when the opponent does not want to be shown. */
   opponent?: string
+  /** A drawing, or the address of a photo. Left out with the name. */
+  opponentAvatar?: string
 }
 
 /** For the player it is sent to. */
@@ -64,6 +66,8 @@ export interface VersusEntry {
   /** From 1. */
   rank: number
   name: string
+  /** As in the other leaderboards. */
+  avatar?: string
   wins: number
   /** Finished games, those won included. */
   games: number

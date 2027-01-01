@@ -228,6 +228,9 @@ button:disabled {
   background: var(--guess);
   color: #fff;
   font-weight: 700;
+
+  /* Of the icon. */
+  --accent: #fff;
 }
 
 span.avatar.drawn {
@@ -314,6 +317,35 @@ span.avatar.drawn {
   .avatar-choices {
     grid-template-columns: repeat(5, auto);
   }
+}
+
+.ranked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ranked .avatar,
+.versus-scores .avatar,
+.rival-total .avatar {
+  flex: none;
+  margin: 0;
+}
+
+.versus-scores .avatar {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  font-size: 1.5rem;
+}
+
+.rival-total .avatar {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  font-size: 0.75rem;
+  vertical-align: middle;
 }
 
 .account-name {

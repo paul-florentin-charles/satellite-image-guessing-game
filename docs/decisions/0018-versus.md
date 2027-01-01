@@ -15,7 +15,7 @@
 - The map always has what a medium game has: satellite view, borders, and names with their country. Following the level of each place would tell something about it.
 - Points are those of any game, so the same guess is worth the same. Ten rounds have room for longer combos, so there is no round maximum to show.
 - The time limit also applies to players who turned time limits off: the other one is waiting. WCAG allows that for real-time events, and the dialog says so.
-- Opponents see the name of the leaderboards, and only of players who agreed to be on them.
+- Opponents see the name and picture of the leaderboards, and only of players who agreed to be on them.
 - Progress and achievements are about playing alone, so they leave these games out. Places seen in them do count as seen when new ones are picked.
 
 **Consequences:**

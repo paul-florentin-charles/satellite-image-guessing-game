@@ -1,0 +1,1 @@
+CREATE INDEX "user_photo_index" ON "user" USING btree (md5("avatar"));

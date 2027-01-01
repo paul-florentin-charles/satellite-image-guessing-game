@@ -286,6 +286,7 @@ export function App() {
     if (mapScreens && versus) {
       return (
         <mapScreens.Versus
+          me={me}
           key={versus.gameId}
           game={versus}
           options={versusOptions}

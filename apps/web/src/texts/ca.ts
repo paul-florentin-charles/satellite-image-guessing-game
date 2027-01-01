@@ -284,10 +284,12 @@ export const ca: Texts = {
     date: 'Data',
     you: '(tu)',
     join: 'Vols ser a les classificacions?',
-    joinHelp: 'Tothom les pot veure. Només hi surts si tu ho vols.',
+    joinHelp:
+      'Tothom les pot veure, amb el teu nom i la teva imatge. Només hi surts si tu ho vols.',
     shown: (name) =>
-      `Tothom pot veure les teves millors puntuacions, amb el nom **${name}**.`,
-    hidden: 'No hi surts: ningú no veu les teves puntuacions.',
+      `Tothom pot veure les teves millors puntuacions i la teva imatge, amb el nom **${name}**.`,
+    hidden:
+      'No hi surts: ningú no veu les teves puntuacions ni la teva imatge.',
     nickname: 'Sobrenom (opcional)',
     googleName: (name) =>
       `Sense sobrenom, es mostra el teu nom de Google: **${name}**`,
@@ -381,7 +383,7 @@ export const ca: Texts = {
       'El mapa té vista de satèl·lit i fronteres. El límit de temps s’aplica sempre.',
     rulesFind: 'Els noms surten amb el seu país.',
     shown:
-      'El teu rival veu el nom que tens a les classificacions. Si no hi surts, continues en l’anonimat.',
+      'El teu rival veu el nom i la imatge que tens a les classificacions. Si no hi surts, continues en l’anonimat.',
     signIn: 'Inicia la sessió per jugar contra altres',
     signInHelp:
       'Les teves victòries es guarden al teu compte. Per jugar en solitari no en cal mai cap.',
@@ -427,7 +429,10 @@ export const ca: Texts = {
   account: {
     profile: 'El teu perfil',
     picture: 'La teva imatge',
-    pictureHelp: 'Només la veus tu.',
+    pictureShown:
+      'Tothom la veu a les classificacions, i els teus rivals als duels.',
+    pictureHidden:
+      'Només la veus tu, tret que triïs sortir a les classificacions.',
     initial: 'Primera lletra del teu nom',
     ownPhoto: 'La teva foto',
     choosePhoto: 'Tria una foto',

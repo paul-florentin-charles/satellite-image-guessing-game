@@ -282,10 +282,11 @@ export const it: Texts = {
     date: 'Data',
     you: '(tu)',
     join: 'Vuoi entrare nelle classifiche?',
-    joinHelp: 'Tutti possono vederle. Ci sei solo se lo scegli tu.',
+    joinHelp:
+      'Tutti possono vederle, con il tuo nome e la tua immagine. Ci sei solo se lo scegli tu.',
     shown: (name) =>
-      `Tutti possono vedere i tuoi migliori punteggi, con il nome **${name}**.`,
-    hidden: 'Non compari: nessuno vede i tuoi punteggi.',
+      `Tutti possono vedere i tuoi migliori punteggi e la tua immagine, con il nome **${name}**.`,
+    hidden: 'Non compari: nessuno vede i tuoi punteggi né la tua immagine.',
     nickname: 'Soprannome (facoltativo)',
     googleName: (name) =>
       `Senza soprannome, si vede il tuo nome Google: **${name}**`,
@@ -378,7 +379,7 @@ export const it: Texts = {
       'La mappa ha la vista satellitare e i confini. Il limite di tempo vale sempre.',
     rulesFind: 'I nomi compaiono con il loro paese.',
     shown:
-      'Il tuo avversario vede il nome che hai nelle classifiche. Se non ci sei, resti nell’anonimato.',
+      'Il tuo avversario vede il nome e l’immagine che hai nelle classifiche. Se non ci sei, resti nell’anonimato.',
     signIn: 'Accedi per giocare contro gli altri',
     signInHelp:
       'Le tue vittorie restano nel tuo account. Per giocare in solitaria non serve mai.',
@@ -424,7 +425,10 @@ export const it: Texts = {
   account: {
     profile: 'Il tuo profilo',
     picture: 'La tua immagine',
-    pictureHelp: 'La vedi solo tu.',
+    pictureShown:
+      'Tutti la vedono nelle classifiche, e i tuoi avversari nei duelli.',
+    pictureHidden:
+      'La vedi solo tu, a meno che tu non scelga di comparire nelle classifiche.',
     initial: 'Prima lettera del tuo nome',
     ownPhoto: 'La tua foto',
     choosePhoto: 'Scegli una foto',

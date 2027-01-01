@@ -66,7 +66,9 @@ export function AvatarSettings({ me, onSaved }: Props) {
         <Avatar name={name} avatar={current} />
       </div>
       <h2 id="avatar-title">{t.account.picture}</h2>
-      <small>{t.account.pictureHelp}</small>
+      <small>
+        {me.listed ? t.account.pictureShown : t.account.pictureHidden}
+      </small>
       <div className="avatar-choices">
         {choice('', t.account.initial)}
         {AVATARS.map((drawing) => choice(drawing, t.categories[drawing]))}
