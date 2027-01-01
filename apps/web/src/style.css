@@ -2555,8 +2555,8 @@ dialog form,
 
 /* Over the picture, which needs a little more contrast than a plain page. */
 .scenario .lesson {
-  --muted: light-dark(#1f2937, #e5e7eb);
-  --accent: light-dark(#172554, #dbeafe);
+  --muted: light-dark(#1b2432, #f1f5f9);
+  --accent: light-dark(#172554, #eff6ff);
   position: relative;
   grid-area: 2 / 1;
 }
@@ -2619,8 +2619,19 @@ dialog form,
   width: 100%;
   height: calc(100% - var(--image-height));
   object-fit: cover;
-  /* Neither black nor white: from 52 to 203 of 255. */
-  filter: contrast(0.59);
+  /* No black behind dark text: from 64 to 234 of 255. */
+  filter: contrast(0.57) brightness(1.17);
+}
+
+/* And no white behind light text: from 38 to 181. */
+:where([data-theme="dark"]) .story-picture img {
+  filter: brightness(0.8) contrast(0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .story-picture img {
+    filter: brightness(0.8) contrast(0.7);
+  }
 }
 
 /*
@@ -2633,7 +2644,7 @@ dialog form,
   height: calc(100% - var(--image-height));
   background: linear-gradient(
     to top,
-    light-dark(rgb(238 243 251 / 52%), rgb(28 36 49 / 60%)) 45%,
+    light-dark(rgb(238 243 251 / 50%), rgb(28 36 49 / 52%)) 50%,
     var(--story)
   );
   content: "";
