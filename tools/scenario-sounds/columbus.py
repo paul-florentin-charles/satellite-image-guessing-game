@@ -1,26 +1,36 @@
 """The sounds of the voyages of Columbus: pieces for the lute and a song of his
 time, and the sea, the wind and the ships. See README.md.
-"""
 
-import sys
+Lute or vihuela, recorders, flute, viols, shawm, sackbut, small organ, drum and
+trumpets without valves, as in Italy and Spain around 1500.
+"""
 
 import dalza as book
 import numpy as np
-from cartier import PIPES, RECORDER, VIOL, VIOLS, bell, dance, lute, read
-from mozart import once, play
+from cartier import bell, dance, read, tabor
+from mozart import once, ornamented, play
 from notation import Event
 from synth import (
+    FLUTE,
     LOOP_SECONDS,
+    LUTE,
+    ORGAN,
+    RATE,
+    RECORDER,
+    SHAWM,
+    VIOLS,
     Layer,
     background,
-    drum,
+    band,
+    fade,
     held,
-    oboe,
+    hit,
+    main,
     random,
     salpinx,
     steps,
-    traverso,
-    write,
+    turned,
+    verse,
 )
 
 # "Más vale trocar", a song by Juan del Encina, from the 1490s: its tune, and a
@@ -44,8 +54,10 @@ def trumpets(times, level, line=FANFARE):
 
 def cannon(times, level):
     layer = Layer()
-    for at, pan in times:
-        layer.add(drum(42, 2.2, 1, 0.12), at, pan=pan)
+    for at, pan in turned(times):
+        boom = hit("great")
+        blast = band(random.normal(size=2 * RATE), 30, 380) * np.exp(-np.linspace(0, 12, 2 * RATE))
+        layer.add(boom, at, pan=pan).add(fade(0.5 * blast / np.abs(blast).max(), 0.002, 0.2), at, pan=pan)
     return layer.echo(4, 0.5, 1200).at_level(level)
 
 
@@ -58,7 +70,7 @@ def intro():
 
 def palos():
     return [
-        *dance(book.CALATA_4, None, oboe, VIOLS, -30, -28, beats=(4, (0, 0.9), (2, 0.5), (3, 0.4))),
+        *dance(book.CALATA_4, None, SHAWM, VIOLS, -30, -28, beats=(4, (0, 0.9), (2, 0.5), (3, 0.4))),
         background("gulls", 0, level=-38, seconds=60),
         background("crowd", 5, level=-43, high=1500, seconds=60),
         background("rope", 0, level=-42),
@@ -67,7 +79,7 @@ def palos():
 
 def gomera():
     return [
-        *dance(book.ZIGONZE, None, traverso, None, -32, -27, octave=12, enter=0.36),
+        *dance(book.ZIGONZE, None, FLUTE, None, -32, -27, octave=12, enter=0.36),
         background("shore", 2, level=-37),
         background("wind", 8, level=-43, high=1200),
     ]
@@ -76,7 +88,7 @@ def gomera():
 def guanahani():
     """The watch before the land is seen: a lute alone, on a dark sea."""
     return [
-        *dance(book.RECERCAR, None, VIOL, None, -33, -27, room=(2.6, 0.42), enter=0.5),
+        *dance(book.RECERCAR, None, VIOLS, None, -33, -27, room=(2.6, 0.42), enter=0.5),
         background("shore", 2, level=-35),
         background("night", 0, level=-45),
     ]
@@ -93,7 +105,7 @@ def bariay():
 def navidad():
     """Calm as in a bowl, and then the keel touches."""
     return [
-        *dance(book.PATIENTIA, None, PIPES, None, -36, -27, room=(2.4, 0.4), enter=0.5),
+        *dance(book.PATIENTIA, None, ORGAN, None, -36, -27, room=(2.4, 0.4), enter=0.5),
         background("shore", 2, level=-37),
         background("rope", 0, level=-37),
     ]
@@ -101,7 +113,7 @@ def navidad():
 
 def samana():
     return [
-        *dance(book.CONDE_CLAROS, None, oboe, None, -32, -28, beats=(4, (0, 1), (1.5, 0.5), (2, 0.7), (3, 0.6))),
+        *dance(book.CONDE_CLAROS, None, SHAWM, None, -32, -28, beats=(4, (0, 1), (1.5, 0.5), (2, 0.7), (3, 0.6))),
         once("archery", ((9, 0.5), (24, -0.5)), 0, 3, out=0.5).echo(2, 0.35).at_level(-47),
         background("shore", 2, level=-39),
     ]
@@ -109,7 +121,7 @@ def samana():
 
 def santa_maria():
     return [
-        *dance(book.LAUDATE, None, PIPES, None, -33, -28, room=(2.8, 0.42)),
+        *dance(book.LAUDATE, None, ORGAN, None, -33, -28, room=(2.8, 0.42)),
         background("storm", 0, level=-37),
         bell((3, 23), -41),
     ]
@@ -117,7 +129,7 @@ def santa_maria():
 
 def lisbon():
     return [
-        *dance(book.PAVANA_5, None, VIOL, VIOLS, -31, -27, beats=(4, (0, 0.6), (2, 0.35))),
+        *dance(book.PAVANA_5, None, VIOLS, VIOLS, -31, -27, beats=(4, (0, 0.6), (2, 0.35))),
         background("gulls", 0, level=-39, seconds=60),
         background("rowing", 0, level=-41),
         bell((11, 31), -42),
@@ -129,27 +141,34 @@ def barcelona():
     parts = (ENCINA, ENCINA_MIDDLE, ENCINA), (ENCINA_BASS, ENCINA_MIDDLE_BASS, ENCINA_BASS)
     tune, bass = ([read(text)[0] for text in texts] for texts in parts)
     beat = LOOP_SECONDS / 84
-    winds, verse, strings, low, beats = (Layer() for _ in range(5))
+    winds, middle, strings, low, beats = (Layer() for _ in range(5))
     at = 0.0
     for i, (above, below) in enumerate(zip(tune, bass)):
         assert above[1] == below[1]
-        play(verse if i == 1 else winds, above, VIOL if i == 1 else oboe, beat, at * beat, pan=0.25)
+        play(
+            middle if i == 1 else winds,
+            ornamented(above, verse(0, 0.35) + 0.2 * (i == 2)),
+            verse(VIOLS, RECORDER) if i == 1 else verse(SHAWM, VIOLS),
+            beat,
+            at * beat,
+            pan=0.25,
+        )
         play(low, below, VIOLS, beat, at * beat, pan=0.1)
-        play(strings, above, lute, beat, at * beat, pan=-0.15, hold=1, loose=0.012)
+        play(strings, above, LUTE, beat, at * beat, pan=-0.15, hold=1, loose=0.012)
         chords = [Event(e.start, e.length, [e.pitches[0], e.pitches[0] + 7, e.pitches[0] + 12]) for e in below[0]]
-        play(strings, (chords, below[1]), lute, beat, at * beat, pan=-0.15, hold=1, loose=0.012)
+        play(strings, (chords, below[1]), LUTE, beat, at * beat, pan=-0.15, hold=1, loose=0.012)
         for start in range(1, int(below[1]) - 1, 3):
             for later, strength in ((0, 0.9), (1, 0.35), (2, 0.5)):
-                beats.add(drum(150, 0.35, strength, 0.5), (at + start + later) * beat, pan=-0.3)
+                beats.add(tabor(strength, later), (at + start + later) * beat, pan=-0.3)
         at += above[1]
     assert at == 84, at
     return [
         winds.echo(1.8, 0.32).at_level(-30),
-        verse.echo(1.8, 0.32).at_level(-31),
+        middle.echo(1.8, 0.32).at_level(-31),
         strings.echo(1.5, 0.28).at_level(-28),
         low.echo(1.5, 0.28).at_level(-32),
         beats.echo(1.5, 0.28).at_level(-36),
-        trumpets(((0, -0.4), (20, 0.4)), -40),
+        trumpets(verse(((0, -0.4), (20, 0.4)), ((30, 0.4),)), -40),
         background("crowd", 5, level=-44, high=1500, seconds=60),
     ]
 
@@ -158,7 +177,7 @@ def cadiz():
     """Two lutes at once, as printed."""
     return [
         *dance(book.DUET, None, None, VIOLS, -31, -26, beats=(3, (0, 0.9), (1, 0.4), (2, 0.5))),
-        trumpets(((0, -0.4), (0.03, 0.4), (20, 0.4)), -33),
+        trumpets(verse(((0, -0.4), (0.03, 0.4), (20, 0.4)), ((10, 0.4),)), -33),
         background("crowd", 5, level=-41, high=1800, seconds=60),
         background("gulls", 0, level=-42, seconds=60),
     ]
@@ -174,7 +193,7 @@ def dominica():
 
 def guadeloupe():
     return [
-        *dance(book.CALATA_3, None, traverso, None, -32, -28, octave=12, enter=0.27),
+        *dance(book.CALATA_3, None, FLUTE, None, -32, -28, octave=12, enter=0.27),
         background("torrent", 0, level=-38, high=3000),
         background("forest", 0, level=-43, low=400),
     ]
@@ -182,7 +201,7 @@ def guadeloupe():
 
 def saint_croix():
     return [
-        *dance(book.FERRARESE_2, None, VIOL, VIOLS, -31, -28, beats=(4, (0, 1), (2, 0.6), (3, 0.6), (3.5, 0.4))),
+        *dance(book.FERRARESE_2, None, VIOLS, VIOLS, -31, -28, beats=(4, (0, 1), (2, 0.6), (3, 0.6), (3.5, 0.4))),
         background("rowing", 0, level=-36),
         background("waves", 3, level=-41),
     ]
@@ -191,7 +210,7 @@ def saint_croix():
 def navidad_burned():
     """Two cannon shots, and nothing after them."""
     return [
-        *dance(book.CIEL, None, VIOL, None, -33, -29, room=(2.8, 0.42), enter=0.3),
+        *dance(book.CIEL, None, VIOLS, None, -33, -29, room=(2.8, 0.42), enter=0.3),
         cannon(((2, -0.3), (6.5, 0.3)), -40),
         background("shore", 2, level=-36),
         background("night", 0, level=-44),
@@ -217,7 +236,7 @@ def juventud():
 
 def sanlucar():
     return [
-        *dance(book.CALATA_2, None, oboe, VIOLS, -31, -28, beats=(4, (0, 0.7), (2, 0.4))),
+        *dance(book.CALATA_2, None, SHAWM, VIOLS, -31, -28, beats=(4, (0, 0.7), (2, 0.4))),
         background("waves", 3, level=-39),
         background("gulls", 0, level=-41, seconds=60),
     ]
@@ -235,7 +254,13 @@ def trinidad():
     """The dance on deck, with the drum that was taken for a call to war."""
     return [
         *dance(
-            book.SALTARELLO_1, None, RECORDER, VIOLS, -30, -28, octave=12,
+            book.SALTARELLO_1,
+            None,
+            RECORDER,
+            VIOLS,
+            -30,
+            -28,
+            octave=12,
             beats=(3, (0, 1.6), (1, 0.8), (1.5, 0.8), (2, 1.1)),
         ),
         background("waves", 3, level=-40),
@@ -244,7 +269,7 @@ def trinidad():
 
 def paria():
     return [
-        *dance(book.CASTIGLIANO, None, VIOL, None, -33, -27, enter=0.42, room=(2.2, 0.36)),
+        *dance(book.CASTIGLIANO, None, VIOLS, None, -33, -27, enter=0.42, room=(2.2, 0.36)),
         background("torrent", 0, level=-41, high=700),
         background("shore", 2, level=-38),
     ]
@@ -253,7 +278,7 @@ def paria():
 def santo_domingo():
     """The romance about the king of Granada, who has lost his city."""
     return [
-        *dance(book.REY_MORO, None, VIOL, VIOLS, -32, -27, room=(2.4, 0.38)),
+        *dance(book.REY_MORO, None, VIOLS, VIOLS, -32, -27, room=(2.4, 0.38)),
         bell((4, 24), -40, 1.2),
         background("rope", 0, level=-43),
     ]
@@ -263,14 +288,14 @@ def hurricane():
     return [
         background("storm", 0, level=-31),
         background("wind", 8, level=-35),
-        *dance(book.FERRARESE_4, None, VIOL, VIOLS, -29, -29, beats=(4, (0, 1), (2, 0.8), (3, 0.6))),
+        *dance(book.FERRARESE_4, None, VIOLS, VIOLS, -29, -29, beats=(4, (0, 1), (2, 0.8), (3, 0.6))),
         once("thunder1", ((6, -0.4), (27, 0.5)), 0, 7, out=3).at_level(-33),
     ]
 
 
 def guanaja():
     return [
-        *dance(book.TERZETTI, None, traverso, None, -32, -27, octave=12, enter=0.25, beats=(3, (0, 0.6), (2, 0.35))),
+        *dance(book.TERZETTI, None, FLUTE, None, -32, -27, octave=12, enter=0.25, beats=(3, (0, 0.6), (2, 0.35))),
         background("rowing", 0, level=-38),
         background("shore", 2, level=-41),
     ]
@@ -286,7 +311,7 @@ def gracias():
 
 def portobelo():
     return [
-        *dance(book.STRAMBOTTI, None, VIOL, None, -32, -28, enter=0.33),
+        *dance(book.STRAMBOTTI, None, VIOLS, None, -32, -28, enter=0.33),
         background("storm", 0, level=-37, low=200),
         once("thunder3", ((12, 0.4), (30, -0.4)), 0, 7, out=3).at_level(-38),
     ]
@@ -294,7 +319,7 @@ def portobelo():
 
 def belen():
     return [
-        *dance(book.SALTARELLO_3, None, oboe, VIOLS, -31, -28, beats=(3, (0, 1), (2, 0.6))),
+        *dance(book.SALTARELLO_3, None, SHAWM, VIOLS, -31, -28, beats=(3, (0, 1), (2, 0.6))),
         background("brook", 0, level=-40),
         background("nail", 0, level=-44, high=3500, seconds=20),
         background("forest", 0, level=-43, low=400),
@@ -313,14 +338,14 @@ def jamaica():
 
 def valladolid():
     return [
-        *dance(book.PAVANA_4, None, VIOL, None, -32, -27, room=(2.8, 0.42), enter=0.33),
+        *dance(book.PAVANA_4, None, VIOLS, None, -32, -27, room=(2.8, 0.42), enter=0.33),
         bell((2, 15, 28), -39, 1.25),
     ]
 
 
 def ending():
     return [
-        *dance(book.VACAS, None, RECORDER, VIOL, -32, -27, enter=0.5, room=(2, 0.34)),
+        *dance(book.VACAS, None, RECORDER, VIOLS, -32, -27, enter=0.5, room=(2, 0.34)),
         background("shore", 2, level=-39),
     ]
 
@@ -328,15 +353,38 @@ def ending():
 TRACKS = {
     f.__name__.replace("_", "-"): f
     for f in (
-        intro, palos, gomera, guanahani, bariay, navidad, samana, santa_maria, lisbon, barcelona, cadiz, dominica,
-        guadeloupe, saint_croix, navidad_burned, isabela, juventud, sanlucar, boa_vista, trinidad, paria,
-        santo_domingo, hurricane, guanaja, gracias, portobelo, belen, jamaica, valladolid, ending,
+        intro,
+        palos,
+        gomera,
+        guanahani,
+        bariay,
+        navidad,
+        samana,
+        santa_maria,
+        lisbon,
+        barcelona,
+        cadiz,
+        dominica,
+        guadeloupe,
+        saint_croix,
+        navidad_burned,
+        isabela,
+        juventud,
+        sanlucar,
+        boa_vista,
+        trinidad,
+        paria,
+        santo_domingo,
+        hurricane,
+        guanaja,
+        gracias,
+        portobelo,
+        belen,
+        jamaica,
+        valladolid,
+        ending,
     )
 }
 
 if __name__ == "__main__":
-    folder, *names = sys.argv[1:]
-    for name in names or TRACKS:
-        random.bit_generator.state = np.random.default_rng(16).bit_generator.state
-        write(f"{folder}/columbus-{name}.mp3", TRACKS[name]())
-        print(name)
+    main("columbus", TRACKS)

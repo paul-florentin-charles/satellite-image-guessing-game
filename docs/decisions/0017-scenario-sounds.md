@@ -2,11 +2,13 @@
 
 2026-12-29, accepted for the Odyssey, then for all scenarios
 
-**Decision:** each part of a scenario can have its own loop of 40 seconds, with music and the sounds of the place. It starts with the part, and fades into the next one. The sound button turns it off with all other sounds; nothing is downloaded then. It pauses while the player is in another tab.
+**Decision:** each part of a scenario can have its own loop of 80 seconds, with music and the sounds of the place. It starts with the part, and fades into the next one. The sound button turns it off with all other sounds; nothing is downloaded then. It pauses while the player is in another tab.
 
-- **Free of rights:** the music is computed by our own scripts (`tools/scenario-sounds`), and the recordings are CC0. Generated voices and instruments sound less real than a recording, but no free recording of a siren song or an ancient lyre could be found whose license was clear.
-- **Files, not computed in the browser** like the other sounds: it takes seconds of work for each loop, and recordings are files anyway. Together they are about 100 MB, downloaded one stop ahead.
-- **Without a gap:** MP3 adds a short silence, whose length depends on the encoder. So files hold a bit more than the loop on both sides, and the browser repeats exactly 40 seconds within them.
+- **Free of rights:** our own scripts (`tools/scenario-sounds`) play the music, and all recordings are CC0. Voices are computed, as no free recording of a siren song could be found whose license was clear.
+- **Instruments of the time and the place** (2027-01-02): computed instruments sounded alike in all stories. Now each note is a recording of a real instrument, from two free libraries. Where there is none of an ancient or distant instrument, its nearest relative plays it: a small harp for the lyre, an oboe for the aulos, a horn for the cow horn. A story has no instrument that was unknown in it, such as drums among the Vikings.
+- **Two verses:** 40 seconds became tiring. The second verse has another tune or other players, and a tune that comes back gets ornaments. Longer still would make the files too large.
+- **Files, not computed in the browser** like the other sounds: it takes seconds of work for each loop, and recordings are files anyway. Together they are about 120 MB, downloaded one stop ahead.
+- **Without a gap:** MP3 adds a short silence, whose length depends on the encoder. So files hold a bit more than the loop on both sides, and the browser repeats exactly the whole seconds within them.
 
 - **Mozart's own music:** what he wrote until 1766 is in the public domain, but recordings of it are not free just because of that. So the same scripts play it, from the notes, on instruments of the time. The International Music Score Library has free computer renderings (CC0) of whole symphonies, which sound richer but can only be downloaded by hand.
 - **Cartier's voyages have the music of his day:** dances for the lute printed in Paris in 1530, played from the notes by our scripts. No music of the peoples he met is known from then, so there is none, rather than something invented.

@@ -1,41 +1,50 @@
 """The sounds of the voyages of Jacques Cartier: French dances of 1530, and the
 sea, the ice, the birds and the river. See README.md.
+
+Lute, recorders, flute, viols, shawm, sackbut, small organ, tabor and trumpets
+without valves: what was played in France and at sea in his time.
 """
 
 import re
-import sys
 
 import attaingnant as book
 import numpy as np
-from mozart import cut, once, play
+from mozart import cut, once, ornamented, play
 from notation import Event, score
 from synth import (
+    FLUTE,
     LOOP_SECONDS,
+    LOW_RECORDER,
+    LUTE,
+    ORGAN,
+    RECORDER,
+    SACKBUT,
+    SHAWM,
+    VIOLS,
     Layer,
     background,
-    band,
-    drum,
     held,
-    oboe,
-    organ,
-    pipe,
-    plucked,
+    hit,
+    main,
     random,
     salpinx,
     steps,
-    traverso,
-    violins,
-    write,
+    verse,
 )
 
 STEPS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 # Below this, a note alone is the thumb on the low strings.
 TUNE_FROM = 59
 
-RECORDER = pipe(lambda f: [(1, 1), (2, 0.12), (3, 0.16), (4, 0.03)], 0.12, 0.003)
-VIOL = violins(1, 0.003, 0)
-VIOLS = violins(2, 0.002, 0.003)
-PIPES = organ(((1, 1), (2, 0.55), (4, 0.2)))
+held.by = VIOLS
+# In the second verse another instrument has the tune: (which, how much higher).
+PARTNERS = {
+    id(RECORDER): (VIOLS, 0),
+    id(VIOLS): (LOW_RECORDER, 0),
+    id(SHAWM): (RECORDER, 12),
+    id(FLUTE): (VIOLS, 0),
+    id(ORGAN): (VIOLS, 0),
+}
 
 # "When I drink clear red wine": published in 1530, but these words are of 1949.
 TOURDION = score(
@@ -52,15 +61,6 @@ TOURDION_BASS = score(
 # Ours, on the only notes that a trumpet without valves has.
 CALL = "C4 .4, C4 .4, G4 .8, C5 .4, G4 .4, C5 .4, E5 .8, C5 1.6"
 WATCH = "G4 .7, C5 .7, G4 .5, E4 .5, G4 2"
-
-
-def lute(frequency, seconds, strength=0.8):
-    """Gut strings: duller than those of a harpsichord, and never stopped."""
-    ring = np.clip(420 / frequency, 0.8, 3)
-    first = plucked(frequency, seconds + 0.7, 0.78, ring, 0.17)
-    second = plucked(frequency * 1.0012, seconds + 0.7, 0.72, ring, 0.2)
-    sound = first + 0.7 * second[: len(first)]
-    return band(0.8 * sound + 0.5 * band(sound, 180, 600), 70, 6500) * strength
 
 
 def pitch(name):
@@ -110,19 +110,33 @@ def up(part, semitones=12):
 
 
 def dance(
-    text, sections=None, melody=None, bass=None, melody_level=-30, lute_level=-27,
-    room=(1.3, 0.24), beats=None, octave=0, enter=0.0,
+    text,
+    sections=None,
+    melody=None,
+    bass=None,
+    melody_level=-30,
+    lute_level=-27,
+    room=(1.3, 0.24),
+    beats=None,
+    octave=0,
+    enter=0.0,
 ):
     """The lute, and on request the tune and the bass on other instruments.
 
     `beats` are (quarter note in the bar, how loud) of a small drum, after the
-    length of the bar. The tune joins after `enter`, a part of the whole.
+    length of the bar. The tune joins after `enter`, a part of the whole. In the
+    second verse it is there from the start, with ornaments, on another instrument.
     """
     every, tune = read(text)
     if sections:
         every, tune = looped(every, *sections), looped(tune, *sections)
     beat = LOOP_SECONDS / every[1]
-    layers = [play(Layer(), every, lute, beat, pan=-0.12, hold=1, loose=0.012)]
+    if verse(False, True):
+        loud = melody is SHAWM
+        melody, octave = PARTNERS[id(melody)] if melody else (LOW_RECORDER, 0)
+        tune, enter = ornamented(tune, 0.45), 0.0
+        bass = SACKBUT if loud and bass else bass
+    layers = [play(Layer(), every, LUTE, beat, pan=-0.12, hold=1, loose=0.012)]
     layers[0].echo(*room).at_level(lute_level)
     if melody:
         part = up(tune, octave)
@@ -137,10 +151,17 @@ def dance(
         layer = Layer()
         for start in np.arange(0, every[1], bar):
             for at, strength in hits:
-                hit = drum(150, 0.35, strength * random.uniform(0.85, 1), 0.5)
-                layer.add(hit, (start + at) * beat, pan=-0.3)
+                layer.add(tabor(strength, at), (start + at) * beat, pan=-0.3)
         layers.append(layer.echo(*room).at_level(lute_level - 7))
     return layers
+
+
+def tabor(strength, at=0):
+    """A small drum, and sometimes a tambourine on the weaker beats."""
+    if at and random.uniform() < 0.12:
+        strength *= 0.3
+    name = "tambourine" if at and verse(False, True) else "tabor"
+    return hit(name, strength * random.uniform(0.8, 1) * (0.5 if name == "tambourine" else 1))
 
 
 def trumpets(text, times, level, room=(3, 0.45)):
@@ -164,7 +185,7 @@ def intro():
 
 def saint_malo():
     return [
-        *dance(book.BRANLE_GAY, None, oboe, VIOLS, -29, -28, beats=(6, (0, 0.9), (2, 0.4), (3, 0.6), (5, 0.45))),
+        *dance(book.BRANLE_GAY, None, SHAWM, VIOLS, -29, -28, beats=(6, (0, 0.9), (2, 0.4), (3, 0.6), (5, 0.45))),
         background("gulls", 0, level=-37, seconds=60),
         background("crowd", 5, level=-42, high=1500, seconds=60),
         bell((1, 21), -40),
@@ -173,9 +194,11 @@ def saint_malo():
 
 def bonavista():
     return [
-        *dance(book.PAVANE_3, None, VIOL, None, -33, -27, enter=0.5),
+        *dance(book.PAVANE_3, None, VIOLS, None, -33, -27, enter=0.5),
         background("wind", 8, level=-36, high=1200),
-        once("ice1", ((4, -0.5), (17, 0.6), (30, -0.2)), 0, 4, out=0.5, slower=2.2, low=40).echo(2.5, 0.4).at_level(-41),
+        once("ice1", ((4, -0.5), (17, 0.6), (30, -0.2)), 0, 4, out=0.5, slower=2.2, low=40)
+        .echo(2.5, 0.4)
+        .at_level(-41),
     ]
 
 
@@ -197,7 +220,7 @@ def blanc_sablon():
 
 def brion():
     return [
-        *dance(book.VERDURANT, None, traverso, None, -30, -28, octave=12),
+        *dance(book.VERDURANT, None, FLUTE, None, -30, -28, octave=12),
         background("forest", 0, level=-37, low=400),
         background("shore", 2, level=-39),
     ]
@@ -213,7 +236,7 @@ def prince_edward():
 
 def chaleur():
     return [
-        *dance(book.POITOU, None, oboe, VIOLS, -30, -28, beats=(6, (0, 0.9), (2, 0.5), (3, 0.7), (5, 0.5))),
+        *dance(book.POITOU, None, SHAWM, VIOLS, -30, -28, beats=(6, (0, 0.9), (2, 0.5), (3, 0.7), (5, 0.5))),
         background("shore", 2, level=-36),
     ]
 
@@ -222,11 +245,11 @@ def gaspe():
     """The dance as slow as a hymn, for the cross. Then the wind."""
     every, tune = read(book.PAVANE)
     beat = LOOP_SECONDS / every[1]
-    strings = play(Layer(), tune, VIOLS, beat, pan=-0.2, hold=0.97)
+    strings = play(Layer(), ornamented(tune, verse(0, 0.4)), verse(VIOLS, ORGAN), beat, pan=-0.2, hold=0.97)
     play(strings, low(every), VIOLS, beat, pan=0.25, hold=0.97)
     return [
         strings.echo(3, 0.45).at_level(-28),
-        play(Layer(), every, lute, beat, hold=1).echo(2, 0.35).at_level(-32),
+        play(Layer(), every, LUTE, beat, hold=1).echo(2, 0.35).at_level(-32),
         background("wind", 8, level=-37, high=1000),
         background("nail", 0, level=-50, seconds=20, high=2500),
     ]
@@ -236,13 +259,13 @@ def anticosti():
     return [
         background("storm", 4, level=-31, high=3500),
         background("waves", 3, level=-31),
-        *dance(book.BRANLE_SIMPLE, None, VIOL, VIOLS, -29, -29),
+        *dance(book.BRANLE_SIMPLE, None, VIOLS, VIOLS, -29, -29),
     ]
 
 
 def saint_laurent():
     return [
-        *dance(book.POSTE, None, PIPES, None, -33, -27, room=(2.4, 0.36)),
+        *dance(book.POSTE, None, ORGAN, None, -33, -27, room=(2.4, 0.36)),
         background("shore", 2, level=-36),
         background("gulls", 0, level=-43, seconds=60),
     ]
@@ -251,7 +274,7 @@ def saint_laurent():
 def saguenay():
     return [
         held(["D2", "A2"], -38, 380),
-        *dance(book.ROTE_DE_RODE, None, VIOL, None, -33, -28, room=(3.6, 0.5), enter=0.5),
+        *dance(book.ROTE_DE_RODE, None, VIOLS, None, -33, -28, room=(3.6, 0.5), enter=0.5),
         background("brook", 0, level=-40, high=2500),
         background("wind", 8, level=-40, high=900),
     ]
@@ -270,13 +293,13 @@ def orleans():
     beat = LOOP_SECONDS / TOURDION[1]
     strings, winds, bass, beats = Layer(), Layer(), Layer(), Layer()
     for part in (TOURDION, TOURDION_BASS):
-        play(strings, part, lute, beat, pan=-0.2, hold=1, loose=0.012)
-    play(winds, cut(TOURDION, 0, 48), RECORDER, beat, pan=0.25)
-    play(winds, cut(TOURDION, 48, 96), oboe, beat, 48 * beat, pan=0.25)
+        play(strings, part, LUTE, beat, pan=-0.2, hold=1, loose=0.012)
+    play(winds, cut(TOURDION, 0, 48), verse(RECORDER, SHAWM), beat, pan=0.25)
+    play(winds, ornamented(cut(TOURDION, 48, 96), verse(0, 0.4)), verse(SHAWM, RECORDER), beat, 48 * beat, pan=0.25)
     play(bass, TOURDION_BASS, VIOLS, beat, pan=0.1)
     for bar in range(16):
         for at, strength in ((0, 0.9), (2, 0.4), (4, 0.6), (5, 0.35)):
-            beats.add(drum(150, 0.35, strength, 0.5), (bar * 6 + at) * beat, pan=-0.3)
+            beats.add(tabor(strength, at), (bar * 6 + at) * beat, pan=-0.3)
     return [
         strings.echo(1.3, 0.25).at_level(-28),
         winds.echo(1.6, 0.32).at_level(-30),
@@ -288,7 +311,7 @@ def orleans():
 
 def lake():
     return [
-        *dance(book.BRANLE_GAY_3, None, traverso, None, -32, -28, octave=12, enter=0.33),
+        *dance(book.BRANLE_GAY_3, None, FLUTE, None, -32, -28, octave=12, enter=0.33),
         background("rowing", 0, level=-33),
         background("brook", 0, level=-42),
     ]
@@ -297,8 +320,8 @@ def lake():
 def hochelaga():
     """He had "the trumpets and other instruments" play, says the account."""
     return [
-        *dance(book.BRANLE_GAY_2, None, oboe, VIOLS, -30, -29, beats=(6, (0, 1), (2, 0.5), (3, 0.8), (5, 0.5))),
-        trumpets(CALL, ((0, -0.4), (0.03, 0.4), (20, 0.4)), -31),
+        *dance(book.BRANLE_GAY_2, None, SHAWM, VIOLS, -30, -29, beats=(6, (0, 1), (2, 0.5), (3, 0.8), (5, 0.5))),
+        trumpets(CALL, verse(((0, -0.4), (0.03, 0.4), (20, 0.4)), ((10, 0.4), (30, -0.4))), -31),
         background("crowd", 5, level=-38, high=2200, seconds=60),
         background("trees", 0, level=-43, seconds=60),
     ]
@@ -307,7 +330,7 @@ def hochelaga():
 def stadacona():
     """The gay dance at less than half its speed. Trumpets sounded each watch."""
     return [
-        *dance(book.AMBOYSE, ((0, 24), (48, 72)), VIOL, None, -33, -28, room=(2.8, 0.42), enter=0.5),
+        *dance(book.AMBOYSE, ((0, 24), (48, 72)), VIOLS, None, -33, -28, room=(2.8, 0.42), enter=0.5),
         background("whistle", 0, level=-34),
         once("ice3", ((7, 0.5), (26, -0.5)), 0, 4, out=0.5, slower=2.6, low=40).echo(3, 0.45).at_level(-41),
         trumpets(WATCH, ((33, 0.6),), -41, (5, 0.7)),
@@ -316,7 +339,7 @@ def stadacona():
 
 def saint_pierre():
     return [
-        *dance(book.SAUTERELLE, ((0, 48), (96, 144)), oboe, VIOLS, -31, -27, beats=(3, (0, 0.7), (2, 0.4))),
+        *dance(book.SAUTERELLE, ((0, 48), (96, 144)), SHAWM, VIOLS, -31, -27, beats=(3, (0, 0.7), (2, 0.4))),
         background("waves", 3, level=-36),
         background("rope", 0, level=-42),
     ]
@@ -324,7 +347,7 @@ def saint_pierre():
 
 def quirpon():
     return [
-        *dance(book.PATIENCE, None, PIPES, None, -34, -27, room=(2, 0.32), enter=0.5),
+        *dance(book.PATIENCE, None, ORGAN, None, -34, -27, room=(2, 0.32), enter=0.5),
         background("rope", 0, level=-38),
         background("shore", 2, level=-36),
         background("wind", 8, level=-40, high=1200),
@@ -342,7 +365,7 @@ def charlesbourg():
 def lachine():
     return [
         background("torrent", 0, level=-29),
-        *dance(book.BALLE, None, oboe, VIOLS, -29, -28, beats=(4, (0, 1), (2, 0.6), (3, 0.5))),
+        *dance(book.BALLE, None, SHAWM, VIOLS, -29, -28, beats=(4, (0, 1), (2, 0.6), (3, 0.5))),
     ]
 
 
@@ -358,7 +381,7 @@ def st_johns():
 
 def ending():
     return [
-        *dance(book.SIMPLE_IN_G, ((0, 24), (48, 72)), VIOL, None, -31, -27, room=(2.4, 0.38), enter=0.5),
+        *dance(book.SIMPLE_IN_G, ((0, 24), (48, 72)), VIOLS, None, -31, -27, room=(2.4, 0.38), enter=0.5),
         bell((2, 22), -40, 1.15),
         background("shore", 2, level=-40),
     ]
@@ -367,15 +390,31 @@ def ending():
 TRACKS = {
     f.__name__.replace("_", "-"): f
     for f in (
-        intro, saint_malo, bonavista, funk_island, blanc_sablon, brion, prince_edward, chaleur, gaspe,
-        anticosti, saint_laurent, saguenay, coudres, orleans, lake, hochelaga, stadacona, saint_pierre,
-        quirpon, charlesbourg, lachine, st_johns, ending,
+        intro,
+        saint_malo,
+        bonavista,
+        funk_island,
+        blanc_sablon,
+        brion,
+        prince_edward,
+        chaleur,
+        gaspe,
+        anticosti,
+        saint_laurent,
+        saguenay,
+        coudres,
+        orleans,
+        lake,
+        hochelaga,
+        stadacona,
+        saint_pierre,
+        quirpon,
+        charlesbourg,
+        lachine,
+        st_johns,
+        ending,
     )
 }
 
 if __name__ == "__main__":
-    folder, *names = sys.argv[1:]
-    for name in names or TRACKS:
-        random.bit_generator.state = np.random.default_rng(15).bit_generator.state
-        write(f"{folder}/cartier-{name}.mp3", TRACKS[name]())
-        print(name)
+    main("cartier", TRACKS)

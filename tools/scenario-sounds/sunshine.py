@@ -4,14 +4,30 @@ It borrows the instruments of today's pop, but no melody, chord sequence or
 recording of the singer. Those who own her songs can hear them instead: see
 apps/web/own-music/README.md.
 
-RECORDINGS=<folder> python sunshine.py <folder for the sounds> [names]
+In the second verse, the tune gets small notes, the patterns turn round and the
+beat rests for two bars.
 """
-
-import sys
 
 import numpy as np
 
-from synth import LOOP_SECONDS, RATE, Layer, background, band, drift, fade, hz, random, steps, voice, write
+from synth import (
+    LOOP_SECONDS,
+    RATE,
+    Layer,
+    background,
+    band,
+    drift,
+    fade,
+    graced,
+    hz,
+    main,
+    named,
+    number,
+    random,
+    steps,
+    verse,
+    voice,
+)
 
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 QUALITIES = {
@@ -105,12 +121,18 @@ def clap(strength=0.7):
 def snap(strength=0.6):
     time = np.arange(int(0.16 * RATE)) / RATE
     tone = np.sin(2 * np.pi * 1750 * time) * np.exp(-time * 60)
-    return fade((0.5 * tone + band(random.normal(size=len(time)), 1500, 7000) * np.exp(-time * 48) * 0.5) * strength, 0.001, 0.04)
+    return fade(
+        (0.5 * tone + band(random.normal(size=len(time)), 1500, 7000) * np.exp(-time * 48) * 0.5) * strength,
+        0.001,
+        0.04,
+    )
 
 
 def hat(strength=0.3, open_=False):
     time = np.arange(int((0.28 if open_ else 0.07) * RATE)) / RATE
-    return fade(band(random.normal(size=len(time)), 7000) * np.exp(-time * (12 if open_ else 65)) * strength, 0.001, 0.02)
+    return fade(
+        band(random.normal(size=len(time)), 7000) * np.exp(-time * (12 if open_ else 65)) * strength, 0.001, 0.02
+    )
 
 
 # The band
@@ -147,23 +169,32 @@ class Song:
         return layer.at_level(level)
 
     def keys(self, level=-28, hits=((0, 1.6), (1.5, 0.9), (3, 0.8)), low=57, play=keys, pan=0.0):
-        """Chords, in this rhythm."""
+        """Chords, in this rhythm. They move up a little in the second verse."""
+        low += verse(0, 4)
         layer = Layer()
         for _, at, name in self.each():
             for beat, length in hits:
                 for j, n in enumerate(close(name, low)):
                     strength = random.uniform(0.5, 0.75)
-                    layer.add(play(hz(note(n)), length * self.beat, strength), at + beat * self.beat + 0.006 * j, 0.4, pan)
+                    layer.add(
+                        play(hz(note(n)), length * self.beat, strength), at + beat * self.beat + 0.006 * j, 0.4, pan
+                    )
         return layer.echo(1.6, 0.25).at_level(level)
 
     def arpeggio(self, level=-31, order=(0, 2, 1, 3, 2, 1, 3, 2), low=67, play=glass, per_beat=2):
+        order = verse(order, order[::-1])
         layer = Layer()
         for _, at, name in self.each():
             notes = close(name, low)
             notes = [*notes, notes[0] + 12]
             for j in range(4 * per_beat):
                 n = notes[order[j % len(order)] % len(notes)]
-                layer.add(play(hz(note(n)), 0.5 * self.beat, random.uniform(0.35, 0.6)), at + j * self.beat / per_beat, 1, 0.5 * (-1) ** j)
+                layer.add(
+                    play(hz(note(n)), 0.5 * self.beat, random.uniform(0.35, 0.6)),
+                    at + j * self.beat / per_beat,
+                    1,
+                    0.5 * (-1) ** j,
+                )
         # Answers that come back a beat and a half later.
         copy = layer.sound.copy()
         layer.sound += 0.35 * np.roll(copy, int(1.5 * self.beat * RATE), axis=0)
@@ -173,7 +204,7 @@ class Song:
         """Swing delays every second hat, as part of its length."""
         layer = Layer()
         for i, at, _ in self.each():
-            if i < skip:
+            if i < skip or (i < 2 and verse(False, True)):
                 continue
             for k in kicks:
                 layer.add(kick(), at + k * self.beat)
@@ -191,6 +222,9 @@ class Song:
         layer = Layer()
         notes = steps(text.rstrip(", "), self.beat)
         assert abs(sum(s for _, s in notes) - LOOP_SECONDS) < 1e-6, f"{sum(s for _, s in notes) / self.beat} beats"
+        if all(" " not in name for name, _ in notes if name):
+            told = graced([(number(name) if name else None, length) for name, length in notes], verse(0.15, 0.5))
+            notes = [(named(pitch) if pitch else None, length) for pitch, length in told]
         if play is None:
             layer.add(voice([*notes, (None, 0.5)], "ua", vibrato=0.006, breath=0.12), 0, 1, pan)
         else:
@@ -288,7 +322,12 @@ def atlanta():
         s.bass(-29, ((0, 1.3), (1.66, 0.3), (2.66, 1))),
         s.beat_(-28, (0, 1.66, 2.66), (1, 3), 3, hit=snap),
         s.choir(-32, 63),
-        s.line("- 3, C6 0.33333333333333, Bb5 0.33333333333333, G5 0.33333333333334, Ab5 2, F5 2, Eb5 4, - 4, " * 3, -34, glass, 0.3),
+        s.line(
+            "- 3, C6 0.33333333333333, Bb5 0.33333333333333, G5 0.33333333333334, Ab5 2, F5 2, Eb5 4, - 4, " * 3,
+            -34,
+            glass,
+            0.3,
+        ),
     ]
 
 
@@ -311,7 +350,10 @@ def boston():
         s.arpeggio(-28, (0, 1, 2, 3, 2, 1, 2, 3), 60, keys),
         s.arpeggio(-34, (3, 1, 2, 0), 72),
         s.pads(-33, 1500),
-        s.line("- 1, G4 1, E5 2, D5 1, C5 3, - 1, A4 1, C5 2, - 12, G4 1, A4 1, C5 2, E5 2, D5 2, C5 4, A4 4, G4 4, - 4, ", -30),
+        s.line(
+            "- 1, G4 1, E5 2, D5 1, C5 3, - 1, A4 1, C5 2, - 12, G4 1, A4 1, C5 2, E5 2, D5 2, C5 4, A4 4, G4 4, - 4, ",
+            -30,
+        ),
         background("forest", 0, level=-45),
     ]
 
@@ -346,8 +388,16 @@ def london():
     return [
         s.pads(-29, 1500),
         s.keys(-30, ((0, 2), (2, 2)), 58),
-        s.line("- 2, F4 2, D5 3, C5 1, A4 4, - 2, Bb4 1, C5 1, D5 4, F5 3, D5 1, Bb4 4, - 4, D5 2, C5 2, A4 4, G4 4, Bb4 4, ", -28, pan=-0.35),
-        s.line("- 2, D4 2, Bb4 3, A4 1, F4 4, - 2, G4 1, A4 1, Bb4 4, A4 3, F4 1, G4 4, - 4, Bb4 2, A4 2, F4 4, D4 4, G4 4, ", -30, pan=0.35),
+        s.line(
+            "- 2, F4 2, D5 3, C5 1, A4 4, - 2, Bb4 1, C5 1, D5 4, F5 3, D5 1, Bb4 4, - 4, D5 2, C5 2, A4 4, G4 4, Bb4 4, ",
+            -28,
+            pan=-0.35,
+        ),
+        s.line(
+            "- 2, D4 2, Bb4 3, A4 1, F4 4, - 2, G4 1, A4 1, Bb4 4, A4 3, F4 1, G4 4, - 4, Bb4 2, A4 2, F4 4, D4 4, G4 4, ",
+            -30,
+            pan=0.35,
+        ),
         s.bass(-33, ((0, 3.6),)),
         arena(-43),
     ]
@@ -368,13 +418,20 @@ def ending():
 TRACKS = {
     f.__name__.replace("_", "-"): f
     for f in (
-        intro, oakland, los_angeles, austin, sunrise, atlanta, new_york, boston, montreal, chicago, london, ending,
+        intro,
+        oakland,
+        los_angeles,
+        austin,
+        sunrise,
+        atlanta,
+        new_york,
+        boston,
+        montreal,
+        chicago,
+        london,
+        ending,
     )
 }
 
 if __name__ == "__main__":
-    folder, *names = sys.argv[1:]
-    for name in names or TRACKS:
-        random.bit_generator.state = np.random.default_rng(26).bit_generator.state
-        write(f"{folder}/sunshine-{name}.mp3", TRACKS[name]())
-        print(name, flush=True)
+    main("sunshine", TRACKS)

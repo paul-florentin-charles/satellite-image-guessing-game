@@ -73,7 +73,8 @@ const OWN_SONG_VOLUME = 0.15
 const CROSSFADE_SECONDS = 2.5
 /** Files hold a bit more on both sides: see tools/scenario-sounds. */
 const LOOP_START = 0.1
-const LOOP_SECONDS = 40
+/** The loop is whole seconds long, and this much of the file is not in it. */
+const OUTSIDE_LOOP_SECONDS = 0.25
 const JOINT_SECONDS = 0.05
 
 let wanted: string | undefined
@@ -89,6 +90,9 @@ export function playBackground(url: string | undefined) {
 export function preloadBackground(url: string) {
   if (!muted) fetch(url).catch(() => {})
 }
+
+const loopEnd = (buffer: AudioBuffer) =>
+  LOOP_START + Math.floor(buffer.duration - OUTSIDE_LOOP_SECONDS)
 
 async function startBackground() {
   if (!wanted) {
@@ -123,7 +127,7 @@ async function startBackground() {
 function join(buffer: AudioBuffer) {
   const at = (seconds: number) => Math.round(seconds * buffer.sampleRate)
   const start = at(LOOP_START)
-  const end = at(LOOP_START + LOOP_SECONDS)
+  const end = at(loopEnd(buffer))
   const length = at(JOINT_SECONDS)
   for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
     const data = buffer.getChannelData(channel)
@@ -143,7 +147,7 @@ function loop(audio: AudioContext, buffer: AudioBuffer, isSong: boolean) {
     buffer,
     loop: true,
     loopStart: start,
-    loopEnd: isSong ? buffer.duration : LOOP_START + LOOP_SECONDS,
+    loopEnd: isSong ? buffer.duration : loopEnd(buffer),
   })
   const gain = new GainNode(audio, { gain: 0 })
   source.connect(gain).connect(audio.destination)

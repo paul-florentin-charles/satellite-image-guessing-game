@@ -4,26 +4,31 @@ The notes are those of the scores named in README.md. Where a score gives only
 the melody, `chords` and the basses are ours.
 """
 
-import sys
 from dataclasses import replace
 
-import numpy as np
 from notation import Event, frequency, score
 from synth import (
+    CELLO,
+    CLAVICHORD,
+    FIDDLE,
+    FLUTE,
+    HARPSICHORD,
+    HORN,
     LOOP_SECONDS,
+    OBOE,
+    ORGAN,
+    SPINET,
+    VIOLINS,
     Layer,
     background,
-    clavichord,
+    both,
     fade,
-    harpsichord,
-    horn,
-    oboe,
-    organ,
+    graced,
+    main,
     random,
     recording,
-    traverso,
-    violins,
-    write,
+    turned,
+    verse,
 )
 
 # Each is (right hand, left hand, ...), without the repeats.
@@ -178,15 +183,9 @@ ANDANTE_K16 = {
     # The last four bars are ours: the figure goes on under the horns.
     "violins": score(
         r"\tuplet 3/2 { "
-        + " ".join(
-            f"{chord}16-. \\repeat 11 {{ q-. }}"
-            for chord in ("<g es>", "<as f>", "<f d>", "<es c>")
-        )
+        + " ".join(f"{chord}16-. \\repeat 11 {{ q-. }}" for chord in ("<g es>", "<as f>", "<f d>", "<es c>"))
         + r" <d c>16-. \repeat 8 { q-. } <d b>-. q-. q-. <c as>-. <c g es>-. q-. q-. q-. q-. } r4 \tuplet 3/2 { "
-        + " ".join(
-            f"{chord}16-. \\repeat 11 {{ q-. }}"
-            for chord in ("<g' es>", "<as f>", "<as f d>", "<g es>")
-        )
+        + " ".join(f"{chord}16-. \\repeat 11 {{ q-. }}" for chord in ("<g' es>", "<as f>", "<as f d>", "<g es>"))
         + " }",
         "c'''",
     ),
@@ -222,15 +221,20 @@ WILHELMUS = score(
     "d'",
 )
 WILHELMUS_CHORDS = "G 2, Em 1, D 1, Am 1, G 1, D 1, C 1, G 1, C 1, D 1, G 3, " * 2 + (
-    "G 3, C 1, G 2, Am 1, G 1, D 1, Am 1, G 1, D 1, Em 1, D 3, "
-    "G 4, D 2, Em 1, D 2, C 1, G 1, C 1, D 1, G 3"
+    "G 3, C 1, G 2, Am 1, G 1, D 1, Am 1, G 1, D 1, Em 1, D 3, G 4, D 2, Em 1, D 2, C 1, G 1, C 1, D 1, G 3"
 )
 
-SOFT = organ(((1, 1), (2, 0.45)))
-PEDAL = organ(((0.5, 1), (1, 0.7)), reed=0.25)
-FULL = organ(((1, 1), (2, 0.8), (3, 0.3), (4, 0.45)))
-SOLO = violins(1, 0.006, 0)
-GROUP = violins(3)
+# Stops of an organ: pipes an octave lower and higher join the same key.
+SOFT = ORGAN
+PEDAL = both((ORGAN, 1, 1), (ORGAN, 0.8, 0.5))
+FULL = both((ORGAN, 1, 1), (ORGAN, 0.7, 2), (ORGAN, 0.45, 0.5), (ORGAN, 0.25, 4))
+
+
+def STRINGS(frequency, seconds, strength=0.8):  # noqa: N802
+    """Low notes are those of the cellos."""
+    return (CELLO if frequency < 190 else VIOLINS)(frequency, seconds, strength)
+
+
 PITCHES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
 
@@ -295,21 +299,54 @@ def play(layer, part, instrument, beat, at=0.0, gain=1.0, pan=0.0, hold=0.92, ke
                     one = instrument(frequency(pitch if n % 2 else upper), each, strength)
                     layer.add(one, start + n * each, gain, pan)
                 rest = seconds - count * each
-                layer.add(instrument(frequency(pitch), max(0.08, rest * hold), strength), start + count * each, gain, pan)
+                layer.add(
+                    instrument(frequency(pitch), max(0.08, rest * hold), strength), start + count * each, gain, pan
+                )
                 continue
             held = seconds * (0.45 if event.short else hold)
             layer.add(instrument(frequency(pitch), max(0.06, held), strength), start + late, gain, pan)
     return layer
 
 
+def ornamented(part, amount=0.5):
+    """The same part with small notes added, as players did when it was repeated."""
+    notes, at = [], 0.0
+    for event in part[0]:
+        if len(event.pitches) > 1 or event.trill or event.short or event.start < at - 0.01:
+            return part
+        if event.start > at + 0.01:
+            notes.append((None, event.start - at))
+        notes.append((event.pitches[0], event.length))
+        at = event.start + event.length
+    told, at = [], 0.0
+    for pitch, length in graced(notes, amount):
+        if pitch is not None:
+            told.append(Event(at, length, [pitch]))
+        at += length
+    return told, part[1]
+
+
 def beat_of(part):
     return LOOP_SECONDS / part[1]
 
 
-def keyboard(piece, instrument=harpsichord, key=0, bar=3):
+def family(piece):
+    """In the second verse, the others take a violin and a cello."""
+    layer = Layer()
+    if verse(False, True):
+        beat = beat_of(piece[0])
+        play(layer, moved(piece[0], -12), FIDDLE, beat, pan=0.35, hold=0.9)
+        play(layer, piece[1], CELLO, beat, pan=-0.3, hold=0.9)
+    return layer.echo(1.5, 0.28).at_level(-29)
+
+
+def keyboard(piece, instrument=None, key=0, bar=3):
     """Both hands, once in the forty seconds."""
+    instrument = instrument or verse(HARPSICHORD, SPINET)
     layer, beat = Layer(), beat_of(piece[0])
     for i, part in enumerate(piece):
+        if i == 0 and verse(False, True):
+            part = ornamented(part, 0.35)
         play(layer, part, instrument, beat, pan=0.15 if i == 0 else -0.15, key=key, bar=bar)
     return layer
 
@@ -321,7 +358,7 @@ def repeated(piece, *sections):
 
 def once(name, times, start=0, seconds=3, gain=1.0, out=1.0, **options):
     layer = Layer()
-    for at, pan in times:
+    for at, pan in turned(times):
         layer.add(fade(recording(name, start, seconds, **options), 0.03, out), at, gain, pan)
     return layer
 
@@ -332,12 +369,17 @@ ALLEGRO_K3 = repeated(ALLEGRO_K3, (0, 24), (0, 60))
 
 
 def intro():
-    return [keyboard(MINUET_K2, key=5).echo(1.3, 0.22).at_level(-26)]
+    layers = [keyboard(MINUET_K2, key=5).echo(1.3, 0.22).at_level(-26)]
+    if verse(False, True):
+        beat = beat_of(MINUET_K2[0])
+        layers.append(play(Layer(), MINUET_K2[0], FIDDLE, beat, pan=0.3).echo(1.5, 0.28).at_level(-31))
+    return layers
 
 
 def salzburg():
+    """At home: on the clavichord first, then on the harpsichord."""
     return [
-        keyboard(ALLEGRO_K3, key=10, bar=2).echo(0.9, 0.18).at_level(-26),
+        keyboard(ALLEGRO_K3, verse(CLAVICHORD, SPINET), key=10, bar=2).echo(0.9, 0.18).at_level(-26),
         background("fire", 0, level=-45, low=150),
     ]
 
@@ -348,30 +390,34 @@ def wasserburg():
     beat = beat_of(hands[0])
     layer = Layer()
     for part in hands:
-        play(layer, part, SOFT, beat, hold=0.95, loose=0)
-    feet = play(Layer(), pedal(cut(PIECE_K5A[1], 0, 32)), PEDAL, beat, 20, hold=0.95, loose=0)
-    return [
-        layer.echo(4.5, 0.55, 3500).at_level(-27),
-        feet.echo(4.5, 0.5, 2500).at_level(-31),
-    ]
+        play(layer, part, verse(SOFT, FULL), beat, hold=0.95, loose=0)
+    layers = [layer.echo(4.5, 0.55, 3500).at_level(-27)]
+    start = verse(20, 0)
+    for at in (0, 20):
+        if at >= start:
+            feet = play(Layer(), pedal(cut(PIECE_K5A[1], 0, 32)), PEDAL, beat, at, hold=0.95, loose=0)
+            layers.append(feet.echo(4.5, 0.5, 2500).at_level(-31))
+    return layers
 
 
 def nymphenburg():
     beat = beat_of(MINUET_K4[0])
-    violin = play(Layer(), MINUET_K4[0], SOLO, beat, pan=0.25, key=5, bar=3)
-    left = play(Layer(), MINUET_K4[1], harpsichord, beat, pan=-0.2)
-    play(left, cut(MINUET_K4[0], 0, 78), harpsichord, beat, gain=0.35, pan=-0.2, key=5)
+    violin = play(
+        Layer(), ornamented(MINUET_K4[0], verse(0, 0.4)), verse(FIDDLE, VIOLINS), beat, pan=0.25, key=5, bar=3
+    )
+    left = play(Layer(), MINUET_K4[1], HARPSICHORD, beat, pan=-0.2)
+    play(left, cut(MINUET_K4[0], 0, 78), HARPSICHORD, beat, gain=0.35, pan=-0.2, key=5)
     return [violin.echo(1.9, 0.35).at_level(-27), left.echo(1.9, 0.3).at_level(-31)]
 
 
 def schwetzingen():
     melody, middle, low = repeated(MINUET_K1F, *AAB)
     beat = beat_of(melody)
-    winds = play(Layer(), melody, traverso, beat, pan=0.3)
-    play(winds, cut(melody, 24, 72), oboe, beat, 24 * beat, 0.45, -0.3)
-    strings = play(Layer(), melody, GROUP, beat, pan=-0.35, bar=3)
-    play(strings, middle, violins(2), beat, gain=0.7, pan=0.1)
-    play(strings, low, violins(2), beat, gain=0.8, pan=0.35)
+    winds = play(Layer(), melody if verse(True, False) else ornamented(melody), verse(FLUTE, OBOE), beat, pan=0.3)
+    play(winds, cut(melody, 24, 72), verse(OBOE, FLUTE), beat, 24 * beat, 0.45, -0.3)
+    strings = play(Layer(), melody, STRINGS, beat, pan=-0.35, bar=3)
+    play(strings, middle, STRINGS, beat, gain=0.7, pan=0.1)
+    play(strings, low, STRINGS, beat, gain=0.8, pan=0.35)
     return [
         winds.echo(1.8, 0.32).at_level(-29),
         strings.echo(1.8, 0.32).at_level(-28),
@@ -383,6 +429,7 @@ def frankfurt():
     """The advertisement promised that he would name the note of any bell."""
     return [
         keyboard(MINUET_K5, key=5).echo(1.5, 0.28).at_level(-26),
+        family(MINUET_K5),
         background("crowd", 5, level=-42, high=1500, seconds=60),
         once("bell", ((0, 0.6),), 5, 6, out=4).echo(4, 0.6).at_level(-45),
     ]
@@ -391,7 +438,7 @@ def frankfurt():
 def aachen():
     piece = repeated(MINUET_K1F, *AAB)
     return [
-        keyboard(piece, clavichord).echo(0.9, 0.2).at_level(-27),
+        keyboard(piece, verse(CLAVICHORD, SPINET)).echo(0.9, 0.2).at_level(-27),
         background("brook", 0, level=-37),
     ]
 
@@ -399,16 +446,19 @@ def aachen():
 def brussels():
     return [
         keyboard(repeated(PIECE_K5A, (0, SECOND)), bar=4).echo(1.0, 0.18).at_level(-26),
+        family(repeated(PIECE_K5A, (0, SECOND))),
         background("wind", 8, level=-46, high=800),
     ]
 
 
 def versailles():
-    """As his first printed sonatas: for harpsichord, with a violin."""
+    """As his first printed sonatas: for HARPSICHORD, with a violin."""
     beat = beat_of(MINUET_K2[0])
-    violin = play(Layer(), moved(cut(MINUET_K2[0], 24, 48), -12), SOLO, beat, 24 * beat, pan=0.35)
-    play(violin, cut(MINUET_K2[0], 48, 72), SOLO, beat, 48 * beat, pan=0.35)
-    cello = play(Layer(), MINUET_K2[1], violins(1, 0.004), beat, pan=-0.3)
+    violin = play(Layer(), moved(cut(MINUET_K2[0], 24, 48), -12), FIDDLE, beat, 24 * beat, pan=0.35)
+    if verse(False, True):
+        play(violin, cut(MINUET_K2[0], 0, 24), FIDDLE, beat, pan=0.35)
+    play(violin, cut(MINUET_K2[0], 48, 72), FIDDLE, beat, 48 * beat, pan=0.35)
+    cello = play(Layer(), MINUET_K2[1], STRINGS, beat, pan=-0.3)
     return [
         keyboard(MINUET_K2, key=5).echo(2.2, 0.35).at_level(-27),
         violin.echo(2.2, 0.38).at_level(-32),
@@ -419,7 +469,7 @@ def versailles():
 def calais():
     """The minuet from far away, half lost in the wind."""
     beat = beat_of(MINUET_K1F[0])
-    flute = play(Layer(), MINUET_K1F[0], traverso, beat, hold=0.97)
+    flute = play(Layer(), ornamented(MINUET_K1F[0], verse(0, 0.4)), verse(FLUTE, FIDDLE), beat, hold=0.97)
     return [
         background("waves", 3, level=-28),
         background("gulls", 0, level=-38, seconds=60),
@@ -431,15 +481,18 @@ def london():
     layers = {}
     parts = ANDANTE_K16
     for name, instrument, pan, hold in (
-        ("oboe", oboe, -0.15, 0.97),
-        ("oboe 2", oboe, 0.1, 0.97),
-        ("horns", horn, 0.4, 0.96),
-        ("violins", GROUP, -0.35, 0.7),
-        ("cello", violins(2, 0.003), 0.3, 0.85),
+        ("oboe", OBOE, -0.15, 0.97),
+        ("oboe 2", OBOE, 0.1, 0.97),
+        ("horns", HORN, 0.4, 0.96),
+        ("violins", STRINGS, -0.35, 0.7),
+        ("cello", STRINGS, 0.3, 0.85),
     ):
         layers[name] = Layer()
-        for at in (0, 20):
-            play(layers[name], parts[name], instrument, 1, at, pan=pan, hold=hold)
+        for turn, at in enumerate((0, 20)):
+            # The strings begin, the horns join, then the oboes.
+            enters = {"violins": 0, "cello": 0, "horns": 1, "oboe": 2, "oboe 2": 2}[name]
+            if turn + 2 * verse(0, 1) >= enters and not (name == "violins" and verse(False, turn == 0)):
+                play(layers[name], parts[name], instrument, 1, at, pan=pan, hold=hold)
     level = {"oboe": -34, "oboe 2": -37, "horns": -29, "violins": -31, "cello": -29}
     return [layer.echo(1.8, 0.32).at_level(level[name]) for name, layer in layers.items()]
 
@@ -449,10 +502,10 @@ def hague():
     upper, bass = chords("Gm 4, Cm 1, D 1, Gm 1, D 1, Gm 4, Cm 1, D 1, Gm 2")
     melody, under, low, wood = Layer(), Layer(), Layer(), Layer()
     for at in (0, 20):
-        play(melody, ANDANTE_K22, GROUP, beat, at, pan=-0.3, hold=0.97)
-        play(under, upper, violins(2), beat, at, pan=0.15, hold=0.97)
-        play(low, bass, violins(2), beat, at, pan=0.3, hold=0.95)
-    play(wood, ANDANTE_K22, oboe, beat, 20, pan=0.1, hold=0.97)
+        play(melody, ANDANTE_K22, verse(STRINGS, OBOE if at == 0 else STRINGS), beat, at, pan=-0.3, hold=0.97)
+        play(under, upper, STRINGS, beat, at, pan=0.15, hold=0.97)
+        play(low, bass, STRINGS, beat, at, pan=0.3, hold=0.95)
+    play(wood, ANDANTE_K22, verse(OBOE, FLUTE), beat, 20, pan=0.1, hold=0.97)
     return [
         melody.echo(1.8, 0.35).at_level(-28),
         under.echo(1.8, 0.35).at_level(-35),
@@ -465,7 +518,7 @@ def hague():
 def haarlem():
     beat = beat_of(WILHELMUS)
     upper, bass = chords(WILHELMUS_CHORDS, 54)
-    tune = play(Layer(), WILHELMUS, FULL, beat, hold=0.95, loose=0)
+    tune = play(Layer(), WILHELMUS, verse(SOFT, FULL), beat, hold=0.95, loose=0)
     play(tune, upper, SOFT, beat, gain=0.4, hold=0.95, loose=0)
     feet = play(Layer(), bass, PEDAL, beat, hold=0.95, loose=0)
     return [tune.echo(6, 0.6, 4000).at_level(-26), feet.echo(6, 0.5, 2500).at_level(-30)]
@@ -483,7 +536,7 @@ def dijon():
     for part, beat in ((ALLEGRO_K16, fast),) * 2 + ((PRESTO_K16, fast * 1.25),) * 3:
         for player, (out, pan) in enumerate(((0.985, -0.5), (1.012, -0.2), (1.0, 0.1), (1.02, 0.45))):
             line = moved(part, 0 if player % 2 else -12) if part is ALLEGRO_K16 else part
-            instrument = violins(1, 0.009 if player == 3 else 0.002, 0.004)
+            instrument = verse(STRINGS, OBOE) if player % 2 else STRINGS
             play(
                 layer,
                 line,
@@ -494,7 +547,7 @@ def dijon():
                 hold=0.85,
                 loose=0.05,
             )
-        play(layer, basses[int(part[1])], violins(2, 0.002, 0.008), beat, at, pan=0.3, hold=0.85, loose=0.04)
+        play(layer, basses[int(part[1])], STRINGS, beat, at, pan=0.3, hold=0.85, loose=0.04)
         at += part[1] * beat
     return [
         layer.echo(1.2, 0.25).at_level(-26),
@@ -512,8 +565,8 @@ def geneva():
 
 def zurich():
     beat = beat_of(MINUET_K4[0])
-    flute = play(Layer(), moved(MINUET_K4[0], 12), traverso, beat, pan=0.25, key=5, hold=0.95)
-    left = play(Layer(), MINUET_K4[1], harpsichord, beat, pan=-0.2)
+    flute = play(Layer(), ornamented(moved(MINUET_K4[0], 12), verse(0, 0.45)), FLUTE, beat, pan=0.25, key=5, hold=0.95)
+    left = play(Layer(), MINUET_K4[1], HARPSICHORD, beat, pan=-0.2)
     return [
         flute.echo(1.8, 0.35).at_level(-28),
         left.echo(1.5, 0.28).at_level(-30),
@@ -527,10 +580,10 @@ def donaueschingen():
     calls = score("R2*2 | <d b>2 | <e d> | <d b> | <e d> | R2 | d2", "c''", up=-5)
     melody, under, low, horns = Layer(), Layer(), Layer(), Layer()
     for at in (0, 20):
-        play(melody, ANDANTE_K19, GROUP, beat, at, pan=-0.3, hold=0.94)
-        play(under, upper, violins(2), beat, at, pan=0.15, hold=0.9)
-        play(low, bass, violins(2), beat, at, pan=0.35, hold=0.85)
-        play(horns, calls, horn, beat, at, pan=0.45, hold=0.97)
+        play(melody, ANDANTE_K19, verse(STRINGS, OBOE if at == 0 else STRINGS), beat, at, pan=-0.3, hold=0.94)
+        play(under, upper, STRINGS, beat, at, pan=0.15, hold=0.9)
+        play(low, bass, STRINGS, beat, at, pan=0.35, hold=0.85)
+        play(horns, calls, HORN, beat, at, pan=0.45, hold=0.97)
     return [
         melody.echo(1.7, 0.32).at_level(-28),
         under.echo(1.7, 0.32).at_level(-36),
@@ -543,8 +596,8 @@ def donaueschingen():
 def home():
     """The piece of the first stop once more, now with all the family."""
     beat = beat_of(ALLEGRO_K3[0])
-    strings = play(Layer(), ALLEGRO_K3[0], GROUP, beat, pan=-0.3, hold=0.88, bar=2)
-    play(strings, ALLEGRO_K3[1], violins(2), beat, pan=0.3, hold=0.85)
+    strings = play(Layer(), ALLEGRO_K3[0], verse(FIDDLE, STRINGS), beat, pan=-0.3, hold=0.88, bar=2)
+    play(strings, ALLEGRO_K3[1], STRINGS, beat, pan=0.3, hold=0.85)
     return [
         strings.echo(1.5, 0.28).at_level(-28),
         keyboard(ALLEGRO_K3, key=10, bar=2).echo(1.2, 0.2).at_level(-31),
@@ -554,9 +607,9 @@ def home():
 
 def ending():
     beat = beat_of(MINUET_K2[0])
-    strings = play(Layer(), MINUET_K2[0], GROUP, beat, pan=-0.3, hold=0.96, bar=3)
-    play(strings, MINUET_K2[1], violins(2), beat, pan=0.3, hold=0.92)
-    wood = play(Layer(), cut(MINUET_K2[0], 24, 48), oboe, beat, 24 * beat, pan=0.2, hold=0.96)
+    strings = play(Layer(), MINUET_K2[0], STRINGS, beat, pan=-0.3, hold=0.96, bar=3)
+    play(strings, MINUET_K2[1], STRINGS, beat, pan=0.3, hold=0.92)
+    wood = play(Layer(), cut(MINUET_K2[0], 24, 48), verse(OBOE, FLUTE), beat, 24 * beat, pan=0.2, hold=0.96)
     return [
         strings.echo(2.4, 0.4).at_level(-27),
         wood.echo(2.4, 0.4).at_level(-33),
@@ -570,14 +623,27 @@ SECOND = 84
 TRACKS = {
     f.__name__: f
     for f in (
-        intro, salzburg, wasserburg, nymphenburg, schwetzingen, frankfurt, aachen, brussels,
-        versailles, calais, london, hague, haarlem, dijon, geneva, zurich, donaueschingen, home, ending,
+        intro,
+        salzburg,
+        wasserburg,
+        nymphenburg,
+        schwetzingen,
+        frankfurt,
+        aachen,
+        brussels,
+        versailles,
+        calais,
+        london,
+        hague,
+        haarlem,
+        dijon,
+        geneva,
+        zurich,
+        donaueschingen,
+        home,
+        ending,
     )
 }
 
 if __name__ == "__main__":
-    folder, *names = sys.argv[1:]
-    for name in names or TRACKS:
-        random.bit_generator.state = np.random.default_rng(12).bit_generator.state
-        write(f"{folder}/mozart-{name}.mp3", TRACKS[name]())
-        print(name)
+    main("mozart", TRACKS)
