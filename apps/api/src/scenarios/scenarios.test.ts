@@ -104,6 +104,17 @@ test('three voyages of Columbus begin in ports of Spain, the last in Cádiz', ()
   expect(last?.route[0]).toEqual([cadiz?.lon, cadiz?.lat])
 })
 
+test('the last fight of Blackbeard is where he was already, without a line', () => {
+  const stops = findScenario('teach', 'en')?.stops ?? []
+  const starts = stops.filter((stop) => stop.route.length === 0)
+  expect(starts.map((stop) => stop.title)).toEqual([
+    'Port Royal',
+    'The last fight',
+  ])
+  const home = stops.find((stop) => stop.id === 'teach-hampton')
+  expect(home?.route[0]).toEqual([starts[1]?.lon, starts[1]?.lat])
+})
+
 test('two trips of Marco Polo begin in Khanbaliq', () => {
   const stops = findScenario('polo', 'en')?.stops ?? []
   const court = stops.find((stop) => stop.id === 'polo-khanbaliq')

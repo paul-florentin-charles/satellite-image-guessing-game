@@ -20,6 +20,7 @@ import { polo } from './polo.ts'
 import { type ScenarioData, type StopData, stopId } from './scenario.ts'
 import { sourcesIn } from './sources.ts'
 import { sunshine } from './sunshine.ts'
+import { teach } from './teach.ts'
 import { vinland } from './vinland.ts'
 
 /** Written by: npm run scenario-shapes */
@@ -40,6 +41,7 @@ const scenarios: ScenarioData[] = [
   polo,
   columbus,
   cartier,
+  teach,
   mozart,
   sunshine,
 ].sort((a, b) => a.year - b.year)

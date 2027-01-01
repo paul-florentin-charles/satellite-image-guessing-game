@@ -181,6 +181,65 @@ const WORKS = {
   },
   irving: everywhere('Washington Irving, Christopher Columbus'),
   young: everywhere('Filson Young, Christopher Columbus'),
+  pyrates: {
+    en: 'A General History of the Pyrates, 1724',
+    fr: 'Histoire générale des plus fameux pirates, 1724',
+    es: 'Historia general de los piratas, 1724',
+    ca: 'Història general dels pirates, 1724',
+    it: 'Storia generale dei pirati, 1724',
+  },
+  governors: {
+    en: 'Letters of the governors, 1717–1718',
+    fr: 'Lettres des gouverneurs, 1717–1718',
+    es: 'Cartas de los gobernadores, 1717–1718',
+    ca: 'Cartes dels governadors, 1717–1718',
+    it: 'Lettere dei governatori, 1717–1718',
+  },
+  spotswood: {
+    en: 'Letters of Governor Spotswood',
+    fr: 'Lettres du gouverneur Spotswood',
+    es: 'Cartas del gobernador Spotswood',
+    ca: 'Cartes del governador Spotswood',
+    it: 'Lettere del governatore Spotswood',
+  },
+  bonnetTrial: {
+    en: 'Trial of Stede Bonnet and his crew, 1718',
+    fr: 'Procès de Stede Bonnet et de son équipage, 1718',
+    es: 'Juicio de Stede Bonnet y su tripulación, 1718',
+    ca: 'Judici de Stede Bonnet i la seva tripulació, 1718',
+    it: 'Processo a Stede Bonnet e al suo equipaggio, 1718',
+  },
+  herriot: {
+    en: 'Testimony of David Herriot, 1718',
+    fr: 'Témoignage de David Herriot, 1718',
+    es: 'Testimonio de David Herriot, 1718',
+    ca: 'Testimoni de David Herriot, 1718',
+    it: 'Testimonianza di David Herriot, 1718',
+  },
+  howard: {
+    en: 'Charges against William Howard, 1718',
+    fr: 'Accusation contre William Howard, 1718',
+    es: 'Acusación contra William Howard, 1718',
+    ca: 'Acusació contra William Howard, 1718',
+    it: 'Accusa contro William Howard, 1718',
+  },
+  knight: {
+    en: 'Council of North Carolina, 27 May 1719',
+    fr: 'Conseil de Caroline du Nord, 27 mai 1719',
+    es: 'Consejo de Carolina del Norte, 27 de mayo de 1719',
+    ca: 'Consell de Carolina del Nord, 27 de maig de 1719',
+    it: 'Consiglio della Carolina del Nord, 27 maggio 1719',
+  },
+  teachDocuments: {
+    en: 'Documents about Blackbeard, 1717–1718',
+    fr: 'Documents sur Barbe Noire, 1717–1718',
+    es: 'Documentos sobre Barbanegra, 1717–1718',
+    ca: 'Documents sobre Barbanegra, 1717–1718',
+    it: 'Documenti su Barbanera, 1717–1718',
+  },
+  wreck: everywhere('Queen Anne’s Revenge Project'),
+  duffus: everywhere('Kevin Duffus, Coastal Review'),
+  smithsonian: everywhere('Smithsonian Magazine'),
   wikipedia: {
     en: 'Wikipedia',
     fr: 'Wikipédia',
@@ -544,6 +603,92 @@ export const columbusVoyages = wikipedia({
   en: 'Voyages of Christopher Columbus',
   fr: 'Voyages de Christophe Colomb',
   it: 'Viaggi di Cristoforo Colombo',
+})
+
+/** The book that made the legend, six years after his death. */
+export const pyrates = english(
+  'pyrates',
+  'https://en.wikisource.org/wiki/A_General_History_of_the_Pyrates/Volume_1/Chapter_3',
+)
+
+/** With the testimony of captains he robbed, summed up. */
+export const governors = (part: string) =>
+  english(
+    'governors',
+    'https://archive.org/details/calendarofstatep17171718grea',
+    part,
+  )
+
+export const spotswood = english(
+  'spotswood',
+  'https://archive.org/details/officialletters00spotgoog',
+)
+
+export const bonnetTrial = english(
+  'bonnetTrial',
+  'https://archive.org/details/acompletecollec00cobbgoog',
+)
+
+/** Master of a sloop that Teach took. Copied by Baylus Brooks. */
+export const herriot = english(
+  'herriot',
+  'https://bcbrooks.blogspot.com/2015/07/guilty-or-innocent-depositions-of.html',
+)
+
+/** His quartermaster. */
+export const howard = english(
+  'howard',
+  'https://archive.org/details/tylersquarterlyh01tyle',
+)
+
+/** What his crew and a man he robbed said, and the answer of Tobias Knight. */
+export const knight = english(
+  'knight',
+  'https://docsouth.unc.edu/csr/index.php/document/csr02-0181',
+)
+
+/** Letters, newspapers and testimony, with remarks by Richard Lawrence. */
+export const teachDocuments = english(
+  'teachDocuments',
+  'https://www.qaronline.org/media/8/open',
+)
+
+const WRECK = 'https://www.qaronline.org'
+export const wreckHistory = english(
+  'wreck',
+  `${WRECK}/history/blackbeard`,
+  'Blackbeard',
+)
+export const wreckConcorde = english(
+  'wreck',
+  `${WRECK}/history/ships-journey`,
+  'La Concorde',
+)
+export const wreckCaesar = english(
+  'wreck',
+  `${WRECK}/blog/2018-04-12/day-pirate-showed-his-strength`,
+  'Protestant Caesar',
+)
+
+/** On the last fight, from the papers of the navy. */
+export const duffus = (part: 1 | 2) =>
+  english(
+    'duffus',
+    `https://coastalreview.org/2020/11/${part === 1 ? 'blackbeards-final-battle-sorting-facts-fiction' : 'blackbeard-crew-were-pawns-in-failed-coup'}/`,
+    `${part}`,
+  )
+
+export const smithsonian = english(
+  'smithsonian',
+  'https://www.smithsonianmag.com/history/a-fury-from-hellor-was-he-176073644/',
+)
+
+export const teachLife = wikipedia({
+  en: 'Blackbeard',
+  fr: 'Barbe Noire',
+  es: 'Barbanegra',
+  ca: 'Barbanegra',
+  it: 'Barbanera',
 })
 
 interface PoloChapter {
