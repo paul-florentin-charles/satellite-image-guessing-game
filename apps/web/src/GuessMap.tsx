@@ -320,6 +320,8 @@ interface Props {
   missed?: (Coordinates & { label: string }) | undefined
   /** Where the opponent guessed. */
   rival?: (Coordinates & { label: string }) | undefined
+  /** Cannot be moved, and has no buttons. */
+  locked?: boolean
   /** Over the bottom left of the map, which keeps the answer clear of it. */
   children?: ReactNode
 }
@@ -345,6 +347,7 @@ export function GuessMap({
   arrived = false,
   missed,
   rival,
+  locked = false,
   children,
 }: Props) {
   const covered = children !== undefined && children !== false
@@ -931,7 +934,7 @@ export function GuessMap({
 
   return (
     <div className={globe ? 'map globe' : 'map'}>
-      <div className="map-canvas" ref={container} />
+      <div className="map-canvas" ref={container} inert={locked} />
       {aiming && (
         <svg className="aim" viewBox="-20 -20 40 40" aria-hidden="true">
           <path d={CROSS} className="target-edge" />
@@ -964,7 +967,7 @@ export function GuessMap({
         </ul>
       )}
       {children}
-      <div className="map-switch">
+      <div className="map-switch" hidden={locked}>
         {satelliteAllowed && (
           <button
             type="button"

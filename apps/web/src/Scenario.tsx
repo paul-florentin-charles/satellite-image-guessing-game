@@ -369,6 +369,7 @@ export function Scenario({ scenario, onExit }: Props) {
       <FoldButton folded={folded} onToggle={() => setFolded(!folded)} />
       <section className="guess">
         <GuessMap
+          locked={stage === 'intro'}
           round={stage === 'ending' ? stops.length : index}
           satelliteAllowed
           thumbnailShown={false}

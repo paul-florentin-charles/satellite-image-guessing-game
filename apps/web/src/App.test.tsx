@@ -54,15 +54,18 @@ vi.mock('./GuessMap.tsx', () => ({
     onGuess,
     satelliteAllowed,
     namesAllowed,
+    locked = false,
   }: {
     onGuess?: (guess: Coordinates) => void
     satelliteAllowed: boolean
     namesAllowed: boolean
+    locked?: boolean
   }) => (
     <button
       type="button"
       data-satellite={satelliteAllowed}
       data-names={namesAllowed}
+      data-locked={locked}
       disabled={!onGuess}
       onClick={() => onGuess?.({ lat: 1, lon: 2 })}
     >
@@ -1169,7 +1172,10 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   expect(vi.mocked(sounds.playBackground).mock.calls).toEqual([
     ['/sounds/tale-intro.mp3'],
   ])
+  // The map waits for the story.
+  expect(button('map').dataset.locked).toBe('true')
   await click('Begin the journey')
+  expect(button('map').dataset.locked).toBe('false')
   screen.getByText('Find Near')
   screen.getByText('Tune of Near')
   expect(screen.queryByText('Opening tune')).toBeNull()
@@ -1188,7 +1194,9 @@ test('a scenario gives a hint after a miss, then shows the place', async () => {
   await click('Scenarios')
   await screen.findByText('In progress: stop 2 / 2')
   await click('Start')
+  expect(button('map').dataset.locked).toBe('true')
   await click('Continue at stop 2')
+  expect(button('map').dataset.locked).toBe('false')
   screen.getByText('Find Far')
   await click('Shrink the text')
   await click('Enlarge the text')

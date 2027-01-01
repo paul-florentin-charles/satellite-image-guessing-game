@@ -980,6 +980,15 @@ span.avatar.drawn {
   height: 100%;
 }
 
+/* Nothing to move yet: the story has not begun. */
+.map-canvas[inert] {
+  pointer-events: none;
+}
+
+.map-switch[hidden] {
+  display: none;
+}
+
 .map-switch {
   position: absolute;
   display: flex;
